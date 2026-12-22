@@ -18,12 +18,15 @@
   const V1_WORDS = {
     code: {
       he: ['באג', 'קוד', 'סקריפט', 'פונקציה', 'שגיאה', 'פייתון', 'אקסל', 'נוסחה', 'נוסחת', 'שאילתה', 'מתכנת', 'לתכנת',
-        'תכנות', 'גיט', 'מסד נתונים', 'טרמינל', 'שרת', 'גיליון', 'פונקציה'],
+        'תכנות', 'גיט', 'מסד נתונים', 'טרמינל', 'שרת', 'גיליון', 'פונקציה',
+        // Building a site or an app is a coding task, even when it is asked for in everyday words.
+        'לבנות אתר', 'נבנה אתר', 'תבנה אתר', 'תבני אתר', 'בניית אתר', 'דף נחיתה', 'לבנות אפליקציה', 'נבנה אפליקציה', 'תבנה אפליקציה', 'תבני אפליקציה'],
       en: ['function', 'def', 'import', 'debug', 'bug', 'code', 'script', 'refactor', 'regex', 'sql', 'query', 'compile',
         'python', 'javascript', 'typescript', 'java', 'reactjs', 'react component', 'react hook', 'html', 'css', 'api endpoint', 'stack trace', 'excel formula',
         // Everyday developer tools and terms.
         'npm', 'pip', 'git', 'docker', 'div', 'terminal', 'command line', 'compiler', 'database', 'localhost', 'json', 'api', 'async',
-        'node.js', 'syntax', 'repo', 'deploy', 'bash', 'shell', 'one-liner', 'vlookup', 'xlookup', 'pivot table', 'spreadsheet', 'react'],
+        'node.js', 'syntax', 'repo', 'deploy', 'bash', 'shell', 'one-liner', 'vlookup', 'xlookup', 'pivot table', 'spreadsheet', 'react',
+        'build a website', 'build a site', 'build me a website', 'landing page', 'web app', 'build an app'],
     },
     summary: {
       he: ['תסכם', 'תסכמי', 'סכם', 'סכמי', 'סיכום', 'תקציר', 'העיקר', 'עיקרי', 'נקודות עיקריות', 'בקצרה את',
@@ -45,14 +48,19 @@
         'יתרונות וחסרונות', 'תמליץ', 'תמליצי',
         'תוכנית', 'תכנית', 'אסטרטגיה', 'לדעתך', 'שלב אחר שלב', 'סיכונים', 'מה עדיף', 'עדיף לי', 'כדאי לי',
         // Future-tense requests ("תשווה", "תנתח") are how most people ask in Hebrew.
-        'תשווה', 'תשווי', 'תנתח', 'תנתחי', 'תתכנן', 'תתכנני', 'תוכיח', 'תוכיחי', 'משתלם', 'איך הייתי צריך', 'איך הייתי צריכה', 'איך כדאי',
-        'שווה לי', 'לבחור בין', 'דעתך', 'עדיפה', 'עדיף'],
+        'תשווה', 'תשווי', 'תנתח', 'תנתחי', 'תתכנן', 'תתכנני', 'לתכנן', 'נתכנן', 'תוכיח', 'תוכיחי', 'משתלם', 'איך הייתי צריך', 'איך הייתי צריכה', 'איך כדאי',
+        'שווה לי', 'לבחור בין', 'דעתך', 'עדיפה', 'עדיף',
+        // Math and statistics: solving an exercise is reasoning, not writing ("תרגיל ברגרסיה, נפתור סעיף סעיף").
+        'תרגיל במתמטיקה', 'תרגיל בסטטיסטיקה', 'לפתור', 'נפתור', 'תפתור', 'תפתרי', 'פתור את', 'פתרי את', 'סעיף סעיף', 'רגרסיה',
+        'סטטיסטיקה', 'הסתברות', 'משוואה', 'נגזרת', 'אינטגרל', 'מטריצה', 'מבחן השערות', 'רווח סמך', 'סטיית תקן'],
       en: ['analyze', 'analyse', 'compare', 'plan', 'prove', 'pros and cons', 'trade-off', 'tradeoff', 'evaluate',
         'should i', 'what would you', 'which is better',
         'would you pick', 'would you choose', 'which of these', 'which one should', 'strategy', 'step by step',
         'your reasoning', 'walk me through', 'patterns', 'risks', 'in your opinion', 'best way to', 'decide',
         'how should i', 'what should i', 'think it through', 'think through', 'implications', 'effects', 'logically', 'argument',
-        'is it worth', 'worth it', 'choose between', 'help me choose', 'would you recommend', 'why did'],
+        'is it worth', 'worth it', 'choose between', 'help me choose', 'would you recommend', 'why did',
+        'solve', 'equation', 'regression', 'probability', 'statistics', 'derivative', 'integral', 'matrix', 'hypothesis test',
+        'confidence interval', 'standard deviation', 'variance'],
     },
   };
 
@@ -77,8 +85,11 @@
     'speech', 'toast', 'joke', 'api', 'json', 'שרת', 'database', 'מסד נתונים', 'repo', 'spreadsheet', 'גיליון', 'terminal', 'טרמינל',
     'shell', 'deploy', 'syntax', 'react',
     // Reasoning nouns: alone they leave the type open ("unclear"), never "short".
-    'patterns', 'risks', 'סיכונים', 'תוכנית', 'תכנית', 'effects', 'argument', 'עדיף', 'עדיפה', 'דעתך']);
-  const WEAK_ANALYSIS = new Set(['patterns', 'risks', 'סיכונים', 'תוכנית', 'תכנית', 'effects', 'argument', 'עדיף', 'עדיפה', 'דעתך']);
+    'patterns', 'risks', 'סיכונים', 'תוכנית', 'תכנית', 'effects', 'argument', 'עדיף', 'עדיפה', 'דעתך',
+    // Math topics: "what is a regression?" is a short question; solving one is analysis (the verbs decide).
+    'רגרסיה', 'סטטיסטיקה', 'הסתברות', 'משוואה', 'נגזרת', 'אינטגרל', 'מטריצה', 'מבחן השערות', 'רווח סמך', 'סטיית תקן', 'regression', 'probability', 'statistics', 'derivative', 'integral', 'matrix', 'hypothesis test', 'confidence interval', 'standard deviation', 'variance', 'equation']);
+  const WEAK_ANALYSIS = new Set(['patterns', 'risks', 'סיכונים', 'תוכנית', 'תכנית', 'effects', 'argument', 'עדיף', 'עדיפה', 'דעתך',
+    'רגרסיה', 'סטטיסטיקה', 'הסתברות', 'משוואה', 'נגזרת', 'אינטגרל', 'מטריצה', 'מבחן השערות', 'רווח סמך', 'סטיית תקן', 'regression', 'probability', 'statistics', 'derivative', 'integral', 'matrix', 'hypothesis test', 'confidence interval', 'standard deviation', 'variance', 'equation']);
   // Imperative verbs take only "ו" in front; other prefixes make other words (ה+סכם = "ההסכם", the contract).
   const VERB_ONLY_VAV = new Set(['סכם', 'סכמי', 'נתח', 'נתחי', 'נסח', 'נסחי', 'כתוב', 'כתבי', 'תרגם', 'תרגמי', 'הוכח', 'הוכיחי',
     'תכנן', 'תכנני', 'השווה', 'השווי', 'תמצת', 'תמצתי']);

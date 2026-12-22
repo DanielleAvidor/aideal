@@ -170,6 +170,10 @@
 
     function render(type, decision) {
       wrap.classList.toggle('dark', siteIsDark());
+      // The language can change after the settings load.
+      badge.style.direction = menu.style.direction = S.dir;
+      menu.style.right = S.dir === 'rtl' ? '0' : 'auto';
+      menu.style.left = S.dir === 'rtl' ? 'auto' : '0';
       if (menuOpener && !menuOpener.isConnected) closeMenu(false);
       const focused = root.activeElement;
       const focusKey = focused && badge.contains(focused) ? focused.dataset.k : null;
@@ -224,20 +228,25 @@
         if (decision.lowQuota) { badge.append(el('span', 'warn', S.lowQuota)); summary += ', ' + S.lowQuota; }
       } else {
         const reason = S.reasons[decision.reason] || '';
-        badge.append(el('span', 'lvl', S.levels[decision.target.level]));
+        // Which model, by the name the site's own menu uses, and why, in plain words ("Better: Opus, it's a
+        // complex task"). The level name stays as a tooltip; the meter already shows it.
+        const name = decision.target.name || '';
+        const lvlEl = el('span', 'lvl', name ? S.recommend(name) : S.levels[decision.target.level]);
+        lvlEl.title = S.levels[decision.target.level];
+        badge.append(lvlEl);
         const reasonEl = el('span', 'muted', reason);
         // Why a task counts as complex, in a few words (a tooltip and part of the announcement).
         const why = decision.reason === 'hard_task' && state.difficultyWhy && S.why[state.difficultyWhy];
         if (why) { reasonEl.title = why; summary += ', ' + why; }
         badge.append(reasonEl);
-        summary += ', ' + S.levels[decision.target.level] + ', ' + reason;
+        summary += ', ' + (name ? S.recommend(name) + ', ' : '') + S.levels[decision.target.level] + ', ' + reason;
         if (decision.lowQuota) { badge.append(el('span', 'warn', S.lowQuota)); summary += ', ' + S.lowQuota; }
         // When the current model can't be read, AIdeal only points at the picker.
         const canSwitch = SITE.canSwitch && known && (!actions.canSwitch || actions.canSwitch());
         const act = el('button', 'go', canSwitch ? S.switchBtn : S.whereBtn);
         act.dataset.k = 'act';
         // The button names its target and the reason for readers that see it alone.
-        if (canSwitch) { act.setAttribute('aria-label', S.switchTo + S.levels[decision.target.level]); act.title = act.getAttribute('aria-label') + (reason ? ' · ' + reason : ''); }
+        if (canSwitch) { act.setAttribute('aria-label', S.switchTo + (name || S.levels[decision.target.level])); act.title = act.getAttribute('aria-label') + (reason ? ' · ' + reason : ''); }
         act.addEventListener('click', () => onSwitch(decision.target, canSwitch));
         badge.append(act);
       }

@@ -5,11 +5,12 @@
       dir: 'rtl',
       types: { short: 'שאלה קצרה', summary: 'סיכום', writing: 'כתיבה', code: 'קוד', analysis: 'ניתוח וחשיבה' },
       levels: { light: 'מודל קל', advanced: 'מודל מתקדם', deep: 'חשיבה מעמיקה' },
-      reasons: { enough_light: 'מספיק מודל קל', better_writing: 'עדיף לכתיבה', better_code: 'עדיף לקוד',
-        better_thinking: 'עדיף לחשיבה', saves_quota: 'חוסך מכסה',
-        hard_task: 'משימה מורכבת', medium_task: 'לא שאלה קלה', simple_task: 'משימה פשוטה' },
+      reasons: { enough_light: 'כי מודל קל מספיק לזה', better_writing: 'כי הוא כותב טוב יותר', better_code: 'כי הוא כותב קוד טוב יותר',
+        better_thinking: 'כי זה דורש חשיבה', saves_quota: 'כי מודל קל מספיק, וזה חוסך מכסה',
+        hard_task: 'כי זו משימה מורכבת', medium_task: 'כי זו לא שאלה קלה', simple_task: 'כי זו משימה פשוטה' },
+      recommend: (n) => `עדיף ${n}`,
       fits: 'המודל הנוכחי מתאים', unclear: 'לא בטוח', quotaOut: 'המכסה נגמרה', lowQuota: 'מכסה נמוכה',
-      switchBtn: 'להחליף', whereBtn: 'איפה מחליפים', outBtn: 'נגמרה לי המכסה', fixType: 'סוג המשימה:',
+      switchBtn: 'להחליף', whereBtn: 'איפה בוחרים', outBtn: 'נגמרה לי המכסה', fixType: 'סוג המשימה:',
       needConsent: 'להפעיל את AIdeal', switched: 'הוחלף', switchFailed: 'לא הצלחתי להחליף. אפשר לבחור ידנית בבורר המסומן',
       whereHint: 'בוחרים מודל בבורר המסומן', pickerNotFound: 'לא מצאתי את בורר המודלים בעמוד',
       why: { reasoning: 'מבקשים נימוק או הוכחה', design: 'תכנון של משהו עם חלקים', elusive: 'תקלה שקורה רק לפעמים', judge: 'צריך לשפוט ולבקר',
@@ -23,11 +24,12 @@
       dir: 'ltr',
       types: { short: 'Short question', summary: 'Summary', writing: 'Writing', code: 'Code', analysis: 'Analysis' },
       levels: { light: 'Light model', advanced: 'Advanced model', deep: 'Deep thinking' },
-      reasons: { enough_light: 'A light model is enough', better_writing: 'Better for writing', better_code: 'Better for code',
-        better_thinking: 'Better for reasoning', saves_quota: 'Saves quota',
-        hard_task: 'Complex task', medium_task: 'More than a quick task', simple_task: 'Simple task' },
+      reasons: { enough_light: 'a light model is enough', better_writing: 'it writes better', better_code: 'it writes better code',
+        better_thinking: 'this needs reasoning', saves_quota: 'a light model is enough and saves quota',
+        hard_task: "it's a complex task", medium_task: "it's more than a quick question", simple_task: "it's a simple task" },
+      recommend: (n) => `Better: ${n}`,
       fits: 'Current model fits', unclear: 'Not sure', quotaOut: 'Quota used up', lowQuota: 'Low quota',
-      switchBtn: 'Switch', whereBtn: 'Where to switch', outBtn: 'My quota ran out', fixType: 'Task type:',
+      switchBtn: 'Switch', whereBtn: 'Where to pick it', outBtn: 'My quota ran out', fixType: 'Task type:',
       needConsent: 'Turn on AIdeal', switched: 'Switched', switchFailed: "Couldn't switch. Pick it in the highlighted menu",
       whereHint: 'Pick the model in the highlighted menu', pickerNotFound: "Couldn't find the model menu on this page",
       why: { reasoning: 'asks for reasoning or proof', design: 'designing something with parts', elusive: 'a bug that happens only sometimes',
@@ -38,11 +40,19 @@
       diagBtn: 'Check this page', diagInput: 'Box', diagSend: 'Send', diagPicker: 'Picker', diagCopied: 'report copied', diagCopyFailed: 'could not copy',
     },
   };
-  function strings() {
-    const lang = (typeof navigator !== 'undefined' && navigator.language) || 'he';
-    return lang.toLowerCase().startsWith('he') ? STRINGS.he : STRINGS.en;
+  // pref: 'he' or 'en' from the settings page; otherwise Hebrew when the page or the browser is in Hebrew.
+  function hebrew(pref) {
+    if (pref === 'he' || pref === 'en') return pref === 'he';
+    const langs = [];
+    if (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) langs.push(document.documentElement.lang);
+    if (typeof navigator !== 'undefined') langs.push(...(navigator.languages || []), navigator.language || '');
+    if (!langs.some(Boolean)) return true;
+    return langs.some((l) => /^(he|iw)\b/i.test(l || ''));
   }
-  const api = { STRINGS, strings };
+  function strings(pref) {
+    return hebrew(pref) ? STRINGS.he : STRINGS.en;
+  }
+  const api = { STRINGS, strings, hebrew };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AIdeal = Object.assign(root.AIdeal || {}, api);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

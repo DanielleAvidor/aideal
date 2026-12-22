@@ -19,7 +19,9 @@
     return Object.assign({}, row ? row.rank : PLACEHOLDER[level]);
   };
   // premium: an option with a tight weekly allowance or extra charges (usage credits). Only "best fit" recommends it.
-  const opt = (site, id, match, level, extra) => Object.assign({ id, match, level, rank: rankOf(site, id, level) }, extra || {});
+  // name: the option as the site's own menu shows it, used on the badge's button.
+  const NAMES = { xhigh: 'Extra High', pro: 'Pro', auto: 'Auto' };
+  const opt = (site, id, match, level, extra) => Object.assign({ id, match, level, name: NAMES[id] || id[0].toUpperCase() + id.slice(1), rank: rankOf(site, id, level) }, extra || {});
 
   const SITES = {
     chatgpt: {

@@ -1,5 +1,7 @@
 // Settings page: consent, pause, tools and plans, preference, what is stored and deleting it.
-const HE = (navigator.language || '').toLowerCase().startsWith('he');
+// The language picked on this page wins; otherwise Hebrew when the browser lists Hebrew (strings.js).
+const LANG_PREF = (() => { try { return localStorage.getItem('aidealLang'); } catch (e) { return null; } })();
+const HE = globalThis.AIdeal && globalThis.AIdeal.hebrew ? globalThis.AIdeal.hebrew(LANG_PREF) : (LANG_PREF ? LANG_PREF === 'he' : (navigator.language || '').toLowerCase().startsWith('he'));
 const T = HE ? {
   tagline: 'המודל הנכון לכל משימה, בתוך הצ\'אט שכבר פתוח',
   consentTitle: 'ברוכים הבאים ל-AIdeal',
@@ -87,6 +89,14 @@ $('steps').replaceChildren(...T.onb.map(([title, text], i) => {
   return item;
 }));
 $('ver').textContent = chrome.runtime.getManifest().version;
+for (const [id, lang] of [['langHe', 'he'], ['langEn', 'en']]) {
+  $(id).setAttribute('aria-pressed', String(HE === (lang === 'he')));
+  $(id).addEventListener('click', async () => {
+    try { localStorage.setItem('aidealLang', lang); } catch (e) { /* the page still follows the settings */ }
+    await save({ lang });
+    location.reload();
+  });
+}
 
 const SITES = [['chatgpt', 'ChatGPT'], ['claude', 'Claude'], ['gemini', 'Gemini']];
 const SITE_NAME = Object.fromEntries(SITES);

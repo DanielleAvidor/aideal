@@ -18,10 +18,21 @@
     return !k.signals.some((s) => UNSURE_SIGNALS.includes(s));
   }
 
-  // -> { type, confidence, source: 'words' | 'examples' | 'none', keys, askModel }
+  // Asking for a picture, video, song or voice: a separate tool makes it, not a stronger model, so no advice.
+  const MEDIA = /(^|[^\u0590-\u05FF])[והבכלמש]{0,2}(סרטון|סרטונים|וידאו|אנימציה|לוגו|איור|איורים|לחן|מנגינה|קריינות|תמונה\s+של|תמונות\s+של|תצייר|תציירי|לצייר|צייר|ציירי)(?=$|[^\u0590-\u05FF])|\b(video|videos|animation|logo|illustration|drawing|voiceover|voice-over|melody|image of|picture of|photo of|draw)\b/i;
+  const MEDIA_ASK = /(תיצור|תיצרי|ליצור|צור|צרי|נעשה|שנעשה|תעשה|תעשי|לעשות|תכין|תכיני|להכין|הכן|תפיק|תפיקי|להפיק|תצייר|תציירי|לצייר|צייר|ציירי|\b(generate|create|make|draw|render|design|produce|animate)\b)/i;
+  function mediaRequest(text) {
+    const t = (text || '').slice(0, 400);
+    return MEDIA.test(t) && MEDIA_ASK.test(t);
+  }
+
+  // -> { type, confidence, source: 'words' | 'examples' | 'none' | 'media', keys, askModel }
   function detect(text) {
     const A = root.AIdeal;
     const k = A.classify(text);
+    // A clear writing or code request about a video ("write a script for my video") stays what it is.
+    const sure = wordsAreSure(k) && k.type !== 'unclear' && k.type !== 'short';
+    if (!sure && k.type !== 'code' && mediaRequest(text)) return { type: 'unclear', confidence: 0, source: 'media', keys: [], signals: ['media request'], askModel: false };
     if (wordsAreSure(k)) return { type: k.type, confidence: k.confidence, source: 'words', keys: k.keys, signals: k.signals, askModel: false };
     const e = A.examplesClassify ? A.examplesClassify(text) : null;
     if (e && e.prob >= EXAMPLES_MIN) {
@@ -30,7 +41,7 @@
     return { type: 'unclear', confidence: e ? e.prob : 0, source: 'none', keys: k.keys, signals: k.signals, askModel: true };
   }
 
-  const api = { detect, EXAMPLES_MIN, wordsAreSure };
+  const api = { detect, EXAMPLES_MIN, wordsAreSure, mediaRequest };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AIdeal = Object.assign(root.AIdeal || {}, api);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

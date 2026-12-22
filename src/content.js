@@ -8,7 +8,8 @@
   const siteKey = A.siteForHost(location.hostname);
   if (!siteKey) return;
   const SITE = A.SITES[siteKey];
-  const S = A.strings();
+  // Filled again once the settings load, since the user can pick the language there.
+  const S = Object.assign({}, A.strings());
 
   const state = {
     settings: null,
@@ -40,6 +41,7 @@
     if (!alive()) return teardown();
     const d = await store.get(['settings', 'quota', 'corrections']);
     state.settings = Object.assign({ consent: false, off: false, preference: 'balance', plans: {}, nano: true }, d.settings);
+    Object.assign(S, A.strings(state.settings.lang));
     if (typeof refreshNano === 'function' && state.settings.consent) refreshNano();
     state.quota = (d.quota && d.quota[siteKey]) || {};
     state.corrections = d.corrections || {};
@@ -179,6 +181,8 @@
     }
     const auto = classifyWithCorrections(text);
     state.classified = auto;
+    // A picture, video or song comes from the site's own tool, not from a stronger model: no advice.
+    if (auto.source === 'media' && !state.manualType) { state.lastDecision = null; return hide(); }
     const type = state.manualType || auto.type;
     // Difficulty from fixed rules. Chrome's model, while unmeasured, may only turn "medium" into "hard", and only
     // when the rules already saw a sign of a hard task; never for a type the user set by hand.

@@ -17,6 +17,9 @@
     .top img{width:44px;height:44px}
     .top h1{margin:0;font-size:22px;letter-spacing:-.01em}
     .tag{margin:0;color:var(--muted);font-size:14px}
+    .langs{display:flex;gap:4px;margin-inline-start:8px}
+    .langs button{font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line, #d0d5dd);background:transparent;color:inherit;cursor:pointer}
+    .langs button[aria-pressed="true"]{background:var(--accent, #4f46e5);border-color:var(--accent, #4f46e5);color:#fff}
     .pill{margin-inline-start:auto;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--muted)}
     .pill.on{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
     .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:14px 0}
@@ -81,6 +84,7 @@
     <img src="icons/icon128.png" alt="">
     <div><h1>AIdeal</h1><p class="tag" id="tagline"></p></div>
     <span class="pill" id="statusPill"></span>
+    <span class="langs" role="group" aria-label="Language / שפה"><button type="button" id="langHe" lang="he">עברית</button><button type="button" id="langEn" lang="en">English</button></span>
   </header>
 
   <div class="card hero" id="consentCard">

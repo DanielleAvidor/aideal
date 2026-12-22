@@ -53,7 +53,9 @@ async function page(url, html, settings, setup) {
     await wait(450);
   };
   const badge = () => shadow.getElementById('b');
-  const button = (label) => [...badge().querySelectorAll('button')].find((b) => b.textContent === label);
+  // The point-at-the-picker button was renamed; tests keep the old name.
+  const KIND = { 'Where to switch': /^Where to (switch|pick it)$/ };
+  const button = (label) => [...badge().querySelectorAll('button')].find((b) => (KIND[label] ? KIND[label].test(b.textContent) : b.textContent === label));
   return { w, d, data, sent, network, type, badge, button, shadow: () => shadow };
 }
 
@@ -101,7 +103,7 @@ test('after delete or pause: no badge and no nag', { skip }, async () => {
 test('switching picks the item in the menu it opened, skips upgrade links', { skip }, async () => {
   const p = await page('https://chatgpt.com/c/1', GPT, ON, gptSetup);
   await p.type('#prompt-textarea', ANALYSIS);
-  assert.match(p.badge().textContent, /Analysis.*Deep thinking.*Switch/);
+  assert.match(p.badge().textContent, /Analysis.*Better: High.*Switch/);
   p.button('Switch').click();
   await wait(1500);
   assert.equal(p.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'High');
@@ -295,12 +297,12 @@ test("Chrome's built-in model: asked after a pause, may only turn medium into ha
   await wait(1700);
   assert.equal(asked.length, 1);
   assert.match(p.badge().textContent, /Writing/);
-  assert.match(p.badge().textContent, /Deep thinking/);
+  assert.match(p.badge().textContent, /Better: High/);
   // Medium with no sign of a hard task: not asked at all.
   await p.type('#prompt-textarea', 'Write a short thank-you note to my neighbours for the plants');
   await wait(1700);
   assert.equal(asked.length, 1);
-  assert.doesNotMatch(p.badge().textContent, /Complex task/);
+  assert.doesNotMatch(p.badge().textContent, /complex task/);
   // Hebrew is never sent to Chrome's model, which doesn't list Hebrew as supported.
   await p.type('#prompt-textarea', 'תכתוב פוסט קצר ששוקל עבודה מהבית מול עבודה מהמשרד, בהתחשב בצוות שלנו');
   await wait(1700);
@@ -322,7 +324,7 @@ test("Chrome's built-in model is not asked to raise a task in savings mode, wher
   await wait(1700);
   assert.equal(asked.length, 0);
   assert.match(p.badge().textContent, /Writing/);
-  assert.doesNotMatch(p.badge().textContent, /Complex task/);
+  assert.doesNotMatch(p.badge().textContent, /complex task/);
 });
 
 test('page check: reports what was found, copies a report without the typed text', { skip }, async () => {

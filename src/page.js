@@ -103,6 +103,28 @@
       if (!openedMenu(picker, before)) { picker.click(); await sleep(300); }
       let menu = openedMenu(picker, before);
       last.menu = !!menu;
+      // ChatGPT now sets the level with a slider in the menu: each step names its model and level in the menu's
+      // first row ("6.2 Sol Medium"). Step toward the target until that row names it.
+      const slider = menu && menu.querySelector('[role="slider"]');
+      if (slider) {
+        opened.push(menu);
+        const head = () => { const r = menu.querySelector('[role="menuitem"]'); return r ? itemName(r) : ''; };
+        const key = (k) => slider.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, bubbles: true }));
+        const rank = (o) => (o ? ['light', 'advanced', 'deep'].indexOf(o.level) : -1);
+        slider.focus();
+        const max = Number(slider.getAttribute('aria-valuemax') || 4);
+        for (let step = 0; step <= max + 1; step++) {
+          const o = A.optionForLabel(siteKey, head(), planOf());
+          last.items.push([head().slice(0, 40)]);
+          if (o && o.id === target.id) { last.picked = head().slice(0, 40); break; }
+          const now = Number(slider.getAttribute('aria-valuenow'));
+          const right = rank(o) < rank(target) || (rank(o) === rank(target) && (o ? o.cost : 0) < (target.cost || 0));
+          if ((right && now >= max) || (!right && now <= 0)) break;
+          key(right ? 'ArrowRight' : 'ArrowLeft');
+          await sleep(250);
+        }
+        menu = null;
+      }
       for (let level = 0; level < 2 && menu; level++) {
         opened.push(menu);
         last.items.push(itemsIn(menu).map((i) => itemName(i).slice(0, 40)).slice(0, 12));
