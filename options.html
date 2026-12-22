@@ -56,6 +56,8 @@
     #prefs{display:grid;gap:10px}
     #prefs label{display:grid;grid-template-columns:22px 1fr;gap:4px 10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
     #prefs label:has(input:checked){border-color:var(--l2);box-shadow:0 0 0 1px var(--l2) inset}
+    label.auto{display:grid;grid-template-columns:22px 1fr;gap:4px 10px;align-items:start;margin-top:10px;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+    label.auto .muted{grid-column:2}
     #prefs input{margin:4px 0 0;accent-color:var(--l2)}
     #prefs strong{grid-column:2}
     #prefs .muted{grid-column:2}
@@ -110,6 +112,7 @@
     <h2><span class="num">2</span><span id="prefTitle"></span></h2>
     <p class="hint" id="prefHint"></p>
     <div id="prefs"></div>
+    <label class="auto"><input type="checkbox" id="autoOn"> <strong id="autoLabel"></strong><div class="muted" id="autoHint"></div></label>
   </section>
 
   <section>

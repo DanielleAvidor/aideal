@@ -23,6 +23,12 @@
         'long request': 'בקשה ארוכה', conditions: 'הרבה תנאים', 'like hard examples': 'דומה למשימות מורכבות' },
       unclearLong: 'סוג המשימה לא ברור', notNow: 'לא עכשיו', quietLabel: 'הצעה שקטה:', more: 'אפשרויות נוספות', switchTo: 'להחליף ל',
       diagBtn: 'בדיקת העמוד', diagInput: 'תיבה', diagSend: 'שליחה', diagPicker: 'בורר', diagCopied: 'הדוח הועתק', diagCopyFailed: 'ההעתקה נכשלה',
+      whyBtn: 'למה ההמלצה הזאת?', autoSwitched: (n) => `הוחלף אוטומטית ל-\u2068${n}\u2069`,
+      diffNames: { simple: 'פשוטה', medium: 'בינונית', hard: 'מורכבת' },
+      prefNames: { best: 'הכי מתאים', balance: 'איזון', savings: 'חיסכון' },
+      whyLine: (x) => `זוהה ${x.type}, משימה ${x.diff}${x.hint ? ` (${x.hint})` : ''}. מצב: ${x.pref}, תוכנית: ${x.plan}. ${x.quota}`,
+      quotaUnknown: 'כמה מכסה נשארה: AIdeal לא רואה, אלא אם האתר מודיע או שמסמנים "נגמרה לי המכסה".',
+      quotaKnown: (n) => `מכסה: ${n}.`,
     },
     en: {
       dir: 'ltr',
@@ -45,6 +51,12 @@
         'many parts': 'many requirements', 'long request': 'a long request', conditions: 'several conditions', 'like hard examples': 'similar to complex tasks' },
       unclearLong: 'Task type unclear', notNow: 'Not now', quietLabel: 'Quiet suggestion:', more: 'More options', switchTo: 'Switch to ',
       diagBtn: 'Check this page', diagInput: 'Box', diagSend: 'Send', diagPicker: 'Picker', diagCopied: 'report copied', diagCopyFailed: 'could not copy',
+      whyBtn: 'Why this suggestion?', autoSwitched: (n) => `Switched to ${n} automatically`,
+      diffNames: { simple: 'simple', medium: 'medium', hard: 'complex' },
+      prefNames: { best: 'best fit', balance: 'balance', savings: 'savings' },
+      whyLine: (x) => `Detected ${x.type}, ${x.diff} task${x.hint ? ` (${x.hint})` : ''}. Mode: ${x.pref}, plan: ${x.plan}. ${x.quota}`,
+      quotaUnknown: "Remaining quota: AIdeal can't see it, unless the site shows a notice or you mark \"My quota ran out\".",
+      quotaKnown: (n) => `Quota: ${n}.`,
     },
   };
   // pref: 'he' or 'en' from the settings page; otherwise Hebrew when the page or the browser is in Hebrew.

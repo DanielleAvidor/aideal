@@ -62,7 +62,7 @@
     actions: {
       teardown: () => teardown(), currentOption: () => shownCurrent(), chatKey: () => chatKey(),
       evaluate: (...a) => evaluate(...a), correct: (...a) => correct(...a), onSwitch: (...a) => onSwitch(...a), markOut: (...a) => markOut(...a),
-      diagnose: (...a) => diagnose(...a),
+      diagnose: (...a) => diagnose(...a), explain: (...a) => explain(...a),
       // Switching needs the picker found by its own selectors; one found only by its text can just be pointed at.
       canSwitch: () => !!getKnownPicker(),
     },
@@ -78,9 +78,15 @@
     return cur && A.otherModel(siteKey, label, cur) ? { level: cur.level, name: label.replace(/^chatgpt\s*/i, '').trim() } : null;
   };
   // What the badge names as the model in use.
+  // On ChatGPT the badge names it as the picker does ("6.2 Sol Light"), since the lowest level is called Instant on
+  // some accounts and Light on others.
   const shownCurrent = () => {
     const o = otherCurrent();
-    return o ? { id: 'other', name: o.name, level: o.level } : currentOption();
+    if (o) return { id: 'other', name: o.name, level: o.level };
+    const cur = currentOption();
+    if (!cur || siteKey !== 'chatgpt') return cur;
+    const label = labelOf(findPicker()).replace(/^chatgpt\s*/i, '').replace(/^gpt-/i, '').trim();
+    return A.modelInLabel(siteKey, label) ? Object.assign({}, cur, { name: label }) : cur;
   };
   // A new chat starts on a landing path and moves to its own address after the first message.
   const LANDING = /^\/(|new|app|chat|c|g\/[^/]+)\/?$/;
@@ -98,7 +104,11 @@
   }
 
   function availableOptions() {
-    const list = A.optionsFor(siteKey, planOf());
+    let list = A.optionsFor(siteKey, planOf());
+    // The lowest ChatGPT level is called Light on some accounts: name it the way this picker does.
+    if (siteKey === 'chatgpt' && /\blight\b/i.test(labelOf(findPicker()))) {
+      list = list.map((o) => (o.id === 'instant' ? Object.assign({}, o, { name: o.name.replace(/Instant$/, 'Light') }) : o));
+    }
     // The option in use is offered even if the chosen plan doesn't list it (the plan setting may be out of date),
     // so a user already on it isn't told to switch away on every message.
     const cur = currentOption();
@@ -189,6 +199,7 @@
     const text = textOf(getInput()).trim();
     if (!text) {
       state.manualType = null; state.classified = null; state.lastDecision = null; state.correctedThisDraft = false;
+      state.autoDone = false; clearTimeout(autoTimer);
       return hide();
     }
     // With no language chosen in the settings, the badge follows what the user writes: Hebrew text, Hebrew badge,
@@ -227,6 +238,7 @@
     });
     state.lastDecision = decision;
     render(type, decision);
+    maybeAutoSwitch(decision);
   }
 
   function schedule() {
@@ -249,6 +261,45 @@
       state.corrections = all;
     }
     evaluate();
+  }
+
+  // "Why this suggestion?": what AIdeal saw and went by, including what it knows about the quota.
+  function explain() {
+    const d = state.lastDecision;
+    const c = state.classified;
+    const type = state.manualType || (c && c.type);
+    const quotaNow = Object.entries(quotaMap()).filter(([, v]) => v === 'out' || v === 'low')
+      .map(([id, v]) => { const o = SITE.options.find((x) => x.id === id); return `${o ? o.name : id} ${v === 'out' ? '✗' : '↓'}`; });
+    const text = S.whyLine({
+      type: (type && S.types[type]) || S.unclear,
+      diff: S.diffNames[state.difficulty] || S.diffNames.medium,
+      hint: state.difficultyWhy && S.why[state.difficultyWhy],
+      pref: S.prefNames[state.settings.preference] || S.prefNames.balance,
+      plan: (SITE.planNames && SITE.planNames[planOf()]) || planOf(),
+      quota: quotaNow.length ? S.quotaKnown(quotaNow.join(', ')) : S.quotaUnknown,
+    }) + (d && d.target && d.state === 'switch' ? ` → ${d.target.name}` : '');
+    flash('muted', text, true);
+    setTimeout(schedule, 9000);
+  }
+
+  // Automatic switching (settings, off by default; only where AIdeal can switch, never on Claude): once per draft,
+  // after a pause in typing, to the model the badge recommends.
+  const AUTO_WAIT = 1500;
+  let autoTimer = null;
+  function maybeAutoSwitch(decision) {
+    clearTimeout(autoTimer);
+    if (!state.settings.autoSwitch || !SITE.canSwitch || !decision || decision.state !== 'switch' || !decision.target) return;
+    if (state.autoDone || !getKnownPicker()) return;
+    const id = decision.target.id;
+    autoTimer = setTimeout(async () => {
+      const d = state.lastDecision;
+      if (state.autoDone || !d || d.state !== 'switch' || !d.target || d.target.id !== id || !alive()) return;
+      if (document.querySelector('[aria-haspopup][aria-expanded="true"]')) return; // the user has a menu open
+      state.autoDone = true;
+      const ok = await switchTo(d.target);
+      flash(ok ? 'ok' : 'warn', ok ? '✓ ' + S.autoSwitched(d.target.name) : S.switchFailed);
+      setTimeout(schedule, 2500);
+    }, AUTO_WAIT);
   }
 
   async function onSwitch(target, canSwitch) {

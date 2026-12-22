@@ -35,7 +35,39 @@
     }
     const getKnownPicker = () => cached('picker', () => findKnownPicker(SITE.picker));
 
-    const labelOf = (el) => (el ? ((el.textContent || '').replace(/\s+/g, ' ').trim() || el.getAttribute('aria-label') || '') : '');
+    // The picker's label as a person sees it: text inside hidden parts is left out. On ChatGPT's work plans the
+    // button also holds every level name in hidden text, so its whole text read "GPT-6.2 Sol LightNoneMinimal...
+    // Persistent" (user report, 22 Dec).
+    function visibleText(el) {
+      const parts = [];
+      const walker = document.createTreeWalker(el, 4 /* text */);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const t = (n.nodeValue || '').trim();
+        if (!t) continue;
+        let hidden = false;
+        for (let p = n.parentElement; p && !hidden; p = p === el ? null : p.parentElement) {
+          const cs = getComputedStyle(p);
+          if (cs.display === 'contents') continue; // a wrapper with no box of its own (ChatGPT's label)
+          if (cs.opacity === '0' || /rect\(0/.test(cs.clip || '') || /inset\(50%/.test(cs.clipPath || '')) { hidden = true; break; }
+          if (p.hidden || p.getAttribute('aria-hidden') === 'true' || cs.display === 'none' || cs.visibility === 'hidden'
+            || p.getClientRects().length === 0) hidden = true;
+          else {
+            const r = p.getBoundingClientRect();
+            if ((r.width > 0 && r.width <= 2) || (r.height > 0 && r.height <= 2)) hidden = true; // screen-reader-only text
+          }
+        }
+        if (!hidden) parts.push(t);
+      }
+      return parts.join(' ');
+    }
+    // Last guard: a label that still runs several level names together keeps only its first level.
+    const LEVELS_RUN = /^(.*?(?:extra[ -]?high|high|medium|light|instant|none|minimal|max|ultra|persistent))(?=(?:none|minimal|light|medium|high|extra|max|ultra|persistent))/i;
+    const labelOf = (el) => {
+      if (!el) return '';
+      const t = (visibleText(el) || el.textContent || '').replace(/\s+/g, ' ').trim();
+      const m = t.match(LEVELS_RUN);
+      return (m ? m[1] : t) || el.getAttribute('aria-label') || '';
+    };
     const textOf = (el) => (el ? ('value' in el && typeof el.value === 'string' ? el.value : el.innerText || el.textContent || '') : '');
     const EDITABLE = 'textarea,input,[contenteditable]:not([contenteditable="false"]),[role="textbox"]';
     const isEditable = (n) => !!(n.isContentEditable || (n.closest && n.closest(EDITABLE)));

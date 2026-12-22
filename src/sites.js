@@ -49,11 +49,12 @@
       // cost: relative use of the plan's allowance, which breaks ties between options of about the same rank.
       options: [
         opt('chatgpt', 'pro', '\\bpro\\b', 'deep', { premium: true, cost: 5 }),
-        opt('chatgpt', 'xhigh', 'extra[ -]?high|x-?high', 'deep', { cost: 4 }),
+        // Work plans add None and Minimal below Light, and Max, Ultra and Persistent above Extra High.
+        opt('chatgpt', 'xhigh', 'extra[ -]?high|x-?high|\\bmax\\b|\\bultra\\b|\\bpersistent\\b', 'deep', { cost: 4 }),
         opt('chatgpt', 'high', '\\bhigh\\b|thinking', 'deep', { cost: 3 }),
         opt('chatgpt', 'medium', 'medium|standard', 'advanced', { cost: 2 }),
         opt('chatgpt', 'think', '\\bthink(ing)?\\b', 'advanced', { cost: 2 }),
-        opt('chatgpt', 'instant', 'instant|light', 'light', { cost: 1 }),
+        opt('chatgpt', 'instant', 'instant|\\blight\\b|\\bminimal\\b|\\bnone\\b', 'light', { cost: 1 }),
       ],
       plans: { free: ['instant', 'think'], paid: ['instant', 'medium', 'high', 'xhigh'], pro: ['instant', 'medium', 'high', 'xhigh', 'pro'] },
       planNames: { free: 'Free / Go', paid: 'Plus', pro: 'Pro / Business / Enterprise' },
@@ -142,7 +143,7 @@
 
   // ChatGPT's picker names a model and a level ("5.6 High", "6.2 Sol Medium", "5.6 Luna Medium"). The model part,
   // in lower case without "GPT-": '' when the label names a level only ("Instant").
-  const LEVEL_WORDS = /\b(extra[ -]?high|x-?high|high|medium|light|instant|think(ing)?|standard|pro|auto)\b/gi;
+  const LEVEL_WORDS = /\b(extra[ -]?high|x-?high|high|medium|light|instant|think(ing)?|standard|pro|auto|none|minimal|max|ultra|persistent)\b/gi;
   function modelInLabel(siteKey, label) {
     if (siteKey !== 'chatgpt' || !label) return '';
     return label.replace(/chatgpt/gi, ' ').replace(LEVEL_WORDS, ' ').replace(/\bgpt-?/gi, ' ').replace(/\s+/g, ' ').trim().toLowerCase();

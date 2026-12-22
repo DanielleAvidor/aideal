@@ -12,6 +12,7 @@
     const onSwitch = (...a) => actions.onSwitch(...a);
     const markOut = (...a) => actions.markOut(...a);
     const diagnose = (...a) => actions.diagnose(...a);
+    const explain = (...a) => (actions.explain ? actions.explain(...a) : null);
 
     const host = document.createElement('div');
     host.style.cssText = 'position:fixed;z-index:2147483647;top:-1000px;left:-1000px;';
@@ -169,6 +170,7 @@
     }
 
     function render(type, decision) {
+      badge.style.whiteSpace = badge.style.maxWidth = badge.style.borderRadius = '';
       wrap.classList.toggle('dark', siteIsDark());
       // The language can change after the settings load.
       badge.style.direction = menu.style.direction = S.dir;
@@ -266,7 +268,7 @@
       }
       const more = menuButton('⋯', S.more);
       more.dataset.k = 'more';
-      more.addEventListener('click', () => showMenu(more, [[S.outBtn, markOut], [S.diagBtn, diagnose]]));
+      more.addEventListener('click', () => showMenu(more, [[S.whyBtn, explain], [S.outBtn, markOut], [S.diagBtn, diagnose]]));
       badge.append(more);
       announce(summary);
       place();
@@ -277,7 +279,11 @@
       }
     }
 
-    function flash(cls, text) {
+    // long: a few lines of explanation, so the badge wraps instead of running off the page.
+    function flash(cls, text, long) {
+      badge.style.whiteSpace = long ? 'normal' : '';
+      badge.style.maxWidth = long ? '460px' : '';
+      badge.style.borderRadius = long ? '14px' : '';
       badge.replaceChildren(meter(null), el('span', cls, text));
       badge.hidden = false;
       announce(text);

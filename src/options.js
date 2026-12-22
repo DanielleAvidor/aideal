@@ -22,6 +22,8 @@ const T = HE ? {
   best: ['הכי מתאים למשימה', 'תמיד המודל שמדורג הכי גבוה לסוג המשימה.'],
   balance: ['איזון (ברירת מחדל)', 'מודל קל למשימות פשוטות, מודל חזק כשצריך, וחיסכון כשהמכסה נמוכה.'],
   savings: ['חיסכון', 'הרמה הנמוכה ביותר שמספיקה למשימה.'],
+  autoLabel: 'להחליף מודל אוטומטית',
+  autoHint: 'כבוי כברירת מחדל. כשזה דלוק, ב-ChatGPT וב-Gemini AIdeal מחליף בעצמו למודל המומלץ, פעם אחת בכל הודעה, אחרי שמפסיקים להקליד. ב-Claude הוא רק ממליץ.',
   dataTitle: 'מה נשמר במחשב', dataText: 'הגדרות, סימוני "נגמרה המכסה" ותיקונים לסוג המשימה. בלי תוכן של הודעות.',
   stats: (q, c) => `סימוני מכסה: ${q} · תיקונים: ${c}`,
   outItem: (site, opt, until) => `${site}, ${opt}: המכסה סומנה כגמורה עד ${until}`,
@@ -57,6 +59,8 @@ const T = HE ? {
   best: ['Best fit for the task', 'Always the model ranked highest for the task type.'],
   balance: ['Balance (default)', 'A light model for simple tasks, a strong one when needed, saving when quota is low.'],
   savings: ['Savings', 'The lowest level that is enough for the task.'],
+  autoLabel: 'Switch the model automatically',
+  autoHint: 'Off by default. When on, AIdeal switches to the suggested model by itself on ChatGPT and Gemini, once per message, after you stop typing. On Claude it only suggests.',
   dataTitle: 'What is stored on this computer', dataText: 'Settings, "quota ran out" marks and task-type corrections. No message content.',
   stats: (q, c) => `Quota marks: ${q} · Corrections: ${c}`,
   outItem: (site, opt, until) => `${site}, ${opt}: marked as used up until ${until}`,
@@ -76,7 +80,7 @@ const T = HE ? {
 document.documentElement.dir = HE ? 'rtl' : 'ltr';
 document.documentElement.lang = HE ? 'he' : 'en';
 const $ = (id) => document.getElementById(id);
-for (const id of ['tagline', 'consentTitle', 'consentText', 'consentBtn', 'reloadNote', 'pauseLabel', 'toolsTitle', 'toolsHint', 'prefTitle', 'prefHint', 'moreTitle', 'nanoTitle', 'nanoText', 'nanoLabel', 'nanoDownload', 'dataTitle', 'dataText', 'wipe', 'privacy']) $(id).textContent = T[id];
+for (const id of ['tagline', 'consentTitle', 'consentText', 'consentBtn', 'reloadNote', 'pauseLabel', 'toolsTitle', 'toolsHint', 'prefTitle', 'prefHint', 'autoLabel', 'autoHint', 'moreTitle', 'nanoTitle', 'nanoText', 'nanoLabel', 'nanoDownload', 'dataTitle', 'dataText', 'wipe', 'privacy']) $(id).textContent = T[id];
 ['demoType', 'demoLevel', 'demoReason', 'demoBtn'].forEach((id, i) => { $(id).textContent = T.demo[i]; });
 $('steps').replaceChildren(...T.onb.map(([title, text], i) => {
   const item = document.createElement('li');
@@ -168,6 +172,7 @@ async function render() {
     return label;
   }));
 
+  $('autoOn').checked = s.autoSwitch === true;
   $('nanoOn').checked = s.nano !== false;
   renderNano();
 
@@ -222,6 +227,7 @@ async function renderNano() {
   $('nanoDownload').hidden = st !== 'downloadable' && st !== 'downloading';
 }
 $('nanoOn').addEventListener('change', () => save({ nano: $('nanoOn').checked }));
+$('autoOn').addEventListener('change', () => save({ autoSwitch: $('autoOn').checked }));
 $('nanoDownload').addEventListener('click', async () => {
   $('nanoDownload').disabled = true;
   try {

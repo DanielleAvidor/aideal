@@ -410,3 +410,43 @@ test('newer ChatGPT picker: switches from an older model and past the notice but
     assert.ok(!p.w.__dismissed, 'pressed the retirement notice');
   }
 });
+
+// Work plans (user report, 22 Dec): the picker button holds every level name in hidden text after the visible label.
+const WORK_GPT = `<body><form><div id="prompt-textarea" contenteditable="true"></div><button type="button" data-testid="send-button">send</button></form>
+  <button aria-label="Select ChatGPT model" aria-haspopup="menu"><span>GPT-6.2 Sol</span> <span>Light</span><span style="display:none">NoneMinimalLightMediumHighExtra HighMaxUltraPersistent</span></button></body>`;
+
+test('work-plan picker: reads only the visible label, names the current model as the picker does', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', WORK_GPT, ON);
+  await p.type('#prompt-textarea', ANALYSIS);
+  const t = p.badge().textContent;
+  assert.doesNotMatch(t, /NoneMinimal|Persistent/);
+  assert.match(t, /Better: 6.2 Sol High.*instead of 6.2 Sol Light/);
+  const A = p.w.AIdeal;
+  for (const [label, id] of [['6.2 Sol None', 'instant'], ['6.2 Sol Minimal', 'instant'], ['6.2 Sol Max', 'xhigh'], ['6.2 Sol Ultra', 'xhigh'], ['6.2 Sol Persistent', 'xhigh']]) {
+    assert.equal(A.optionForLabel('chatgpt', label, 'paid').id, id, label);
+  }
+});
+
+test('"why this suggestion" says what was detected and what is known about the quota', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, ON, gptSetup);
+  await p.type('#prompt-textarea', ANALYSIS);
+  p.button('⋯').click();
+  await wait(20);
+  const item = [...p.shadow().getElementById('menu').querySelectorAll('button')].find((b) => /Why this suggestion/.test(b.textContent));
+  assert.ok(item, 'no why item in the menu');
+  item.click();
+  await wait(20);
+  assert.match(p.badge().textContent, /Detected Analysis.*Mode: balance, plan: Plus.*Remaining quota/);
+});
+
+test('automatic switching: off by default; when on, switches once after a pause, never on Claude', { skip }, async () => {
+  const off = await page('https://chatgpt.com/c/1', GPT, ON, gptSetup);
+  await off.type('#prompt-textarea', ANALYSIS);
+  await wait(1800);
+  assert.equal(off.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'Instant');
+  const on = await page('https://chatgpt.com/c/1', GPT, { ...ON, autoSwitch: true }, gptSetup);
+  await on.type('#prompt-textarea', ANALYSIS);
+  await wait(2600);
+  assert.equal(on.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'High');
+  assert.match(on.badge().textContent, /automatically|6.2 Sol High fits/);
+});
