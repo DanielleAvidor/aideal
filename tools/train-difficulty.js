@@ -1,0 +1,129 @@
+// Trains the difficulty model (simple / medium / hard) and writes src/difficulty-model.js.
+// Usage: node tools/train-difficulty.js [--cv]
+// Data: data/training.js with data/training-difficulty.js, data/training2.js, and the labeled sets 3-6.
+// Held-out set 7 is never used, and training items too similar to it are dropped first.
+const fs = require('fs');
+const path = require('path');
+const { examplesVector, EXAMPLE_SIZE: SIZE } = require('../src/examples.js');
+const { expand } = require('../eval/expand.js');
+const { difficultyModelInput } = require('../src/difficulty.js');
+// The model learns from what the user typed only (see modelInput in src/difficulty.js).
+const vec = (text) => examplesVector(difficultyModelInput(expand(text)));
+const LEVELS = ['simple', 'medium', 'hard'];
+
+function grams(s) {
+  s = ' ' + s.toLowerCase().replace(/\{[^}]*\}/g, '') + ' ';
+  const o = new Set();
+  for (let i = 0; i < s.length - 2; i++) o.add(s.slice(i, i + 3));
+  return o;
+}
+const words = (s) => new Set(s.toLowerCase().replace(/\{[^}]*\}/g, '').split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1));
+const jaccard = (a, b) => { let i = 0; for (const x of a) if (b.has(x)) i++; return i / (a.size + b.size - i); };
+const HELD = require('../eval/sets/heldout7.js').map((r) => r[1]);
+const heldG = HELD.map(grams), heldW = HELD.map(words);
+// 0.2 after review: near-paraphrases of heldout7 slipped past 0.3.
+const GUARD = 0.2;
+const tooClose = (t) => { const g = grams(t), w = words(t); return heldG.some((h) => jaccard(g, h) >= GUARD) || heldW.some((h) => w.size && jaccard(w, h) >= GUARD); };
+
+function dataset() {
+  const out = [];
+  const T = require('../data/training.js');
+  const D = require('../data/training-difficulty.js');
+  for (const type of Object.keys(T)) T[type].forEach((text, i) => out.push({ text, type, level: D[type][i] }));
+  for (const [text, type, level] of require('../data/training2.js')) out.push({ text, type, level });
+  // Code pastes were rare in the data (19 items); an independent labeler added 48 (data/training3.js, round 13).
+  for (const [text, type, level] of require('../data/training3.js')) out.push({ text, type, level });
+  const labels = require('../eval/sets/difficulty-labels.js');
+  for (const f of ['../eval/sets/heldout3.js', '../eval/sets/heldout4.js']) for (const r of require(f)) out.push({ text: r[1], type: r[2], level: labels[r[0]] });
+  for (const f of ['../eval/sets/heldout5.js', '../eval/sets/heldout6.js']) for (const r of require(f)) out.push({ text: r[1], type: r[2], level: r[4] });
+  const usable = out.filter((x) => LEVELS.includes(x.level));
+  const kept = usable.filter((x) => !tooClose(x.text));
+  return { kept, dropped: usable.length - kept.length };
+}
+
+function scores(v, W, B) {
+  const k = LEVELS.length;
+  const z = Array.from(B);
+  for (const [i, x] of v) for (let c = 0; c < k; c++) z[c] += W[i * k + c] * x;
+  const m = Math.max(...z);
+  const e = z.map((x) => Math.exp(x - m));
+  const s = e.reduce((a, x) => a + x, 0);
+  return e.map((x) => x / s);
+}
+
+function train(items, { epochs = 300, lr = 5, l2 = 1e-4 } = {}) {
+  const k = LEVELS.length;
+  const W = new Float32Array(SIZE * k);
+  const B = new Float32Array(k);
+  const X = items.map((x) => vec(x.text));
+  const Y = items.map((x) => LEVELS.indexOf(x.level));
+  for (let ep = 0; ep < epochs; ep++) {
+    const gW = new Map();
+    const gB = new Float32Array(k);
+    for (let n = 0; n < X.length; n++) {
+      const p = scores(X[n], W, B);
+      p[Y[n]] -= 1;
+      for (let c = 0; c < k; c++) gB[c] += p[c];
+      for (const [i, x] of X[n]) {
+        let g = gW.get(i);
+        if (!g) { g = new Float32Array(k); gW.set(i, g); }
+        for (let c = 0; c < k; c++) g[c] += p[c] * x;
+      }
+    }
+    const m = X.length;
+    for (let c = 0; c < k; c++) B[c] -= (lr * gB[c]) / m;
+    for (const [i, g] of gW) for (let c = 0; c < k; c++) W[i * k + c] -= lr * (g[c] / m + l2 * W[i * k + c]);
+  }
+  return { W, B };
+}
+
+function quantize({ W, B }) {
+  let max = 0;
+  for (const x of W) max = Math.max(max, Math.abs(x));
+  const scale = max / 127 || 1;
+  const q = new Int8Array(W.length);
+  for (let i = 0; i < W.length; i++) q[i] = Math.round(W[i] / scale);
+  return { scale, b: Array.from(B, (x) => Number(x.toFixed(4))), w: Buffer.from(q.buffer).toString('base64') };
+}
+
+// Cross-validation of rules + model combinations; returns per-fold predictions to choose the combination.
+// Similar messages (Jaccard >= 0.3 by letters or words) are kept in the same fold, so a message's near-copy
+// never sits in the training part when it is tested.
+function groups(items) {
+  const parent = items.map((_, i) => i);
+  const find = (i) => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+  const G = items.map((x) => grams(x.text)), Wd = items.map((x) => words(x.text));
+  for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+    if (jaccard(G[i], G[j]) >= 0.3 || (Wd[i].size && jaccard(Wd[i], Wd[j]) >= 0.3)) parent[find(i)] = find(j);
+  }
+  return items.map((_, i) => find(i));
+}
+function crossValidate(items, folds = 5) {
+  const g = groups(items);
+  const foldOf = (i) => (g[i] * 2654435761 >>> 0) % folds;
+  const preds = [];
+  for (let f = 0; f < folds; f++) {
+    const m = train(items.filter((_, i) => foldOf(i) !== f));
+    for (const t of items.filter((_, i) => foldOf(i) === f)) preds.push({ ...t, probs: scores(vec(t.text), m.W, m.B) });
+  }
+  return preds;
+}
+
+if (require.main === module) {
+  const { kept, dropped } = dataset();
+  const count = (l) => kept.filter((x) => x.level === l).length;
+  console.log(`difficulty items: ${kept.length} (simple ${count('simple')}, medium ${count('medium')}, hard ${count('hard')}; dropped ${dropped} too close to heldout7)`);
+  if (process.argv.includes('--cv')) {
+    const preds = crossValidate(kept);
+    fs.writeFileSync(path.join(require('os').tmpdir(), 'aideal-cv-difficulty.json'), JSON.stringify(preds.map((p) => ({ text: p.text, type: p.type, level: p.level, probs: p.probs }))));
+    const argmax = preds.filter((p) => LEVELS[p.probs.indexOf(Math.max(...p.probs))] === p.level).length;
+    console.log(`5-fold accuracy of the model alone: ${(argmax / preds.length).toFixed(3)} (predictions saved to the temp folder as aideal-cv-difficulty.json)`);
+  }
+  const model = quantize(train(kept));
+  const out = `// Generated by tools/train-difficulty.js on ${new Date().toISOString().slice(0, 10)} from ${kept.length} labeled messages. Do not edit.\n`
+    + `(function (root) { root.AIdeal = Object.assign(root.AIdeal || {}, { DIFFICULTY_MODEL: ${JSON.stringify(model)} }); })(typeof globalThis !== 'undefined' ? globalThis : this);\n`;
+  fs.writeFileSync(path.join(__dirname, '..', 'src', 'difficulty-model.js'), out);
+  console.log('wrote src/difficulty-model.js', (out.length / 1024).toFixed(0), 'KB');
+}
+
+module.exports = { dataset, train, scores, LEVELS };
