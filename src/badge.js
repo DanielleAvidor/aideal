@@ -20,7 +20,7 @@
       <style>
         /* AIdeal look: a small level meter (three bars: light, advanced, deep) colours the badge by the level it recommends. */
         .wrap{position:relative;--bg:#fff;--fg:#0f172a;--line:rgba(15,23,42,.13);--btn:#f1f5f9;--muted:#64748b;--ok:#0f766e;--warn:#b45309;
-          --l1:#0d9488;--l2:#4f46e5;--l3:#9333ea;--off:#cbd5e1;--accent:#4f46e5;--ring:#4f46e5}
+          --l1:#0f766e;--l2:#4f46e5;--l3:#9333ea;--off:#cbd5e1;--accent:#4f46e5;--ring:#4f46e5}
         .wrap.dark{--bg:#1c2130;--fg:#e2e8f0;--line:rgba(226,232,240,.16);--btn:#2a3144;--muted:#94a3b8;--ok:#2dd4bf;--warn:#fbbf24;
           --l1:#2dd4bf;--l2:#a5b4fc;--l3:#d8b4fe;--off:#475569;--ring:#a5b4fc;--accent:#a5b4fc}
         .wrap.lv-light{--accent:var(--l1)}.wrap.lv-advanced{--accent:var(--l2)}.wrap.lv-deep{--accent:var(--l3)}
@@ -233,9 +233,11 @@
         summary += ', ' + S.levels[decision.target.level] + ', ' + reason;
         if (decision.lowQuota) { badge.append(el('span', 'warn', S.lowQuota)); summary += ', ' + S.lowQuota; }
         // When the current model can't be read, AIdeal only points at the picker.
-        const canSwitch = SITE.canSwitch && known;
+        const canSwitch = SITE.canSwitch && known && (!actions.canSwitch || actions.canSwitch());
         const act = el('button', 'go', canSwitch ? S.switchBtn : S.whereBtn);
         act.dataset.k = 'act';
+        // The button names its target and the reason for readers that see it alone.
+        if (canSwitch) { act.setAttribute('aria-label', S.switchTo + S.levels[decision.target.level]); act.title = act.getAttribute('aria-label') + (reason ? ' · ' + reason : ''); }
         act.addEventListener('click', () => onSwitch(decision.target, canSwitch));
         badge.append(act);
       }

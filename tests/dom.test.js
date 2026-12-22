@@ -83,7 +83,7 @@ const ANALYSIS = 'Analyze the pros and cons of remote work for a small startup';
 test('without consent: only a button that opens the settings, nothing else', { skip }, async () => {
   const p = await page('https://chatgpt.com/c/1', GPT, { consent: false }, gptSetup);
   await p.type('#prompt-textarea', ANALYSIS);
-  assert.match(p.badge().textContent, /^AIdeal: approval needed/);
+  assert.match(p.badge().textContent, /^Turn on AIdeal/);
   p.badge().querySelector('button').click();
   assert.deepEqual(p.sent.filter((m) => m.type === 'openOptions'), [{ type: 'openOptions' }]);
   p.button('Not now').click();
@@ -243,7 +243,7 @@ test('menus and announcements are accessible', { skip }, async () => {
   await p.type('#prompt-textarea', ANALYSIS);
   const live = p.shadow().getElementById('live');
   assert.match(live.textContent, /Analysis/);
-  const more = [...p.badge().querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === 'More');
+  const more = [...p.badge().querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === 'More options');
   assert.ok(more);
   more.click();
   const menu = p.shadow().getElementById('menu');
@@ -332,7 +332,7 @@ test('page check: reports what was found, copies a report without the typed text
     Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: async (t) => { copied = t; } }, configurable: true });
   });
   await p.type('#prompt-textarea', ANALYSIS);
-  const more = [...p.badge().querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === 'More');
+  const more = [...p.badge().querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === 'More options');
   more.click();
   const item = [...p.shadow().getElementById('menu').querySelectorAll('button')].find((b) => b.textContent === 'Check this page');
   assert.ok(item, 'no Check this page item');

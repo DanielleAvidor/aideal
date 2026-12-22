@@ -61,6 +61,8 @@
       teardown: () => teardown(), currentOption: () => currentOption(), chatKey: () => chatKey(),
       evaluate: (...a) => evaluate(...a), correct: (...a) => correct(...a), onSwitch: (...a) => onSwitch(...a), markOut: (...a) => markOut(...a),
       diagnose: (...a) => diagnose(...a),
+      // Switching needs the picker found by its own selectors; one found only by its text can just be pointed at.
+      canSwitch: () => !!getKnownPicker(),
     },
   });
 
@@ -112,7 +114,7 @@
   }
 
   // ---------- Chrome's built-in model (optional, on this computer) ----------
-  const nano = { state: 'unknown', answers: new Map(), pending: null, next: null };
+  const nano = { state: 'unknown', answers: new Map(), pending: null, next: null, retry: null };
   function refreshNano() {
     if (!alive()) return;
     if (state.settings && state.settings.nano === false) { nano.state = 'off'; return; }
@@ -120,8 +122,10 @@
       chrome.runtime.sendMessage({ type: 'nanoState' }, (r) => {
         if (chrome.runtime.lastError) return;
         nano.state = (r && r.state) || 'unavailable';
-        // While Chrome is still downloading the model, look again in a minute.
-        if (nano.state === 'downloading' || nano.state === 'downloadable') setTimeout(refreshNano, 60000);
+        // While Chrome's model is downloadable or downloading, look again in a minute, with one timer at most
+        // however often the settings change.
+        clearTimeout(nano.retry);
+        if (nano.state === 'downloading' || nano.state === 'downloadable') nano.retry = setTimeout(refreshNano, 60000);
       });
     } catch (e) { nano.state = 'unavailable'; }
   }

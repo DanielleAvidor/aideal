@@ -1,10 +1,25 @@
 # AIdeal
 
+[![test](https://github.com/DanielleAvidor/aideal/actions/workflows/test.yml/badge.svg)](https://github.com/DanielleAvidor/aideal/actions/workflows/test.yml)
+
 A Chrome extension that tells you, before you press send, which model fits the task, inside the AI chat you already use (ChatGPT, Claude or Gemini). It reads the message box on your computer and never sends your text anywhere.
 
 ![The AIdeal badge above a message box, recommending deep thinking for an analysis task (illustration on a sample page)](store/screenshots/screenshot-1-en.png)
 
+**Status:** works on a sample page and in automated page tests; the first test on the live sites is in progress.
+
 <!-- DEMO: add a short GIF here after the Chrome test on the real sites (docs/demo.gif). -->
+
+## Try it (5 minutes, no coding)
+
+1. On this page press **Code**, then **Download ZIP**, and extract it.
+2. Open `chrome://extensions` and turn on **Developer mode** (top right).
+3. Press **Load unpacked** and pick the folder that directly contains `manifest.json`. On Windows, extracting often makes `aideal-main\aideal-main`; pick the inner one.
+4. The welcome page opens: press **Turn on AIdeal** and choose your plan for each site.
+5. Reload any open ChatGPT, Claude or Gemini tab and start typing. Nothing is sent until you press send yourself.
+
+Chrome may warn about extensions in developer mode; that is normal for an extension not installed from the store. On Claude the badge only recommends: its button shows where to switch instead of switching. If something looks wrong, press **⋯ > Check this page** on the badge and paste the copied report into an issue. If no badge appears at all, say so in an issue.
+
 
 ## The problem
 
@@ -14,7 +29,7 @@ AIdeal shows a small badge above the message box: the task type it sees, the opt
 
 ## How it works
 
-Everything runs in the browser. The only permission is `storage` (settings and "quota ran out" marks, never message text).
+Everything runs in the browser. The only API permission is `storage` (settings and "quota ran out" marks, never message text); site access is limited to chatgpt.com, claude.ai and gemini.google.com.
 
 1. **What did you type?** `src/request.js` separates the request you typed from text you pasted (an email, an article, code), so pasted words don't change the verdict.
 2. **Task type** (`src/detect.js`), in three layers:
@@ -23,7 +38,7 @@ Everything runs in the browser. The only permission is `storage` (settings and "
    - otherwise, if the user has Chrome's built-in model downloaded, it is asked (`src/background.js`). Never for Hebrew, which it doesn't list as supported.
 3. **Difficulty** (`src/difficulty.js`): fixed rules plus a second small model give simple, medium or hard.
 4. **Decision** (`src/decision.js`): fixed rules pick a level (light, advanced, deep thinking) from the type, difficulty and preference, then the best-ranked option at that level on the user's plan. The same input always gives the same recommendation.
-5. **Ranking** (`src/ranking.js`): a 0 to 100 score per picker option and task type, built by `tools/ranking.js` from nine public benchmarks published by [Artificial Analysis](https://artificialanalysis.ai) (copied into `data/aa-scores.json` on 22 Dec 2026). The extension never fetches anything.
+5. **Ranking** (`src/ranking.js`): a 0 to 100 score per picker option and task type, built by `tools/ranking.js` from seven public benchmarks published by [Artificial Analysis](https://artificialanalysis.ai) (copied into `data/aa-scores.json` on 22 Dec 2026). The extension never fetches anything.
 6. **Badge** (`src/badge.js`): a closed shadow DOM positioned over the page, so it can't break the site's layout. Page reading and switching live in `src/page.js`; `src/content.js` wires them together.
 
 Claude is recommend-only: Anthropic's consumer terms don't allow automated use of claude.ai, so AIdeal never clicks there.
@@ -32,20 +47,22 @@ Claude is recommend-only: Anthropic's consumer terms don't allow automated use o
 
 Each set was written and labeled before the code scored on it was first run. The sets are small (40 to 60 messages), so a few messages move a score by several points.
 
-**The story in two numbers.** The first word lists scored 48/50 (96%) on the 50 sample messages they had been tuned on, and 25/40 (62%) the first time they met a fresh set (heldout3; today's lists score 27/40 there). Every fresh set landed around 60 to 65%. The fix was a small model trained on separate data, a leakage guard that drops training items too similar to the test sets, and keeping each new set out of training.
+**The story in two numbers.** The first word lists scored 48/50 (96%) on the 50 sample messages they had been tuned on, and 25/40 (62.5%) the first time they met a fresh set (heldout3; today's lists score 27/40 there). Every fresh set landed around 60 to 65%. The fix was a small model trained on separate data, a leakage guard that drops training items too similar to the test sets, and keeping each new set out of training.
 
 **Task type today** (word lists + example model, sets the type model was never trained on):
 
 | Set | Written by | Correct |
 |---|---|---|
-| heldout5 | independent labeler | 38/48 (79%) |
-| heldout6 | independent labeler, adversarial | 35/50 (70%) |
-| heldout7 | independent labeler | 53/60 (88%) |
-| **All three** | | **126/158 (80%)** |
+| heldout5 | independent labeler | 35/48 (73%) |
+| heldout6 | independent labeler, adversarial | 33/50 (66%) |
+| heldout7 | independent labeler | 54/60 (90%) |
+| **All three** | | **122/158 (77%, 95% CI 70–83%)** |
 
-heldout3 and heldout4 (35/40 and 43/48) are not in the headline: they guided earlier rounds. With realistic pasted text inside the messages (`--real`) the scores are the same, except heldout4 at 41/48.
+So the 80% target is not shown yet. The leakage guard drops any training message that is too similar to a message in heldout3 to heldout7; an outside audit found that heldout5 and heldout6 had been left out of it, and adding them moved the headline from 126 to 122. The sets also share some templates with each other, and no second labeler has checked the labels, so the real uncertainty is wider than the interval above.
 
-How heldout7 was used: it was never trained on, but it was measured in two rounds (12 and 13), and after a reviewer found near-copies of its messages in new training data the leakage guard was tightened. So it is a fair test of what the models learned, but no longer an untouched one.
+heldout3 and heldout4 (34/40 and 42/48) are not in the headline: they guided earlier rounds. With realistic pasted text inside the messages (`--real`) the scores are the same, except heldout3 at 35/40 and heldout4 at 40/48.
+
+How heldout7 was used: it was never trained on, but it was measured in several rounds, and after a reviewer found near-copies of its messages in new training data the difficulty model's guard was tightened (0.2 instead of 0.3). So it is a fair test of what the models learned, but no longer an untouched one.
 
 **Difficulty** (heldout7, 56 labeled messages): 33/56 right; 14 of 18 hard tasks found; 1 hard task called simple. End to end, for the 18 hard tasks:
 
@@ -58,6 +75,8 @@ The task on the light model is a Fermi estimate that the type detector reads as 
 
 Run them yourself: `npm run eval` (add `-- --real` for realistic pastes) and `npm run eval:difficulty`.
 
+Compared with the word lists alone, most of the gain is coverage: on the three sets the word lists alone ask the user about 39 of 158 messages, while the hybrid asks about 3.
+
 **Real users:** not measured yet. <!-- REAL-USER NUMBERS: add after the Chrome test and a first round of users. -->
 
 ## Honest limits
@@ -69,7 +88,7 @@ Run them yourself: `npm run eval` (add `-- --real` for realistic pastes) and `np
 
 ## History
 
-The project was built before it was put under version control; the first commits import it one part at a time, so each part can be read on its own.
+The project was built before it was put under version control; the first commits import it one part at a time, so each part can be read on its own. It was developed with an AI coding assistant (Claude), which the commit trailers record.
 
 ## Repository layout
 
@@ -96,7 +115,7 @@ npm run build             # dist/aideal-v1.zip, manifest at the root
 - `node tools/train.js --cv` and `node tools/train-difficulty.js --cv` retrain the two models with cross-validation.
 - `npm run check:models` retrains both models and rebuilds the ranking, and fails if the result differs from the committed files (CI runs it, so the shipped weights are reproducible from the data).
 - `node tools/ranking.js --table` rebuilds `src/ranking.js` and prints the table; `--check` (run by the tests) only verifies that the committed file is current.
-- To try it: download this repository (Code > Download ZIP) or run `npm run build` and extract `dist/aideal-v1.zip`, open `chrome://extensions`, turn on Developer mode and press "Load unpacked" on the folder that holds `manifest.json`.
+- To try it, see [Try it](#try-it-5-minutes-no-coding) above, or run `npm run build` and load the extracted `dist/aideal-v1.zip`.
 - On a chat site, the badge's ⋯ menu has **Check this page**: it shows whether the message box, send button and model picker were found, and copies a short report (page labels and settings only, never what you typed) for debugging selectors.
 
 ## License

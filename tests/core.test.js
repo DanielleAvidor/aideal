@@ -116,9 +116,9 @@ test('hybrid detector on the sets it was never trained on', () => {
   const { evaluate: ev, heldout3, heldout4 } = require('../eval/run-eval.js');
   const h3 = ev('hybrid', heldout3);
   const h4 = ev('hybrid', heldout4);
-  // Round 10, after the stricter leakage guard: 33/40 and 43/48, two tasks sent to a lighter model.
-  assert.ok(h3.correct >= 33, `heldout3 ${h3.correct}`);
-  assert.ok(h4.correct >= 43, `heldout4 ${h4.correct}`);
+  // Since the leakage guard also covers heldout5 and heldout6 (outside audit, 22 Dec): 34/40 and 42/48.
+  assert.ok(h3.correct >= 34, `heldout3 ${h3.correct}`);
+  assert.ok(h4.correct >= 42, `heldout4 ${h4.correct}`);
   assert.ok(h3.lighter + h4.lighter <= 2, `sent lighter: ${h3.lighter + h4.lighter}`);
 });
 
