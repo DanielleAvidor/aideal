@@ -83,10 +83,9 @@ async function nanoClassify(text, tabKey) {
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (!msg) return false;
-  if (msg.type === 'openOptions') { chrome.runtime.openOptionsPage(); return false; }
   // Only AIdeal's own content scripts and pages may ask.
-  if (sender.id !== chrome.runtime.id) return false;
+  if (!msg || sender.id !== chrome.runtime.id) return false;
+  if (msg.type === 'openOptions') { chrome.runtime.openOptionsPage(); return false; }
   if (msg.type === 'nanoState') { nanoState().then((state) => sendResponse({ state })); return true; }
   if (msg.type === 'nanoClassify' && typeof msg.text === 'string') {
     nanoClassify(msg.text, (sender.tab && sender.tab.id) || 'page').then((r) => sendResponse(r || { type: null, difficulty: null }), () => sendResponse({ type: null, difficulty: null }));

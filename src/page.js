@@ -73,8 +73,19 @@
     }
     // Last guard: a label that still runs several level names together keeps only its first level.
     const LEVELS_RUN = /^(.*?(?:extra[ -]?high|high|medium|light|instant|none|minimal|max|ultra|persistent))(?=(?:none|minimal|light|medium|high|extra|max|ultra|persistent))/i;
+    // One evaluation asks for the picker's label about ten times, and each read walks its text with getComputedStyle:
+    // a read is reused for 150 ms (store review). A switch waits 250 ms between its checks, so it always reads afresh.
+    const labelMemo = new WeakMap();
     const labelOf = (el) => {
       if (!el) return '';
+      const m0 = labelMemo.get(el);
+      const now = Date.now();
+      if (m0 && now - m0.at < 150) return m0.text;
+      const text = readLabel(el);
+      labelMemo.set(el, { text, at: now });
+      return text;
+    };
+    const readLabel = (el) => {
       const t = (visibleText(el) || el.textContent || '').replace(/\s+/g, ' ').trim();
       const m = t.match(LEVELS_RUN);
       return (m ? m[1] : t) || el.getAttribute('aria-label') || '';

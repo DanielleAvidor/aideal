@@ -84,7 +84,7 @@
   const store = chrome.storage.local;
   async function load() {
     if (!alive()) return teardown();
-    const d = await store.get(['settings', 'quota', 'corrections', 'locked', 'seen']);
+    const d = await store.get(KEYS);
     state.locked = (d.locked && d.locked[siteKey]) || {};
     state.seen = (d.seen && d.seen[siteKey]) || null;
     state.settings = Object.assign({ consent: false, off: false, preference: 'balance', plans: {}, nano: true }, d.settings);
@@ -100,7 +100,10 @@
     all[siteKey] = state.quota;
     await store.set({ quota: all });
   }
-  chrome.storage.onChanged.addListener(() => load().then(schedule));
+  // Only the keys this script reads; the listener goes with teardown (store review).
+  const KEYS = ['settings', 'quota', 'corrections', 'locked', 'seen'];
+  const onStorage = (changes, area) => { if (area === 'local' && KEYS.some((k) => k in changes)) load().then(schedule); };
+  chrome.storage.onChanged.addListener(onStorage);
 
   // ---------- badge (badge.js) ----------
   const { host, badge, place, closeMenu, hide, render, flash } = A.makeBadge({
@@ -198,7 +201,7 @@
   function quotaMap() {
     const now = Date.now();
     const m = {};
-    for (const o of SITE.options) m[o.id] = A.quotaState(state.quota[o.id], now, null);
+    for (const o of SITE.options) m[o.id] = A.quotaState(state.quota[o.id], now);
     return m;
   }
 
@@ -646,7 +649,7 @@
     }
   }
   const observer = new MutationObserver((muts) => {
-    place(); // a site dialog may have opened or closed
+    if (!badge.hidden) place(); // a site dialog may have opened or closed; a hidden badge has nothing to move
     if (!state.settings || !state.settings.consent) return;
     for (const m of muts) for (const n of m.addedNodes) if (n instanceof Element) pending.push(n);
     if (pending.length > 500) pending = pending.slice(-500);
@@ -664,6 +667,7 @@
     document.removeEventListener('click', onClick, true);
     window.removeEventListener('resize', place);
     window.removeEventListener('scroll', place, true);
+    try { chrome.storage.onChanged.removeListener(onStorage); } catch (e) { /* the API is gone after an update */ }
     host.remove();
   }
 

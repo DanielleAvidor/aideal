@@ -160,10 +160,18 @@
       return b;
     };
 
-    function announce(summary) {
-      if (summary === state.lastSummary) return;
-      state.lastSummary = summary;
-      live.textContent = summary ? 'AIdeal: ' + summary : '';
+    // Screen readers hear the badge once typing pauses, not every 300 ms while the type flips mid-sentence (store
+    // review). Results of a press (now) are read at once.
+    let announceTimer = null;
+    function announce(summary, now) {
+      clearTimeout(announceTimer);
+      const say = () => {
+        if (summary === state.lastSummary) return;
+        state.lastSummary = summary;
+        live.textContent = summary ? 'AIdeal: ' + summary : '';
+      };
+      const typing = Date.now() - (state.lastKeyAt || 0) < 1200;
+      if (now || !summary || !typing) say(); else announceTimer = setTimeout(say, 1200);
     }
     function hide() {
       badge.hidden = true;
@@ -304,7 +312,7 @@
       badge.style.borderRadius = long ? '14px' : '';
       badge.replaceChildren(meter(null), el('span', cls, text));
       badge.hidden = false;
-      announce(text);
+      announce(text, true);
       place();
     }
 

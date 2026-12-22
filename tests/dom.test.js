@@ -250,6 +250,9 @@ test('menus and announcements are accessible', { skip }, async () => {
   const p = await page('https://chatgpt.com/c/1', GPT, ON, gptSetup);
   await p.type('#prompt-textarea', ANALYSIS);
   const live = p.shadow().getElementById('live');
+  // Read once typing pauses, not on every evaluation while the user types (store review).
+  assert.equal(live.textContent, '', 'announced mid-typing');
+  await wait(1500);
   assert.match(live.textContent, /Analysis/);
   const more = [...p.badge().querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === 'More options');
   assert.ok(more);

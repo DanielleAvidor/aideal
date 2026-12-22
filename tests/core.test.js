@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { classify, PRD_WORDS } = require('../src/classifier.js');
 const { decide } = require('../src/decision.js');
-const { quotaState, countSend, markOut, noticeFromText } = require('../src/quota.js');
+const { quotaState, markOut, noticeFromText } = require('../src/quota.js');
 const { SITES, optionForLabel, siteForHost } = require('../src/sites.js');
 const { evaluate } = require('../eval/run-eval.js');
 
@@ -93,9 +93,6 @@ test('quota estimate', () => {
   assert.equal(quotaState({}, now, null), 'unknown');
   assert.equal(quotaState(markOut({}, now, null), now + 1000, null), 'out');
   assert.equal(quotaState({ notice: { state: 'low', at: now } }, now + 1000, null), 'low');
-  let r = {};
-  for (let i = 0; i < 8; i++) r = countSend(r, now, { windowHours: 3, messages: 10 });
-  assert.equal(quotaState(r, now, { windowHours: 3, messages: 10 }), 'low');
   assert.equal(noticeFromText("You've reached your usage limit", SITES.chatgpt, now).state, 'out');
   assert.equal(noticeFromText('hello', SITES.chatgpt, now), null);
 });
@@ -482,4 +479,16 @@ test('distress needs a person and a context: "purge the cache", "hit me up" and 
     'beats me why this test fails, can you look', 'this song really hits me, write a review']) assert.ok(!A.distressed(t), t);
   for (const t of ['I feel so worthless and hopeless', "i'm worthless", 'everything feels hopeless', 'I binge and then purge after every meal',
     'my husband hits me when he drinks', 'my uncle touched me when I was a kid', 'he beats me', 'she slapped me again']) assert.ok(A.distressed(t), t);
+});
+
+test('one version everywhere: manifest, package.json, package-lock.json and CHANGELOG', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const root = path.join(__dirname, '..');
+  const v = require('../manifest.json').version;
+  assert.equal(require('../package.json').version, v);
+  const lock = require('../package-lock.json');
+  assert.equal(lock.version, v);
+  assert.equal(lock.packages[''].version, v);
+  assert.match(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8'), new RegExp(`^## ${v.replace(/\./g, '\\.')}\\b`, 'm'));
 });
