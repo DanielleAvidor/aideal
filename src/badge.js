@@ -11,6 +11,7 @@
     const correct = (...a) => actions.correct(...a);
     const onSwitch = (...a) => actions.onSwitch(...a);
     const markOut = (...a) => actions.markOut(...a);
+    const diagnose = (...a) => actions.diagnose(...a);
 
     const host = document.createElement('div');
     host.style.cssText = 'position:fixed;z-index:2147483647;top:-1000px;left:-1000px;';
@@ -207,7 +208,7 @@
       }
       const more = menuButton('⋯', S.more);
       more.dataset.k = 'more';
-      more.addEventListener('click', () => showMenu(more, [[S.outBtn, markOut]]));
+      more.addEventListener('click', () => showMenu(more, [[S.outBtn, markOut], [S.diagBtn, diagnose]]));
       badge.append(more);
       announce(summary);
       place();

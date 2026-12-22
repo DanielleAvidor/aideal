@@ -17,6 +17,7 @@
         compare: 'השוואה', causes: 'חיפוש סיבות', data: 'ניתוח נתונים', numbers: 'חישוב עם כמה מספרים', 'many parts': 'הרבה דרישות',
         'long request': 'בקשה ארוכה', conditions: 'הרבה תנאים', 'like hard examples': 'דומה למשימות מורכבות' },
       unclearLong: 'סוג המשימה לא ברור', notNow: 'לא עכשיו', quietLabel: 'הצעה שקטה:', more: 'עוד',
+      diagBtn: 'בדיקת העמוד', diagInput: 'תיבה', diagSend: 'שליחה', diagPicker: 'בורר', diagCopied: 'הדוח הועתק',
     },
     en: {
       dir: 'ltr',
@@ -34,6 +35,7 @@
         compare: 'a comparison', causes: 'looking for causes', data: 'analyzing data', numbers: 'math with several numbers',
         'many parts': 'many requirements', 'long request': 'a long request', conditions: 'several conditions', 'like hard examples': 'similar to complex tasks' },
       unclearLong: 'Task type unclear', notNow: 'Not now', quietLabel: 'Quiet suggestion:', more: 'More',
+      diagBtn: 'Check this page', diagInput: 'Box', diagSend: 'Send', diagPicker: 'Picker', diagCopied: 'report copied',
     },
   };
   function strings() {

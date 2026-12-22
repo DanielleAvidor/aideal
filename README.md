@@ -92,7 +92,8 @@ npm run build             # dist/aideal-v1.zip, manifest at the root
 
 - `node tools/train.js --cv` and `node tools/train-difficulty.js --cv` retrain the two models with cross-validation.
 - `node tools/ranking.js --table` rebuilds `src/ranking.js` and prints the table; `--check` (run by the tests) only verifies that the committed file is current.
-- To try it: run `npm run build`, extract the zip into a new folder, open `chrome://extensions`, turn on Developer mode and press "Load unpacked".
+- To try it: download this repository (Code > Download ZIP) or run `npm run build` and extract `dist/aideal-v1.zip`, open `chrome://extensions`, turn on Developer mode and press "Load unpacked" on the folder that holds `manifest.json`.
+- On a chat site, the badge's ⋯ menu has **Check this page**: it shows whether the message box, send button and model picker were found, and copies a short report (page labels and settings only, never what you typed) for debugging selectors.
 
 ## License
 

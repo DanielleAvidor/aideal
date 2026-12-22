@@ -31,7 +31,7 @@
   // ---------- page helpers and switching (page.js) ----------
   const planOf = () => (state.settings && state.settings.plans[siteKey]) || 'paid';
   const {
-    visible, first, cached, getInput, labelOf, textOf, EDITABLE, TURNS, isEditable, findPicker, switchTo, highlightPicker,
+    visible, first, cached, getInput, getKnownPicker, labelOf, textOf, EDITABLE, TURNS, isEditable, findPicker, switchTo, highlightPicker, lastSwitch,
   } = A.makePage({ SITE, siteKey, S, planOf });
 
   // ---------- storage ----------
@@ -60,6 +60,7 @@
     actions: {
       teardown: () => teardown(), currentOption: () => currentOption(), chatKey: () => chatKey(),
       evaluate: (...a) => evaluate(...a), correct: (...a) => correct(...a), onSwitch: (...a) => onSwitch(...a), markOut: (...a) => markOut(...a),
+      diagnose: (...a) => diagnose(...a),
     },
   });
 
@@ -234,6 +235,42 @@
     if (!ok) highlightPicker();
     flash(ok ? 'ok' : 'warn', ok ? '✓ ' + S.switched : S.switchFailed);
     setTimeout(schedule, 2500);
+  }
+
+  // Page check, from the badge's menu: which of the site's elements AIdeal finds, and what the last switch saw.
+  // The report holds page labels and settings only, never what the user typed, and leaves the computer only if the
+  // user pastes it somewhere.
+  function pageReport() {
+    const which = (sels) => {
+      for (const s of sels) if ([...document.querySelectorAll(s)].some(visible)) return s;
+      return null;
+    };
+    const known = getKnownPicker();
+    const picker = known || findPicker();
+    const label = picker ? labelOf(picker).slice(0, 60) : '';
+    const opt = picker ? currentOption() : null;
+    const sw = lastSwitch();
+    const d = state.lastDecision;
+    const v = (globalThis.chrome && chrome.runtime && chrome.runtime.getManifest) ? chrome.runtime.getManifest().version : '?';
+    const lines = [
+      `AIdeal ${v} page check, ${siteKey}, ${location.pathname.split('/')[1] || '/'}`,
+      `plan ${planOf()}, preference ${(state.settings && state.settings.preference) || '?'}`,
+      `input: ${which(SITE.input) || 'NOT FOUND'}`,
+      `send: ${which(SITE.send) || 'NOT FOUND'}`,
+      `picker: ${known ? which(SITE.picker) : picker ? 'found by text only' : 'NOT FOUND'}${label ? ` "${label}"` : ''} -> ${opt ? opt.id : 'unknown option'}`,
+      `last decision: ${d ? `${d.state} ${d.target ? d.target.id : ''}` : 'none yet'}`,
+      `last switch: ${sw ? `to ${sw.target}, picker ${sw.picker}, menu ${sw.menu}, items ${JSON.stringify(sw.items)}, picked "${sw.picked}", ${sw.result ? 'OK' : 'FAILED'}` : 'none yet'}`,
+    ];
+    const ok = (x) => (x ? '✓' : '✗');
+    const short = `${S.diagInput} ${ok(which(SITE.input))} · ${S.diagSend} ${ok(which(SITE.send))} · ${S.diagPicker} ${ok(known)}${opt ? ` (${label})` : ''}`;
+    return { text: lines.join('\n'), short, allFound: !!(which(SITE.input) && which(SITE.send) && known && opt) };
+  }
+  async function diagnose() {
+    const r = pageReport();
+    let copied = false;
+    try { await navigator.clipboard.writeText(r.text); copied = true; } catch (e) { copied = false; }
+    flash(r.allFound ? 'ok' : 'warn', r.short + (copied ? ' · ' + S.diagCopied : ''));
+    setTimeout(schedule, 8000);
   }
 
   async function markOut() {

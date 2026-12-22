@@ -324,3 +324,21 @@ test("Chrome's built-in model is not asked to raise a task in savings mode, wher
   assert.match(p.badge().textContent, /Writing/);
   assert.doesNotMatch(p.badge().textContent, /Complex task/);
 });
+
+test('page check: reports what was found, copies a report without the typed text', { skip }, async () => {
+  let copied = null;
+  const p = await page('https://chatgpt.com/c/1', GPT, ON, (w) => {
+    gptSetup(w);
+    Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: async (t) => { copied = t; } }, configurable: true });
+  });
+  await p.type('#prompt-textarea', ANALYSIS);
+  const more = [...p.badge().querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === 'More');
+  more.click();
+  const item = [...p.shadow().getElementById('menu').querySelectorAll('button')].find((b) => b.textContent === 'Check this page');
+  assert.ok(item, 'no Check this page item');
+  item.click();
+  await wait(50);
+  assert.match(p.badge().textContent, /Box ✓ · Send ✓ · Picker ✓/);
+  assert.ok(copied && /input: /.test(copied) && /picker: /.test(copied), copied);
+  assert.ok(!copied.includes(ANALYSIS.slice(0, 20)), 'the report holds the typed text');
+});

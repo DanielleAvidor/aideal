@@ -86,9 +86,15 @@
     }
 
     // Switching runs only after the user presses "Switch" in the badge.
+    // What the last switch saw, for the page check (labels of the site's own menu, never message text).
+    let last = null;
+    const lastSwitch = () => last;
     async function switchTo(target) {
+      last = { target: target.id, picker: false, label: '', menu: false, items: [], picked: '', result: false };
       const picker = getKnownPicker();
       if (!picker) return false;
+      last.picker = true;
+      last.label = labelOf(picker).slice(0, 60);
       // Only switch from a state we understand.
       if (!A.optionForLabel(siteKey, labelOf(picker), planOf())) return false;
       const opened = [];
@@ -96,14 +102,17 @@
       await press(picker);
       if (!openedMenu(picker, before)) { picker.click(); await sleep(300); }
       let menu = openedMenu(picker, before);
+      last.menu = !!menu;
       for (let level = 0; level < 2 && menu; level++) {
         opened.push(menu);
+        last.items.push(itemsIn(menu).map((i) => itemName(i).slice(0, 40)).slice(0, 12));
         // The item whose own name maps to the target, never one that only mentions it in a description.
         const item = itemsIn(menu).find((i) => {
           const o = A.optionForLabel(siteKey, itemName(i), planOf());
           return o && o.id === target.id;
         });
         if (!item) break;
+        last.picked = itemName(item).slice(0, 40);
         const opensSub = item.getAttribute('aria-haspopup') === 'menu' || item.getAttribute('aria-haspopup') === 'true';
         before = new Set([...document.querySelectorAll(MENU_SEL)]);
         item.click();
@@ -117,7 +126,7 @@
       for (let t = 0; t < 5; t++) {
         await sleep(250);
         const now = A.optionForLabel(siteKey, labelOf(getKnownPicker()), planOf());
-        if (now && now.id === target.id) return true;
+        if (now && now.id === target.id) { last.result = true; return true; }
         cache.picker = null;
       }
       return false;
@@ -141,7 +150,7 @@
       return true;
     }
 
-    return { visible, first, cached, getInput, getKnownPicker, labelOf, textOf, EDITABLE, TURNS, isEditable, findPicker, switchTo, highlightPicker };
+    return { visible, first, cached, getInput, getKnownPicker, labelOf, textOf, EDITABLE, TURNS, isEditable, findPicker, switchTo, highlightPicker, lastSwitch };
   }
 
   root.AIdeal = Object.assign(root.AIdeal || {}, { makePage });
