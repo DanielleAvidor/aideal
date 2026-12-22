@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script>
+const P=new URLSearchParams(location.search);const LANG=P.get('lang')||'en';const DARK=P.get('dark')==='1';
+Object.defineProperty(Navigator.prototype,'language',{get:()=>LANG});
+</script>
+<style>
+body{margin:0;padding:40px 30px 20px;font:14px system-ui;background:#f8fafc;display:grid;gap:62px}
+body.dark{background:#0b0f19;color:#e2e8f0}
+.box{height:44px;border-radius:14px;background:#fff;border:1px solid #e2e8f0;display:flex;align-items:center;padding:0 14px;gap:8px;color:#94a3b8;position:relative}
+body.dark .box{background:#161b27;border-color:#283044;color:#64748b}
+.send{margin-inline-start:auto;width:30px;height:30px;border-radius:50%;background:#cbd5e1}
+.lab{position:absolute;inset-inline-start:0;top:-56px;font-size:11px;color:#94a3b8}
+</style></head><body>
+<script>if(DARK)document.body.classList.add('dark');document.documentElement.dir=LANG==='he'?'rtl':'ltr';</script>
+<script src="../../src/strings.js"></script>
+<script src="../../src/badge.js"></script>
+<script>
+const A=globalThis.AIdeal,S=A.strings();
+const CASES=[
+ ['consent',null,null],
+ ['analysis',{state:'switch',target:{id:'high',level:'deep'},reason:'hard_task'},'light'],
+ ['code',{state:'switch',target:{id:'medium',level:'advanced'},reason:'better_code',lowQuota:false},'light'],
+ ['short',{state:'switch',target:{id:'instant',level:'light'},reason:'enough_light'},'deep'],
+ ['writing',{state:'fits',target:{id:'medium',level:'advanced'},reason:'x'},'advanced'],
+ ['summary',{state:'quota_out'},'deep'],
+];
+CASES.forEach(([type,dec,cur],i)=>{
+  const box=document.createElement('div');box.className='box';box.innerHTML='<span class="in" contenteditable>…</span><span class="send" id="send'+i+'"></span>';
+  document.body.append(box);
+  const input=box.querySelector('.in');
+  const state={settings:{consent:type!=='consent'},ignored:{},expanded:false,difficultyWhy:'reasoning'};
+  const b=A.makeBadge({state,S,SITE:{send:['#send'+i],canSwitch:true},alive:()=>true,store:{get:async()=>({}),set:async()=>{}},
+    page:{visible:()=>true,first:(s)=>document.querySelector(s[0]),cached:(k,f)=>f(),getInput:()=>input},
+    actions:{teardown(){},currentOption:()=>cur?{id:'c',level:cur}:null,chatKey:()=>'k',evaluate(){},correct(){},onSwitch(){},markOut(){},diagnose(){}}});
+  b.render(type==='consent'?'short':type,dec);
+});
+</script></body></html>

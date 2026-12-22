@@ -2,57 +2,136 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AIdeal</title>
+  <link rel="icon" href="icons/icon32.png">
   <style>
-    body{font:15px/1.5 system-ui,sans-serif;max-width:640px;margin:32px auto;padding:0 16px;color:#1f2328}
-    h1{font-size:22px}h2{font-size:17px;margin-top:28px}
-    .card{border:1px solid #d0d7de;border-radius:10px;padding:14px 16px;margin:12px 0}
-    .consent{border-color:#8250df}
+    :root{--bg:#f8fafc;--card:#fff;--fg:#0f172a;--muted:#64748b;--line:#e2e8f0;--soft:#f1f5f9;--ok:#0f766e;
+      --l1:#0d9488;--l2:#4f46e5;--l3:#9333ea;--ink:#1e1b4b;color-scheme:light}
+    @media (prefers-color-scheme: dark){:root{--bg:#0b0f19;--card:#141a28;--fg:#e2e8f0;--muted:#94a3b8;--line:#263045;--soft:#1c2334;--ok:#2dd4bf;
+      --l1:#2dd4bf;--l2:#a5b4fc;--l3:#d8b4fe;color-scheme:dark}}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{max-width:720px;margin:0 auto;padding:28px 20px 48px}
+    .top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+    .top img{width:44px;height:44px}
+    .top h1{margin:0;font-size:22px;letter-spacing:-.01em}
+    .tag{margin:0;color:var(--muted);font-size:14px}
+    .pill{margin-inline-start:auto;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--muted)}
+    .pill.on{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:14px 0}
+    .hero{background:linear-gradient(135deg,color-mix(in srgb,var(--l2) 10%,var(--card)),var(--card) 60%);border-color:color-mix(in srgb,var(--l2) 30%,var(--line))}
+    .hero h2{margin:0 0 14px;font-size:20px}
+    .steps{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:12px}
+    .steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+    .steps .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;color:#fff}
+    .steps li:nth-child(1) .ic{background:var(--l1)}.steps li:nth-child(2) .ic{background:var(--l2)}.steps li:nth-child(3) .ic{background:var(--l3)}
+    @media (prefers-color-scheme: dark){.steps .ic{color:#0b0f19}}
+    .steps b{display:block}
+    .steps span{color:var(--muted);font-size:14px}
+    .demo{direction:ltr;display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;
+      padding:3px 4px 3px 8px;font:500 12.5px/1.25 system-ui,sans-serif;box-shadow:0 4px 14px rgba(15,23,42,.08);margin:2px 0 16px}
+    [dir=rtl] .demo{direction:rtl;padding:3px 8px 3px 4px}
+    .demo .m{direction:ltr;display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+    .demo .m i{display:block;width:3px;border-radius:2px;background:var(--l3)}
+    .demo .m i:nth-child(1){height:5px}.demo .m i:nth-child(2){height:8.5px}.demo .m i:nth-child(3){height:12px}
+    .demo .c{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:3px 10px}
+    .demo .l{color:var(--l3);font-weight:650}.demo .r{color:var(--muted)}
+    .demo .g{background:var(--l3);color:#fff;border-radius:999px;padding:3px 10px;font-weight:600}
+    @media (prefers-color-scheme: dark){.demo .g{color:#0b0f19}}
+    .privacy{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted);margin:0 0 16px}
+    .hero.on .steps,.hero.on .privacy,.hero.on .demo,.hero.on h2{display:none}
+    .hero.on{background:var(--card);border-color:var(--line);padding:14px 22px}
+    .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+    section>h2{display:flex;align-items:center;gap:10px;font-size:17px;margin:30px 0 4px}
+    .num{width:24px;height:24px;border-radius:8px;background:var(--ink);color:#fff;font-size:13px;display:grid;place-items:center}
+    @media (prefers-color-scheme: dark){.num{background:var(--l2);color:#0b0f19}}
+    .hint{margin:0 0 6px;color:var(--muted);font-size:14px}
+    #tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+    #tools label{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600}
+    select{font:inherit;font-weight:400;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:inherit}
+    #prefs{display:grid;gap:10px}
+    #prefs label{display:grid;grid-template-columns:22px 1fr;gap:4px 10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+    #prefs label:has(input:checked){border-color:var(--l2);box-shadow:0 0 0 1px var(--l2) inset}
+    #prefs input{margin:4px 0 0;accent-color:var(--l2)}
+    #prefs strong{grid-column:2}
+    #prefs .muted{grid-column:2}
+    details.card{padding:0}
+    details.card>summary{cursor:pointer;list-style:none;padding:16px 22px;font-weight:650;display:flex;align-items:center;justify-content:space-between}
+    details.card>summary::-webkit-details-marker{display:none}
+    details.card>summary::after{content:"⌄";color:var(--muted);font-size:18px}
+    details.card[open]>summary::after{content:"⌃"}
+    details.card>div{padding:0 22px 18px}
     label{display:block;margin:6px 0}
-    select{font:inherit}
-    button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid #d0d7de;background:#f6f8fa;cursor:pointer}
-    button.primary{background:#8250df;color:#fff;border-color:#8250df}
-    .muted{color:#57606a;font-size:13px}
-    .ok{color:#1a7f37}
-    ul{padding-inline-start:20px}li{margin:4px 0}li button{padding:1px 8px;font-size:13px;margin-inline-start:8px}
-    @media (prefers-color-scheme: dark){body{background:#22272e;color:#adbac7}.card{border-color:#444c56}
-      button{background:#2d333b;color:#adbac7;border-color:#444c56}.muted{color:#768390}}
+    button{font:inherit;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:inherit;cursor:pointer}
+    button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--l2);outline-offset:2px}
+    button.primary{background:var(--ink);color:#fff;border-color:transparent;font-weight:600;padding:10px 20px}
+    @media (prefers-color-scheme: dark){button.primary{background:var(--l2);color:#0b0f19}}
+    .muted{color:var(--muted);font-size:13px}
+    .ok{color:var(--ok);font-weight:600;margin:0}
+    ul{padding-inline-start:20px}li{margin:4px 0}#dataList button{padding:1px 10px;font-size:13px;margin-inline-start:8px;border-radius:8px}
+    footer{margin-top:28px;color:var(--muted);font-size:13px}
+    footer a{color:inherit}
+    [hidden]{display:none!important}
   </style>
 </head>
 <body>
-  <h1>AIdeal</h1>
-  <div class="card consent" id="consentCard">
+<main>
+  <header class="top">
+    <img src="icons/icon128.png" alt="">
+    <div><h1>AIdeal</h1><p class="tag" id="tagline"></p></div>
+    <span class="pill" id="statusPill"></span>
+  </header>
+
+  <div class="card hero" id="consentCard">
     <h2 id="consentTitle"></h2>
-    <p id="consentText"></p>
-    <button class="primary" id="consentBtn"></button>
-    <p class="ok" id="consentDone" hidden></p>
+    <div class="demo" aria-hidden="true"><span class="m"><i></i><i></i><i></i></span><span class="c" id="demoType"></span><span class="l" id="demoLevel"></span><span class="r" id="demoReason"></span><span class="g" id="demoBtn"></span></div>
+    <ol class="steps" id="steps"></ol>
+    <p class="privacy" id="consentText"></p>
+    <div class="row">
+      <button class="primary" id="consentBtn"></button>
+      <p class="ok" id="consentDone" hidden></p>
+      <label id="pauseRow" hidden><input type="checkbox" id="pause"> <span id="pauseLabel"></span></label>
+    </div>
     <p class="muted" id="reloadNote" hidden></p>
-    <label id="pauseRow" hidden><input type="checkbox" id="pause"> <span id="pauseLabel"></span></label>
   </div>
 
-  <h2 id="toolsTitle"></h2>
-  <div class="card" id="tools"></div>
+  <section>
+    <h2><span class="num">1</span><span id="toolsTitle"></span></h2>
+    <p class="hint" id="toolsHint"></p>
+    <div id="tools"></div>
+  </section>
 
-  <h2 id="prefTitle"></h2>
-  <div class="card" id="prefs"></div>
+  <section>
+    <h2><span class="num">2</span><span id="prefTitle"></span></h2>
+    <p class="hint" id="prefHint"></p>
+    <div id="prefs"></div>
+  </section>
 
-  <h2 id="nanoTitle"></h2>
-  <div class="card">
-    <p id="nanoText"></p>
-    <label><input type="checkbox" id="nanoOn"> <span id="nanoLabel"></span></label>
-    <p class="muted" id="nanoStatus"></p>
-    <button id="nanoDownload" hidden></button>
-  </div>
+  <section>
+    <h2><span class="num">3</span><span id="moreTitle"></span></h2>
+    <details class="card">
+      <summary id="nanoTitle"></summary>
+      <div>
+        <p id="nanoText"></p>
+        <label><input type="checkbox" id="nanoOn"> <span id="nanoLabel"></span></label>
+        <p class="muted" id="nanoStatus"></p>
+        <button id="nanoDownload" hidden></button>
+      </div>
+    </details>
+    <details class="card">
+      <summary id="dataTitle"></summary>
+      <div>
+        <p id="dataText"></p>
+        <p class="muted" id="dataStats"></p>
+        <ul id="dataList"></ul>
+        <button id="wipe"></button>
+      </div>
+    </details>
+  </section>
 
-  <h2 id="dataTitle"></h2>
-  <div class="card">
-    <p id="dataText"></p>
-    <p class="muted" id="dataStats"></p>
-    <ul id="dataList"></ul>
-    <button id="wipe"></button>
-  </div>
-
-  <p class="muted"><a id="privacy" href="privacy.html" target="_blank"></a> · v<span id="ver"></span></p>
+  <footer><a id="privacy" href="privacy.html" target="_blank"></a> · v<span id="ver"></span></footer>
+</main>
   <script src="src/ranking.js"></script>
   <script src="src/sites.js"></script>
   <script src="src/options.js"></script>

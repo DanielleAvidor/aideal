@@ -2,6 +2,8 @@
 
 A Chrome extension that tells you, before you press send, which model fits the task, inside the AI chat you already use (ChatGPT, Claude or Gemini). It reads the message box on your computer and never sends your text anywhere.
 
+![The AIdeal badge above a message box, recommending deep thinking for an analysis task (illustration on a sample page)](store/screenshots/screenshot-1-en.png)
+
 <!-- DEMO: add a short GIF here after the Chrome test on the real sites (docs/demo.gif). -->
 
 ## The problem
@@ -77,7 +79,8 @@ data/           training data, labels and the benchmark snapshot (aa-scores.json
 tools/          training, ranking and build scripts
 eval/           evaluation scripts; eval/sets/ holds the labeled test sets
 tests/          unit and page tests (node:test, jsdom)
-store/          Chrome Web Store listing draft
+store/          Chrome Web Store listing draft and images (store/screenshots/, rebuilt by tools/store-shots.mjs)
+icons/src/      icon sources (SVG)
 ```
 
 ## Develop

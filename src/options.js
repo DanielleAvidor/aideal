@@ -1,7 +1,16 @@
 // Settings page: consent, pause, tools and plans, preference, what is stored and deleting it.
 const HE = (navigator.language || '').toLowerCase().startsWith('he');
 const T = HE ? {
-  consentTitle: 'לפני שמתחילים',
+  tagline: 'המודל הנכון לכל משימה, בתוך הצ\'אט שכבר פתוח',
+  consentTitle: 'ברוכים הבאים ל-AIdeal',
+  onb: [['המלצה רגע לפני השליחה', 'תג קטן מעל תיבת ההודעה אומר איזו רמת מודל מתאימה למשימה, ולמה.'],
+    ['החלפה בלחיצה', 'ב-ChatGPT וב-Gemini כפתור אחד מחליף את המודל באותה שיחה. ב-Claude התג מראה איפה מחליפים.'],
+    ['נשאר במחשב', 'בלי חשבון ובלי שרת. ההודעות לא נשמרות ולא יוצאות מהמחשב.']],
+  demo: ['ניתוח וחשיבה', 'חשיבה מעמיקה', 'משימה מורכבת', 'להחליף'],
+  statusOn: 'פועל', statusPaused: 'מושהה', statusOff: 'כבוי',
+  toolsHint: 'בחרו את התוכנית שלכם בכל כלי, כדי ש-AIdeal ימליץ רק על מה שזמין לכם.',
+  prefHint: 'אפשר לשנות בכל רגע. ההמלצה מתעדכנת מיד.',
+  moreTitle: 'מתקדם ופרטיות',
   consentText: 'AIdeal קורא את הטקסט שמוקלד בתיבת ההודעה ב-ChatGPT, ב-Claude וב-Gemini, רק במחשב הזה וכדי לזהות את סוג המשימה. הוא גם קורא הודעות קצרות של האתר על מכסה. הטקסט לא נשמר ולא יוצא מהמחשב: הוא מועבר רק לתוסף עצמו, ואם המודל המובנה של Chrome כבר נמצא במחשב, גם אליו. נשמרים במחשב רק ההגדרות, סימוני "נגמרה המכסה" ותיקונים לסוג המשימה.',
   consentBtn: 'להפעיל את AIdeal', consentDone: 'AIdeal פועל.',
   reloadNote: 'בלשוניות של ChatGPT, Claude או Gemini שכבר היו פתוחות צריך לרענן את העמוד פעם אחת.',
@@ -27,7 +36,16 @@ const T = HE ? {
     unsupported: 'הגרסה הזאת של Chrome לא תומכת במודל המובנה. AIdeal ממשיך עם הדוגמאות.' },
   nanoDownload: 'להוריד את המודל של Chrome', nanoProgress: (p) => `הורדה: ${p}%`,
 } : {
-  consentTitle: 'Before you start',
+  tagline: 'The right model for each task, inside the chat you already use',
+  consentTitle: 'Welcome to AIdeal',
+  onb: [['A suggestion right before you send', 'A small badge above the message box says which model level fits the task, and why.'],
+    ['Switch in one click', 'On ChatGPT and Gemini one button switches the model in the same chat. On Claude the badge shows where to switch.'],
+    ['Stays on your computer', 'No account and no server. Messages are never saved and never leave your computer.']],
+  demo: ['Analysis', 'Deep thinking', 'Complex task', 'Switch'],
+  statusOn: 'On', statusPaused: 'Paused', statusOff: 'Off',
+  toolsHint: 'Pick your plan in each tool, so AIdeal only suggests what you have.',
+  prefHint: 'You can change this any time. The suggestion updates right away.',
+  moreTitle: 'Advanced and privacy',
   consentText: 'AIdeal reads the text typed in the message box on ChatGPT, Claude and Gemini, only on this computer, to detect the task type. It also reads short site notices about quota. The text is never saved and never leaves this computer: it goes only to the extension itself and, if Chrome\'s built-in model is already on this computer, to that model. Only settings, "quota ran out" marks and task-type corrections are stored on this computer.',
   consentBtn: 'Turn on AIdeal', consentDone: 'AIdeal is on.',
   reloadNote: 'ChatGPT, Claude or Gemini tabs that were already open need one page reload.',
@@ -56,7 +74,18 @@ const T = HE ? {
 document.documentElement.dir = HE ? 'rtl' : 'ltr';
 document.documentElement.lang = HE ? 'he' : 'en';
 const $ = (id) => document.getElementById(id);
-for (const id of ['consentTitle', 'consentText', 'consentBtn', 'reloadNote', 'pauseLabel', 'toolsTitle', 'prefTitle', 'nanoTitle', 'nanoText', 'nanoLabel', 'nanoDownload', 'dataTitle', 'dataText', 'wipe', 'privacy']) $(id).textContent = T[id];
+for (const id of ['tagline', 'consentTitle', 'consentText', 'consentBtn', 'reloadNote', 'pauseLabel', 'toolsTitle', 'toolsHint', 'prefTitle', 'prefHint', 'moreTitle', 'nanoTitle', 'nanoText', 'nanoLabel', 'nanoDownload', 'dataTitle', 'dataText', 'wipe', 'privacy']) $(id).textContent = T[id];
+['demoType', 'demoLevel', 'demoReason', 'demoBtn'].forEach((id, i) => { $(id).textContent = T.demo[i]; });
+$('steps').replaceChildren(...T.onb.map(([title, text], i) => {
+  const item = document.createElement('li');
+  const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = String(i + 1); ic.setAttribute('aria-hidden', 'true');
+  const body = document.createElement('div');
+  const b = document.createElement('b'); b.textContent = title;
+  const t = document.createElement('span'); t.textContent = text;
+  body.append(b, t);
+  item.append(ic, body);
+  return item;
+}));
 $('ver').textContent = chrome.runtime.getManifest().version;
 
 const SITES = [['chatgpt', 'ChatGPT'], ['claude', 'Claude'], ['gemini', 'Gemini']];
@@ -90,10 +119,16 @@ async function render() {
   $('reloadNote').hidden = !s.consent || s.off;
   $('pauseRow').hidden = !s.consent;
   $('pause').checked = !!s.off;
+  // First run shows the welcome steps; once AIdeal is on, the card shrinks to its status and the pause switch.
+  $('consentCard').classList.toggle('on', !!s.consent);
+  const on = s.consent && !s.off;
+  $('statusPill').textContent = on ? T.statusOn : s.consent ? T.statusPaused : T.statusOff;
+  $('statusPill').classList.toggle('on', !!on);
 
   $('tools').replaceChildren(...SITES.map(([key, name]) => {
     const label = document.createElement('label');
-    label.textContent = name + ': ';
+    const title = document.createElement('span'); title.textContent = name;
+    label.append(title);
     const sel = document.createElement('select');
     // Plan names are the provider's own; unknown sites fall back to Free / Paid / Paid, top plan.
     const site = (globalThis.AIdeal && globalThis.AIdeal.SITES && globalThis.AIdeal.SITES[key]) || {};

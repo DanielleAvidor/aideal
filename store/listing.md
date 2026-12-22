@@ -26,7 +26,15 @@ Recommend, before a message is sent, which model to use inside the AI chat the u
 - Optional use of Chrome's built-in Prompt API (Gemini Nano), which runs on device; used only when Chrome reports the model as available and the user hasn't turned it off. No extra permission is needed. Chrome downloads that model from Google only after the user presses the download button on the settings page.
 - The extension is not affiliated with OpenAI, Anthropic or Google; the listing must not suggest otherwise.
 
+## Images (ready)
+- Screenshots, 1280×800, in English and Hebrew: store/screenshots/screenshot-1…4-{en,he}.png.
+  1. The badge on a sample chat page. 2. The three levels. 3. The settings page. 4. Privacy.
+- Small promo tile, 440×280: store/screenshots/promo-tile-{en,he}.png.
+- Each chat image says it is an illustration of the real badge on a sample page, and that AIdeal is not affiliated
+  with OpenAI, Anthropic or Google. The sample page imitates none of the three sites.
+- To rebuild them after a change to the badge, the settings page or the icon: `node tools/store-shots.mjs`
+  (one-time setup in that file's header). The images use the shipped strings.js and badge.js.
+
 ## Still needed before submitting
-- At least one 1280×800 screenshot (icons are done: icons/).
 - A contact address in the privacy policy.
-- Site selectors verified with the stage 0 prototype reports.
+- Site selectors verified with the reports from the first test on the real sites.

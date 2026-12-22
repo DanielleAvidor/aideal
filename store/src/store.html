@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script>const P=new URLSearchParams(location.search);const LANG=P.get('lang')||'en';const SHOT=P.get('s')||'1';</script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:800px;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:radial-gradient(1200px 700px at 85% 0%,#2e2a6e 0%,#141634 45%,#0b0d1f 100%);color:#fff;position:relative}
+.copy{position:absolute;top:96px;inset-inline-start:84px;width:430px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:22px;margin-bottom:38px}
+.brand img{width:44px;height:44px}
+h1{font-size:46px;line-height:1.1;margin:0 0 20px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,#2dd4bf,#818cf8 50%,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.sub{font-size:19px;line-height:1.5;color:#c7cbe6;margin:0}
+.note{position:absolute;bottom:22px;inset-inline-end:28px;font-size:12px;color:#8b90b5}
+.stage{position:absolute;top:110px;inset-inline-end:70px;width:640px;height:560px;border-radius:22px;background:#f8fafc;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;color:#0f172a}
+.bar{height:44px;background:#eef2f7;display:flex;align-items:center;gap:8px;padding:0 16px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#cbd5e1;display:block}
+.msgs{padding:26px 28px;display:grid;gap:14px}
+.me{justify-self:end;max-width:78%;background:#e2e8f0;border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.45}
+.ai{max-width:85%;display:grid;gap:7px}
+.ai span{display:block;height:10px;border-radius:5px;background:#e2e8f0}
+.composer{position:absolute;left:24px;right:24px;bottom:24px;min-height:96px;border-radius:18px;background:#fff;border:1px solid #e2e8f0;box-shadow:0 2px 10px rgba(15,23,42,.06);padding:14px 16px 52px;font-size:15px;line-height:1.5}
+.send{position:absolute;inset-inline-end:14px;bottom:12px;width:34px;height:34px;border-radius:50%;background:#0f172a}
+.rows{position:absolute;top:120px;inset-inline-end:70px;width:640px;display:grid;gap:34px}
+.rowc{background:#f8fafc;border-radius:18px;padding:52px 22px 18px;position:relative;color:#0f172a;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.rowc .cap{position:absolute;top:14px;inset-inline-start:22px;font-size:13px;font-weight:600;color:#64748b}
+.rowc .box{height:46px;border-radius:14px;background:#fff;border:1px solid #e2e8f0;position:relative;display:flex;align-items:center;padding:0 14px;color:#64748b;font-size:14px}
+.rowc .box .send{width:28px;height:28px;bottom:8px}
+.frame{position:absolute;top:110px;inset-inline-end:70px;width:620px;height:600px;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);background:#f8fafc}
+.frame iframe{border:0;width:820px;height:880px;transform:scale(.756);transform-origin:top left}
+[dir=rtl] .frame iframe{transform-origin:top right}
+.priv{position:absolute;top:150px;inset-inline-end:90px;width:600px;display:grid;gap:16px}
+.pc{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 20px}
+.pc .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:700;color:#0b0d1f}
+.pc b{font-size:19px;display:block;margin-bottom:2px}.pc span{color:#c7cbe6;font-size:15px}
+</style></head><body>
+<script>document.documentElement.dir=LANG==='he'?'rtl':'ltr';document.documentElement.lang=LANG;</script>
+<script src="../../src/strings.js"></script>
+<script src="../../src/badge.js"></script>
+<script>
+const he=LANG==='he';
+const C={
+ en:{h:['The right model for <em>every task</em>','A small badge above the message box suggests the model level that fits what you are writing, and switches it in one click.'],
+     h2:['Light, advanced or <em>deep thinking</em>','The level meter shows the recommendation at a glance: one bar for a quick question, three for a hard problem.'],
+     h3:['Set up in <em>under a minute</em>','Choose your plan in each tool and what matters to you: best fit, balance or savings.'],
+     h4:['Your messages <em>stay with you</em>','Everything runs inside Chrome on your computer.'],
+     note:'Illustration: AIdeal\u2019s real badge on a sample chat page. Not affiliated with OpenAI, Anthropic or Google.',
+     me:'Our churn rose 4% after the price change. Which factors could explain it, and how would you test each one?',
+     typed:'Compare three ways to cut churn and pick one…',
+     cap:['Quick question','Code fix','Hard analysis'],
+     ex:['What year did the Berlin Wall fall?','Why does this loop never end?','Plan a pricing experiment with three variants'],
+     p:[['No account, no server','AIdeal never sends anything over the network.'],['Nothing saved from your messages','Text is read in memory to pick a level, then dropped.'],['Open source','MIT-licensed code you can read and check on GitHub.']]},
+ he:{h:['המודל הנכון <em>לכל משימה</em>','תג קטן מעל תיבת ההודעה מציע את רמת המודל שמתאימה למה שאתם כותבים, ומחליף אותה בלחיצה.'],
+     h2:['קל, מתקדם או <em>חשיבה מעמיקה</em>','מד הרמות מראה את ההמלצה במבט: פס אחד לשאלה מהירה, שלושה לבעיה קשה.'],
+     h3:['מוכן <em>בפחות מדקה</em>','בוחרים תוכנית בכל כלי ומה חשוב לכם: הכי מתאים, איזון או חיסכון.'],
+     h4:['ההודעות <em>נשארות אצלכם</em>','הכול רץ בתוך Chrome במחשב שלכם.'],
+     note:'המחשה: התג האמיתי של AIdeal על דף צ\u2019אט לדוגמה. אין קשר ל-OpenAI, ל-Anthropic או ל-Google.',
+     me:'הנטישה עלתה ב-4% אחרי שינוי המחיר. אילו גורמים יכולים להסביר את זה, ואיך בודקים כל אחד?',
+     typed:'תשווה שלוש דרכים להוריד נטישה ותבחר אחת…',
+     cap:['שאלה מהירה','תיקון קוד','ניתוח קשה'],
+     ex:['באיזו שנה נפלה חומת ברלין?','למה הלולאה הזאת לא נגמרת?','תכנן ניסוי תמחור עם שלוש גרסאות'],
+     p:[['בלי חשבון ובלי שרת','AIdeal לא שולח שום דבר ברשת.'],['שום דבר מההודעות לא נשמר','הטקסט נקרא בזיכרון כדי לבחור רמה, ונזרק.'],['קוד פתוח','קוד ברישיון MIT שאפשר לקרוא ולבדוק ב-GitHub.']]}
+}[LANG];
+const A=globalThis.AIdeal,S=A.strings();
+function badgeFor(input,send,type,dec,cur){
+  const b=A.makeBadge({state:{settings:{consent:true},ignored:{},expanded:false,difficultyWhy:'reasoning'},S,SITE:{send:['#'+send.id],canSwitch:true},alive:()=>true,store:{get:async()=>({}),set:async()=>{}},
+   page:{visible:()=>true,first:(s)=>document.querySelector(s[0]),cached:(k,f)=>f(),getInput:()=>input},
+   actions:{teardown(){},currentOption:()=>cur?{id:'c',level:cur}:null,chatKey:()=>'k',evaluate(){},correct(){},onSwitch(){},markOut(){},diagnose(){}}});
+  b.render(type,dec);
+}
+const head=(h)=>`<div class="copy"><div class="brand"><img src="../../icons/icon128.png">AIdeal</div><h1>${h[0]}</h1><p class="sub">${h[1]||''}</p></div>`;
+let html='';
+if(SHOT==='1'){
+ html=head(C.h)+`<div class="stage"><div class="bar"><i></i><i></i><i></i></div><div class="msgs"><div class="me">${C.me}</div><div class="ai"><span style="width:92%"></span><span style="width:80%"></span><span style="width:86%"></span><span style="width:55%"></span></div></div>
+ <div class="composer"><div id="in">${C.typed}</div><span class="send" id="snd"></span></div></div><div class="note">${C.note}</div>`;
+ document.body.insertAdjacentHTML('beforeend',html);
+ badgeFor(document.getElementById('in'),document.getElementById('snd'),'analysis',{state:'switch',target:{id:'high',level:'deep'},reason:'hard_task'},'light');
+}else if(SHOT==='2'){
+ html=head(C.h2)+'<div class="rows">'+[0,1,2].map(i=>`<div class="rowc"><div class="cap">${C.cap[i]}</div><div class="box"><span id="in${i}">${C.ex[i]}</span><span class="send" id="s${i}"></span></div></div>`).join('')+`</div><div class="note">${C.note}</div>`;
+ document.body.insertAdjacentHTML('beforeend',html);
+ badgeFor(document.getElementById('in0'),document.getElementById('s0'),'short',{state:'switch',target:{id:'instant',level:'light'},reason:'enough_light'},'deep');
+ badgeFor(document.getElementById('in1'),document.getElementById('s1'),'code',{state:'switch',target:{id:'medium',level:'advanced'},reason:'better_code'},'light');
+ badgeFor(document.getElementById('in2'),document.getElementById('s2'),'analysis',{state:'fits',target:{id:'high',level:'deep'},reason:'x'},'deep');
+}else if(SHOT==='3'){
+ html=head(C.h3)+`<div class="frame"><iframe src="options-harness.html?consent=1"></iframe></div>`;
+ document.body.insertAdjacentHTML('beforeend',html);
+}else if(SHOT==='4'){
+ const col=['#2dd4bf','#818cf8','#c084fc'];
+ html=head(C.h4)+'<div class="priv">'+C.p.map((x,i)=>`<div class="pc"><div class="ic" style="background:${col[i]}">${i+1}</div><div><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('')+'</div>';
+ document.body.insertAdjacentHTML('beforeend',html);
+}else if(SHOT==='tile'){
+ document.body.style.cssText='width:440px;height:280px';
+ html=`<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><img src="../../icons/icon128.png" style="width:84px;height:84px"><div style="font-size:34px;font-weight:800;margin-top:10px">AIdeal</div><div style="font-size:16px;color:#c7cbe6;margin-top:4px">${he?'המודל הנכון לכל משימה':'The right model for every task'}</div></div></div>`;
+ document.body.insertAdjacentHTML('beforeend',html);
+}
+</script></body></html>

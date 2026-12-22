@@ -18,19 +18,33 @@
     const root = host.attachShadow({ mode: 'closed' });
     root.innerHTML = `
       <style>
-        .wrap{position:relative;--bg:#fff;--fg:#1f2328;--line:#d0d7de;--btn:#f6f8fa;--muted:#57606a;--ok:#1a7f37;--warn:#7d4e00}
-        .wrap.dark{--bg:#22272e;--fg:#cdd9e5;--line:#545d68;--btn:#2d333b;--muted:#a3afbc;--ok:#57ab5a;--warn:#daaa3f}
-        .b{direction:${S.dir};display:flex;gap:6px;align-items:center;font:12px/1.3 system-ui,sans-serif;background:var(--bg);color:var(--fg);
-          border:1px solid var(--line);border-radius:999px;padding:3px 6px;box-shadow:0 1px 4px rgba(0,0,0,.12);white-space:nowrap}
-        button{font:inherit;border:1px solid var(--line);background:var(--btn);border-radius:999px;padding:2px 8px;cursor:pointer;color:inherit}
-        button:focus-visible{outline:2px solid #2f81f7;outline-offset:1px}
-        .ok{color:var(--ok)}.warn{color:var(--warn)}.muted{color:var(--muted)}
-        .menu{direction:${S.dir};position:absolute;bottom:110%;${S.dir === 'rtl' ? 'right' : 'left'}:0;background:var(--bg);color:var(--fg);
-          border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.15);padding:4px;display:flex;flex-direction:column;gap:2px;
-          font:12px/1.3 system-ui,sans-serif}
-        .menu button{border:none;border-radius:6px;text-align:start;background:none}
-        .menu button:hover,.menu button:focus-visible{background:var(--btn)}
-        .dot{width:12px;height:12px;padding:0;border:none;border-radius:50%;background:var(--muted)}
+        /* AIdeal look: a small level meter (three bars: light, advanced, deep) colours the badge by the level it recommends. */
+        .wrap{position:relative;--bg:#fff;--fg:#0f172a;--line:rgba(15,23,42,.13);--btn:#f1f5f9;--muted:#64748b;--ok:#0f766e;--warn:#b45309;
+          --l1:#0d9488;--l2:#4f46e5;--l3:#9333ea;--off:#cbd5e1;--accent:#4f46e5;--ring:#4f46e5}
+        .wrap.dark{--bg:#1c2130;--fg:#e2e8f0;--line:rgba(226,232,240,.16);--btn:#2a3144;--muted:#94a3b8;--ok:#2dd4bf;--warn:#fbbf24;
+          --l1:#2dd4bf;--l2:#a5b4fc;--l3:#d8b4fe;--off:#475569;--ring:#a5b4fc;--accent:#a5b4fc}
+        .wrap.lv-light{--accent:var(--l1)}.wrap.lv-advanced{--accent:var(--l2)}.wrap.lv-deep{--accent:var(--l3)}
+        .b{direction:${S.dir};display:flex;gap:6px;align-items:center;font:500 12.5px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;
+          background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding-block:3px;padding-inline:8px 4px;
+          box-shadow:0 1px 2px rgba(15,23,42,.06),0 6px 16px rgba(15,23,42,.10);white-space:nowrap}
+        .wrap.dark .b{box-shadow:0 1px 2px rgba(0,0,0,.3),0 6px 16px rgba(0,0,0,.35)}
+        .mark{direction:ltr;display:inline-flex;align-items:flex-end;gap:2px;height:12px;padding-inline-end:2px}
+        .mark i{display:block;width:3px;border-radius:2px;background:var(--off)}
+        .mark i:nth-child(1){height:5px}.mark i:nth-child(2){height:8.5px}.mark i:nth-child(3){height:12px}
+        .mark i.on{background:var(--accent)}
+        button{font:inherit;border:1px solid var(--line);background:var(--btn);border-radius:999px;padding:3px 10px;cursor:pointer;color:inherit}
+        button:hover{filter:brightness(.97)}
+        button:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+        button.go{background:var(--accent);border-color:transparent;color:#fff;font-weight:600}
+        .wrap.dark button.go{color:#0f172a}
+        .lvl{color:var(--accent);font-weight:650}
+        .ok{color:var(--ok);font-weight:600}.warn{color:var(--warn);font-weight:600}.muted{color:var(--muted);font-weight:450}
+        .menu{direction:${S.dir};position:absolute;bottom:115%;${S.dir === 'rtl' ? 'right' : 'left'}:0;background:var(--bg);color:var(--fg);
+          border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(15,23,42,.18);padding:4px;display:flex;flex-direction:column;gap:2px;
+          font:500 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;min-width:140px}
+        .menu button{border:none;border-radius:8px;text-align:start;background:none;padding:6px 10px}
+        .menu button:hover,.menu button:focus-visible{background:var(--btn);filter:none}
+        .dot{width:12px;height:12px;padding:0;border:none;border-radius:50%;background:var(--accent);opacity:.55}
         .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
         [hidden]{display:none!important}
       </style>
@@ -82,7 +96,9 @@
         const a = (send || box).getBoundingClientRect();
         const w = host.getBoundingClientRect().width || 200;
         host.style.top = Math.max(4, r.top - 34) + 'px';
-        const left = S.dir === 'rtl' && !send ? r.left : a.right - w;
+        // Line up with the send button's side of the box: its right edge on left-to-right pages, its left edge on right-to-left ones.
+        const sendOnLeft = send ? a.left + a.width / 2 < r.left + r.width / 2 : S.dir === 'rtl';
+        const left = sendOnLeft ? (send ? a.left : r.left) : a.right - w;
         host.style.left = Math.max(4, Math.min(window.innerWidth - w - 4, left)) + 'px';
       });
     }
@@ -90,6 +106,18 @@
     window.addEventListener('scroll', place, true);
 
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+    // The level meter: one bar for a light model, two for advanced, three for deep thinking. Decorative only.
+    const LEVELS = ['light', 'advanced', 'deep'];
+    function meter(level) {
+      const m = el('span', 'mark');
+      m.setAttribute('aria-hidden', 'true');
+      const n = LEVELS.indexOf(level) + 1;
+      for (let i = 1; i <= 3; i++) m.append(el('i', i <= n ? 'on' : null));
+      return m;
+    }
+    function setLevel(level) {
+      for (const l of LEVELS) wrap.classList.toggle('lv-' + l, l === level);
+    }
 
     let menuOpener = null;
     function closeMenu(restoreFocus) {
@@ -148,7 +176,9 @@
       badge.replaceChildren();
       badge.hidden = false;
       if (!state.settings.consent) {
-        const b = el('button', null, S.needConsent);
+        setLevel(null);
+        badge.append(meter('deep'));
+        const b = el('button', 'go', S.needConsent);
         b.addEventListener('click', () => { if (alive()) chrome.runtime.sendMessage({ type: 'openOptions' }); else teardown(); });
         const later = el('button', null, S.notNow);
         later.addEventListener('click', async () => {
@@ -163,6 +193,9 @@
       }
       if (!decision || decision.state === 'none') return hide();
 
+      const level = decision.target ? decision.target.level : null;
+      setLevel(level);
+      badge.append(meter(level));
       const typeName = type === 'unclear' ? S.unclearLong : S.types[type];
       const typeBtn = menuButton(type === 'unclear' ? S.unclear : S.types[type], S.fixType + ' ' + typeName);
       typeBtn.dataset.k = 'type';
@@ -191,7 +224,7 @@
         if (decision.lowQuota) { badge.append(el('span', 'warn', S.lowQuota)); summary += ', ' + S.lowQuota; }
       } else {
         const reason = S.reasons[decision.reason] || '';
-        badge.append(el('span', null, S.levels[decision.target.level]));
+        badge.append(el('span', 'lvl', S.levels[decision.target.level]));
         const reasonEl = el('span', 'muted', reason);
         // Why a task counts as complex, in a few words (a tooltip and part of the announcement).
         const why = decision.reason === 'hard_task' && state.difficultyWhy && S.why[state.difficultyWhy];
@@ -201,7 +234,7 @@
         if (decision.lowQuota) { badge.append(el('span', 'warn', S.lowQuota)); summary += ', ' + S.lowQuota; }
         // When the current model can't be read, AIdeal only points at the picker.
         const canSwitch = SITE.canSwitch && known;
-        const act = el('button', null, canSwitch ? S.switchBtn : S.whereBtn);
+        const act = el('button', 'go', canSwitch ? S.switchBtn : S.whereBtn);
         act.dataset.k = 'act';
         act.addEventListener('click', () => onSwitch(decision.target, canSwitch));
         badge.append(act);
@@ -220,7 +253,7 @@
     }
 
     function flash(cls, text) {
-      badge.replaceChildren(el('span', cls, text));
+      badge.replaceChildren(meter(null), el('span', cls, text));
       badge.hidden = false;
       announce(text);
       place();
