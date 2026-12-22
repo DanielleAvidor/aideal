@@ -169,10 +169,13 @@ test('sends: counted once, only when the box empties; quiet after three ignored 
   await wait(850);
   await p.type('#prompt-textarea', ANALYSIS);
   assert.equal(p.button('Switch'), undefined, 'still suggesting after 3 ignored');
-  const dot = p.badge().querySelector('.dot');
+  const dot = p.badge().querySelector('.quiet');
   assert.ok(dot && /Quiet suggestion/.test(dot.getAttribute('aria-label')));
+  // Folded, never silent: the model it suggests stays readable (user report on Claude, 22 Dec).
+  assert.match(dot.textContent, /\?$/);
+  assert.ok(dot.textContent.length > 2, 'the quiet suggestion must name the model');
   dot.click();
-  assert.ok(p.button('Switch'), 'the quiet dot should open the full suggestion');
+  assert.ok(p.button('Switch'), 'the quiet suggestion should open in full');
   assert.equal(p.data.quota, undefined, 'message counts must not be stored');
 });
 

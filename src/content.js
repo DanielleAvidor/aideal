@@ -17,7 +17,7 @@
     corrections: {},    // "type:word" -> { chosenType: count }
     manualType: null,   // the user's correction for the current draft
     classified: null,   // the last classification before any correction
-    ignored: {},        // chat path -> number of switch suggestions sent without switching (memory only)
+    ignored: {},        // chat path -> { id, n }: the same switch suggestion sent n times in a row without switching (memory only)
     lastDecision: null,
     lastSummary: '',
     lastSendAt: 0,
@@ -95,9 +95,7 @@
   function followPath() {
     const now = location.pathname;
     if (now === lastPath) return;
-    if (LANDING.test(lastPath) && state.ignored[lastPath]) {
-      state.ignored[now] = (state.ignored[now] || 0) + state.ignored[lastPath];
-    }
+    if (LANDING.test(lastPath) && state.ignored[lastPath] && !state.ignored[now]) state.ignored[now] = state.ignored[lastPath];
     delete state.ignored[lastPath];
     lastPath = now;
     state.expanded = false;
@@ -303,7 +301,7 @@
   }
 
   async function onSwitch(target, canSwitch) {
-    state.ignored[chatKey()] = 0;
+    delete state.ignored[chatKey()];
     if (!canSwitch) {
       flash('muted', highlightPicker() ? S.whereHint : S.pickerNotFound);
       setTimeout(schedule, 5000);
@@ -367,11 +365,18 @@
     const d = state.lastDecision;
     if (!d) return;
     state.lastSendAt = now;
-    const counts = d.state === 'switch' && !!currentOption();
+    const counts = d.state === 'switch' && !!currentOption() && d.target;
     setTimeout(() => {
       if (textOf(getInput()).trim()) return; // not sent (blocked, or a newline in a long message)
       followPath();
-      if (counts) state.ignored[chatKey()] = (state.ignored[chatKey()] || 0) + 1;
+      // Only the same suggestion ignored again counts: a different one (a lighter model for an easy message after
+      // three ignored "use Opus") is news and shows in full. Before 1.0.7 any three ignored suggestions in a chat
+      // folded the badge into a bare dot for the rest of the chat, which read as "it stopped suggesting" (user
+      // report on Claude, 22 Dec), where switching is always by hand.
+      if (counts) {
+        const prev = state.ignored[chatKey()];
+        state.ignored[chatKey()] = prev && prev.id === counts.id ? { id: counts.id, n: prev.n + 1 } : { id: counts.id, n: 1 };
+      }
       state.manualType = null;
       state.correctedThisDraft = false;
       schedule();

@@ -45,7 +45,8 @@
           font:500 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;min-width:140px}
         .menu button{border:none;border-radius:8px;text-align:start;background:none;padding:6px 10px}
         .menu button:hover,.menu button:focus-visible{background:var(--btn);filter:none}
-        .dot{width:12px;height:12px;padding:0;border:none;border-radius:50%;background:var(--accent);opacity:.55}
+        .quiet{display:inline-flex;align-items:center;gap:6px;font-weight:550}
+        .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:.7}
         .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
         [hidden]{display:none!important}
       </style>
@@ -217,16 +218,20 @@
       badge.append(typeBtn);
 
       const known = !!currentOption();
-      const quiet = decision.state === 'switch' && !state.expanded && (state.ignored[chatKey()] || 0) >= 3;
+      const ig = state.ignored[chatKey()];
+      const quiet = decision.state === 'switch' && !state.expanded && !!ig && !!decision.target && ig.id === decision.target.id && ig.n >= 3;
       let summary = typeName;
 
       if (quiet) {
-        const d = el('button', 'dot');
-        d.setAttribute('aria-label', S.quietLabel + ' ' + S.levels[decision.target.level]);
+        // Compact, never silent: the suggestion stays readable, one tap opens it in full.
+        const d = el('button', 'quiet');
+        d.append(el('span', 'dot'), el('span', null, S.quietShort(decision.target.name)));
+        d.setAttribute('aria-label', S.quietLabel + ' ' + decision.target.name);
         d.title = S.levels[decision.target.level];
         d.dataset.k = 'act';
-        d.addEventListener('click', () => { state.expanded = true; state.ignored[chatKey()] = 0; evaluate(); });
+        d.addEventListener('click', () => { state.expanded = true; delete state.ignored[chatKey()]; evaluate(); });
         badge.append(d);
+        summary += ', ' + S.quietShort(decision.target.name);
       } else if (decision.state === 'unclear') {
         summary = S.unclearLong;
       } else if (decision.state === 'quota_out') {
