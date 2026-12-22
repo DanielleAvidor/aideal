@@ -6,7 +6,7 @@
   <title>AIdeal</title>
   <link rel="icon" href="icons/icon32.png">
   <style>
-    :root{--bg:#f8fafc;--card:#fff;--fg:#0f172a;--muted:#64748b;--line:#e2e8f0;--soft:#f1f5f9;--ok:#0f766e;
+    :root{--bg:#f8fafc;--card:#fff;--fg:#0f172a;--muted:#526077;--line:#e2e8f0;--soft:#f1f5f9;--ok:#0f766e;
       --l1:#0f766e;--l2:#4f46e5;--l3:#9333ea;--ink:#1e1b4b;color-scheme:light}
     @media (prefers-color-scheme: dark){:root{--bg:#0b0f19;--card:#141a28;--fg:#e2e8f0;--muted:#94a3b8;--line:#263045;--soft:#1c2334;--ok:#2dd4bf;
       --l1:#2dd4bf;--l2:#a5b4fc;--l3:#d8b4fe;color-scheme:dark}}
@@ -106,6 +106,7 @@
     <h2><span class="num">1</span><span id="toolsTitle"></span></h2>
     <p class="hint" id="toolsHint"></p>
     <div id="tools"></div>
+    <p class="hint" id="planMissing" role="status" hidden></p>
   </section>
 
   <section>
@@ -141,6 +142,7 @@
 </main>
   <script src="src/ranking.js"></script>
   <script src="src/sites.js"></script>
+  <script src="src/strings.js"></script>
   <script src="src/options.js"></script>
 </body>
 </html>

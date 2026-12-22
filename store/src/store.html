@@ -61,7 +61,7 @@ const C={
 }[LANG];
 const A=globalThis.AIdeal,S=A.strings(LANG);
 function badgeFor(input,send,type,dec,cur){
-  const b=A.makeBadge({state:{settings:{consent:true},ignored:{},expanded:false,difficultyWhy:'reasoning'},S,SITE:{send:['#'+send.id],canSwitch:dec.canSwitch!==false},alive:()=>true,store:{get:async()=>({}),set:async()=>{}},
+  const b=A.makeBadge({state:{settings:{consent:true},ignored:{},expanded:false,difficultyWhy:'reasoning'},S,SITE:{name:(document.querySelector('.tag b')||{}).textContent||'',send:['#'+send.id],canSwitch:dec.canSwitch!==false},alive:()=>true,store:{get:async()=>({}),set:async()=>{}},
    page:{visible:()=>true,first:(s)=>document.querySelector(s[0]),cached:(k,f)=>f(),getInput:()=>input},
    actions:{teardown(){},currentOption:()=>cur||null,chatKey:()=>'k',evaluate(){},correct(){},onSwitch(){},markOut(){},diagnose(){}}});
   b.render(type,dec);

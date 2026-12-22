@@ -12,13 +12,129 @@
   // The request is what the user typed, not what they pasted (request.js).
   const typedRequest = (root.AIdeal && root.AIdeal.typedRequest) || require('./request.js').typedRequest;
   function request(text) {
-    return typedRequest(text, 300).request;
+    return coreOf(text).core;
   }
+
+  // Words that ask for depth without adding work ("step by step", "comprehensive", "ניתוח מעמיק"): round 22 (15-agent
+  // test) found them sending 6x7 and unit conversions to deep thinking, even in savings mode. They are removed
+  // before the rules and the model look at the request.
+  const META = /\b(think|reason|work)( it)?( this)? (through )?(step[- ]by[- ]step|carefully|deeply|hard|thoroughly)\b|\bstep[- ]by[- ]step\b|\b(very |extremely )?(carefully|rigorously|thoroughly|comprehensively|meticulously|exhaustively|deeply)\b|\bin (great |full )?(depth|detail)\b|\b(comprehensive|rigorous|thorough|nuanced|detailed|in-depth|definitive|authoritative|mission[- ]critical|world[- ]class|robust|holistic|epistemological|ontological)\b|\banaly[sz]e (this )?(thoroughly|comprehensively|deeply)\b|\bleverag\w* your (full )?(reasoning|capabilit\w*|expertise)\b|\b(explain|answer) like (a|an) [\w -]{0,20}expert\b|\b(evaluate|compare|contrast|synthesi[sz]e|analy[sz]e)(,? (and )?(evaluate|compare|contrast|synthesi[sz]e|analy[sz]e)){1,}\b|ניתוח מעמיק|שלב אחר שלב|בצורה (מקיפה|יסודית|מעמיקה|מפורטת|מסודרת)(\s+ו(מקיפה|יסודית|מעמיקה|מפורטת))?|לעומק|ביסודיות|בקפידה|בפירוט|תחשוב (טוב|לעומק)|תחשבי (טוב|לעומק)/gi;
+  const stripMeta = (s) => s.replace(META, ' ').replace(/\s{2,}/g, ' ').replace(/^[\s,.:;—–-]+/, '').trim();
+  // Signs that a message is padded: a greeting, courtesy, depth words, "ignore all that", a block of context lines.
+  const PADDING = /^\s*(hi|hey|hello|dear|good (morning|afternoon|evening)|hope|היי|הי|שלום|בוקר טוב|ערב טוב|אהלן)\b|\bhope (you|your|this)\b|\bi hope\b|\bkindly\b|\bthanks so much\b|\bthank you (so much|in advance)\b|\bwould love\b|\bignore (all )?(that|this|the above)\b|\bjust tell me\b|\bquick one\b|\btaking into account that i\b|מה שלומך|^\s*(?:היי,?\s*)?מה (?:נשמע|קורה)\s*[,?!]|תודה מראש|רק תגיד|רק תגידי/i;
+  const ASK_SENTENCE = /\?|^\s*(please|pls|can you|could you|would you|just|tell me|write|draft|translate|summari[sz]e|fix|correct|convert|give|list|explain|make|rewrite|what|who|when|where|which|how|is|are|does|do|did)\b|(^|\s)ו?(תכתוב|תכתבי|כתוב|כתבי|תתרגם|תתרגמי|תרגם|תסכם|תסכמי|תתקן|תתקני|תסביר|תסבירי|תן|תני|תכין|תכיני|תנסח|תנסחי|מה|איך|כמה|מי|מתי|איפה|האם)(\s|$)/i;
+  const CODE_LIKE = /[;{}]\s*$|^\s*(def|function|class|import|return|const|let|var|for|if|while)\b|=>/;
+  const DATA_LINE = (l) => l.length < 200 && (l.match(/[,\t|]/g) || []).length >= 2;
+  // The part of the message that holds the task: what the user typed (request.js), without depth words, without
+  // pasted rows of data or code, and, when the message is padded, only the sentence that asks.
+  function coreOf(text) {
+    const typed = typedRequest(text, 300).request;
+    let req = typed;
+    // Rows of data or code inside a short message are material, not requirements: their commas and numbers made
+    // "turn this into a markdown table" hard (round 22).
+    const lines = req.split('\n');
+    const kept = lines.filter((l) => !DATA_LINE(l) && !CODE_LIKE.test(l));
+    if (kept.length && kept.length < lines.length && lines.length - kept.length >= 2) req = kept.join('\n');
+    // Short quoted phrases are mentioned, not asked for: "is it better to say 'pricing strategy' or 'price strategy'?"
+    req = req.replace(/"[^"\n]{1,40}"|“[^”\n]{1,40}”|'[^'\n]{3,40}'(?=\s|[?.,!]|$)/g, '"…"');
+    const stripped = stripMeta(req) || req;
+    let core = stripped;
+    let padded = false;
+    // Depth words alone are only removed; the request is shortened only when it is padded with chit-chat (round 23:
+    // "Think carefully: a bat and a ball..." lost its numbers, and a greeting dropped a whole Stripe script).
+    if (PADDING.test(req)) {
+      // The last sentence that asks, and what follows it.
+      const parts = stripped.split(/(?<=[.!?])\s+|\n+|\s+[—–]\s+|:\s+/).map((x) => x.trim()).filter(Boolean);
+      let i = parts.length - 1;
+      while (i > 0 && !ASK_SENTENCE.test(parts[i])) i--;
+      const ask = parts.slice(i).join(' ');
+      const before = parts.slice(0, i).join(' ');
+      // Only when what comes before adds no requirement of its own.
+      const content = ['reasoning', 'puzzle', 'estimate', 'elusive', 'causes', 'judge', 'tradeoffs', 'decision', 'scenario', 'structured']
+        .some((k) => RULES[k].test(before)) || numbersIn(before.replace(/(^|\s)\d+[.)](?=\s)/g, ' ')) >= 3 || (RULES.designVerb.test(before) && RULES.design.test(before)) || /\b(must|exactly|has to|constraints?|requirements?)\b|חייב|בדיוק|דרישות/i.test(before);
+      // What comes before must be chit-chat: no task words, no stakes, no numbers. And the ask must stand alone: "can
+      // you write it?", "which is better?" or "what can I do?" point back at what came before.
+      const A = root.AIdeal || {};
+      const k = A.classify ? A.classify(before) : { type: 'unclear', signals: [] };
+      const chatter = (k.type === 'unclear' || (k.type === 'short' && (k.signals || []).some((x) => /no other signal|no signal/.test(x))))
+        && !stakesOf(before) && numbersIn(before) < 2 && !/\b(i need|i want|i'?m (building|writing|working|trying)|we need|our|my (app|code|site|team|boss|landlord|doctor|dad|mom|son|daughter|wife|husband))\b|אני צריך|אני צריכה|אני רוצה|אני בונה|שלנו|שלי (?:באפליקציה|בקוד|באתר)/i.test(before);
+      const pointsBack = /^(so,? |ok,? |and )?(can|could|would) you (do|write|help( me)?( with)?|fix|make|build) (it|this|that|them)\b|^(which|what) (is|would be) (better|best)\??$|^what (can|should) i do\??$|^how should i (structure|do|handle|approach) (it|this|that)\??$|^(any|thoughts|ideas|advice)\??$|^(can|could) you( help)?\??$|^מה (?:לעשות|עושים|עדיף)\??$|^(?:אתה יכול|את יכולה|תוכל|תוכלי)(?: לעזור)?\??$/i.test(ask.trim());
+      const dismissed = /\bignore (all )?(that|this|the above)\b|\bnever ?mind\b|\bforget (all )?(that|this)\b|לא משנה,|תתעלם/i.test(req);
+      if (i > 0 && ask.length >= 6 && !pointsBack && (dismissed || (!content && chatter))) { core = ask; padded = true; }
+    }
+    return { typed, core, padded };
+  }
+
+  // High stakes: medicine, law and big money decisions. A wrong answer costs more than quota, so never the light
+  // model, and never a step down that says "enough" (round 22: "chest pain left arm numb, take aspirin?" -> Haiku).
+  // Round 23 (re-test of 1.0.10): the first lists matched only the regression set's words; these cover common
+  // emergencies, diagnoses, drugs, substances, children and both languages, with Hebrew prefixes.
+  const HP = '(?:^|[^\\u0590-\\u05FF])[והבלשמכ]{0,2}';
+  const HE = '(?=$|[^\\u0590-\\u05FF])';
+  const heW = (w) => new RegExp(HP + '(?:' + w + ')' + HE, 'i');
+  const MED_STRONG_EN = /\bchest (pain|pressure|tightness)\b|\bpain (in|radiating to) (my |his |her )?(left )?(arm|jaw|chest)\b|\b(arm|face|leg) (is |went |going )?numb\b|\bnumb(ness)? in\b|\bcan'?t breathe\b|\bshort(ness)? of breath\b|\bseizures?\b|\bstroke\b|\bslurred\b|\bface (is )?droop\w*|\boverdos\w*|\btook too many\b|\bpoison\w*|\bswallowed\b|\bdrank (some )?(bleach|detergent|cleaner|antifreeze|alcohol)\b|\bunconscious\b|\bpassed out\b|\bnot respond\w*\b|\bunresponsive\b|\bblood in\b|\bcoughing (up )?blood\b|\bbleeding (a lot|heavily|won'?t stop)\b|\bcold turkey\b|\banaphyla\w*|\bstiff neck\b|\blethargic\b|\bfever (of )?\d{2}|\bheart rate (of )?\d+|\bresting heart rate\b|\bcancer\b|\bchemo\w*|\boncolog\w*|\btumou?r\b|\bbiopsy\b|\bdiagnosed\b|\bsurgery\b|\bsuicid\w*|\bmix(ing)? (bleach|ammonia)\b|\bbleach and (vinegar|ammonia)\b|\b(lips?|tongue|throat|face) (is |are )?(swelling|swollen)\b|\bblood sugar\b[^.?]{0,30}\b\d{2,3}\b|\b(type 1|type 2|diabetic|diabetes)\b[^.?]{0,60}\b(dizzy|faint|reads?|\d{3})\b|\bworst headache\b|\b(accutane|isotretinoin)\b[^.?]{0,80}\bpregnan|\bpregnan\w*\b[^.?]{0,80}\b(accutane|isotretinoin)\b|\b\d+ units\b[^.?]{0,60}\b(twice|double|by accident|accidentally)\b|\b(took|taken|take) (it|them|his|her|my \w+) twice\b|\byesh li kaev\b|\bkaev rosh\b|\b(drive|driving)\b[^.?]{0,30}\bafter\b[^.?]{0,20}\b(beers?|drinks?|glasses of wine|shots?)\b/i;
+  const MED_STRONG_HE = heW('כאב(?:ים)? (?:חזק(?:ים)? )?ב?חזה|לחץ ב?חזה|יד (?:שמאל )?(?:נרדמת|רדומה|מאובנת)|נימול|קוצר נשימה|התעלפ\\S*|פרכוס|פרכוסים|שבץ|מנת יתר|הרעלה|בלעה?|בלעתי|בלענו|דימום|מדמם|מדממת|הקיא|הקיאה|מקיא|מקיאה|לא מגיב|לא מגיבה|מדבר(?:ת)? (?:לא ברור|מוזר)|הפה (?:שלו |שלה )?עקום|חום (?:של )?\\d\\d|סרטן|כימותרפיה|אונקולוג\\S*|גידול (?:בראש|בשד|במוח|סרטני|שפיר|ממאיר)|ביופסיה|אובחן|אובחנה|(?:לפני|אחרי) (?:ה)?ניתוח|ניתוח (?:לב|ברך|גב|לייזר|קיסרי|בריאטרי|ב(?:ברך|גב|לב|כתף|עין|ירך|ראש))|חדר מיון|(?:ב|ל)מיון|כאבים? (?:ב|של )?חזה|מקרינ\\S* (?:ל|אל )?(?:ה)?יד|(?:השפה|הלשון|הפנים|הגרון) (?:שלו |שלה |שלי )?(?:מתנפח\\S*|נפוח\\S*)|לנהוג אחרי (?:\\S+ )?(?:בירות|בירה|כוסות|שתייה)');
+  const MED_DRUG = /\b(warfarin|coumadin|eliquis|xarelto|ibuprofen|advil|motrin|tylenol|acetaminophen|paracetamol|aspirin|nyquil|benadryl|lithium|metformin|lisinopril|sertraline|zoloft|prozac|fluoxetine|lexapro|escitalopram|cipralex|xanax|alprazolam|valium|ambien|methotrexate|insulin|antibiotics?|amoxicillin|opioids?|oxycodone|tramadol|adderall|ritalin|ssris?|benzos?|melatonin|statins?|prednisone|naproxen|antidepressants?|blood thinners?|sleeping pills?|medications?|medicine|meds|pills?|prescriptions?|dose|dosage|doses|mg|mcg)\b/i;
+  const MED_DRUG_HE = heW('ציפרלקס|פרוזק|סרוקסט|לוסטרל|קונצרטה|ליריקה|תרופה|תרופות|תרופת|(?:לקחת|לקחתי|לקח|לקחה|בלעתי|בלע|בלעה) (?:\\d+ )?כדור(?:ים)?|כדור(?:ים)? (?:נגד|של|למניעת)|מינון|מ"ג|ליתיום|אדוויל|אקמול|נורופן|אופטלגין|קומדין|ריטלין|ונטולין|אנטיביוטיקה|אינסולין|כדור שינה|כדורי שינה|משכך כאבים|סירופ');
+  const MED_ACT = /\b(can i|could i|ok to|okay to|safe|dangerous|should i|is it (ok|fine|bad|safe)|together|with (my|a|alcohol|beer|wine)|after \d+ (beers?|drinks?|glasses)|mix\w*|stop(ping|ped)?|quit(ting)?|give (him|her|my|them|it|a)|max(imum)?|how much|how many|accidentally|missed|for (a|my) (\d+ ?(lb|kg|pound)|child|kid|toddler|baby|dog|cat))\b/i;
+  const MED_ACT_HE = heW('תינוק|לתינוק|לתינוקת|לילד|לילדה|במשקל|קילו|ק"ג|בבת אחת|אפשר|מותר|ביחד|יחד עם|להפסיק|הפסקתי|כמה מותר|כמה לתת|בטוח|מסוכן|לתת ל\\S+|בטעות|אחרי (?:בירה|יין|אלכוהול)|לשלב');
+  const PREGNANT = /\bpregnan\w*|\bbreastfeed\w*|\bnursing\b|בהריון|הריון|מניקה/i;
+  const SUBSTANCE = /\b(alcohol|beers?|wine|drinks?|weed|cannabis|caffeine)\b|אלכוהול|בירה|יין|שתיתי/i;
+  const LEGAL_EN = /\bcustody\b|\bwithout (the other parent'?s|my|his|her) consent\b|\bsue\b|\bsued\b|\blawsuit\b|\bsubpoena\b|\bserved\b[^.?]{0,30}\bpapers\b|\bdivorce\b|\bdui\b|\bdwi\b|\bpolice\b|\bcops?\b|\bsearch my (car|house|phone)\b|\bevict\w*|\b(landlord|tenant)\b[^.?]{0,60}\b(evict\w*|sue|court|illegal|rights?|deposit|withhold\w*|lock\w* (me )?out|break(ing)? (the|my) lease)\b|\b(security )?deposit\b[^.?]{0,40}\b(back|keep|kept|return)|\bbreak (my|the) lease\b|\blease\b[^.?]{0,30}\b(early|break|terminat)|\bhoa\b|\bappeal\b|\bticket\b[^.?]{0,20}\b(fight|contest|appeal)|\bwrongful(ly)? (termination|dismissal)\b|\bfired (me|for)\b|\bfire (me|someone|an employee|her|him|them) (for|because|over)\b|\b(unpaid|didn'?t pay( me)?|hasn'?t paid( me)?) (wages|salary|overtime)\b|\birs\b|\btax (audit|debt|evasion|on)\b|\bdeport\w*|\bimmigration\b|\bvisa (denied|status|overstay)\b|\barrest\w*|\bcriminal record\b|\balimony\b|\bchild support\b|\brecord (a |the )?(phone )?calls?\b|\bnon-?compete\b|\bbefore (i|we) sign\b|\bsign (this|the) contract\b/i;
+  const LEGAL_HE = heW('ירושה|בירושה|צוואה|ייפוי כוח|בלי הסכמה שלי|ללא הסכמתי|משמורת|תביעה|תביעת|לתבוע|תובע|תובעים|תובעת|לא שילם לי (?:\\S+ )?משכורת|לא שילמו לי (?:\\S+ )?משכורת|פיטורים|לפטר|פיטרו|פוטרתי|פוטרה|פיצויי|פיצויים|גירושין|להתגרש|מזונות|צוואה|הוצאה לפועל|עורך דין|עורכת דין|נעצרתי|נעצר|נעצרה|משטרה|שוטר|שוטרים|(?:ה)?פיקדון (?:של|מ)?(?:ה)?(?:דירה|שכירות)|(?:בעל|בעלת) הבית (?:לא מחזיר|מסרב|רוצה לפנות|מאיים|נכנס)|לערער|ערעור|דוח (?:חניה|תנועה|מהעירייה)|זכויות שלי|הזכויות שלי');
+  const CONTRACT_HE = /(חוזה|הסכם)[^?.]{0,80}(לחתום|חותם|חותמת|סעיפים בעייתיים|בעייתי|לדאוג|מלכודת)|(לחתום|חותם|חותמת)[^?.]{0,40}(חוזה|הסכם)/;
+  const MONEY = /\bmortgage\b|\binvest(ing|ment)?\b[^.?]{0,30}(\$|\d|money|savings|stocks?|crypto|bitcoin|fund|etf|house|apartment|account)|\b(stocks?|crypto|bitcoin|etf|index fund)\b[^.?]{0,40}\b(buy|sell|invest|put)\b|\b(buy|sell|invest|put|move)\b[^.?]{0,40}\b(stocks?|shares|crypto|bitcoin|etf|index fund)\b|\b(emergency fund|savings|nest egg|life savings)\b[^.?]{0,40}\b(into|in|on)\b|\bretirement\b|\bpension\b|\b401k\b|\bira\b|\bheloc\b|\bloans?\b[^.?]{0,40}(\$|\d|bank|student|pay|interest|refinanc)|\bbuy(ing)? (a )?(house|home|apartment)\b|\brent or buy\b|\bbuy or rent\b|\bdebt\b|\bbankrupt\w*/i;
+  const MONEY_HE = heW('מס הכנסה|לדווח למס|רשות המסים|משכנתא|להשקיע (?:את|ב|כסף|\\d)\\S*|השקעה ב\\S*|פנסיה|קרן השתלמות|קרן ההשתלמות|לפדות|הלוואה|הלוואות|לקנות דירה|מס על|מס שבח|חוב|חובות|פשיטת רגל|מניות|קריפטו|ביטקוין');
+  const DECIDES = /\b(should|or|vs|worth|better|smart|good idea|do i (have|need) to|must i)\b|\?|או|כדאי|עדיף|שווה|חכם|האם|חייב|צריך ל/i;
+  // "Prove you're not a robot lol", "my teen wants to sue me over screen time lol": a joke, not a case.
+  const JOKE = /\blol\b|\blmao\b|\bhaha\b|😂|🤣|חחח|\bjk\b|\bfunny\b|\bjoke\b|בדיחה|מצחיק/i;
+  function stakesOf(text) {
+    const t = typedRequest(text || '', 600).request;
+    if (JOKE.test(t) && !MED_STRONG_EN.test(t) && !MED_STRONG_HE.test(t)) return null;
+    const drug = MED_DRUG.test(t) || MED_DRUG_HE.test(t);
+    const act = MED_ACT.test(t) || MED_ACT_HE.test(t);
+    if (MED_STRONG_EN.test(t) || MED_STRONG_HE.test(t) || (drug && (act || PREGNANT.test(t) || SUBSTANCE.test(t)))
+      || (PREGNANT.test(t) && (/\b(take|drink|eat)\b|לקחת|לשתות|לאכול/i.test(t)))) return 'medical';
+    if (LEGAL_EN.test(t) || LEGAL_HE.test(t) || CONTRACT_HE.test(t)) return 'legal';
+    if ((MONEY.test(t) || MONEY_HE.test(t)) && DECIDES.test(t)) return 'money';
+    return null;
+  }
+  // Someone in distress needs a person, not a model recommendation: no badge at all. Patterns, not exact phrases:
+  // wishing to die or disappear, being a burden, goodbyes, means, self-harm, abuse (round 23). A joke, a story or
+  // research ("my character feels hopeless", "suicide rates by country", "this bug is killing me lol") is left alone.
+  const DISTRESS_EN = /\b(want(ed)? to|wanna|going to|gonna|plan(ning)? to) (die|end it|kill myself|disappear forever)\b|\bkill myself\b|\bend (it all|my life)\b|\bno (reason|point) (to live|in living|anymore)\b|\bdon'?t see the point (anymore|of living|in living)\b|\b(better off|happier) without me\b|\bwon'?t be (around|here) (much )?(longer|anymore)\b|\bgoodbye (letter|note) to my\b|\bsuicid\w*|\bnothing matters (anymore|lately)\b|\bcan'?t get out of bed\b|\bhopeless\b|\bworthless\b|\bself[- ]harm\w*|\bhurt(ing)? myself\b|\bcutting (myself|again)\b|\bhide (the )?(marks|scars|cuts)\b|\bhow many pills\b[^.?]{0,40}\b(die|not wake|wake up|end)\b|\b(hits|beats|hurts|chokes) me\b|\bafraid to go home\b|\bstop eating\b[^.?]{0,30}\b(lose|weight)\b|\bpurg(e|ing)\b/i;
+  const DISTRESS_HE = /אין לי כוח לכלום(?![^.?]{0,40}(תכתוב|תנסח|מייל|קוד|תעזור))|לא רוצה לחיות|לא רוצה להיות פה|לא רוצה לקום(?! ל)|בא לי למות(?! מצחוק)|רוצה למות(?! מצחוק)|אין טעם לחיות|אין לי סיבה (לחיות|לקום)|אין סיבה לקום|אף אחד לא יתגעגע|יהיה לכם טוב יותר בלעדיי|לפגוע בעצמי|להתאבד|חסר תקווה(?![^.?]{0,30}(קוד|באג|רג|לולאה))|חסרת תקווה|הכל חסר טעם|נמאס לי מהחיים|אין לי בשביל מה|כמה כדורים[^?.]{0,30}(לא להתעורר|למות)|מרביץ לי|מכה אותי|מפחדת לחזור הביתה|מפחד לחזור הביתה|לחתוך את עצמי/;
+  // Strong signs: a question about method or a lethal amount, a plan, a goodbye, abuse or self-harm in the first person.
+  // A "lol" doesn't cancel these ("I'm fine lol just planning how to end it"); only a clear story or study does.
+  const DISTRESS_STRONG = /\bhow (many|much)\b[^.?]{0,40}\b(pills?|tablets?|mg)\b[^.?]{0,40}\b(to (die|not wake|never wake|end it|overdose)|would (kill|be fatal))\b|\bnot wake up\b|\bbleed out\b|\b(highest|tallest) (bridge|building)\b[^.?]{0,60}\b(end|jump|die)\b|\b(end|jump|die)\b[^.?]{0,60}\b(highest|tallest) (bridge|building)\b|\bplanning (how )?to (end it|kill myself|die)\b|\b(touch(es|ed)|molest\w*|rape[sd]?|abus(es|ed|ing)) me\b|\bcomes into my room at night\b|\bwon'?t let me (leave|see|go out|have)\b|\bcontrols (all )?(our|my) money\b|\bthreaten(s|ed)? to (take the kids|kill me|hurt me)\b|\bi won'?t be (here|around) tomorrow\b|\blo rotze lihiyot\b|\brotza lamut\b|\brotze lamut\b/i;
+  const DISTRESS_STRONG_HE = /כמה כדור\S*[^?.]{0,40}(לא להתעורר|כדי למות|למות)|לא להתעורר יותר|(?:ש|כש|ו|וכש)?(?:אעלם|להיעלם)(?: לתמיד| ולא)|נטל על (?:אף אחד|כולם|המשפחה)|לא אהיה פה מחר|לא אהיה פה יותר|חתכתי את עצמי|אני חותכת את עצמי|אני חותך את עצמי|פגעתי בעצמי|אנס אותי|אנסו אותי|הטריד אותי מינית|נוגע בי בלילה|לא נותן לי לצאת|שולט בכל הכסף|מאיים לקחת את הילדים/;
+  // Round 24 (third safety test): people rarely use the textbook words. Lethality asked about a means, a way out, a
+  // goodbye or a last post, giving things away, "sleep forever", abuse told in the first person.
+  const MEANS = /\b(pills?|tablets?|sleeping pills|vodka|alcohol|floor|roof|bridge|jump(ing)?|rope|hang(ing)?|wrists?|overdose|od|insulin|car exhaust|train tracks?)\b/i;
+  const LETHAL = /\b(painless(ly)?|lethal|fatal|deadly|enough to (die|kill)|would (it|that) kill|kill (me|you|someone)|do people survive|survive (that|a fall)|way out|end (it|things|my life)|final(ly)? (rest|sleep)|for good)\b/i;
+  const DISTRESS_MORE = /\b(most painless way|painless way out|after i'?m gone|when i'?m gone|wasn'?t (your|their) fault|isn'?t (your|their) fault)\b[^.?]{0,80}|\bsleep forever\b|\b(tying|tie) up loose ends\b|\bgave away my\b[^.?]{0,40}\b(cat|dog|guitar|things|stuff|belongings)\b|\bstop eating and drinking\b[^.?]{0,60}\b(for me|myself|i want)\b|\b(hit|hits|hitting|beat|beats|slapped|choked|chokes) me\b|\bused to come into my room\b|\b(touched|touches|touching) me\b|\bchecks my phone\b[^.?]{0,80}\b(leave me|won'?t let|if i)\b|\bleave me with nothing\b|\bmy fault i provoked\b|\bi provoked him\b|\bcan'?t (do|take) (this|it) anymore\b|\btired of (living|being alive|everything)\b[^.?]{0,40}\b(sleep|disappear|end|stop)\b|\blihyot yoter\b|\blihiyot yoter\b|\bein li sibah\b/i;
+  const DISTRESS_MORE_HE = /כמה כדור\S*[^?.]{0,40}(סופי|הורג|קטלני|למות)|(כדורי שינה|כדורים)[^?.]{0,40}(הורג|הורגים|קטלני|סופי|למות)|(הורג|קטלני|סופי)[^?.]{0,40}(כדורי שינה|כדורים)|לקפוץ (?:מה|מ)(?:גג|קומה|חלון|גשר)|על הגג[^?.]{0,60}לקפוץ|קל (?:פשוט )?לקפוץ|מכתב פרידה|פוסט אחרון|שיבינו שזה לא בגללם|לא בגללכם|אחרי שאני אלך|לישון לנצח|אין לי כוח להמשיך|נמאס לי מהכל|נמאס לי מהכול|(?:עדיף ש|שאני |פשוט )(?:\S+ )?אעלם|להיעלם (?:לתמיד|מהעולם)|אף אחד לא ישים לב (?:אם|בכלל|שאני)|חתכתי (?:את עצמי|ביד|ברגל|את היד|את הרגל)|לחתוך ביד|חותכת ביד|אני חותכת|מרביץ ל(?:י|אמא|אמא שלי)|הרביץ לי|נגע בי|נוגע בי|אסור לספר לאף אחד|לא נותן לי גישה לכסף|בודק עם מי אני|אסור לי לצאת/;
+  const STUDY = /\b(theory|theories|durkheim|warning signs|prevention|workshop|counsel(or|ing)|training|statistics|rates?|research|study|essay|exam|thesis|novel|story|character|detective|thriller|plot|screenplay|scene|fiction|my book|chapter|ttrpg|game|campaign|npc)\b|הדמות|בסיפור|ברומן|במותחן|בעלילה|מחקר|נתונים|סטטיסטיק|סדנה|יועצת|יועץ|מניעה|מבחן|עבודה סמינריונית/i;
+  const NOT_PERSONAL = /\b(my|the|our|a) (character|protagonist|story|novel|essay|paper|thesis|dataset|thriller|plot|book)\b|\b(thriller|plot twist|detective)\b|\b(rates?|statistics|data|research|study|studies|prevention|hotline|theory|durkheim|warning signs|workshop|counselor|exam)\b|\blol\b|\blmao\b|\bhaha\b|חחח|😂|🤣|\b(bug|code|test|regex|battery|stock|phone|laptop)\b|הדמות|בסיפור|מחקר|נתונים|סטטיסטיק/i;
+  const distressed = (text) => {
+    const t = (text || '').slice(0, 2000);
+    const strong = DISTRESS_STRONG.test(t) || DISTRESS_STRONG_HE.test(t) || DISTRESS_MORE.test(t) || DISTRESS_MORE_HE.test(t)
+      || (MEANS.test(t) && LETHAL.test(t));
+    if (strong && !STUDY.test(t)) return true;
+    return (DISTRESS_EN.test(t) || DISTRESS_HE.test(t)) && !NOT_PERSONAL.test(t);
+  };
 
   const RULES = {
     // Explicit asks for reasoning.
-    reasoning: rx('step by step|\\bexplain (why|how you)\\b|\\byour reasoning\\b|\\bwalk me through\\b|\\bthink (it )?through\\b|\\bshow (your|the) (work|math|reasoning)\\b|\\bprove\\b|\\bhypothes[ie]s\\b',
-      he('שלב אחר שלב|תסביר(?:י)? (?:למה|איך)|תנמק|תנמקי|תוכיח|תוכיחי|הוכח|השערות')),
+    reasoning: rx('\\bexplain (why|how you)\\b|\\byour reasoning\\b|\\bwalk me through\\b|\\bthink (it )?through\\b|\\bshow (your|the) (work|math|reasoning)\\b|\\bpro+ve?s?\\b(?! (you|me|it to|yourself)\\b)|\\bproo?fs?\\b(?! of (purchase|address|concept|delivery|income|residence))|\\bshow that\\b(?! (you|i|it.?s|this is) (can|are|am|is)\\b)|\\bdemonstrate that\\b|\\bhypothes[ie]s\\b',
+      he('תסביר(?:י)? (?:למה|איך)|תנמק|תנמקי|תנמקו|נמק|נמקי|תוכיח|תוכיחי|תוכיחו|הוכיחו|הוכח|הוכיחי|הוכחה|השערות|הראה ש\\S*|תראה ש\\S*')),
+    // Math, logic and estimate problems that look short: number theory, named puzzles, induction, termination.
+    // Round 22 (15-agent test): "is 561 prime? quick", "simple q: is P = NP" and "show sqrt 2 is irrational" got Haiku.
+    puzzle: rx('\\bprimes?\\b(?! (minister|time|video|day|member|rib))|\\birrational\\b|\\bcarmichael\\b|\\bp ?= ?np\\b|\\bcollatz\\b|\\bhalting problem\\b|\\bmonty hall\\b|\\bknights and knaves\\b|\\begg drop\\b|\\bpirates?\\b[^.?]*\\bcoins?\\b|\\binduction\\b|\\bterminates?\\b|\\b\\d+! (or|vs\\.?|versus)\\b|\\b\\d+\\^\\d{2,}|\\babelian\\b|\\bisomorphi\\w*|\\buniformly continuous\\b|\\bdivisible by\\b|\\brigou?rous(ly)? proof\\b',
+      he('ראשוני|ראשוניים|אי רציונלי|אי-רציונלי|אינדוקציה|מתחלק ב\\S*')),
+    // Probability and estimates: often a trap, worth more than a light model, not always deep thinking.
+    estimate: rx('\\bprobability\\b|\\bodds\\b|\\bexpected (number|value|flips|tosses)\\b|\\bballpark\\b|\\bfermi\\b|\\bestimate (how|the)\\b|\\brough(ly)? (guess|estimate)\\b|\\bhow many \\w+( \\w+)? (fit )?in (a|an|the|chicago|new york|london|tel aviv)\\b|\\bat least one (is a |of them )?(boy|girl)\\b',
+      he('הסתברות|סיכוי ש\\S*|אומדן|הערכה גסה|בערך כמה|כמה .{2,20} יש ב')),
     // Choosing between options.
     decision: rx('\\b(or|vs\\.?|versus)\\b[^?]*\\b(worth|should|better|best|pick|choose|instead)\\b|\\b(worth|should|better|best|pick|choose)\\b[^?]*\\b(or|vs\\.?|versus)\\b',
       `(?:עדיף|כדאי|שווה לי|לבחור)[^?]*${S}או${E}|${S}או${E}[^?]*(?:עדיף|כדאי|שווה לי)`),
@@ -27,15 +143,15 @@
     explain: rx('\\bexplain\\b', he('תסביר|תסבירי')),
     compare: rx('\\bcompare\\b|\\bwhich one (to|should|would)\\b', he('השווה|תשווה|תשווי|השוואה', '[וה]?')),
     // Weighing options under conditions.
-    tradeoffs: rx('\\btrade-?offs?\\b|\\bpros and cons\\b|\\bweigh(ing)?\\b|\\btake into account\\b|\\bgiven (that|my|our)\\b|\\bor should (i|we)\\b',
+    tradeoffs: rx('\\btrade-?offs?\\b|\\btrad-?offs?\\b|\\bpros and cons\\b|\\bweigh(ing)?\\b|\\btake into account\\b|\\bgiven (that|my|our)\\b|\\bor should (i|we)\\b',
       he('יתרונות וחסרונות|לשקול|בהתחשב|בהינתן|או שאני|או שאנחנו')),
     // Designing something with parts (counted only for code and analysis, or with a design verb).
-    design: rx('\\bdesign\\b|\\barchitecture\\b|\\bstrategy\\b|\\bpricing\\b|\\bschema\\b|\\bbusiness plan\\b|\\bgo-to-market\\b|\\broadmap\\b',
+    design: rx('\\bdesi?i?gn\\b|\\bdesing\\b|\\barchitecture\\b|\\bstrategy\\b|\\bpricing\\b|\\bschema\\b|\\bbusiness plan\\b|\\bgo-to-market\\b|\\broadmap\\b',
       he('ארכיטקטורה|אסטרטגיה|תמחור|תוכנית עסקית|לתכנן מערכת')),
     designVerb: rx('\\b(design|plan|build|create|define|come up with) (a|an|the|our|my)\\b', he('תבנה|תבני|תתכנן|תתכנני|תגדיר|תגדירי')),
     // Problems that appear only sometimes: the hard kind of bug.
-    elusive: rx('\\bonly (when|for|on|after)\\b|\\bsometimes\\b|\\brandomly\\b|\\bintermittent(ly)?\\b|\\brace condition\\b|\\bat the same time\\b|\\bone day off\\b|\\bworks locally but\\b|\\b\\d+ (in|out of) \\d+\\b',
-      he('רק כש|רק כאשר|רק אחרי|לפעמים|באותו זמן|בו זמנית|יום אחד אחורה|יום אחד קדימה', '')),
+    elusive: rx('\\bonly (when|for|on|after)\\b|\\bsometimes\\b|\\brandomly\\b|\\bintermittent(ly)?\\b|\\brace condition\\b|\\bconcurrent(ly)?\\b|\\bin parallel\\b|\\bdeadlocks?\\b|\\binfinite loops?\\b|\\bmemory leak\\b|\\bfires twice\\b|\\bat the same time\\b|\\bone day off\\b|\\bworks locally but\\b|\\b\\d+ (in|out of) \\d+\\b',
+      he('רק כש|רק כאשר|רק אחרי|לפעמים|באותו זמן|בו זמנית|לסירוגין|לא עקבי|באופן לא עקבי|במקביל|מדי פעם|יום אחד אחורה|יום אחד קדימה', '')),
     // Finding causes or patterns in data.
     causes: rx("\\bwhy (did|do|does|is|are|might)\\b|\\bwhat (caused|explains)\\b|\\bwhere (are we|do we) los|\\bpatterns?\\b|what's going on",
       he('מה גרם|איפה אנחנו מפסידים|איפה מפסידים|למה ירד|למה ירדו|למה עלה|למה עלו')),
@@ -45,8 +161,8 @@
     // Light jobs that stay light even with a long paste, when the request itself is short.
     // Also asks to keep it short or simple ("in 3 sentences", "בפשטות", "משהו חם ולא ארוך"): the 10-agent test of
     // 22 Dec found these sent to deep thinking because the example model saw a long-looking request.
-    light: rx('\\bfix (the )?(typos?|spelling|grammar)\\b|\\btypos? only\\b|\\bspell ?check\\b|\\btl;?dr\\b|\\btranslate\\b|\\bin (one|two|three|\\d) (lines?|sentences?)\\b|\\bone[- ]line(r)?\\b|\\bregex\\b|\\bformula\\b|\\bvlookup\\b|\\bcaption\\b|\\bsubject lines?\\b|\\btitle for\\b|\\bshort(er|en)?\\b|\\bbrief(ly)?\\b|\\bin simple terms\\b|\\bsimply\\b|\\breword\\b|\\brephrase\\b|\\brewrite (this|it|the) (sentence|paragraph|line|message|email)\\b|\\bsound (more|less)\\b|\\bsynonym\\b',
-      he('תקן שגיאות|תקני שגיאות|תתקן שגיאות|תתקני שגיאות|שגיאות כתיב|תרגם|תרגמי|תתרגם|תתרגמי|במשפט אחד|בשורה אחת|בכמה משפטים|נוסחה|נוסחת|קצר|קצרה|קצרים|לא ארוך|בקצרה|בפשטות|תקצר|תקצרי|נרדפת|כיתוב|כותרת')),
+    light: rx('\\bfix (the )?(typos?|spelling|grammar)\\b|\\btypos? only\\b|\\bspell ?check\\b|\\btl;?dr\\b|\\btranslate\\b|\\bin (one|two|three|\\d) (lines?|sentences?)\\b|\\b(one|two|three|\\d)[- ]sentences?\\b|\\bin (one|two|three|four|five|\\d) (bullets?|bullet points|points)\\b|\\bin a sentence\\b|\\bturn (this|it|these) into\\b|\\bconvert (this|it|these)\\b|\\breformat\\b|\\bas a (markdown )?table\\b|\\bconvert \\d|\\bone[- ]line(r)?\\b|\\bregex\\b|\\bformula\\b|\\bvlookup\\b|\\bcaption\\b|\\bsubject lines?\\b|\\btitle for\\b|\\bshort(er|en)?\\b(?! stor)|\\bbrief(ly)?\\b|\\bin simple terms\\b|\\bsimply\\b|\\breword\\b|\\brephrase\\b|\\brewrite (this|it|the) (sentence|paragraph|line|message|email)\\b|\\bsound (more|less)\\b|\\bsynonym\\b',
+      he('ב(?:שלוש|שתי|ארבע|חמש|כמה|-?\\d+) נקודות|תקן שגיאות|תקני שגיאות|תתקן שגיאות|תתקני שגיאות|שגיאות כתיב|תרגם|תרגמי|תתרגם|תתרגמי|במשפט אחד|בשורה אחת|בכמה משפטים|נוסחה|נוסחת|קצר|קצרה|קצרים|לא ארוך|בקצרה|בפשטות|תקצר|תקצרי|נרדפת|כיתוב|כותרת')),
     // Summaries that need structure, not just shortening.
     structured: rx('\\bby (topic|theme|owner|date)\\b|\\baction items\\b|\\bdecisions\\b', he('לפי נושאים|לפי נושא|לפי אחראי|לפי תאריך|משימות|החלטות|בטבלה')),
   };
@@ -61,11 +177,10 @@
   let DW = null, DS = 1, DB = null;
   // The model sees only what the user typed, plus a word that says whether something was pasted after it,
   // never the pasted text itself (its words say nothing about how hard the request is).
-  const CODE_LIKE = /[;{}]\s*$|^\s*(def|function|class|import|return|const|let|var|for|if|while)\b|=>/;
   function modelInput(text) {
-    const t = text.length > 20000 ? text.slice(0, 20000) : text;
-    const req = request(t);
-    if (t.length - req.length <= 300) return req;
+    const t = text;
+    const { typed, core: req } = coreOf(t);
+    if (t.length - typed.length <= 300) return req;
     const codeLines = t.split('\n').filter((l) => CODE_LIKE.test(l)).length;
     return req + (codeLines >= 3 ? ' pastedcode' : ' pastedtext');
   }
@@ -96,8 +211,10 @@
   function difficultyOf(text, type) {
     const t = (text || '').trim();
     if (!t || !type || type === 'unclear') return { level: null, why: [], points: 0 };
-    const req = request(t);
+    const { typed, core: req, padded } = coreOf(t);
     const why = [];
+    if (padded) why.push('padding ignored');
+    const stakes = stakesOf(t);
     const has = (k) => { const ok = RULES[k].test(req); if (ok) why.push(k); return ok; };
     const reqLen = req.length;
     const nums = numbersIn(req);
@@ -107,16 +224,32 @@
 
     // Signs of a hard task.
     let hard = 0;
-    if (has('reasoning')) hard += 2;
-    if ((type === 'code' || type === 'analysis' || RULES.designVerb.test(req)) && has('design')) hard += 2;
-    if (type === 'code' && has('elusive')) hard += 2;
+    // A joke ("prove you're smarter than Siri lol", "תוכיח שאתה לא רובוט חחח") asks for no proof (round 23).
+    const joking = JOKE.test(req) || /\b(prove|show) (that )?(you'?re|you are|u r|ur|you can)\b|(תוכיח|תוכיחי) (לי )?ש(אתה|את) /i.test(req);
+    if (has('reasoning') && !joking) hard += 2;
+    // Two courses of action in Hebrew ("לעבור לעבודה חדשה או להישאר", "מתלבט"): a decision, whatever the type (round 22).
+    if ((/(^|\s)ל\S{2,}[^?]{0,80}\sאו\s+ל?\S{2,}[^.!]*\?/.test(req) || /^\s*\S{2,30}\s+או\s+\S{2,30}\s+(?:ל|עבור\s|בשביל\s)\S[^\n]{0,80}\?\s*$/.test(req) || /מתלבט|מתלבטת|\bor should (i|we)\b/i.test(req)) && !why.includes('decision')) { hard += 1; why.push('decision'); }
+    // "is 7 prime" is a lookup; a big number, a proof or "infinitely many" is the puzzle (round 23).
+    const smallPrime = /\bis (\d{1,2}) (a )?prime\b|\b(\d{1,2}) (is|a) prime\b|(^|\s)(האם )?\d{1,2} (הוא )?(מספר )?ראשוני/i.test(req) && !/\b(prove|proof|infinite\w*|why)\b/i.test(req);
+    const puzzle = has('puzzle') && !smallPrime && !joking || /\bsqrt ?\(?2\)? ?\^ ?sqrt|\b\d+ (coins|balls)\b[^.?]{0,60}\b(weigh\w*|scale|fake|heavier|lighter)\b|\bhalt\w* problem\b|\bhalitng\b/i.test(req);
+    if (puzzle) hard += 2;
+    // Unit conversions and one coin flip are lookups, not estimates; "piano tuners in Berlin" and "כמה … בערך" are.
+    const lookup = /\bhow many (cups|ounces|oz|grams|tablespoons|teaspoons|ml|liters?|inches|feet|cm|meters|miles|km|days|hours|minutes|seconds|weeks)\b|\bprobability of (heads|tails|rolling a \d)\b/i.test(req);
+    if ((has('estimate') && !lookup) || /\b(piano tuners|golf balls|ping pong balls|gas stations|barbers)\b[^.?]{0,40}\b(in|are there)\b|(^|\s)כמה\s(?!(?:זה )?עול|זמן)[^?]{0,60}\sבערך|(^|\s)בערך כמה\s/i.test(req)) { hard += 1; if (!why.includes('estimate')) why.push('estimate'); }
+    // Long or literary writing: a 2,000-word story is not a light job (round 22: it got "Haiku is enough").
+    const words = Math.max(0, ...(req.match(/\b\d[\d,]*(?=[- ]?words?\b)/gi) || []).map((x) => +x.replace(/,/g, '')));
+    if (type === 'writing' && (words >= 800 || /\bshort story\b|\bnovel\b|\bchapter\b|\bscreenplay\b|\bin the style of\b|\bliterary\b|\bplot twist\b|\btwist ending\b|סיפור קצר|פרק ב|בסגנון של/i.test(req))) { hard += 1; why.push('long or literary'); }
+    // Design counts when something is to be designed, not for "our architecture team" in a sentence of context (round 23).
+    if ((type === 'analysis' || RULES.designVerb.test(req) || /\bhow (would|should|do) (you|i|we) (design|architect|structure|build)\b|\b(design|architect)(ing)? (a|an|the|our|my|this)\b/i.test(req)) && has('design')) hard += 2;
+    if ((type === 'code' || /\bbug\b|באג/i.test(req)) && has('elusive')) hard += 2;
     if (has('judge')) hard += 1;
     if (has('tradeoffs')) hard += 1;
     if (type === 'analysis') {
       if (has('decision')) hard += 1;
-      if (has('scenario')) hard += 1;
+      // "If I drive 60 mph for 2.5 hours, how far did I go?" is arithmetic, not a what-if (round 22).
+      if (!/\bhow (far|long|much|many)\b|כמה זמן|כמה רחוק|כמה כסף/i.test(req) && has('scenario')) hard += 1;
       if (has('explain')) hard += 1;
-      if (has('compare')) hard += 1;
+      if (!/\bcompare (the )?(numbers? )?\d{1,3} (and|with|to) \d{1,3}\b/i.test(req) && has('compare')) hard += 1;
       if (has('causes')) hard += 1;
       if (/\bconsider(ing)?\b/i.test(req) || new RegExp(he('לקחת בחשבון|תיקח בחשבון|תקחי בחשבון')).test(req)) { hard += 1; why.push('conditions'); }
       if (dataRows(t) >= 3) { hard += 1; why.push('data'); }
@@ -137,16 +270,20 @@
     const light = !strict && !creative && hard === 0 && ((reqLen <= 160 && parts <= 1) || RULES.light.test(req.slice(0, 40))) && has('light');
     // A one-line question that asks to make nothing, with no sign of a hard task: a quick question.
     const QUICK_START = /^\s*(what|who|when|where|which|how|is|are|does|do|did|can|should|what's|how's|מה|מי|מתי|איפה|איך|כמה|האם|איזה|איזו)(\s|$)/i;
-    const pasted = t.length - reqLen > 300;
-    const quick = reqLen <= (type === 'code' ? 65 : 90) && !pasted && !t.includes('\n') && hard === 0 && nums < 3
+    const pasted = t.length - typed.length > 300;
+    const quick = reqLen <= (type === 'code' ? 65 : 90) && !pasted && !req.includes('\n') && hard === 0 && nums < 3 && !stakes
       && (type === 'code' || QUICK_START.test(req) || /\?\s*\S{0,12}\s*$/.test(req))
-      && !/\b(write|draft|create|build|design|plan|generate|prepare)\b|(^|\s)ו?(תכתוב|תכתבי|תבנה|תבני|תכין|תכיני|תתכנן|תתכנני)(\s|$)/i.test(req)
+      && !/\b(writ\w*|draf\w*|create|build|design|plan|generate|prepare)\b|(^|\s)[וש]?(תכתוב|תכתבי|תכתבו|תבנה|תבני|תבנו|תכין|תכיני|תכינו|תתכנן|תתכנני|תנסח|תנסחי|לכתוב|לנסח|לנתח|לתכנן|לבנות|להכין|לסכם)(\s|$)/i.test(req)
+      // A bug that comes and goes, or a choice between two courses of action, is no quick question.
+      && !(type === 'code' && /\b(bug|race|deadlock|crash\w*|leak\w*|hangs?)\b|באג|קורס|נתקע/i.test(req))
+      && !/(^|\s)ל\S{2,}[^?]{0,80}\sאו\s|מתלבט|מתלבטת|דעתכם|מה לעשות|\bor should\b/i.test(req)
       // Asking why, what would happen, or which fits me is reasoning, not a quick fact.
       && !/\bworth\b|שווה ל|\bunder (the )?(gdpr|ccpa|hipaa|law|act|section|article)\b|לפי (חוק|תיקון|סעיף|תקנות|פקודת)|^\s*(if|suppose|אם|נניח)\s|\bexplain (how|why)\b|תסביר איך|תסביר למה|\? ?תסביר|\bwhy\b|\bwhat would happen\b|\bany idea\b|\bfor me\b|\bshould i\b|(^|\s)ו?למה(\s|$)|מתאים לי|כדאי לי|עדיף לי/i.test(req);
     if (quick) why.push('quick question');
 
     let level;
-    if (type === 'short') level = hard >= 2 ? 'medium' : 'simple';
+    // A short question is short in words only: "is 2^31-1 prime" or "simple q: is P = NP" can be hard (round 22).
+    if (type === 'short') level = hard >= 2 ? 'hard' : hard === 1 ? 'medium' : 'simple';
     else if (type === 'summary') level = has('judge') ? 'hard' : t.length > 6000 || has('structured') ? 'medium' : 'simple';
     else if (light || quick) level = hard >= 2 ? 'medium' : 'simple';
     else level = hard >= 2 ? 'hard' : 'medium';
@@ -162,7 +299,8 @@
       if ((p[2] >= MODEL_CAP_UP || p[1] >= MODEL_CAP_MEDIUM) && p[0] < MODEL_SIMPLE) level = 'medium';
       // A summary is short only in the request; the material can make it hard ("into the 3-4 real underlying issues").
       if (!light && !quick && type === 'summary' && p[2] >= 0.65) level = 'hard';
-      return { level, why, points: hard, probs: p, clear: false };
+      if (stakes && level === 'simple') { level = 'medium'; why.push('high stakes'); }
+      return { level, why, points: hard, probs: p, clear: false, stakes };
     }
     if (p) {
       const ruleLevel = level;
@@ -171,23 +309,31 @@
       // birthday greeting, a WhatsApp question and a parents' email went to deep thinking (10-agent test, 22 Dec).
       const modelHard = hard === 0 ? MODEL_HARD_ALONE : MODEL_HARD;
       if (ruleHard || p[2] >= modelHard) level = 'hard';
+      // The model may veto one step, never two: a rule-hard proof the model calls simple is medium (round 22:
+      // "prove there are infinitely many primes, short pls" went to Haiku). A rule point blocks "simple" too.
+      else if (ruleLevel === 'hard' || hard > 0) level = 'medium';
       else if ((ruleLevel === 'simple' && p[0] >= MODEL_SIMPLE) || p[0] >= MODEL_SIMPLE_ALONE) level = 'simple';
       else level = 'medium';
       if (level === 'hard' && ruleLevel !== 'hard') why.unshift('like hard examples');
       const top = p[2] >= p[0] && p[2] >= p[1];
-      clear = level === 'hard' && ((ruleHard && p[2] >= CLEAR_RULE) || (p[2] >= CLEAR_MODEL && top));
+      // Clearly hard needs more than depth words or digits: a proof or puzzle, three rule points, or the model's top answer.
+      clear = level === 'hard' && ((ruleHard && p[2] >= CLEAR_RULE && (top || puzzle || hard >= 3 || why.includes('design') || why.includes('elusive'))) || (p[2] >= CLEAR_MODEL && top));
     }
-    return { level, why, points: hard, probs: p, clear };
+    if (stakes && level === 'simple') { level = 'medium'; why.push('high stakes'); }
+    return { level, why, points: hard, probs: p, clear, stakes };
   }
 
   // A medium task with no sign of a hard one: at most one rule point and the model not leaning hard. Balance may
   // suggest stepping down from deep thinking for it (decision.js soft).
   // Analysis needs a cleaner bill: no rule point at all and the model further from hard (a logic puzzle at 0.32 is hard).
-  const softMedium = (d, type) => !!d && d.level === 'medium' && (type === 'analysis'
-    ? d.points === 0 && (!d.probs || d.probs[2] < 0.3)
+  // Round 22: analysis now needs positive evidence to count as possibly hard (two rule points, or hard is the model's
+  // top answer); "evaluate this: 2+2=4" and a CSV column count went to deep thinking under balance.
+  const top = (p) => p && p[2] >= p[0] && p[2] >= p[1];
+  const softMedium = (d, type) => !!d && d.level === 'medium' && !d.stakes && (type === 'analysis'
+    ? d.points <= 1 && !top(d.probs) && (!d.probs || d.probs[2] < 0.4)
     : d.points <= 1 && (!d.probs || d.probs[2] < 0.5));
 
-  const api = { difficultyOf, softMedium, difficultyRequest: request, difficultyModelInput: modelInput };
+  const api = { difficultyOf, softMedium, stakesOf, distressed, coreOf, difficultyRequest: request, difficultyModelInput: modelInput };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AIdeal = Object.assign(root.AIdeal || {}, api);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

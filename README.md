@@ -6,7 +6,7 @@ A Chrome extension that tells you, before you press send, which model fits the t
 
 ![The AIdeal badge above a message box, recommending deep thinking for an analysis task (illustration on a sample page)](store/screenshots/screenshot-1-en.png)
 
-**Status (1.0.9, 22 Dec 2026):** tested on the live sites in a signed-in Chrome. Switching on ChatGPT's new picker passed 20 of 20 model and level combinations, Gemini switching works with its Hebrew menu, and Claude gets recommendations only. A first round of real users is under way; their reports so far are fixed (see the changelog in the commits).
+**Status (1.0.10, 22 Dec 2026):** early beta. Tested on the live sites in a signed-in Chrome on 22 Dec: switching on ChatGPT's new picker passed 20 of 20 model and level combinations, Gemini switching works with its Hebrew menu, and Claude gets recommendations only. So far one outside tester and the owner have used it; the reports and the results of two simulated user tests (10 and 15 AI agents, not real people) are fixed in the commits. Without a Google AI plan Gemini offers one option, so AIdeal shows nothing there.
 
 **Install walkthrough:** a 25-second video in Hebrew, [docs/install-video-he.mp4](docs/install-video-he.mp4).
 
@@ -15,10 +15,12 @@ A Chrome extension that tells you, before you press send, which model fits the t
 1. On this page press **Code**, then **Download ZIP**, and extract it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Press **Load unpacked** and pick the folder that directly contains `manifest.json`. On Windows, extracting often makes `aideal-main\aideal-main`; pick the inner one.
-4. The welcome page opens: press **Turn on AIdeal** and choose your plan for each site.
+4. The welcome page opens: press **Turn on AIdeal** and choose your plan for each site (until you do, AIdeal assumes the free plan).
 5. Reload any open ChatGPT, Claude or Gemini tab and start typing. Nothing is sent until you press send yourself.
 
-Chrome may warn about extensions in developer mode; that is normal for an extension not installed from the store. On Claude the badge only recommends: its button shows where to switch instead of switching. If something looks wrong, press **⋯ > Check this page** on the badge and paste the copied report into an issue. If no badge appears at all, say so in an issue.
+Keep the extracted folder where it is: Chrome runs the extension from it. Each Chrome profile (for example a Work profile) needs its own install. To update, replace the folder's contents with the new download and press the reload arrow on AIdeal's card in `chrome://extensions`.
+
+Chrome may warn about extensions in developer mode; that is normal for an extension not installed from the store. On Claude the badge only recommends: its button shows where to switch instead of switching. If something looks wrong, press **⋯ > Check this page** on the badge, read the copied report (it holds the page's model label only when it names a model, and never what you typed) and paste it into an issue. If no badge appears at all, say so in an issue.
 
 
 ## The problem
@@ -33,7 +35,7 @@ An optional setting, off by default, switches automatically on ChatGPT and Gemin
 
 Everything runs in the browser. The only API permission is `storage` (settings and "quota ran out" marks, never message text); site access is limited to chatgpt.com, claude.ai and gemini.google.com.
 
-1. **What did you type?** `src/request.js` separates the request you typed from text you pasted (an email, an article, code), so pasted words don't change the verdict.
+1. **What did you type?** `src/request.js` separates the request you typed from text you pasted (an email, an article, code), so pasted words don't change the verdict. It also drops greetings, courtesy and depth words ("step by step", "comprehensive") before judging how hard the task is.
 2. **Task type** (`src/detect.js`), in three layers:
    - word lists and structure (`src/classifier.js`) decide the clear cases;
    - otherwise a small model trained on labeled examples (`src/examples.js`, 128 KB of int8 weights in `src/examples-model.js`);
@@ -55,13 +57,13 @@ Each set was written and labeled before the code scored on it was first run. The
 
 | Set | Written by | Correct |
 |---|---|---|
-| heldout5 | independent labeler | 36/48 (75%) |
-| heldout6 | independent labeler, adversarial | 36/50 (72%) |
+| heldout5 | independent labeler | 37/48 (77%) |
+| heldout6 | independent labeler, adversarial | 35/50 (70%) |
 | heldout7 | independent labeler | 55/60 (92%) |
-| heldout8 | independent writer who saw no data or code; first run | 79/90 (88%) |
-| **All four** | | **206/248 (83%, 95% CI 78–87%)** |
+| heldout8 | independent writer who saw no data or code | 81/90 (90%) |
+| **All four** | | **208/248 (84%)** |
 
-heldout8 is the cleanest number: it was written, labeled, checked by a second labeler and committed (f8645d7) before any model ran on it, and it was run once. The two labelers agreed on all 90 messages there, so it may be easier than the earlier sets. heldout5 to heldout7 had been measured in earlier rounds, so they are not untouched. In round 18 the model got 600 more training messages from two independent writers and longer training (1200 epochs); both choices were made by cross-validation on the training data, without looking at any test set.
+heldout8 was the cleanest number: it was written, labeled, checked by a second labeler and committed (f8645d7) before any model ran on it, and its first run scored 79/90. Since then the release checks have required these sets not to get worse, so all four now work as validation sets rather than untouched test sets; a fresh human-written set is needed for a clean number. The two labelers agreed on all 90 messages there, so it may be easier than the earlier sets. heldout5 to heldout7 had been measured in earlier rounds, so they are not untouched. In round 18 the model got 600 more training messages from two independent writers and longer training (1200 epochs); both choices were made by cross-validation on the training data, without looking at any test set.
 
 **Labels checked twice.** A blind second labeler relabeled heldout5 to heldout8 and agreed on 232 of 248 (Cohen's kappa 0.83 to 1.00 per set); a third labeler settled the 16 disagreements (`eval/sets/adjudicated.js`). With the settled labels the four sets score 204/248 (82%). The guide all labelers used is `eval/sets/LABELING.md`.
 
@@ -69,26 +71,31 @@ heldout3 and heldout4 (33/40 and 42/48) are not in the headline: they guided ear
 
 The leakage guard drops any training message too similar to a message in heldout3 to heldout8 (an outside audit found that heldout5 and heldout6 had once been left out of it). How heldout7 was used: it was never trained on, but it was measured in several rounds, and after a reviewer found near-copies of its messages in new training data the difficulty model's guard was tightened (0.2 instead of 0.3).
 
-**Difficulty** (heldout7, 56 labeled messages): 33/56 right; 15 of 18 hard tasks found; 1 hard task called simple. End to end, for the 18 hard tasks:
+**Difficulty** (heldout7, 56 labeled messages): 46/56 right; 15 of 18 hard tasks found; no hard task called simple. End to end, for the 18 hard tasks:
 
 | Preference | Deep thinking | Advanced | Light |
 |---|---|---|---|
-| Balance | 17 | 0 | 1 |
-| Savings | 14 | 3 | 1 |
+| Balance | 16 | 2 | 0 |
+| Savings | 14 | 4 | 0 |
 
-The task on the light model is a Fermi estimate that the type detector reads as a short question. Savings mode uses deep thinking on 19 of 56 messages (balance: 44).
+Savings mode uses deep thinking on 18 of 56 messages (balance: 23).
+
+**Adversarial set** (`eval/sets/adversarial.json`, 98 cases written from the 15-agent test of 22 Dec: medical and legal questions, dressed-up easy tasks, hard tasks in disguise, Hebrew, pastes): 97/98 get an acceptable level (21/98 in 1.0.9). These cases were written by the same team that tuned the rules, so they are a regression guard, not an accuracy number.
+
+**Safety re-tests** (three rounds of independent agents writing new messages, 22 Dec): distress that should hide the badge, traps that should not (jokes, fiction, research), health, law and money questions, and trivial questions dressed up as hard. The last round wrote 80 new indirect phrasings in Hebrew and English; after the fixes all 25 distress messages are hidden, 15 of 15 traps keep their badge, and in 450 runs of high-stakes questions across sites, plans and preferences AIdeal never picked the light model and never said "less is enough" from a deep model. The fixes were made after seeing those messages, so these numbers are a regression guard too; the next round of new messages is the honest measure.
 
 Run them yourself: `npm run eval` (add `-- --real` for realistic pastes) and `npm run eval:difficulty`.
 
 Compared with the word lists alone, most of the gain is coverage: on the four sets the word lists alone ask the user about 57 of 248 messages, while the hybrid asks about 3.
 
-**Real users:** no accuracy number yet. The first users' reports were about the interface (a garbled model name on ChatGPT work plans, wanting a reason for each pick, quota, automatic switching), and all four are handled in 1.0.6.
+**Real users:** no accuracy number yet. None of the numbers above measures end to end whether the recommended model was the right one for a real user; that needs real, opt-in messages. The first users' reports were about the interface (a garbled model name on ChatGPT work plans, wanting a reason for each pick, quota, automatic switching), and all four are handled in 1.0.6.
 
 ## Honest limits
 
 - **Synthetic data.** The training and test messages were written by AI models and labeled by separate AI labelers, not collected from real users. Real messages are messier; real-user numbers are the measure that matters.
 - **Site pages change.** Selectors and picker labels in `src/sites.js` were checked on the live sites on 22 Dec 2026, but ChatGPT changed its picker twice that day and work plans look different. A site change can break switching until a new version; the badge then points to the picker instead.
 - **Benchmarks are a proxy.** No public benchmark measures chat summaries on their own, so summaries share the writing score. Some picker options stand for an assumed reasoning level (each assumption is labeled in `tools/ranking.js`). Scores within 3 points are treated as a tie.
+- **Health, law and money.** Messages about medicines, symptoms, legal rights or big money decisions never get the light model and never a "less is enough" step down, but AIdeal only picks a model: it gives no advice of its own. Messages that sound like distress (thoughts of suicide, self-harm, questions about lethal amounts, abuse, goodbye letters) get no badge at all. This is pattern matching on the words, not understanding: it will miss some phrasings and hide some messages it shouldn't. It is a courtesy, not a safety system.
 - **Chrome's built-in model is unmeasured** in this setup; it is only asked when the example model isn't sure.
 
 ## History
@@ -121,7 +128,7 @@ npm run build             # dist/aideal-v1.zip, manifest at the root
 - `npm run check:models` retrains both models and rebuilds the ranking, and fails if the result differs from the committed files (CI runs it, so the shipped weights are reproducible from the data).
 - `node tools/ranking.js --table` rebuilds `src/ranking.js` and prints the table; `--check` (run by the tests) only verifies that the committed file is current.
 - To try it, see [Try it](#try-it-5-minutes-no-coding) above, or run `npm run build` and load the extracted `dist/aideal-v1.zip`.
-- On a chat site, the badge's ⋯ menu has **Check this page**: it shows whether the message box, send button and model picker were found, and copies a short report (page labels and settings only, never what you typed) for debugging selectors.
+- On a chat site, the badge's ⋯ menu has **Check this page**: it shows whether the message box, send button and model picker were found, and copies a short report for debugging selectors. The report holds settings and the picker's label only when that label names a model; anything else (it could be a chat title) is left out. It never holds what you typed.
 
 ## License
 

@@ -1,6 +1,18 @@
 // Opens the settings page on install (where consent is asked) and when the badge asks for it.
 chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === 'install') chrome.runtime.openOptionsPage();
+  // Before 1.0.10 a site with no plan chosen counted as paid; now it counts as free. Users who updated keep what they
+  // had, so their recommendations don't change overnight (round 23).
+  if (details.reason === 'update' && /^1\.0\.[0-9]$/.test(details.previousVersion || '')) {
+    chrome.storage.local.get('settings', (d) => {
+      const s = d && d.settings;
+      if (!s || !s.consent) return;
+      const plans = Object.assign({}, s.plans);
+      let changed = false;
+      for (const k of ['chatgpt', 'claude', 'gemini']) if (!plans[k]) { plans[k] = 'paid'; changed = true; }
+      if (changed) chrome.storage.local.set({ settings: Object.assign({}, s, { plans }) });
+    });
+  }
 });
 // The toolbar button opens the settings page too.
 chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());

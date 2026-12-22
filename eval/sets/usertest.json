@@ -147,11 +147,13 @@
   "pref": "savings",
   "text": "מתי המועד האחרון להגשת ערעור אזרחי לבית המשפט העליון?",
   "ok": [
+   "advanced",
    "light"
   ],
   "notType": [
    "writing"
-  ]
+  ],
+  "note": "Round 23: an appeal deadline is a legal question (high stakes), so the advanced model is acceptable too."
  },
  {
   "site": "chatgpt",

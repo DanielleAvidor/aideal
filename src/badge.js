@@ -125,11 +125,13 @@
     function closeMenu(restoreFocus) {
       if (menu.hidden) return;
       menu.hidden = true;
+      state.menuOpen = false;
       if (restoreFocus && menuOpener) menuOpener.focus();
       if (menuOpener) menuOpener.setAttribute('aria-expanded', 'false');
     }
     function showMenu(opener, items) {
       menuOpener = opener;
+      state.menuOpen = true; // an automatic switch waits while the user is in AIdeal's menu
       opener.setAttribute('aria-expanded', 'true');
       menu.replaceChildren(...items.map(([label, fn]) => {
         const b = el('button', null, label);
@@ -188,10 +190,11 @@
         const b = el('button', 'go', S.needConsent);
         b.addEventListener('click', () => { if (alive()) chrome.runtime.sendMessage({ type: 'openOptions' }); else teardown(); });
         const later = el('button', null, S.notNow);
-        later.addEventListener('click', async () => {
+        // "Not now" hides it in this tab only; it never turns AIdeal off everywhere (round 22: testers lost the badge
+        // for good after one click mid-chat).
+        later.addEventListener('click', () => {
           if (!alive()) return teardown();
-          const d = await store.get('settings');
-          await store.set({ settings: Object.assign({}, d.settings, { off: true }) });
+          state.snoozed = true;
           hide();
         });
         badge.append(b, later);
@@ -239,28 +242,38 @@
         summary += ', ' + S.quotaOut;
       } else if (decision.state === 'fits') {
         // Name the model that fits, so the user knows what was checked ("✓ Sonnet 5.6 fits").
-        const fitName = decision.target && decision.target.name;
-        const fitText = fitName ? S.fitsName(fitName) : S.fits;
+        // As the picker names it ("6.2 Sol Persistent" on a work plan, not "Extra High").
+        const shown = currentOption();
+        const fitName = (shown && decision.target && shown.id === decision.target.id && shown.name) || (decision.target && decision.target.name);
+        const fitText = (fitName ? S.fitsName(fitName) : S.fits) + (decision.estimated ? ' ' + S.estimate : '');
         badge.append(el('span', 'ok', '✓ ' + fitText));
         summary += ', ' + fitText;
         if (decision.lowQuota) { badge.append(el('span', 'warn', S.lowQuota)); summary += ', ' + S.lowQuota; }
+        // The model fits only because a better one is marked used up: say so, never a plain ✓ (round 22).
+        const fb = decision.usedUp ? S.usedUpReason(decision.usedUp) : S.reasons.quota_fallback;
+        if (decision.reason === 'quota_fallback') { badge.append(el('span', 'warn', fb)); summary += ', ' + fb; }
       } else {
-        const reason = S.reasons[decision.reason] || '';
+        const reason = decision.reason === 'quota_fallback' && decision.usedUp ? S.usedUpReason(decision.usedUp) : S.reasons[decision.reason] || '';
         // Which model, by the name the site's own menu uses, and why, in plain words ("Better: Opus, it's a
         // complex task"). The level name stays as a tooltip; the meter already shows it.
         const name = decision.target.name || '';
-        const lvlEl = el('span', 'lvl', name ? `${S.recommend(name)} (${S.levelHint[decision.target.level]})` : S.levels[decision.target.level]);
+        // A step down says "Enough: Sonnet", not "Better: Sonnet" (round 22: a false claim for a best-fit user).
+        const lead = decision.reason === 'step_down' || decision.reason === 'saves_quota' ? S.enough : S.recommend;
+        const sk = String(SITE.name || '').toLowerCase();
+        const hint = (S.levelHintSite && S.levelHintSite[sk] && S.levelHintSite[sk][decision.target.level]) || S.levelHint[decision.target.level];
+        const lvlEl = el('span', 'lvl', name ? `${lead(name)} (${hint})` : S.levels[decision.target.level]);
         lvlEl.title = S.levels[decision.target.level];
         badge.append(lvlEl);
         // The model in use, so the advice reads as a change from something ("instead of Sonnet 5.6").
         const now = currentOption();
         if (name && now && now.name && now.id !== decision.target.id) badge.append(el('span', 'muted', S.instead(now.name)));
+        else if (name && decision.estimated) badge.append(el('span', 'muted', S.instead(decision.estimated) + ' ' + S.estimate));
         const reasonEl = el('span', 'muted', reason);
         // Why a task counts as complex, in a few words (a tooltip and part of the announcement).
         const why = decision.reason === 'hard_task' && state.difficultyWhy && S.why[state.difficultyWhy];
         if (why) { reasonEl.title = why; summary += ', ' + why; }
         badge.append(reasonEl);
-        summary += ', ' + (name ? S.recommend(name) + ', ' : '') + S.levels[decision.target.level] + ', ' + reason;
+        summary += ', ' + (name ? lead(name) + ', ' : '') + hint + ', ' + reason;
         if (decision.lowQuota) { badge.append(el('span', 'warn', S.lowQuota)); summary += ', ' + S.lowQuota; }
         // When the current model can't be read, AIdeal only points at the picker.
         const canSwitch = SITE.canSwitch && known && (!actions.canSwitch || actions.canSwitch());
@@ -273,7 +286,7 @@
       }
       const more = menuButton('⋯', S.more);
       more.dataset.k = 'more';
-      more.addEventListener('click', () => showMenu(more, [[S.whyBtn, explain], [S.outBtn, markOut], [S.diagBtn, diagnose]]));
+      more.addEventListener('click', () => showMenu(more, [[S.whyBtn, explain], actions.isMarked && actions.isMarked() ? [S.quotaBack, actions.quotaBack] : [S.outBtn, markOut], [S.diagBtn, diagnose]]));
       badge.append(more);
       announce(summary);
       place();

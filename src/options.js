@@ -7,13 +7,15 @@ const T = HE ? {
   consentTitle: 'ברוכים הבאים ל-AIdeal',
   onb: [['המלצה רגע לפני השליחה', 'תג קטן מעל תיבת ההודעה אומר איזו רמת מודל מתאימה למשימה, ולמה.'],
     ['החלפה בלחיצה', 'ב-ChatGPT וב-Gemini כפתור אחד מחליף את המודל באותה שיחה. ב-Claude התג מראה איפה מחליפים.'],
-    ['נשאר במחשב', 'בלי חשבון ובלי שרת. ההודעות לא נשמרות ולא יוצאות מהמחשב.']],
+    ['נשאר במחשב', 'בלי חשבון ובלי שרת. AIdeal לא שומר את ההודעות ולא שולח אותן לשום מקום.']],
   demo: ['ניתוח וחשיבה', 'חשיבה מעמיקה', 'משימה מורכבת', 'להחליף'],
   statusOn: 'פועל', statusPaused: 'מושהה', statusOff: 'עוד לא הופעל',
-  toolsHint: 'בחרו את התוכנית שלכם בכל כלי, כדי ש-AIdeal ימליץ רק על מה שזמין לכם.',
+  toolsHint: 'בחרו את התוכנית שלכם בכל כלי, כדי ש-AIdeal ימליץ רק על מה שזמין לכם. כל עוד לא בחרתם, AIdeal מניח תוכנית חינמית.',
+  unset: 'לא בחרתי (נחשב חינמי)', planMissing: 'עוד לא בחרתם תוכנית בכל הכלים. בלי בחירה AIdeal מניח תוכנית חינמית.',
+  wipeConfirm: 'ללחוץ שוב כדי למחוק הכול', planHe: { 'No Google AI plan': 'בלי מנוי Google AI', 'Free / Go': 'חינמי או Go', Free: 'חינמי' },
   prefHint: 'אפשר לשנות בכל רגע. ההמלצה מתעדכנת מיד.',
   moreTitle: 'מתקדם ופרטיות',
-  consentText: 'AIdeal קורא את הטקסט שמוקלד בתיבת ההודעה ב-ChatGPT, ב-Claude וב-Gemini, רק במחשב הזה וכדי לזהות את סוג המשימה. הוא גם קורא הודעות קצרות של האתר על מכסה. הטקסט לא נשמר ולא יוצא מהמחשב: הוא מועבר רק לתוסף עצמו, ואם המודל המובנה של Chrome כבר נמצא במחשב, גם אליו. נשמרים במחשב רק ההגדרות, סימוני "נגמרה המכסה" ותיקונים לסוג המשימה.',
+  consentText: 'AIdeal קורא את הטקסט שמוקלד בתיבת ההודעה ב-ChatGPT, ב-Claude וב-Gemini, רק במחשב הזה וכדי לזהות את סוג המשימה. הוא גם קורא הודעות קצרות של האתר על מכסה. AIdeal לא שומר את הטקסט ולא שולח אותו לשום מקום: הוא נבדק רק בתוך התוסף, ואם המודל המובנה של Chrome כבר נמצא במחשב, גם בו (האתר עצמו מקבל את ההודעה רק כשלוחצים על שליחה, כרגיל). נשמרים במחשב רק ההגדרות, סימוני "נגמרה המכסה", מודלים שהאתר הראה כנעולים ותיקונים לסוג המשימה.',
   consentBtn: 'להפעיל את AIdeal', consentDone: 'AIdeal פועל.',
   reloadNote: 'בלשוניות של ChatGPT, Claude או Gemini שכבר היו פתוחות צריך לרענן את העמוד פעם אחת.',
   pauseLabel: 'להשהות את AIdeal (בלי למחוק נתונים)',
@@ -33,7 +35,7 @@ const T = HE ? {
   del: 'למחוק', wipe: 'למחוק את כל הנתונים ולכבות את AIdeal', wiped: 'הכול נמחק ו-AIdeal כבוי',
   privacy: 'מדיניות פרטיות',
   nanoTitle: 'זיהוי חכם יותר',
-  nanoText: 'כשרשימות המילים לא בטוחות, AIdeal משווה את ההודעה לדוגמאות מתויגות שמגיעות עם התוסף. אם המודל המובנה של Chrome (Gemini Nano) כבר נמצא במחשב, AIdeal שואל גם אותו. הכול רץ במחשב הזה, ושום טקסט לא יוצא ממנו. תמיכה בעברית במודל של Chrome עדיין חלקית.',
+  nanoText: 'כשרשימות המילים לא בטוחות, AIdeal משווה את ההודעה לדוגמאות מתויגות שמגיעות עם התוסף. אם המודל המובנה של Chrome (Gemini Nano) כבר נמצא במחשב, AIdeal שואל גם אותו. הכול רץ במחשב הזה, ו-AIdeal לא שולח טקסט לשום מקום. הודעות בעברית לא נשלחות למודל של Chrome, כי Chrome עוד לא תומך בעברית.',
   nanoLabel: 'להשתמש במודל המובנה של Chrome כשהוא זמין',
   nanoStates: { available: 'המודל של Chrome מוכן במחשב הזה.', downloadable: 'אפשר להוריד את המודל של Chrome. ההורדה גדולה וצריך לפחות 22GB פנויים.',
     downloading: 'המודל של Chrome בהורדה.', unavailable: 'המחשב הזה לא עומד בדרישות של המודל של Chrome. AIdeal ממשיך עם הדוגמאות.',
@@ -44,13 +46,15 @@ const T = HE ? {
   consentTitle: 'Welcome to AIdeal',
   onb: [['A suggestion right before you send', 'A small badge above the message box says which model level fits the task, and why.'],
     ['Switch in one click', 'On ChatGPT and Gemini one button switches the model in the same chat. On Claude the badge shows where to switch.'],
-    ['Stays on your computer', 'No account and no server. Messages are never saved and never leave your computer.']],
+    ['Stays on your computer', 'No account and no server. AIdeal never saves your messages and never sends them anywhere.']],
   demo: ['Analysis', 'Deep thinking', 'Complex task', 'Switch'],
   statusOn: 'On', statusPaused: 'Paused', statusOff: 'Not on yet',
-  toolsHint: 'Pick your plan in each tool, so AIdeal only suggests what you have.',
+  toolsHint: 'Pick your plan in each tool, so AIdeal only suggests what you have. Until you pick one, AIdeal assumes the free plan.',
+  unset: 'Not chosen (counts as free)', planMissing: "You haven't picked a plan in every tool yet. Without one, AIdeal assumes the free plan.",
+  wipeConfirm: 'Click again to delete everything', planHe: {},
   prefHint: 'You can change this any time. The suggestion updates right away.',
   moreTitle: 'Advanced and privacy',
-  consentText: 'AIdeal reads the text typed in the message box on ChatGPT, Claude and Gemini, only on this computer, to detect the task type. It also reads short site notices about quota. The text is never saved and never leaves this computer: it goes only to the extension itself and, if Chrome\'s built-in model is already on this computer, to that model. Only settings, "quota ran out" marks and task-type corrections are stored on this computer.',
+  consentText: 'AIdeal reads the text typed in the message box on ChatGPT, Claude and Gemini, only on this computer, to detect the task type. It also reads short site notices about quota. AIdeal never saves the text and never sends it anywhere: it is checked only inside the extension and, if Chrome\'s built-in model is already on this computer, by that model (the site itself receives your message only when you press send, as always). Only settings, "quota ran out" marks, options the site showed as locked and task-type corrections are stored on this computer.',
   consentBtn: 'Turn on AIdeal', consentDone: 'AIdeal is on.',
   reloadNote: 'ChatGPT, Claude or Gemini tabs that were already open need one page reload.',
   pauseLabel: 'Pause AIdeal (keeps your data)',
@@ -70,7 +74,7 @@ const T = HE ? {
   del: 'Delete', wipe: 'Delete all data and turn AIdeal off', wiped: 'Everything deleted, AIdeal is off',
   privacy: 'Privacy policy',
   nanoTitle: 'Smarter detection',
-  nanoText: "When the word lists aren't sure, AIdeal compares the message with labeled examples that ship with the extension. If Chrome's built-in model (Gemini Nano) is already on this computer, AIdeal asks it too. Everything runs on this computer; no text leaves it. Hebrew support in Chrome's model is still partial.",
+  nanoText: "When the word lists aren't sure, AIdeal compares the message with labeled examples that ship with the extension. If Chrome's built-in model (Gemini Nano) is already on this computer, AIdeal asks it too. Everything runs on this computer, and AIdeal sends no text anywhere. Messages in Hebrew are not given to Chrome's model, since Chrome doesn't support Hebrew yet.",
   nanoLabel: "Use Chrome's built-in model when available",
   nanoStates: { available: "Chrome's model is ready on this computer.", downloadable: "Chrome's model can be downloaded. The download is large and needs at least 22 GB free.",
     downloading: "Chrome's model is downloading.", unavailable: "This computer doesn't meet the requirements of Chrome's model. AIdeal keeps using the examples.",
@@ -110,8 +114,11 @@ async function getSettings() {
   const d = await store.get('settings');
   return Object.assign({ consent: false, off: false, preference: 'balance', plans: {}, nano: true }, d.settings);
 }
+let ownWriteAt = 0;
+let pendingRender = false;
 async function save(patch) {
   const s = await getSettings();
+  ownWriteAt = Date.now();
   await store.set({ settings: Object.assign(s, patch) });
 }
 const li = (text, onDelete) => {
@@ -126,6 +133,7 @@ const li = (text, onDelete) => {
 };
 
 async function render() {
+  pendingRender = false;
   const s = await getSettings();
   $('consentBtn').hidden = s.consent && !s.off;
   $('consentDone').hidden = !s.consent || s.off;
@@ -149,18 +157,33 @@ async function render() {
     const plans = ['none'].concat(Object.keys(site.plans || { free: 1, paid: 1, pro: 1 }));
     for (const v of plans) {
       const o = document.createElement('option');
-      o.value = v; o.textContent = v === 'none' ? T.none : ((site.planNames && site.planNames[v]) || T[v] || v);
+      const name = (site.planNames && site.planNames[v]) || T[v] || v;
+      o.value = v; o.textContent = v === 'none' ? T.none : (T.planHe[name] || name);
       sel.append(o);
     }
-    sel.value = s.plans[key] || 'paid';
+    // No plan yet: an explicit "not chosen", which counts as free (round 22: a silent "paid" default sent free users
+    // to models they don't have).
+    if (!s.plans[key]) {
+      const o = document.createElement('option');
+      o.value = ''; o.textContent = T.unset;
+      sel.prepend(o);
+    }
+    sel.value = s.plans[key] || '';
     sel.addEventListener('change', async () => {
       const cur = await getSettings();
-      await save({ plans: Object.assign({}, cur.plans, { [key]: sel.value }) });
+      const plans = Object.assign({}, cur.plans, { [key]: sel.value });
+      await save({ plans });
+      // The note about missing plans goes as soon as the last one is chosen (round 23: it stayed until a reload).
+      $('planMissing').hidden = SITES.every(([k]) => plans[k]);
     });
     label.append(sel);
     return label;
   }));
 
+  $('planMissing').textContent = T.planMissing;
+  $('planMissing').hidden = SITES.every(([k]) => s.plans[k]);
+  $('prefs').setAttribute('role', 'radiogroup');
+  $('prefs').setAttribute('aria-labelledby', 'prefTitle');
   $('prefs').replaceChildren(...['best', 'balance', 'savings'].map((p) => {
     const label = document.createElement('label');
     const r = document.createElement('input');
@@ -186,12 +209,12 @@ async function render() {
     for (const [opt, rec] of Object.entries(opts || {})) {
       const delOne = async () => {
         const cur = (await store.get('quota')).quota || {};
-        if (cur[site]) { delete cur[site][opt]; await store.set({ quota: cur }); }
+        if (cur[site]) { delete cur[site][opt]; ownWriteAt = Date.now(); await store.set({ quota: cur }); }
       };
       if (rec && rec.manualOutUntil && rec.manualOutUntil > now) {
         qn++;
         items.push(li(T.outItem(SITE_NAME[site] || site, opt, new Date(rec.manualOutUntil).toLocaleString(HE ? 'he-IL' : undefined)), delOne));
-      } else if (rec && rec.notice) {
+      } else if (rec && rec.notice && (!rec.notice.until || rec.notice.until > now)) {
         qn++;
         items.push(li(T.noticeItem(SITE_NAME[site] || site, opt, rec.notice.state), delOne));
       }
@@ -243,9 +266,24 @@ $('nanoDownload').addEventListener('click', async () => {
 
 $('consentBtn').addEventListener('click', async () => { await save({ consent: true, off: false }); render(); });
 $('pause').addEventListener('change', async () => { await save({ off: $('pause').checked }); render(); });
-// Stay in step with changes made from the badge while this page is open.
-chrome.storage.onChanged.addListener(() => render());
+// Stay in step with changes made from the badge while this page is open, but not after this page's own change: a
+// re-render then threw keyboard and screen-reader focus out of the list the user was in (round 22).
+// A change from a chat tab (a quota notice, a locked option) re-renders the page, but not while the user is choosing
+// something here: re-rendering would take focus out of the control they are on (round 23). It waits for the blur.
+chrome.storage.onChanged.addListener(() => {
+  if (Date.now() - ownWriteAt <= 1000) return;
+  const a = document.activeElement;
+  if (a && a !== document.body && /^(SELECT|INPUT|BUTTON|TEXTAREA)$/.test(a.tagName)) {
+    if (!pendingRender) { pendingRender = true; document.addEventListener('focusout', () => setTimeout(() => { if (pendingRender) { pendingRender = false; render(); } }, 0), { once: true }); }
+    return;
+  }
+  render();
+});
+let wipeArmed = false;
 $('wipe').addEventListener('click', async () => {
+  // Two clicks, so one slip doesn't delete everything.
+  if (!wipeArmed) { wipeArmed = true; $('wipe').textContent = T.wipeConfirm; setTimeout(() => { wipeArmed = false; $('wipe').textContent = T.wipe; }, 5000); return; }
+  try { localStorage.removeItem('aidealLang'); } catch (e) { /* nothing stored */ }
   await store.clear();
   // Remember only that AIdeal is off, so the pages don't ask for approval again.
   await store.set({ settings: { consent: false, off: true } });

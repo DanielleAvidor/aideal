@@ -20,22 +20,26 @@
       he: ['באג', 'קוד', 'סקריפט', 'פונקציה', 'שגיאה', 'פייתון', 'אקסל', 'נוסחה', 'נוסחת', 'שאילתה', 'מתכנת', 'לתכנת',
         'תכנות', 'גיט', 'מסד נתונים', 'טרמינל', 'שרת', 'גיליון', 'פונקציה',
         // Building a site or an app is a coding task, even when it is asked for in everyday words.
-        'לבנות אתר', 'נבנה אתר', 'תבנה אתר', 'תבני אתר', 'בניית אתר', 'דף נחיתה', 'לבנות אפליקציה', 'נבנה אפליקציה', 'תבנה אפליקציה', 'תבני אפליקציה'],
+        'לבנות אתר', 'נבנה אתר', 'תבנה אתר', 'תבני אתר', 'בניית אתר', 'דף נחיתה', 'לבנות אפליקציה', 'נבנה אפליקציה', 'תבנה אפליקציה', 'תבני אפליקציה',
+        // Developer words written in Hebrew letters (round 22: "תעשה לי קוורי" was a summary, "רג'קס" writing).
+        'דיבאג', 'לדבג', 'אררור', 'ארור', 'ריפקטור', 'קוורי', 'קווארי', "רג'קס", 'רגקס', 'רג׳קס', 'פול ריקווסט', 'קומפוננטה', 'פנדס',
+        'דאטה פריים', 'ריגקס', 'רג׳קס', "רג'קס", "ג'ייסון", 'ג׳ייסון', 'דאטאבייס', 'דטאבייס', 'אנדפוינט', 'דוקר', 'קוברנטיס', 'ריאקט', 'מתקמפל', 'קומפילציה', 'טסטים', "ג'אווהסקריפט", 'ג׳אווהסקריפט', 'בפייתון', 'אס קיו אל', 'אייפיאיי', 'פרונטאנד', 'בקאנד'],
       en: ['function', 'def', 'import', 'debug', 'bug', 'code', 'script', 'refactor', 'regex', 'sql', 'query', 'compile',
         'python', 'javascript', 'typescript', 'java', 'reactjs', 'react component', 'react hook', 'html', 'css', 'api endpoint', 'stack trace', 'excel formula',
         // Everyday developer tools and terms.
         'npm', 'pip', 'git', 'docker', 'div', 'terminal', 'command line', 'compiler', 'database', 'localhost', 'json', 'api', 'async',
         'node.js', 'syntax', 'repo', 'deploy', 'bash', 'shell', 'one-liner', 'vlookup', 'xlookup', 'pivot table', 'spreadsheet', 'react',
         'build a website', 'build a site', 'build me a website', 'landing page', 'web app', 'build an app', 'postgres', 'postgresql', 'mysql'],
+      // Developer words as Israelis write them in Hebrew letters (round 22).
     },
     summary: {
-      he: ['תסכם', 'תסכמי', 'סכם', 'סכמי', 'סיכום', 'תקציר', 'העיקר', 'עיקרי', 'נקודות עיקריות', 'בקצרה את',
+      he: ['תסכם', 'תסכמי', 'תסכמו', 'סכמו', 'סכם', 'סכמי', 'סיכום', 'תקציר', 'העיקר', 'עיקרי', 'נקודות עיקריות', 'בקצרה את',
         'תמצית', 'תמצת', 'תמצתי', 'המסקנות העיקריות', 'הנקודות החשובות', 'שורה תחתונה', 'הנקודות המרכזיות'],
       en: ['summarize', 'summarise', 'summary', 'tl;dr', 'tldr', 'key points', 'main idea', 'main points', 'gist',
         'highlights', 'condense', 'recap', 'takeaways', 'key takeaways', 'bullet points', 'bottom line', 'boil this down', 'boil it down'],
     },
     writing: {
-      he: ['תכתוב', 'תכתבי', 'כתוב', 'כתבי', 'נסח', 'נסחי', 'תנסח', 'תנסחי', 'ניסוח', 'מייל', 'מכתב', 'פוסט', 'שיר',
+      he: ['תכתוב', 'תכתבי', 'תכתבו', 'כתבו', 'נסחו', 'תנסחו', 'תתרגמו', 'תרגמו', 'כתוב', 'כתבי', 'נסח', 'נסחי', 'תנסח', 'תנסחי', 'ניסוח', 'מייל', 'מכתב', 'פוסט', 'שיר',
         'תתרגם', 'תתרגמי', 'תרגם', 'תרגמי', 'הגהה', 'תגיה', 'מכתב המלצה', 'קורות חיים',
         'לכתוב', 'לנסח', 'לתרגם', 'נוסח', 'ברכה', 'טקסט', 'סלוגן', 'מערך שיעור', 'מערכי שיעור', 'תסריט', 'מחוון', 'שאלות אמריקאיות', 'בוחן', 'הודעת סלאק',
         // Fixing typos ("תקן שגיאות" is spelling, not a bug): SPELLING turns the phrase into this word.
@@ -49,7 +53,7 @@
     },
     analysis: {
       he: ['נתח', 'נתחי', 'לנתח', 'השווה', 'השווי', 'השוואה', 'תכנן', 'תכנני', 'הוכח', 'הוכיחי', 'מה כדאי', 'היית בוחר',
-        'יתרונות וחסרונות', 'תמליץ', 'תמליצי',
+        'יתרונות וחסרונות', 'תמליץ', 'תמליצי', 'הוכחה', 'מתלבט', 'מתלבטת', 'תנתחו', 'תשוו', 'השוו', 'תוכיחו', 'הוכיחו', 'תתכננו', 'תכננו', 'נתחו', 'תמליצו', 'דעתכם',
         'תוכנית', 'תכנית', 'אסטרטגיה', 'לדעתך', 'שלב אחר שלב', 'סיכונים', 'מה עדיף', 'עדיף לי', 'כדאי לי',
         // Future-tense requests ("תשווה", "תנתח") are how most people ask in Hebrew.
         'תשווה', 'תשווי', 'תנתח', 'תנתחי', 'תתכנן', 'תתכנני', 'לתכנן', 'נתכנן', 'תוכיח', 'תוכיחי', 'משתלם', 'איך הייתי צריך', 'איך הייתי צריכה', 'איך כדאי',
@@ -57,7 +61,7 @@
         // Math and statistics: solving an exercise is reasoning, not writing ("תרגיל ברגרסיה, נפתור סעיף סעיף").
         'תרגיל במתמטיקה', 'תרגיל בסטטיסטיקה', 'לפתור', 'נפתור', 'תפתור', 'תפתרי', 'פתור את', 'פתרי את', 'סעיף סעיף', 'רגרסיה',
         'סטטיסטיקה', 'הסתברות', 'משוואה', 'נגזרת', 'אינטגרל', 'מטריצה', 'מבחן השערות', 'רווח סמך', 'סטיית תקן'],
-      en: ['analyze', 'analyse', 'compare', 'plan', 'prove', 'pros and cons', 'trade-off', 'tradeoff', 'evaluate',
+      en: ['analyze', 'analyse', 'compare', 'plan', 'prove that', 'weighings', 'fake coin', 'riddle', 'prove it', 'proof', 'show that', 'demonstrate that', 'pros and cons', 'trade-off', 'tradeoff', 'evaluate',
         'should i', 'what would you', 'which is better',
         'would you pick', 'would you choose', 'which of these', 'which one should', 'strategy', 'step by step',
         'your reasoning', 'walk me through', 'patterns', 'risks', 'in your opinion', 'best way to', 'decide',
@@ -99,13 +103,13 @@
     'תכנן', 'תכנני', 'השווה', 'השווי', 'תמצת', 'תמצתי']);
   // Common phrases where a list word means something else.
   // Typos and spelling, which the code list would read as a bug ("שגיאה").
-  const SPELLING = /(?<=(תקן|תקני|תתקן|תתקני)\s+(לי\s+)?(את\s+)?)ה?שגיאות(\s+(כתיב|הקלדה|ניסוח))?|שגיאות\s+(כתיב|הקלדה|ניסוח)/g;
+  const SPELLING = /(?<=(תקן|תקני|תתקן|תתקני)\s+(לי\s+)?(את\s+)?)ה?שגיאות(?!\s+(ב|של\s+)?(קוד|סקריפט|פונקציה|שאילתה))(\s+(כתיב|הקלדה|ניסוח))?|שגיאות\s+(כתיב|הקלדה|ניסוח)/g;
   const NOT_TASK = /קוד\s+(הנחה|קופון|לבוש|גישה|כניסה)|(promo|discount|coupon|zip|dress|area|postal)\s+code|שרת\s+ה|\bpolish (language|people|food|city|cities|history)|(משימת|פעילות|שיעור)\s+סיכום/gi;
   // In sales and marketing an SQL is a sales-qualified lead, not a database query (10-agent test, 22 Dec).
   const SALES_SQL = /\bmqls?\b|\bleads?\b|לידים|ליד(\s|$)|\bfunnel\b|משפך/i;
-  const REASONING_ASK = /\bworth\b|שווה ל|\bunder (the )?(gdpr|ccpa|hipaa|law|act|section|article)\b|לפי (חוק|תיקון|סעיף|תקנות|פקודת)|^\s*(if|suppose|אם|נניח)\s|\bexplain\b|תסביר|\bwhy\b|\bwhat would happen\b|\bwhat if\b|\bany idea\b|\bfor me\b|\bshould (i|we)\b|\bsecond-order\b|\bvalid\b|(^|\s)ו?למה(\s|$)|מתאים לי|כדאי לי|עדיף לי|בשבילי/i;
+  const REASONING_ASK = /^\s*\S{2,30}\s+או\s+\S{2,30}\s+(?:ל|עבור\s|בשביל\s)\S|\bworth\b|שווה ל|\bunder (the )?(gdpr|ccpa|hipaa|law|act|section|article)\b|לפי (חוק|תיקון|סעיף|תקנות|פקודת)|^\s*(if|suppose|אם|נניח)\s|\bexplain\b|תסביר|\bwhy\b|\bwhat would happen\b|\bwhat if\b|\bany idea\b|\bfor me\b|\bshould (i|we)\b|\bsecond-order\b|\bvalid\b|(^|\s)ו?למה(\s|$)|מתאים לי|כדאי לי|עדיף לי|בשבילי|מתלבט|מתלבטת|דעתכם|מה לעשות|(^|\s)ל\S{2,}[^?]{0,80}\sאו\s+ל?\S{2,}/i;
   // Asking to make something: a question about a term is a quick question, a request to write or build is not.
-  const MAKE_VERB = /\b(write|draft|create|build|design|plan|make|generate|compose|prepare|outline|list)\b|(^|\s)ו?(תכתוב|תכתבי|כתוב|כתבי|תבנה|תבני|תכין|תכיני|תנסח|תנסחי|תתכנן|תתכנני|תיצור|תיצרי|תן|תני)(\s|$)/i;
+  const MAKE_VERB = /\b(write|draft|create|build|design|plan|make|generate|compose|prepare|outline|list)\b|(^|\s)[וש]?(תכתוב|תכתבי|תכתבו|כתוב|כתבי|כתבו|תבנה|תבני|תכין|תכיני|תנסח|תנסחי|תתכנן|תתכנני|תיצור|תיצרי|תן|תני|לכתוב|לנסח|לנתח|לתכנן|לבנות|להכין|לסכם|לתרגם)(\s|$)/i;
   // Words whose plural ending would make another word (שיר → שירות, "service").
   const NO_PLURAL = new Set(['שיר', 'נוסח']);
 
@@ -234,6 +238,8 @@
     // Several real questions (not "?" inside code or a regex) suggest reasoning.
     const questions = block ? 0 : (instructionPart(t).match(/\?(\s|$)/g) || []).length;
     if (questions >= 2 && t.length > 50) { scores.analysis += 2; signals.push('several questions'); }
+    // Two named options for a purpose, in Hebrew: "רדיס או ממקאש לקאש של סשנים?" is a decision (round 23).
+    if (/^\s*\S{2,30}\s+או\s+\S{2,30}\s+(?:ל|עבור\s|בשביל\s)\S[^\n]{0,80}\?\s*$/.test(t) || /^\s*[A-Za-z][\w.+#-]{1,20} (or|vs\.?) [A-Za-z][\w.+#-]{1,20} (for|to) [^\n]{2,60}\?\s*$/i.test(t)) { scores.analysis += 3; signals.push('choice between options'); }
 
     const ranked = PRECEDENCE.slice().sort((a, b) => scores[b] - scores[a]);
 
@@ -252,7 +258,7 @@
       const nWords = t.split(/\s+/).length;
       const asks = QUESTION_START.test(t) || t.includes('?');
       // A short follow-up that points at earlier output, or two or three words that only make sense in the chat.
-      const followUp = t.length <= 80 && nWords <= 10 && FOLLOW_UP.test(t) && !asks;
+      const followUp = t.length <= 80 && nWords <= 10 && FOLLOW_UP.test(t.replace(/מה\s+(זה|זו|זאת)\s+(?=\S)/g, ' ')) && !asks && !(/\d/.test(t) && /(^|\s)(כמה|מה)(\s|$)|\bhow (many|much)\b/i.test(t));
       const terse = nWords <= 3 && !asks && !GREETING.test(t);
       if (v1 && (CONTEXT_ONLY.test(t) || VAGUE_HELP.test(t) || followUp)) {
         return done('unclear', 0, ['needs context']);

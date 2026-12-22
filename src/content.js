@@ -18,6 +18,13 @@
     manualType: null,   // the user's correction for the current draft
     classified: null,   // the last classification before any correction
     ignored: {},        // chat path -> { id, n }: the same switch suggestion sent n times in a row without switching (memory only)
+    autoTo: null,       // { chat, id }: the last automatic switch, to notice when the user moves back
+    autoOff: {},        // chat path -> true: the user undid an automatic switch here, so AIdeal leaves this chat's model alone
+    lastKeyAt: 0,
+    switching: null,    // a switch in progress (one at a time)
+    snoozed: false,     // "Not now" on the first-run badge: hidden in this tab until it reloads
+    locked: {},         // optionId -> until: the site's menu showed it locked or unavailable for this account
+    seen: null,         // { ids, at }: the options the site's menu last offered this account
     lastDecision: null,
     lastSummary: '',
     lastSendAt: 0,
@@ -30,16 +37,56 @@
   const alive = () => !state.dead && !!(globalThis.chrome && chrome.runtime && chrome.runtime.id);
 
   // ---------- page helpers and switching (page.js) ----------
-  const planOf = () => (state.settings && state.settings.plans[siteKey]) || 'paid';
+  // No plan chosen yet: the free plan, so nobody is sent to a model they don't have (round 22: the default was paid).
+  // No plan chosen counts as free, unless the site's own picker shows an option that only paid plans have: then the
+  // account is paid, whatever the settings say (round 23: a paid user who never opened settings got free advice).
+  let pickerPlan = null;
+  const planOf = () => (state.settings && state.settings.plans[siteKey]) || pickerPlan || 'free';
+  function inferPlan(label) {
+    if (!label || (state.settings && state.settings.plans[siteKey]) || pickerPlan) return;
+    // The option the label names, and the smallest plan that has it, when the free plan doesn't (Helium means AI Plus
+    // on Gemini, not the paid plan with Neon).
+    const o = A.optionForLabel(siteKey, label, 'pro');
+    if (!o || A.optionsFor(siteKey, 'free').some((x) => x.id === o.id)) return;
+    const order = Object.keys(SITE.plans).filter((p) => p !== 'free');
+    pickerPlan = order.find((p) => (SITE.plans[p] || []).includes(o.id)) || 'paid';
+  }
   const {
     visible, first, cached, getInput, getKnownPicker, labelOf, textOf, EDITABLE, TURNS, isEditable, findPicker, switchTo, highlightPicker, lastSwitch,
+    menuAvailability, MENU_SELECTOR, setAvailabilityListener,
   } = A.makePage({ SITE, siteKey, S, planOf });
+  // Locked options seen in the site's own menu: kept for 3 days, cleared as soon as the menu shows them open.
+  const LOCK_DAYS = 3;
+  async function noteAvailability({ locked, open }) {
+    if (!alive() || (!locked.length && !open.length)) return;
+    const now = Date.now();
+    let changed = false;
+    // A menu that lists two or more options it lets this account pick: those are what AIdeal recommends from, for 3
+    // days, instead of the plan's fixed list alone (a plan setting can be out of date).
+    if (open.length >= 2) {
+      const prev = state.seen && state.seen.ids ? state.seen.ids.join() : '';
+      state.seen = { ids: open.slice().sort(), at: now };
+      if (prev !== state.seen.ids.join()) { changed = true; const d0 = await store.get('seen'); const all0 = d0.seen || {}; all0[siteKey] = state.seen; await store.set({ seen: all0 }); }
+    }
+    for (const id of locked) { if (!(state.locked[id] > now)) changed = true; state.locked[id] = now + LOCK_DAYS * 864e5; }
+    for (const id of open) if (state.locked[id]) { delete state.locked[id]; changed = true; }
+    if (!changed) return;
+    const d = await store.get('locked');
+    const all = d.locked || {};
+    all[siteKey] = state.locked;
+    await store.set({ locked: all });
+    // During a switch the badge is showing its result; the next evaluation picks the change up.
+    if (!state.switching) schedule();
+  }
+  setAvailabilityListener(noteAvailability);
 
   // ---------- storage ----------
   const store = chrome.storage.local;
   async function load() {
     if (!alive()) return teardown();
-    const d = await store.get(['settings', 'quota', 'corrections']);
+    const d = await store.get(['settings', 'quota', 'corrections', 'locked', 'seen']);
+    state.locked = (d.locked && d.locked[siteKey]) || {};
+    state.seen = (d.seen && d.seen[siteKey]) || null;
     state.settings = Object.assign({ consent: false, off: false, preference: 'balance', plans: {}, nano: true }, d.settings);
     Object.assign(S, A.strings(state.settings.lang));
     if (typeof refreshNano === 'function' && state.settings.consent) refreshNano();
@@ -63,13 +110,22 @@
       teardown: () => teardown(), currentOption: () => shownCurrent(), chatKey: () => chatKey(),
       evaluate: (...a) => evaluate(...a), correct: (...a) => correct(...a), onSwitch: (...a) => onSwitch(...a), markOut: (...a) => markOut(...a),
       diagnose: (...a) => diagnose(...a), explain: (...a) => explain(...a),
+      quotaBack: (...a) => quotaBack(...a), isMarked: () => isMarked(),
       // Switching needs the picker found by its own selectors; one found only by its text can just be pointed at.
-      canSwitch: () => !!getKnownPicker(),
+      // Not from a model newer than any AIdeal knows ("GPT-7 High"): switching would move the user back to an older
+      // family. The badge then shows where to switch instead (round 23 review).
+      canSwitch: () => !!getKnownPicker() && !newerModel(),
     },
   });
 
   // ---------- behaviour ----------
-  const currentOption = () => A.optionForLabel(siteKey, labelOf(findPicker()), planOf());
+  function newerModel() {
+    const label = labelOf(findPicker());
+    const m = A.modelInLabel(siteKey, label);
+    const cur = A.optionForLabel(siteKey, label, planOf());
+    return !!(m && cur && !(SITE.currentModels || []).includes(m) && A.differentModel(siteKey, label, cur) && !A.otherModel(siteKey, label, cur));
+  }
+  const currentOption = () => { const l = labelOf(findPicker()); inferPlan(l); return A.optionForLabel(siteKey, l, planOf()); };
   // The picker is on a model AIdeal has no rank for (ChatGPT's "Older models": "5.6 High"): its level, and its name
   // as the picker shows it, for the badge's "instead of".
   const otherCurrent = () => {
@@ -92,21 +148,47 @@
   const LANDING = /^\/(|new|app|chat|c|g\/[^/]+)\/?$/;
   const chatKey = () => location.pathname;
   let lastPath = location.pathname;
+  // Counts are kept per chat (at most 20 chats); only a new chat's first address hands its count to its own address.
   function followPath() {
     const now = location.pathname;
     if (now === lastPath) return;
-    if (LANDING.test(lastPath) && state.ignored[lastPath] && !state.ignored[now]) state.ignored[now] = state.ignored[lastPath];
-    delete state.ignored[lastPath];
+    if (LANDING.test(lastPath) && state.ignored[lastPath] && !state.ignored[now] && Date.now() - state.lastSendAt < 10000) state.ignored[now] = state.ignored[lastPath];
+    if (LANDING.test(lastPath)) delete state.ignored[lastPath];
+    const keys = Object.keys(state.ignored);
+    if (keys.length > 20) delete state.ignored[keys[0]];
     lastPath = now;
     state.expanded = false;
+    // Another chat: a pending automatic switch belonged to the one the user left (round 22), and so did the last one.
+    clearTimeout(autoTimer);
+    state.autoTo = null;
+    state.autoDone = false;
   }
 
+  // The current model as a guess from its name, ranked like the plan's best option at that level.
+  function estimatedCurrent() {
+    const label = labelOf(findPicker()).replace(/^chatgpt\s*/i, '').trim();
+    const level = label && A.estimateLevel(label);
+    if (!level) return null;
+    const same = A.optionsFor(siteKey, planOf()).filter((o) => o.level === level);
+    const rank = same.length ? Object.assign({}, same.sort((a, b) => (b.rank.analysis || 0) - (a.rank.analysis || 0))[0].rank) : {};
+    return { id: 'estimated', name: label.slice(0, 40), level, rank, cost: 0, estimated: true };
+  }
   function availableOptions() {
     let list = A.optionsFor(siteKey, planOf());
     // The lowest ChatGPT level is called Light on some accounts: name it the way this picker does.
     if (siteKey === 'chatgpt' && /\blight\b/i.test(labelOf(findPicker()))) {
       list = list.map((o) => (o.id === 'instant' ? Object.assign({}, o, { name: o.name.replace(/Instant$/, 'Light') }) : o));
     }
+    // Gemini in Hebrew names its options in Hebrew: the badge uses the menu's own words (round 22).
+    if (siteKey === 'gemini' && /[\u0590-\u05FF]/.test(labelOf(findPicker()))) {
+      const HE_NAMES = { auto: 'אוטומטי', helium: 'הליום', neon: 'נאון', carbon: 'קרבון' };
+      list = list.map((o) => (HE_NAMES[o.id] ? Object.assign({}, o, { name: HE_NAMES[o.id] }) : o));
+    }
+    // Never an option the site's menu showed as locked for this account.
+    const now = Date.now();
+    list = list.filter((o) => !(state.locked[o.id] > now));
+    // (The "only what the menu offered" filter was removed in round 23: a submenu that lists two options made every
+    // other option disappear for three days.)
     // The option in use is offered even if the chosen plan doesn't list it (the plan setting may be out of date),
     // so a user already on it isn't told to switch away on every message.
     const cur = currentOption();
@@ -185,13 +267,16 @@
     } catch (e) { nano.pending = null; }
   }
 
-  const active = () => state.settings && !state.settings.off && (state.settings.plans[siteKey] || 'paid') !== 'none';
+  const active = () => state.settings && !state.settings.off && !state.snoozed && planOf() !== 'none';
 
   function evaluate() {
     clearTimeout(state.timer);
     if (!alive()) return teardown();
     if (!state.settings) return;
     followPath();
+    // Settings, billing and pricing pages have no chat: nothing to show there. Checked on each run, since these sites
+    // move between pages without reloading (round 23: the manifest's exclude list never applied after the first page).
+    if (/^\/(settings|upgrade|admin|pricing|billing|account)\b/.test(location.pathname) || /#pricing\b/.test(location.hash)) return hide();
     if (!active()) return hide();
     if (!state.settings.consent) return render(null, null);
     const text = textOf(getInput()).trim();
@@ -212,7 +297,8 @@
     // A follow-up that only makes sense in the chat ("make it shorter", "the second one") gets no badge: "task type
     // unclear" on half their messages was noise (10-agent test, 22 Dec).
     const followUp = (auto.signals || []).includes('needs context');
-    if ((auto.source === 'chat' || followUp) && !state.manualType) { state.lastDecision = null; return hide(); }
+    // Thanks, a message from someone in distress, or pasted material with no request yet: no badge.
+    if ((['chat', 'personal', 'waiting'].includes(auto.source) || followUp) && !state.manualType) { state.lastDecision = null; return hide(); }
     if (auto.source === 'media' && !state.manualType) { state.lastDecision = { state: 'media', media: auto.media }; return render('unclear', state.lastDecision); }
     const type = state.manualType || auto.type;
     // Difficulty from fixed rules. Chrome's model, while unmeasured, may only turn "medium" into "hard", and only
@@ -231,13 +317,24 @@
     state.difficulty = difficulty;
     state.difficultyWhy = difficulty === 'hard' && diff.why.length ? diff.why[0] : null;
     const cur = currentOption();
+    // The picker shows something AIdeal can't read (ChatGPT's "Auto"): no advice it can't act on, except for a hard
+    // or high-stakes task (round 22: a nag on every message with a button that did nothing).
+    // A model AIdeal doesn't know (a new one, ChatGPT's "Auto"): the badge stays, with its level guessed from the name
+    // and marked as a guess; switching from it is left to the user (user request, 22 Dec).
+    const est = !cur && !otherCurrent() ? estimatedCurrent() : null;
+    // The user moved back from an automatic switch in this chat: leave this chat's model alone from now on.
+    // Never for the new-chat page: every new chat starts there, so one undo there would turn switching off for good.
+    if (state.autoTo && state.autoTo.chat === chatKey() && cur && cur.id !== state.autoTo.id) { if (!LANDING.test(chatKey())) state.autoOff[chatKey()] = true; state.autoTo = null; }
+    const opts = availableOptions();
     const decision = A.decide({
-      type, options: availableOptions(), currentId: cur && cur.id,
+      type, options: est ? opts.concat(est) : opts, currentId: cur ? cur.id : est ? est.id : undefined,
       preference: state.settings.preference, quota: quotaMap(), difficulty, other: otherCurrent(),
       // Chrome's model may raise a task to hard, but that alone never makes it clearly hard.
       clearlyHard: diff.level === 'hard' && diff.clear !== false,
       soft: difficulty === 'medium' && A.softMedium(diff, type),
+      stakes: diff.stakes || null,
     });
+    if (est) decision.estimated = est.name;
     state.lastDecision = decision;
     render(type, decision);
     maybeAutoSwitch(decision);
@@ -273,7 +370,7 @@
     const quotaNow = Object.entries(quotaMap()).filter(([, v]) => v === 'out' || v === 'low')
       .map(([id, v]) => { const o = SITE.options.find((x) => x.id === id); return `${o ? o.name : id} ${v === 'out' ? '✗' : '↓'}`; });
     const text = S.whyLine({
-      type: (type && S.types[type]) || S.unclear,
+      type: (type && S.types[type]) || S.unclearShort || S.unclear,
       diff: S.diffNames[state.difficulty] || S.diffNames.medium,
       hint: state.difficultyWhy && S.why[state.difficultyWhy],
       pref: S.prefNames[state.settings.preference] || S.prefNames.balance,
@@ -281,37 +378,61 @@
       quota: quotaNow.length ? S.quotaKnown(quotaNow.join(', ')) : S.quotaUnknown,
     }) + (d && d.target && d.state === 'switch' ? ` → ${d.target.name}` : '');
     flash('muted', text, true);
-    setTimeout(schedule, 9000);
+    // Long enough to read; the next keystroke still brings the badge back (round 22: 9 seconds was too short).
+    setTimeout(schedule, 25000);
   }
 
   // Automatic switching (settings, off by default; only where AIdeal can switch, never on Claude): once per draft,
   // after a pause in typing, to the model the badge recommends.
   const AUTO_WAIT = 1500;
   let autoTimer = null;
+  // Round 22 (15-agent test): never in another chat than the one it was armed in, never after the text changed or
+  // was sent, never while AIdeal's own menu or the site's is open, never two at once, never down a level (a step down
+  // stays a suggestion), and not in a chat where the user undid an automatic switch or keeps ignoring the suggestion.
   function maybeAutoSwitch(decision) {
     clearTimeout(autoTimer);
-    if (!state.settings.autoSwitch || !SITE.canSwitch || !decision || decision.state !== 'switch' || !decision.target) return;
-    if (state.autoDone || !getKnownPicker()) return;
+    if (!state.settings.autoSwitch || !SITE.canSwitch || newerModel() || !decision || decision.state !== 'switch' || !decision.target) return;
+    if (state.autoDone || state.switching || !getKnownPicker()) return;
+    const chat = chatKey();
+    if (state.autoOff[chat] && !LANDING.test(chat)) return;
+    const ig = state.ignored[chat];
+    if (ig && ig.id === decision.target.id && ig.n >= 3) return;
+    const cur = currentOption();
+    const LV = ['light', 'advanced', 'deep'];
+    if (!cur || LV.indexOf(decision.target.level) < LV.indexOf(cur.level) || decision.reason === 'step_down') return;
     const id = decision.target.id;
+    const draft = textOf(getInput()).trim();
     autoTimer = setTimeout(async () => {
       const d = state.lastDecision;
-      if (state.autoDone || !d || d.state !== 'switch' || !d.target || d.target.id !== id || !alive()) return;
+      if (state.autoDone || state.switching || !d || d.state !== 'switch' || !d.target || d.target.id !== id || !alive()) return;
+      if (chatKey() !== chat || textOf(getInput()).trim() !== draft || !draft) return;
+      if (Date.now() - state.lastKeyAt < AUTO_WAIT - 100 || state.menuOpen) return;
       if (document.querySelector('[aria-haspopup][aria-expanded="true"]')) return; // the user has a menu open
       state.autoDone = true;
-      const ok = await switchTo(d.target);
+      const ok = await runSwitch(d.target);
+      if (ok) state.autoTo = { chat, id: d.target.id };
       flash(ok ? 'ok' : 'warn', ok ? '✓ ' + S.autoSwitched(d.target.name) : S.switchFailed);
       setTimeout(schedule, 2500);
     }, AUTO_WAIT);
   }
+  async function runSwitch(target) {
+    if (state.switching) return state.switching;
+    state.switching = switchTo(target).finally(() => { state.switching = null; });
+    return state.switching;
+  }
 
   async function onSwitch(target, canSwitch) {
     delete state.ignored[chatKey()];
+    state.autoTo = null; // the user's own switch is not an undo of the automatic one (round 23 review)
+    clearTimeout(autoTimer);
+    state.autoDone = true;
+    if (state.switching) return;
     if (!canSwitch) {
       flash('muted', highlightPicker() ? S.whereHint : S.pickerNotFound);
       setTimeout(schedule, 5000);
       return;
     }
-    const ok = await switchTo(target);
+    const ok = await runSwitch(target);
     if (!ok) highlightPicker();
     flash(ok ? 'ok' : 'warn', ok ? '✓ ' + S.switched : S.switchFailed);
     setTimeout(schedule, 2500);
@@ -320,6 +441,16 @@
   // Page check, from the badge's menu: which of the site's elements AIdeal finds, and what the last switch saw.
   // The report holds page labels and settings only, never what the user typed, and leaves the computer only if the
   // user pastes it somewhere.
+  // A label goes into the report only when it is nothing but a model and level name ("6.2 Sol High", "Opus 5.6",
+  // "Helium"): a chat title like "How to think about high school" never does (round 23 review).
+  function namesOption(x) {
+    const t = String(x || '').replace(/[\u2010-\u2015]/g, '-').replace(/^chatgpt\s*/i, '').trim();
+    if (!t || t.length > 40 || !A.optionForLabel(siteKey, t, planOf())) return false;
+    const rest = t.toLowerCase().replace(/\b(gpt-?|claude|gemini|model|models?)\b/g, ' ').replace(/[\d.]+/g, ' ')
+      .replace(/\b(sol|astra|luna|opus|sonnet|haiku|fable|auto|helium|neon|carbon|instant|light|medium|high|extra[ -]?high|x-?high|think(ing)?|standard|pro|max|legacy|default|new|·|-)\b/g, ' ')
+      .replace(/אוטומטי|הליום|נאון|קרבון|[·()\-]/g, ' ').trim();
+    return !rest;
+  }
   function pageReport() {
     const which = (sels) => {
       for (const s of sels) if ([...document.querySelectorAll(s)].some(visible)) return s;
@@ -327,9 +458,14 @@
     };
     const known = getKnownPicker();
     const picker = known || findPicker();
-    const label = picker ? labelOf(picker).slice(0, 60) : '';
     const opt = picker ? currentOption() : null;
-    const sw = lastSwitch();
+    // Only a label that names one of the site's options goes into the report: anything else could be a chat title.
+    const label = picker && opt && namesOption(labelOf(picker)) ? labelOf(picker).slice(0, 60) : picker ? '[label not shown]' : '';
+    const sw0 = lastSwitch();
+    // Menu items and picks the same way: only names of the site's own options; anything else (a chat title, a project
+    // name in a menu) is counted, not copied (round 23).
+    const safe = (x) => (typeof x === 'string' && namesOption(x) ? x.slice(0, 40) : '[other]');
+    const sw = sw0 && Object.assign({}, sw0, { items: (sw0.items || []).map((a) => [].concat(a).map(safe)), picked: sw0.picked ? safe(sw0.picked) : '' });
     const d = state.lastDecision;
     const v = (globalThis.chrome && chrome.runtime && chrome.runtime.getManifest) ? chrome.runtime.getManifest().version : '?';
     const lines = [
@@ -360,12 +496,33 @@
     await saveQuota();
     evaluate();
   }
+  // Undo from the badge: the current model's quota mark (the user's or a site notice's) is cleared (round 22).
+  async function quotaBack() {
+    // The model the badge says is used up, if there is one; else the one in use (round 23 review).
+    const d = state.lastDecision;
+    const named = d && d.reason === 'quota_fallback' && d.usedUp && A.optionsFor(siteKey, planOf()).find((o) => o.name === d.usedUp);
+    const cur = named || currentOption();
+    if (!cur) return;
+    // Claude's limits are one shared pool: when it is back, it is back for every model (round 23).
+    if (siteKey === 'claude') for (const id of Object.keys(state.quota)) delete state.quota[id];
+    else delete state.quota[cur.id];
+    await saveQuota();
+    evaluate();
+  }
+  const isMarked = () => {
+    const d = state.lastDecision;
+    if (d && d.reason === 'quota_fallback' && d.usedUp) return true;
+    const cur = currentOption(); return !!cur && quotaMap()[cur.id] === 'out';
+  };
 
   // A send counts only once, and only if the message box empties afterwards.
   function onSend() {
     const now = Date.now();
     if (now - state.lastSendAt < 800) return;
     evaluate(); // the decision as it stood at the moment of sending
+    // Sent: an automatic switch now would change the model for the next message, not this one (round 22).
+    clearTimeout(autoTimer);
+    state.autoDone = true;
     const d = state.lastDecision;
     if (!d) return;
     state.lastSendAt = now;
@@ -377,17 +534,18 @@
       // three ignored "use Opus") is news and shows in full. Before 1.0.7 any three ignored suggestions in a chat
       // folded the badge into a bare dot for the rest of the chat, which read as "it stopped suggesting" (user
       // report on Claude, 22 Dec), where switching is always by hand.
+      // "In a row": a send whose suggestion wasn't this switch resets the count (round 22).
       if (counts) {
         const prev = state.ignored[chatKey()];
         state.ignored[chatKey()] = prev && prev.id === counts.id ? { id: counts.id, n: prev.n + 1 } : { id: counts.id, n: 1 };
-      }
+      } else delete state.ignored[chatKey()];
       state.manualType = null;
       state.correctedThisDraft = false;
       schedule();
     }, 300);
   }
 
-  const onInput = (e) => { if (e.target instanceof Element && isEditable(e.target)) schedule(); };
+  const onInput = (e) => { if (e.target instanceof Element && isEditable(e.target)) { state.lastKeyAt = Date.now(); schedule(); } };
   const onKey = (e) => {
     if (e.key !== 'Enter' || e.shiftKey || e.isComposing || !state.settings || !state.settings.consent || !active()) return;
     const input = getInput();
@@ -419,8 +577,26 @@
     let zone = input && (input.closest('form') || input.parentElement?.parentElement?.parentElement);
     if (zone && zone.querySelector(TURNS)) zone = null;
     // Never read anything the user writes (the box, or any area holding an editable field) or the conversation.
+    // Nor a search dialog, a list of chats, a link or a toast about a chat: chat titles are the user's words (round 22:
+    // a chat named "Why do I keep hitting usage limits?" in search marked the model used up).
+    const chatList = (d) => !!d && !!d.querySelector('input,[role="searchbox"],[role="combobox"],a[href*="/c/"],a[href*="/chat/"],a[href*="/app/"]');
     const readable = (n) => !isEditable(n) && !n.querySelector(EDITABLE) && !n.closest(TURNS) && !n.querySelector(TURNS)
-      && !(input && (input.contains(n) || n.contains(input)));
+      && !(input && (input.contains(n) || n.contains(input))) && !n.closest('a[href]') && !n.querySelector('a[href*="/c/"],a[href*="/chat/"]')
+      && !/\b(renamed|archived|deleted|pinned|moved)\b|שונה שם|הועבר לארכיון|נמחק/i.test(n.textContent || '')
+      && !chatList(n.closest('[role="dialog"],[role="alertdialog"],[role="status"]'));
+    // A model menu the user (or a switch) opened: read which options it shows locked. Labels of the site's own menu
+    // only, never message text.
+    for (const n of nodes) {
+      if (!n.isConnected || host.contains(n)) continue;
+      // Only the model menu: one opened while the known picker says it is expanded, or the one it points to. Search,
+      // mention and slash popups are listboxes too, and their entries are chat titles (round 23 review).
+      const pk = getKnownPicker();
+      if (!pk || pk.getAttribute('aria-expanded') !== 'true') continue;
+      const ctl = pk.getAttribute('aria-controls');
+      const menus = (n.matches(MENU_SELECTOR) ? [n] : [...n.querySelectorAll(MENU_SELECTOR)].slice(0, 3))
+        .filter((m) => !ctl || m.id === ctl || m.closest('#' + CSS.escape(ctl)));
+      for (const m of menus) noteAvailability(menuAvailability(m));
+    }
     const candidates = [];
     for (const n of nodes) {
       if (!n.isConnected || host.contains(n)) continue;
@@ -434,11 +610,21 @@
       const text = (n.textContent || '').trim();
       if (!text) continue;
       const notice = A.noticeFromText(text, SITE, Date.now());
-      // Charge the notice to the model it names, or else to the one in use.
-      const named = notice && A.optionForLabel(siteKey, text.replace(/\b(upgrade to|get|try|switch to|use|using)\b[^.!?\n]*|\bhigh (demand|traffic|load)\b/gi, ' '), planOf());
+      // Charge the notice to the model it names next to the limit ("limit for High", "Opus limit"), never to a
+      // fallback it mentions ("responses now come from Instant", "עברנו ל-Helium"); else to the one in use.
+      // The model named next to "limit" is read before the fallback sentences are dropped ("limit for High … responses
+      // now come from Medium") (round 23).
+      const first = notice && text.match(/limit (for|on) ([^.!?,\n]{1,30})/i);
+      const firstOpt = first && A.optionForLabel(siteKey, first[2], planOf());
+      const clean = notice && text.replace(/\b(upgrade to|get|try|switch to|use|using|now on|now come from|come from|responses? (will )?(now )?(come|be) from|switched (you )?to|moved (you )?to|keep chatting (with|on|using)|continue (with|on|using)|you can (still )?use)\b[^.!?\n]*|(עברנו|הועברת|ישתמשו|נעבור)\s*(ל-?|ב-?)[^.!?\n]*|\bhigh (demand|traffic|load)\b/gi, ' ');
+      const near = notice && (clean.match(/limit (for|on) ([^.!?,\n]{1,30})|([^.!?,\n\s]{2,20}) limit\b|(?:למגבלת|למכסת)\s+([^.!?,\n]{1,20})/i) || []);
+      const named = notice && (firstOpt || (near[2] && A.optionForLabel(siteKey, near[2], planOf())) || (near[3] && A.optionForLabel(siteKey, near[3], planOf()))
+        || (near[4] && A.optionForLabel(siteKey, near[4], planOf())) || A.optionForLabel(siteKey, clean, planOf()));
       const opt = named || (notice && currentOption());
       if (notice && opt) {
-        state.quota[opt.id] = Object.assign({}, state.quota[opt.id], { notice });
+        // Claude's limits are one shared pool: a notice that names no model covers them all.
+        const ids = siteKey === 'claude' && !named && notice.state === 'out' ? SITE.options.map((o) => o.id) : [opt.id];
+        for (const id of ids) state.quota[id] = Object.assign({}, state.quota[id], { notice });
         saveQuota();
         schedule();
         return;

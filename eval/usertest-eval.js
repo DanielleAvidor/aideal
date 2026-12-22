@@ -3,7 +3,8 @@
 const path = require('path');
 const { simulate } = require('../tools/simulate.js');
 const A = globalThis.AIdeal;
-const cases = require('./sets/usertest.json');
+const setName = (process.argv.find((a) => a.startsWith('--set=')) || '--set=usertest').slice(6);
+const cases = require('./sets/' + setName + '.json');
 let ok = 0;
 const rows = [];
 for (const c of cases) {
@@ -22,4 +23,4 @@ for (const c of cases) {
 }
 if (process.argv.includes('--show')) console.log(rows.join('\n'));
 else console.log(rows.filter((r) => r.startsWith('BAD')).join('\n'));
-console.log(`usertest: ${ok}/${cases.length}`);
+console.log(`${setName}: ${ok}/${cases.length}`);

@@ -79,8 +79,9 @@ function gptSetup(w) {
   // The site empties the box when a message is sent.
   d.querySelector('[data-testid=send-button]').addEventListener('click', () => { d.getElementById('prompt-textarea').textContent = ''; });
 }
-const ON = { consent: true, preference: 'balance', plans: { chatgpt: 'paid' } };
-const ANALYSIS = 'Analyze the pros and cons of remote work for a small startup';
+const ON = { consent: true, preference: 'balance', plans: { chatgpt: 'paid', claude: 'paid', gemini: 'paid' } };
+// A hard analysis (round 22: a plain 'pros and cons' question is medium and stays on the advanced model under balance).
+const ANALYSIS = 'Analyze the pros and cons of remote work for our 12-person startup, considering we have offices in two time zones, and recommend a policy';
 
 test('without consent: only a button that opens the settings, nothing else', { skip }, async () => {
   const p = await page('https://chatgpt.com/c/1', GPT, { consent: false }, gptSetup);
@@ -88,9 +89,10 @@ test('without consent: only a button that opens the settings, nothing else', { s
   assert.match(p.badge().textContent, /^Turn on AIdeal/);
   p.badge().querySelector('button').click();
   assert.deepEqual(p.sent.filter((m) => m.type === 'openOptions'), [{ type: 'openOptions' }]);
+  // "Not now" hides it in this tab only and never turns AIdeal off everywhere (round 22).
   p.button('Not now').click();
   await wait(50);
-  assert.equal(p.data.settings.off, true);
+  assert.notEqual(p.data.settings.off, true);
   assert.equal(p.badge().hidden, true);
 });
 
@@ -452,4 +454,60 @@ test('automatic switching: off by default; when on, switches once after a pause,
   await wait(2600);
   assert.equal(on.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'High');
   assert.match(on.badge().textContent, /automatically|6.2 Sol High fits/);
+});
+
+// Round 22 (15-agent test): automatic switching gives focus back, stays in its own chat, and never runs after a send.
+test('automatic switching: focus goes back to the box, a chat change cancels it, a send cancels it', { skip }, async () => {
+  const on = await page('https://chatgpt.com/c/1', GPT, { ...ON, autoSwitch: true }, gptSetup);
+  const box = on.d.getElementById('prompt-textarea');
+  box.focus();
+  await on.type('#prompt-textarea', ANALYSIS);
+  await wait(2600);
+  assert.equal(on.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'High');
+  assert.equal(on.d.activeElement, box, 'focus left the message box');
+
+  const nav = await page('https://chatgpt.com/c/1', GPT, { ...ON, autoSwitch: true }, gptSetup);
+  await nav.type('#prompt-textarea', ANALYSIS);
+  nav.w.history.pushState({}, '', '/c/2');
+  nav.d.getElementById('prompt-textarea').textContent = '';
+  await wait(2600);
+  assert.equal(nav.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'Instant', 'switched in another chat');
+
+  const sent = await page('https://chatgpt.com/c/1', GPT, { ...ON, autoSwitch: true }, gptSetup);
+  await sent.type('#prompt-textarea', ANALYSIS);
+  sent.d.querySelector('[data-testid=send-button]').click();
+  await wait(2600);
+  assert.equal(sent.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'Instant', 'switched after the message was sent');
+});
+
+// A model the site's own menu shows locked for this account is never recommended (user request, 22 Dec).
+test('a locked option in the site menu is never recommended again', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, ON, (w) => {
+    gptSetup(w);
+    const d = w.document;
+    const m = d.createElement('div');
+    m.setAttribute('role', 'menu');
+    m.innerHTML = '<div role="menuitem">Instant</div><div role="menuitem">Medium</div><div role="menuitem" aria-disabled="true">High</div>';
+    m.id = 'radix-menu';
+    // Read only when the model picker says this menu is its own (round 23): a search or mention popup is ignored.
+    const pk = d.querySelector('[data-testid=model-switcher-dropdown-button]');
+    setTimeout(() => { pk.setAttribute('aria-expanded', 'true'); pk.setAttribute('aria-controls', 'radix-menu'); d.body.append(m); }, 100);
+  });
+  await wait(500);
+  await p.type('#prompt-textarea', ANALYSIS);
+  assert.doesNotMatch(p.badge().textContent, /Sol High/);
+  assert.ok(p.data.locked && p.data.locked.chatgpt && p.data.locked.chatgpt.high > Date.now());
+});
+
+test('a listbox that is not the model menu never locks anything', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, ON, (w) => {
+    gptSetup(w);
+    const d = w.document;
+    const m = d.createElement('div');
+    m.setAttribute('role', 'listbox');
+    m.innerHTML = '<div role="option" aria-disabled="true">High not available here</div><div role="option">Medium</div>';
+    setTimeout(() => d.body.append(m), 100);
+  });
+  await wait(500);
+  assert.ok(!(p.data.locked && p.data.locked.chatgpt && p.data.locked.chatgpt.high));
 });

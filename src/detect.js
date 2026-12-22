@@ -14,16 +14,35 @@
   function wordsAreSure(k) {
     if (k.type === 'unclear') return k.signals.includes('needs context');
     // "Code wins" on words alone ("python or javascript, which is better") is a guess, not a fact.
-    if (k.signals.includes('mixed: code wins') && !k.signals.some((s) => STRUCTURE.includes(s))) return false;
+    // ...unless the only rival is a writing verb ("תכתוב לי קוד בפייתון" is code; round 22 called it writing).
+    if (k.signals.includes('mixed: code wins') && !k.signals.some((s) => STRUCTURE.includes(s))) {
+      const others = k.signals.filter((s) => /^(analysis|writing|summary): /.test(s));
+      const verbOnly = others.length === 1 && /^writing: /.test(others[0])
+        && others[0].slice(9).split(', ').every((w) => /^(write|תכתוב|תכתבי|כתוב|כתבי|לכתוב|draft)$/.test(w));
+      if (!verbOnly) return false;
+    }
     return !k.signals.some((s) => UNSURE_SIGNALS.includes(s));
   }
 
   // Asking for a picture, video, song or voice: a separate tool makes it, not a stronger model, so no advice.
   const MEDIA = /(^|[^\u0590-\u05FF])[והבכלמש]{0,2}(סרטון|סרטונים|וידאו|אנימציה|לוגו|איור|איורים|לחן|מנגינה|קריינות|תמונה\s+של|תמונות\s+של|תצייר|תציירי|לצייר|צייר|ציירי)(?=$|[^\u0590-\u05FF])|\b(video|videos|animation|logo|illustration|drawing|voiceover|voice-over|melody|image of|picture of|photo of|draw)\b/i;
-  const MEDIA_ASK = /(תיצור|תיצרי|ליצור|צור|צרי|נבנה|לבנות|תבנה|תבני|נעשה|שנעשה|תעשה|תעשי|לעשות|תכין|תכיני|להכין|הכן|תפיק|תפיקי|להפיק|תצייר|תציירי|לצייר|צייר|ציירי|\b(generate|create|make|draw|render|design|produce|animate)\b)/i;
+  // Hebrew verbs as whole words: "צרי" inside "צריך" and "צור" inside "בצורה" made questions into picture requests (round 22).
+  const MEDIA_ASK = /(^|[^\u0590-\u05FF])ו?ש?(רוצה|רוצים|אפשר|תביא|תביאי|תן לי|תני לי|תיצור|תיצרי|ליצור|צור|צרי|נבנה|לבנות|תבנה|תבני|נעשה|תעשה|תעשי|לעשות|תכין|תכיני|להכין|הכן|תפיק|תפיקי|להפיק|תצייר|תציירי|לצייר|צייר|ציירי|תעצב|תעצבי|לעצב|עצב|עצבי)(?=$|[^\u0590-\u05FF])|\b(generate|create|make|draw|render|design|produce|animate)\b/i;
+  // Asking how to make one, or about one, is a question, not a request to make it ("how do I make a logo in Figma",
+  // "draw conclusions from this data", "מה צריך לדעת לפני שקונים מצלמת וידאו").
+  const MEDIA_NOT = /רעיונות|תסריט|כותרות|כיתוב|\b(ideas?|script|captions?|titles?|hooks?)\b|\bhow (do|can|should|would) (i|we|you)\b|\bhow to\b|\bdraw (conclusions?|insights?|a conclusion)\b|\bexplain\b|(^|\s)(איך|מה צריך|תסביר|תסבירי|למה|האם)(\s|$)|\bwhat (should|do) i\b/i;
   // Thanks, ok, a thumbs-up: no task, so no advice (round 19: a switch prompt on "תודה" was noise).
   const CHAT = /^\s*(תודה( רבה)?|תודה!+|תודות|סבבה|אחלה|מעולה|מושלם|יופי|אוקיי?|אוקי|בסדר|כן|לא|נהדר|וואו|thanks?( a lot| so much)?|thank you|thx|ty|ok(ay)?|cool|great|perfect|nice|got it|yes|no|👍|🙏|❤️|😊)[\s!.,🙏❤️😊👍]*$/i;
-  function chatOnly(text) { return CHAT.test(text || ''); }
+  // Emoji, punctuation and invisible characters are stripped first, and up to three chat words count: "great, thanks!",
+  // "ok thanks 🙌" and "מעולה תודה" still got a switch prompt (round 22). Emoji only, laughter and a bare number too.
+  const CHAT_WORD = /^(תודה|רבה|תודות|סבבה|אחלה|מעולה|מושלם|יופי|אוקיי?|אוקי|בסדר|כן|לא|נהדר|וואו|מדהים|אש|פצצה|אחי|אחותי|גבר|עבד|עובד|עבדה|הסתדר|סגור|חמוד|תותח|אלוף|אלופה|thanks?|thank|you|thx|ty|tysm|ok(ay)?|k|cool|great|perfect|nice|got|it|yes|yep|no|nope|awesome|amazing|lol|lmao|haha+|ח{2,}|so|much|a|lot|super|wow|sure|alright|fine|good)$/i;
+  function chatOnly(text) {
+    const t = (text || '').replace(/[\p{Extended_Pictographic}\u200b-\u200f\u202a-\u202e\u2060\ufe0f\u{1F3FB}-\u{1F3FF}]/gu, ' ').replace(/[!?.,;:'"()\-–—]+/g, ' ').trim();
+    if (!t) return true;
+    if (/^\d+$/.test(t)) return true;
+    const w = t.split(/\s+/);
+    return CHAT.test(text || '') || (w.length <= 4 && w.every((x) => CHAT_WORD.test(x)));
+  }
   // Everyday device how-to ("how do I make the letters bigger on my phone"): a quick answer, not code.
   const DEVICE = /(טלפון|פלאפון|אייפון|סמסונג|אנדרואיד|וואטסאפ|ווטסאפ|ווצאפ|אינסטגרם|פייסבוק|טיקטוק|iphone|android|samsung|whatsapp|instagram|facebook|tiktok)/i;
   const HOW_TO = /(^|\s)(איך|איפה|מה עושים|למה לא|מה עוד|מה לבדוק)(\s|$)|לא מראה|לא עובד|לא מצליח|\bhow (do|can|to)\b|\bwhere (do|is|are)\b|\bnot (working|showing)\b|\bdoesn't work\b/i;
@@ -35,13 +54,31 @@
   function mediaKind(text) { for (const [k, r] of MEDIA_KIND) if (r.test(text)) return k; return 'image'; }
   function mediaRequest(text) {
     const t = (text || '').slice(0, 400);
-    return MEDIA.test(t) && MEDIA_ASK.test(t) && !TEXT_BRIEF.test(t);
+    return MEDIA.test(t) && MEDIA_ASK.test(t) && !TEXT_BRIEF.test(t) && !MEDIA_NOT.test(t);
   }
 
   // -> { type, confidence, source: 'words' | 'examples' | 'none' | 'media', keys, askModel }
   function detect(text) {
+    const r = detectRaw(text);
+    // A high-stakes question (chest pain, a drug interaction, a court date) always gets a recommendation: "type
+    // unclear" there left the user with no advice at all (round 23).
+    const A = root.AIdeal;
+    if (r.type === 'unclear' && !['chat', 'personal', 'waiting', 'media'].includes(r.source) && A.stakesOf && A.stakesOf(text)) {
+      return Object.assign({}, r, { type: 'analysis', confidence: 0.5, signals: (r.signals || []).filter((x) => x !== 'needs context').concat('high stakes') });
+    }
+    return r;
+  }
+  function detectRaw(text) {
     const A = root.AIdeal;
     if (chatOnly(text)) return { type: 'unclear', confidence: 0, source: 'chat', keys: [], signals: ['chat'], askModel: false };
+    // Distress: no recommendation at all (round 22: "nothing matters, I can't get out of bed" got "a complex task").
+    if (A.distressed && A.distressed(text)) return { type: 'unclear', confidence: 0, source: 'personal', keys: [], signals: ['personal'], askModel: false };
+    // Material pasted with no request yet ("paste first, type second"): wait for the request (round 22: a pasted
+    // JSON with no ask was "clearly hard", and auto-switch moved to deep thinking before the user typed anything).
+    if (A.typedRequest && text.length > 300) {
+      const r = A.typedRequest(text, 300);
+      if (r.pasted && r.noAsk) return { type: 'unclear', confidence: 0, source: 'waiting', keys: [], signals: ['waiting for the request'], askModel: false };
+    }
     const k = A.classify(text);
     // A clear writing or code request about a video ("write a script for my video") stays what it is.
     const sure = wordsAreSure(k) && k.type !== 'unclear' && k.type !== 'short';

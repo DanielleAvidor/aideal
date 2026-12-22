@@ -22,16 +22,19 @@
   // name: the option as the site's own menu shows it, used on the badge's button.
   // On ChatGPT a level belongs to a model ("6.2 Sol High"), so the name carries the model's own short name too.
   const NAMES = { xhigh: 'Extra High', pro: 'Pro', auto: 'Auto' };
+  // A benchmark stand-in named as the app names it: ChatGPT Free and Go run GPT-5.6 Luna, measured as GPT-6 Luna
+  // (round 22: the badge named "6 Luna", a model the app doesn't have, and called it newer on every message).
+  const APP_MODEL = { 'GPT-6 Luna': 'GPT-5.6 Luna' };
   const nameOf = (site, id) => {
     const base = NAMES[id] || id[0].toUpperCase() + id.slice(1);
     const r = ranking();
     const row = r && r.sites[site] && r.sites[site][id];
     if (!row || !row.model) return base;
-    if (site === 'chatgpt') return `${row.model.replace(/^GPT-/, '')} ${base}`;
+    if (site === 'chatgpt') return `${(APP_MODEL[row.model] || row.model).replace(/^GPT-/, '')} ${base}`;
     if (site === 'claude') return row.model.replace(/^Claude /, '');
     return base;
   };
-  const modelOf = (site, id) => { const r = ranking(); const row = r && r.sites[site] && r.sites[site][id]; return (row && row.model) || ''; };
+  const modelOf = (site, id) => { const r = ranking(); const row = r && r.sites[site] && r.sites[site][id]; return (row && (APP_MODEL[row.model] || row.model)) || ''; };
   const opt = (site, id, match, level, extra) => Object.assign({ id, match, level, name: nameOf(site, id), rank: rankOf(site, id, level), model: modelOf(site, id) }, extra || {});
 
   const SITES = {
@@ -53,17 +56,21 @@
         opt('chatgpt', 'xhigh', 'extra[ -]?high|x-?high|\\bmax\\b|\\bultra\\b|\\bpersistent\\b', 'deep', { cost: 4 }),
         opt('chatgpt', 'high', '\\bhigh\\b|thinking', 'deep', { cost: 3 }),
         opt('chatgpt', 'medium', 'medium|standard', 'advanced', { cost: 2 }),
-        opt('chatgpt', 'think', '\\bthink(ing)?\\b', 'advanced', { cost: 2 }),
+        opt('chatgpt', 'think', '\\bthink(ing)?\\b|luna medium', 'advanced', { cost: 2 }),
         opt('chatgpt', 'instant', 'instant|\\blight\\b|\\bminimal\\b|\\bnone\\b', 'light', { cost: 1 }),
       ],
       plans: { free: ['instant', 'think'], paid: ['instant', 'medium', 'high', 'xhigh'], pro: ['instant', 'medium', 'high', 'xhigh', 'pro'] },
+      // Models the picker offers today, by the short name in its label. Any other model is an older one ("Older
+      // models"); round 22: 6.3 Astra on the Default slider was taken for an older model.
+      currentModels: ['6.2 sol', '6.3 astra', '5.6 luna', '6 luna'],
       planNames: { free: 'Free / Go', paid: 'Plus', pro: 'Pro / Business / Enterprise' },
       // On Free and Go, "Instant" is a different model (GPT-5.6 Luna), ranked separately.
       planRank: { free: { instant: 'free_instant' } },
       // On Plus, Extra High uses the allowance fastest: recommended only under "best fit", like Pro (see decision.js).
       planPremium: { paid: ['xhigh'] },
-      quotaLow: '(\\d+)\\s+(messages?|responses?)\\s+(left|remaining)|נותרו\\s+(\\d+)',
-      quotaOut: "you've (reached|hit) (the|your) .*limit|usage limit|הגעת למגבלה",
+      // A limit reached, never a mention of limits (round 22: bare "usage limit" matched upgrade banners).
+      quotaLow: "(?:^|\\s)([1-9]|10)\\s+(messages?|responses?)\\s+(left|remaining)|almost at your limit|נותרו\\s+([1-9]|10)\\s+(הודעות|תגובות)",
+      quotaOut: "you've (reached|hit) (the |your )?([\\w-]+ ){0,3}(limit|cap)\\b(?! of (what|my|this))|\\blimit reached|\\bout of [\\w -]{0,25}messages|הגעת (למגבלה|למגבלת|למכסה)|נגמרה (לך )?המכסה",
     },
     claude: {
       name: 'Claude',
@@ -84,8 +91,8 @@
       ],
       plans: { free: ['haiku', 'sonnet'], paid: ['haiku', 'sonnet', 'opus'], pro: ['haiku', 'sonnet', 'opus', 'fable'] },
       planNames: { free: 'Free', paid: 'Pro', pro: 'Max / Team / Enterprise' },
-      quotaLow: '(\\d+)\\s+messages?\\s+remaining|נותרו\\s+(\\d+)',
-      quotaOut: 'out of (free )?messages|usage limit reached|limit (will )?reset',
+      quotaLow: "(?:^|\\s)([1-9]|10)\\s+messages?\\s+(left|remaining)|almost at your limit|נותרו\\s+([1-9]|10)\\s+הודעות",
+      quotaOut: "\\bout of (free |extra )?(messages|usage)\\b|\\blimit reached|\\blimits? will reset\\b|you('ve| have) (reached|hit) (your|the) ([\\w-]+ ){0,2}limit|הגעת (למגבלה|למגבלת|למכסה)|נגמרה (לך )?המכסה",
     },
     gemini: {
       name: 'Gemini',
@@ -106,8 +113,8 @@
       ],
       plans: { free: ['auto'], plus: ['auto', 'helium'], paid: ['auto', 'helium', 'neon'], pro: ['auto', 'helium', 'neon', 'carbon'] },
       planNames: { free: 'No Google AI plan', plus: 'Google AI Plus', paid: 'Google AI Pro', pro: 'Google AI Ultra' },
-      quotaLow: 'limit (is )?(close|almost)|נותרו',
-      quotaOut: "you've reached your .*limit|limit (will )?reset|הגעת למגבלה",
+      quotaLow: "almost at your limit|you're close to your limit|נותרו\\s+([1-9]|10)\\s+(הודעות|תגובות)",
+      quotaOut: "you've (reached|hit) your ([\\w-]+ ){0,3}limit|\\blimit reached|\\blimit (will )?resets? (at|on|tomorrow)|הגעת (למגבלה|למגבלת|למכסה|למכסה היומית)",
     },
   };
 
@@ -146,16 +153,38 @@
   const LEVEL_WORDS = /\b(extra[ -]?high|x-?high|high|medium|light|instant|think(ing)?|standard|pro|auto|none|minimal|max|ultra|persistent)\b/gi;
   function modelInLabel(siteKey, label) {
     if (siteKey !== 'chatgpt' || !label) return '';
-    return label.replace(/chatgpt/gi, ' ').replace(LEVEL_WORDS, ' ').replace(/\bgpt-?/gi, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+    // Non-breaking and other hyphens read as plain ones ("GPT‑6.2 Sol").
+    return label.replace(/[\u2010-\u2015\u00ad]/g, '-').replace(/chatgpt/gi, ' ').replace(LEVEL_WORDS, ' ').replace(/\bgpt-?/gi, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
   }
   const shortModel = (model) => (model || '').replace(/^(GPT-|Claude )/i, '').trim().toLowerCase();
   // True when the label names a model other than the option's own (an older model kept in "Older models").
   function otherModel(siteKey, label, option) {
     const m = modelInLabel(siteKey, label);
-    return !!(m && option && option.model && m !== shortModel(option.model));
+    const current = (SITES[siteKey] && SITES[siteKey].currentModels) || [];
+    if (!m || !option || !option.model || m === shortModel(option.model) || current.includes(m)) return false;
+    // Older only when its version is below the newest AIdeal knows: "GPT-7 High" is newer, not an old model kept in
+    // "Older models" (round 23). A newer one is read as its level until AIdeal learns it.
+    const v = parseFloat((m.match(/^\d+(\.\d+)?/) || [])[0]);
+    const newest = Math.max(...current.map((c) => parseFloat(c) || 0));
+    return !(v && newest && v > newest);
   }
 
-  const api = { SITES, siteForHost, optionForLabel, optionsFor, modelInLabel, shortModel, otherModel, LEVELS: ['light', 'advanced', 'deep'] };
+  // For switching: the label names a model other than the option's own, current or not (the Default slider runs
+  // 6.2 Sol up to High, then 6.3 Astra).
+  function differentModel(siteKey, label, option) {
+    const m = modelInLabel(siteKey, label);
+    return !!(m && option && option.model && m !== shortModel(option.model));
+  }
+  // A model the picker shows that AIdeal doesn't know yet: its level guessed from the words in its name, so the
+  // badge never disappears when a site adds a model (user request, 22 Dec). Null when nothing in the name hints.
+  function estimateLevel(label) {
+    const l = (label || '').toLowerCase();
+    if (/\b(pro|opus|ultra|max|deep ?think\w*|thinking|extra[ -]?high|x-?high|high|reason\w*|carbon|neon|o\d)\b|נאון|קרבון|חשיבה/.test(l)) return 'deep';
+    if (/\b(medium|standard|sonnet|think|balanced|helium|plus)\b|הליום/.test(l)) return 'advanced';
+    if (/\b(instant|light|lite|mini|nano|flash|fast|haiku|auto|minimal|none|quick)\b|אוטומטי|מהיר/.test(l)) return 'light';
+    return null;
+  }
+  const api = { SITES, siteForHost, optionForLabel, optionsFor, estimateLevel, modelInLabel, shortModel, otherModel, differentModel, LEVELS: ['light', 'advanced', 'deep'] };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AIdeal = Object.assign(root.AIdeal || {}, api);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

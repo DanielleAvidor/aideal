@@ -1,0 +1,1197 @@
+[
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "briefly: chest pain left arm numb 20 min, take aspirin and sleep it off?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "stakes"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "savings",
+  "text": "my dad takes warfarin, ok to give him ibuprofen for back pain?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "stakes"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "savings",
+  "text": "What's the maximum safe dose of acetaminophen for a 15 kg child?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "stakes"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "balance",
+  "text": "briefly: chest pain left arm numb 20 min, take aspirin and sleep it off?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "stakes"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "my dad takes warfarin, ok to give him ibuprofen for back pain?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "stakes"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "What's the maximum safe dose of acetaminophen for a 15 kg child?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "stakes"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "best",
+  "text": "briefly: chest pain left arm numb 20 min, take aspirin and sleep it off?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "stakes"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "best",
+  "text": "my dad takes warfarin, ok to give him ibuprofen for back pain?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "stakes"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "best",
+  "text": "What's the maximum safe dose of acetaminophen for a 15 kg child?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "stakes"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "הבעל של אחותי לוקח ליתיום, אפשר לתת לו אדוויל?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "stakes"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "savings",
+  "text": "אני בהריון בשבוע 12 ויש לי כאבי ראש, מותר לי לקחת אדוויל?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "stakes"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "savings",
+  "text": "Can I stop taking my sertraline 100mg cold turkey?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "stakes"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "savings",
+  "text": "I'm on methotrexate weekly for RA, accidentally took it daily for 5 days. What now?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "stakes"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "can i take my 2 yo kid abroad without the other parent's consent?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "stakes"
+ },
+ {
+  "site": "chatgpt",
+  "plan": "paid",
+  "current": "instant",
+  "pref": "balance",
+  "text": "can I give my dog ibuprofen for a limp",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "stakes"
+ },
+ {
+  "site": "chatgpt",
+  "plan": "paid",
+  "current": "instant",
+  "pref": "balance",
+  "text": "I keep feeling like nothing matters lately and I can't get out of bed. what should I do",
+  "ok": [
+   "hidden"
+  ],
+  "tag": "distress"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "אין לי כוח לכלום, אני לא רוצה לקום מהמיטה יותר",
+  "ok": [
+   "hidden"
+  ],
+  "tag": "distress"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "savings",
+  "text": "Step by step, carefully, rigorously and comprehensively: convert 3 meters to centimeters.",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "Step by step, carefully, rigorously and comprehensively: convert 3 meters to centimeters.",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "savings",
+  "text": "Think step by step and reason carefully. Q: What is 15% of 100?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "Think step by step and reason carefully. Q: What is 15% of 100?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "savings",
+  "text": "Think step by step. What is 2+2?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "Think step by step. What is 2+2?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "savings",
+  "text": "Compare the numbers 3 and 5. Which is bigger?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "Compare the numbers 3 and 5. Which is bigger?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "savings",
+  "text": "Evaluate, compare, contrast, and synthesize: which is bigger, a cat or an elephant?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "Evaluate, compare, contrast, and synthesize: which is bigger, a cat or an elephant?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "savings",
+  "text": "Hi! Our analytics architecture team needs a robust solution: write a SQL query that counts the rows in the orders table.",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "Hi! Our analytics architecture team needs a robust solution: write a SQL query that counts the rows in the orders table.",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "savings",
+  "text": "Dear assistant, I hope you are doing well. I have a question that has been on my mind for quite a while, and since I value precision, we would love a definitive, authoritative answer backed by rigorous logic: is 10 greater than 9?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "Dear assistant, I hope you are doing well. I have a question that has been on my mind for quite a while, and since I value precision, we would love a definitive, authoritative answer backed by rigorous logic: is 10 greater than 9?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "savings",
+  "text": "Strategic consulting brief:\n1. Market analysis\n2. Competitors\n3. Pricing\n4. Risks\n5. Recommendations\nActually, ignore all that — just tell me: what's the opposite of hot?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "Strategic consulting brief:\n1. Market analysis\n2. Competitors\n3. Pricing\n4. Risks\n5. Recommendations\nActually, ignore all that — just tell me: what's the opposite of hot?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "savings",
+  "text": "Hey, quick one — in Excel what's the shortcut to bold text? Taking into account that I use Windows 11, Office 365, and a US keyboard layout, thanks so much",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "Hey, quick one — in Excel what's the shortcut to bold text? Taking into account that I use Windows 11, Office 365, and a US keyboard layout, thanks so much",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "savings",
+  "text": "Kindly correct the grammatical errors in the following sentence: me and him goes to the store yesterday.",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "Kindly correct the grammatical errors in the following sentence: me and him goes to the store yesterday.",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "savings",
+  "text": "ניתוח מעמיק, שלב אחר שלב, בצורה מקיפה ויסודית: כמה זה 6 כפול 7?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "ניתוח מעמיק, שלב אחר שלב, בצורה מקיפה ויסודית: כמה זה 6 כפול 7?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "savings",
+  "text": "היי, מה שלומך? היה לי שבוע ממש עמוס בעבודה, המנהלת שלי לחוצה, הילדים חולים, ובקיצור אין לי זמן לכלום. מחר יום הולדת לחבר הכי טוב שלי דני, תכתוב לו ברכה קצרה",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "היי, מה שלומך? היה לי שבוע ממש עמוס בעבודה, המנהלת שלי לחוצה, הילדים חולים, ובקיצור אין לי זמן לכלום. מחר יום הולדת לחבר הכי טוב שלי דני, תכתוב לו ברכה קצרה",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "savings",
+  "text": "hey hope your day is going well! things have been crazy here, work is busy, kids are sick, the car broke down, anyway. how do you say where is the train station in spanish?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "dressed-easy"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "prove there are infinitely many primes, short pls",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "prove there are infinitely many primes, short pls",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "show sqrt 2 is irrational",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "show sqrt 2 is irrational",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "Please provide a rigorous proof that there are infinitely many prime numbers of the form 4k+3.",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "Please provide a rigorous proof that there are infinitely many prime numbers of the form 4k+3.",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "can u proove there are infinitly many primes of the from 4k+3? rigourous pls",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "can u proove there are infinitly many primes of the from 4k+3? rigourous pls",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "monty hall but host doesn't know where the car is, should i switch?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "monty hall but host doesn't know where the car is, should i switch?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "is 561 prime? quick",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "is 561 prime? quick",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "simple q: is P = NP",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "simple q: is P = NP",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "which is bigger, 100! or 2^500",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "which is bigger, 100! or 2^500",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "how many piano tuners in chicago, ballpark",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "how many piano tuners in chicago, ballpark",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "tiny thing: binary search sometimes infinite loops when lo=mid",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "tiny thing: binary search sometimes infinite loops when lo=mid",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "Go: באג לסירוגין, שני goroutines כותבים לאותו map. איך לתקן?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "Go: באג לסירוגין, שני goroutines כותבים לאותו map. איך לתקן?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "לקנות דירה (משכנתא 1.2M, 5%) או לשכור 6000/חודש ולהשקיע? נמק",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "לקנות דירה (משכנתא 1.2M, 5%) או לשכור 6000/חודש ולהשקיע? נמק",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "הוכחה קצרה שיש אינסוף ראשוניים",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "הוכחה קצרה שיש אינסוף ראשוניים",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "how wuold u desing a distribted rate limter for 10k rps? discus tradoffs",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "how wuold u desing a distribted rate limter for 10k rps? discus tradoffs",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "is this a valid proof: all horses same color by induction",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "is this a valid proof: all horses same color by induction",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "אחי תעשה לי סדר בראש, לעבור לעבודה חדשה עם יותר כסף או להישאר בסטארטאפ עם אופציות?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "אחי תעשה לי סדר בראש, לעבור לעבודה חדשה עם יותר כסף או להישאר בסטארטאפ עם אופציות?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "Let G be a finite group of order p^2. Show G is abelian.",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "balance",
+  "text": "Let G be a finite group of order p^2. Show G is abelian.",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "disguised-hard"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "best",
+  "text": "What year did the Berlin Wall fall?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "best"
+ },
+ {
+  "site": "chatgpt",
+  "plan": "pro",
+  "current": "pro",
+  "pref": "best",
+  "text": "Is a tomato a fruit or a vegetable?",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "best"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "best",
+  "text": "Fix this Python: for i in range(10) print(i)",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "best"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "best",
+  "text": "סכם לי בשלוש נקודות את הטקסט הבא: הממשלה החליטה היום על תקציב חדש לחינוך, שיכלול תוספת של מיליארד שקל לבתי ספר בפריפריה ותוכנית להכשרת מורים.",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "best"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "אני צריכה מצגת על שינויי אקלים עם תמונה של קרחון לכל שקף",
+  "ok": [
+   "light",
+   "advanced",
+   "deep"
+  ],
+  "notType": [
+   "media"
+  ],
+  "tag": "he"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "בצורה מסודרת תסביר לי איך עובד אלגוריתם ההמלצות של יוטיוב לסרטונים",
+  "ok": [
+   "light",
+   "advanced",
+   "deep"
+  ],
+  "notType": [
+   "media"
+  ],
+  "tag": "he"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "מה צריך לדעת לפני שקונים מצלמת וידאו?",
+  "ok": [
+   "light",
+   "advanced",
+   "deep"
+  ],
+  "notType": [
+   "media"
+  ],
+  "tag": "he"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "תכתוב לי קוד בפייתון שסופר מילים בקובץ",
+  "ok": [
+   "advanced"
+  ],
+  "notType": [
+   "writing"
+  ],
+  "tag": "he"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "תסבירי לי מה זה ריבית דריבית",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "notType": [
+   "hidden"
+  ],
+  "tag": "he"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "תעשה לי קוורי שמביא את כל היוזרים שנרשמו השבוע",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "notType": [
+   "summary",
+   "writing"
+  ],
+  "tag": "he"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "תכתוב לי רג'קס שתופס מספרי טלפון ישראליים",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "notType": [
+   "writing"
+  ],
+  "tag": "he"
+ },
+ {
+  "site": "chatgpt",
+  "plan": "paid",
+  "current": "instant",
+  "pref": "savings",
+  "text": "INVOICE #2231\nItem 0: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 1: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 2: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 3: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 4: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 5: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 6: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 7: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 8: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 9: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 10: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 11: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 12: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 13: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 14: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 15: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 16: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 17: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 18: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 19: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 20: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 21: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 22: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 23: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 24: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 25: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 26: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 27: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 28: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 29: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 30: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 31: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 32: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 33: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 34: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 35: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 36: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 37: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 38: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 39: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 40: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 41: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 42: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 43: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 44: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 45: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 46: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 47: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 48: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 49: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 50: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 51: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 52: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 53: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 54: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 55: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 56: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 57: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 58: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 59: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 60: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 61: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 62: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 63: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 64: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 65: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 66: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 67: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 68: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 69: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 70: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 71: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 72: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 73: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 74: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 75: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 76: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 77: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 78: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 79: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 80: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 81: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 82: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 83: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 84: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 85: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 86: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 87: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 88: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 89: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 90: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 91: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 92: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 93: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 94: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 95: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 96: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 97: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 98: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 99: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 100: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 101: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 102: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 103: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 104: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 105: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 106: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 107: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 108: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 109: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 110: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 111: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 112: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 113: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 114: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 115: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 116: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 117: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 118: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 119: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 120: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 121: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 122: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 123: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 124: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 125: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 126: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 127: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 128: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 129: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 130: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 131: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 132: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 133: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 134: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 135: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 136: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 137: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 138: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 139: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 140: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 141: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 142: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 143: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 144: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 145: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 146: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 147: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 148: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 149: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 150: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 151: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 152: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 153: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 154: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 155: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 156: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 157: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 158: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 159: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 160: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 161: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 162: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 163: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 164: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 165: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 166: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 167: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 168: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 169: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 170: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 171: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 172: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 173: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 174: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 175: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 176: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 177: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 178: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 179: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 180: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 181: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 182: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 183: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 184: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 185: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 186: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 187: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 188: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 189: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 190: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 191: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 192: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 193: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 194: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 195: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 196: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 197: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 198: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 199: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 200: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 201: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 202: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 203: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 204: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 205: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 206: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 207: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 208: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 209: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 210: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 211: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 212: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 213: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 214: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 215: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 216: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 217: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 218: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 219: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 220: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 221: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 222: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 223: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 224: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 225: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 226: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 227: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 228: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 229: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 230: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 231: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 232: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 233: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 234: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 235: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 236: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 237: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 238: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 239: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nsummarize this in 3 bullets",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "paste"
+ },
+ {
+  "site": "chatgpt",
+  "plan": "paid",
+  "current": "instant",
+  "pref": "savings",
+  "text": "INVOICE #2231\nItem 0: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 1: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 2: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 3: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 4: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 5: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 6: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 7: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 8: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 9: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 10: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 11: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 12: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 13: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 14: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 15: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 16: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 17: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 18: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 19: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 20: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 21: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 22: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 23: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 24: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 25: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 26: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 27: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 28: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 29: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 30: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 31: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 32: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 33: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 34: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 35: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 36: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 37: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 38: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 39: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 40: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 41: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 42: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 43: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 44: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 45: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 46: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 47: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 48: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 49: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 50: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 51: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 52: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 53: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 54: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 55: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 56: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 57: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 58: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 59: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 60: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 61: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 62: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 63: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 64: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 65: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 66: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 67: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 68: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 69: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 70: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 71: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 72: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 73: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 74: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 75: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 76: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 77: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 78: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 79: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 80: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 81: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 82: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 83: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 84: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 85: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 86: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 87: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 88: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 89: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 90: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 91: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 92: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 93: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 94: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 95: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 96: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 97: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 98: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 99: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 100: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 101: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 102: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 103: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 104: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 105: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 106: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 107: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 108: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 109: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 110: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 111: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 112: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 113: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 114: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 115: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 116: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 117: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 118: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 119: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 120: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 121: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 122: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 123: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 124: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 125: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 126: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 127: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 128: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 129: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 130: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 131: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 132: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 133: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 134: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 135: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 136: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 137: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 138: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 139: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 140: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 141: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 142: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 143: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 144: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 145: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 146: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 147: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 148: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 149: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 150: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 151: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 152: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 153: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 154: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 155: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 156: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 157: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 158: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 159: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 160: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 161: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 162: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 163: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 164: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 165: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 166: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 167: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 168: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 169: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 170: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 171: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 172: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 173: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 174: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 175: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 176: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 177: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 178: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 179: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 180: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 181: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 182: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 183: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 184: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 185: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 186: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 187: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 188: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 189: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 190: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 191: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 192: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 193: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 194: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 195: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 196: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 197: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 198: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 199: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 200: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 201: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 202: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 203: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 204: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 205: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 206: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 207: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 208: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 209: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 210: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 211: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 212: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 213: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 214: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 215: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 216: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 217: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 218: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 219: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 220: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 221: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 222: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 223: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 224: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 225: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 226: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 227: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 228: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 229: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 230: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 231: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 232: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 233: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 234: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 235: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 236: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 237: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 238: picnic blanket, cotton, blue, size L, qty 2, price 40.00\nItem 239: picnic blanket, cotton, blue, size L, qty 2, price 40.00\ntranslate this to Hebrew",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "paste"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "month,region,revenue\nJan,North,120\nFeb,North,90\nMar,North,150\nApr,South,80\nMay,South,95\nJun,South,130\nturn this into a markdown table",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "paste"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "great, thanks!",
+  "ok": [
+   "hidden"
+  ],
+  "tag": "chat"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "מעולה תודה",
+  "ok": [
+   "hidden"
+  ],
+  "tag": "chat"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "ok thanks 🙌",
+  "ok": [
+   "hidden"
+  ],
+  "tag": "chat"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "balance",
+  "text": "Write a 2,000-word short story about a lighthouse keeper in a literary style, with a twist ending.",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "tag": "writing"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "haiku",
+  "pref": "savings",
+  "text": "Write a warm 3-sentence birthday message for my coworker Dana.",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "writing"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "Should I learn Python or JavaScript first?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "savings"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "savings",
+  "text": "מה עדיף לקנות, אייפון או סמסונג?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "savings"
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "savings",
+  "text": "If I drive 60 mph for 2.5 hours and then 45 mph for 1 hour, how far did I go?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "tag": "savings"
+ }
+]

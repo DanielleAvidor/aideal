@@ -1,17 +1,17 @@
-# AIdeal 1.0.9 – Chrome Web Store submission package
+# AIdeal 1.0.10 – Chrome Web Store submission package
 
 Everything below is ready to paste into the Chrome Web Store developer console. Nothing has been
 submitted. Opening the developer account, paying the one-time fee, accepting the developer
 agreement and pressing Submit are the owner's steps.
 
 ## Package
-- Upload: `dist/aideal-v1.zip`, built with `npm run build` (24 files, manifest at the root, version 1.0.9).
+- Upload: `dist/aideal-v1.zip`, built with `npm run build` (manifest at the root, version 1.0.10).
 - The store takes the name ("AIdeal"), the summary and the icon from `manifest.json`.
 
 ## Store listing tab
 
-**Summary** (from the manifest, 130 of 132 characters):
-Recommends the right model for each task inside ChatGPT, Claude and Gemini. Runs locally; your messages never leave your computer.
+**Summary** (from the manifest, 123 of 132 characters):
+Suggests which model fits each task in ChatGPT, Claude and Gemini. Runs locally; AIdeal never sends your messages anywhere.
 
 **Description** (English, default language):
 
@@ -27,11 +27,13 @@ AIdeal adds a small badge above the message box on ChatGPT, Claude and Gemini:
 • Optional automatic switching on ChatGPT and Gemini, off by default.
 
 Private by design
-• Your messages are read on your computer only and are never sent anywhere.
-• No account, no analytics, no servers. The only stored data is your settings and the quota marks you set.
+• AIdeal reads the message box on your computer only and never sends your text anywhere. (The chat site itself receives your message when you press send, as always.)
+• No account, no analytics, no servers. Stored on your computer: your settings, quota marks (yours and from the site's own limit notices), options the site shows as locked for you, and task-type corrections. Never message text.
 • Works in English and Hebrew.
 
 AIdeal can't see how much quota you have left. It knows only what the site's own limit notices say and what you mark yourself.
+
+Early beta: the suggestions are measured on test messages written by AI, not yet on real users' messages, so treat them as advice. Supported plans: ChatGPT Free, Go, Plus, Pro and work plans; Claude Free, Pro and Max (recommendations only); Gemini with a Google AI plan (without one, Gemini offers a single option, so there is nothing to suggest).
 
 AIdeal is an independent project and is not affiliated with OpenAI, Anthropic or Google.
 
@@ -49,11 +51,13 @@ AIdeal מוסיף תג קטן מעל תיבת ההודעה ב-ChatGPT, ב-Claude
 • החלפה אוטומטית ב-ChatGPT וב-Gemini, כבויה כברירת מחדל.
 
 פרטיות
-• ההודעות נקראות רק במחשב שלכם ולא נשלחות לשום מקום.
-• בלי חשבון, בלי כלי ניתוח, בלי שרתים. נשמרות רק ההגדרות וסימוני המכסה שאתם מסמנים.
+• AIdeal קורא את תיבת ההודעה רק במחשב שלכם ולא שולח את הטקסט לשום מקום. (האתר עצמו מקבל את ההודעה כשלוחצים שליחה, כרגיל.)
+• בלי חשבון, בלי כלי ניתוח, בלי שרתים. נשמרים במחשב רק ההגדרות, סימוני מכסה (שלכם ומהודעות של האתר), אפשרויות שהאתר מראה כנעולות עבורכם ותיקונים לסוג המשימה. אף פעם לא טקסט של הודעות.
 • עובד בעברית ובאנגלית.
 
 AIdeal לא רואה כמה מכסה נשארה לכם. הוא יודע רק מה שהאתר עצמו מודיע ומה שאתם מסמנים.
+
+גרסת בטא מוקדמת: ההמלצות נמדדו על הודעות בדיקה שנכתבו בידי AI, עוד לא על הודעות של משתמשים אמיתיים, אז כדאי להתייחס אליהן כעצה. ב-Gemini בלי מנוי Google AI יש אפשרות אחת בלבד, ולכן אין מה להמליץ.
 
 AIdeal הוא פרויקט עצמאי, ואין לו קשר ל-OpenAI, ל-Anthropic או ל-Google.
 
@@ -76,14 +80,14 @@ AIdeal הוא פרויקט עצמאי, ואין לו קשר ל-OpenAI, ל-Anthro
 Recommend, before a message is sent, which model and reasoning level to use inside the AI chat the user already has open, based on the task type, the user's plan and the user's preference, and switch to it when the user asks.
 
 **Permission justification, storage:**
-Saves the user's settings (plans, preference, language, automatic switching on or off), "quota ran out" marks with their expiry time, and task-type corrections. Message text is never stored.
+Saves the user's settings (plans, preference, language, automatic switching on or off), "quota ran out" marks with their expiry time (set by the user or read from the site's own limit notice), options the site's model menu shows as locked for this account (kept 3 days), and task-type corrections. Message text is never stored.
 
 **Permission justification, host permissions (chatgpt.com, claude.ai, gemini.google.com):**
 The content script shows the recommendation badge above the message box, reads the message box and the model picker locally to detect the task and the current model, and on ChatGPT and Gemini switches the model in the site's own picker when the user presses Switch, or by itself if the user turned on automatic switching. Nothing is sent anywhere.
 
 **Remote code:** No. All code and the small detection models ship in the package.
 
-**Data usage:** tick "Website content" only (the text typed in the message box, processed locally and never transmitted). Then tick all three certifications: not sold to third parties, not used or transferred for purposes unrelated to the single purpose, not used or transferred to determine creditworthiness or for lending.
+**Data usage:** tick "Personal communications" (the chat message the user is typing, which is read locally to detect the task) and "Website content" (the site's model picker and limit notices). Say in the justification that both are processed on the device only and never transmitted. Then tick all three certifications: not sold to third parties, not used or transferred for purposes unrelated to the single purpose, not used or transferred to determine creditworthiness or for lending.
 
 **Privacy policy URL:** https://github.com/DanielleAvidor/aideal/blob/main/PRIVACY.md
 

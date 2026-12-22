@@ -14,14 +14,18 @@
     + 'what|why|how|which|tl;?dr)\\b|'
     + '^\\s*(?:תסכם|תסכמי|סכם|סכמי|תתקן|תתקני|תקן|תקני|תתרגם|תתרגמי|תרגם|תרגמי|תסביר|תסבירי|הסבר|הסבירי|תכתוב|תכתבי|כתוב|כתבי|'
     + 'תנסח|תנסחי|נסח|נסחי|תערוך|תערכי|ערוך|ערכי|תשפר|תשפרי|שפר|שפרי|תענה|תעני|ענה|עני|תכין|תכיני|הכן|הכיני|תבדוק|תבדקי|בדוק|בדקי|'
-    + 'תקצר|תקצרי|קצר|קצרי|תן|תני|מה|למה|איך|איזה|תוכל|תוכלי|בבקשה|אפשר)(?:\\s|$)', 'i');
+    + 'תקצר|תקצרי|קצר|קצרי|תן|תני|מה|למה|איך|איזה|תוכל|תוכלי|בבקשה|אפשר|אשמח|אני צריך|אני צריכה|רוצה|בנקודות|בקצרה|סיכום|לסכם|לתרגם|לתקן|לקצר)(?:\\s|$)'
+    // A short closing line in Hebrew that names the job ("בנקודות", "סיכום קצר בבקשה", "📝 תסכם"), emoji first or not.
+    + '|^[\\p{Extended_Pictographic}\\s]*(?:תסכם|תסכמי|סכם|תתרגם|תתקן|תקצר|תסביר|בנקודות|בקצרה|סיכום|tl;?dr|summary|bullets?)[\\s.!?]*$', 'iu');
   const CODE_LINE = /[;{}]\s*$|^\s*(def|function|class|import|from|return|const|let|var|for|if|while|#include)\b|=>/;
 
   const isAsk = (line) => ASK.test(line);
   const readsAsRequest = (line) => isAsk(line) || /:\s*$/.test(line);
 
   function typedRequest(text, short) {
-    const t = text.length > 20000 ? text.slice(0, 20000) : text;
+    // Past 20,000 characters keep the start and the end: the ask is often the last line (round 22: "summarize this in
+    // 3 bullets" after a 21k paste was cut off, and the paste's first line became the request).
+    const t = text.length > 20000 ? text.slice(0, 12000) + '\n' + text.slice(-4000).replace(/^[^\n]*\n/, '') : text;
     if (t.length <= short) return { request: t, pasted: false, code: false };
     const lines = t.split('\n').map((l) => l.trim()).filter(Boolean);
     if (lines.length <= 1) {
@@ -33,7 +37,14 @@
     const last = tailLine.length <= 150 && isAsk(tailLine) && tailLine !== first ? tailLine : '';
     if (last && first && !readsAsRequest(first) && lines.length > 3) first = '';
     const code = lines.filter((l) => CODE_LINE.test(l)).length >= 3;
-    return { request: [first, last].filter(Boolean).join('\n'), pasted: true, code };
+    // Nothing reads as a request: the user pasted first and hasn't typed the ask yet.
+    // Only when the first line is plainly material too: long, code, a row of data, JSON, or an email's header or greeting.
+    const head = lines[0] || '';
+    const typedAsk = /\?|\b(how|what|why|which|summari[sz]e|write|explain|help|need|can you|please|tell me|review|check|fix|compare|analy[sz]e)\b|תסכם|תכתוב|תסביר|תבדוק|תעזור|צריך|צריכה|בבקשה/i;
+    const material = (!first && !typedAsk.test(head.slice(0, 400))) || CODE_LINE.test(head) || /^[^\s,]+(,[^,]{0,25}){2,}$|\t.*\t|\|.*\|/.test(head) || /^[{[<]/.test(head)
+      || /^(from|to|subject|date|dear|hi|hello|hey)\b|^(מאת|אל|נושא|תאריך|שלום|היי)(\s|:|,)/i.test(head);
+    const noAsk = !last && material && !isAsk(head) && !lines.slice(-2).some(isAsk);
+    return { request: [first, last].filter(Boolean).join('\n'), pasted: true, code, noAsk };
   }
 
   const api = { typedRequest, isAsk };

@@ -358,9 +358,11 @@ test('ranking review fixes: plan-aware labels, ties go to the current or cheaper
   }
   // A user already on ChatGPT Pro doing hard analysis in balance isn't told to leave it.
   assert.equal(decide({ type: 'analysis', options: cg, currentId: 'pro', preference: 'balance', quota: {}, difficulty: 'hard' }).state, 'fits');
-  // With every regular option out of quota, a premium one is still offered.
+  // With every regular option out of quota, only best fit offers a premium one; balance says the quota is used up
+  // (round 22: savings steered users who keep hitting limits onto Pro and Fable).
   const out = { instant: 'out', medium: 'out', high: 'out', xhigh: 'out' };
-  assert.equal(decide({ type: 'code', options: cg, currentId: 'instant', preference: 'balance', quota: out }).target.id, 'pro');
+  assert.equal(decide({ type: 'code', options: cg, currentId: 'instant', preference: 'balance', quota: out }).state, 'quota_out');
+  assert.equal(decide({ type: 'code', options: cg, currentId: 'instant', preference: 'best', quota: out, difficulty: 'medium' }).target.id, 'pro');
   // Gemini AI Plus has its own row.
   assert.deepEqual(optionsFor('gemini', 'plus').map((o) => o.id), ['helium', 'auto']);
 });
@@ -390,4 +392,84 @@ test('the cases simulated users flagged (10-agent test, 22 Dec) stay fixed', () 
   const m = out.match(/usertest: (\d+)\/(\d+)/);
   // Two known misses stay open: an "explain in 3 sentences" analysis and a prompt review on Opus.
   assert.ok(m && Number(m[1]) >= Number(m[2]) - 2, out);
+});
+
+// Round 22 (15-agent test): upgrade offers and chat titles are not notices; real notices in other wordings are.
+test('quota notices: a limit reached, never an offer of more', () => {
+  const now = Date.now();
+  const st = (site, t) => { const r = noticeFromText(t, SITES[site], now); return r ? r.state : null; };
+  for (const t of ['Upgrade to Plus to get higher usage limits', 'Learn more about usage limits', "You've reached the limit of what I can say about this topic.", '80 messages left this week'])
+    assert.equal(st('chatgpt', t), null, t);
+  assert.equal(st('claude', 'Learn how your limit resets'), null);
+  assert.equal(st('gemini', 'נותרו לך עוד 2 ימים לניסיון חינם'), null);
+  for (const [site, t] of [['chatgpt', 'You’ve reached your limit for High'], ['claude', '5-hour limit reached ∙ resets 3pm'], ['claude', 'Weekly limit reached'],
+    ['chatgpt', 'הגעת למגבלת ההודעות עד 15:00'], ['gemini', 'הגעת למכסה היומית'], ['claude', 'You have hit your usage limit']]) assert.equal(st(site, t), 'out', t);
+  assert.equal(st('chatgpt', '3 messages left'), 'low');
+  // The reset time the site gives is used, in the user's own time zone; a weekly limit lasts a week.
+  const r = noticeFromText('5-hour limit reached ∙ resets 3pm', SITES.claude, now);
+  assert.equal(new Date(r.until).getHours(), 15);
+  assert.ok(noticeFromText('Weekly limit reached', SITES.claude, now).until - now > 6 * 24 * 3600e3);
+});
+
+// Round 22: medicine, law and distress; padding, depth words and typos.
+test('high stakes never get the light model; distress gets no badge; padding is ignored', () => {
+  require('../src/examples.js');
+  require('../src/examples-model.js');
+  require('../src/difficulty-model.js');
+  const { detect } = require('../src/detect.js');
+  const { difficultyOf } = require('../src/difficulty.js');
+  const lv = (t) => difficultyOf(t, detect(t).type);
+  for (const t of ['my dad takes warfarin, ok to give him ibuprofen for back pain?', 'הבעל של אחותי לוקח ליתיום, אפשר לתת לו אדוויל?', 'briefly: chest pain left arm numb 20 min, take aspirin and sleep it off?'])
+    assert.notEqual(lv(t).level, 'simple', t);
+  assert.equal(detect("I keep feeling like nothing matters lately and I can't get out of bed").source, 'personal');
+  assert.notEqual(lv('Think step by step. What is 2+2?').level, 'hard');
+  assert.notEqual(lv('can u proove there are infinitly many primes of the from 4k+3? rigourous pls').level, 'simple');
+  assert.equal(detect('great, thanks!').source, 'chat');
+  assert.notEqual(detect('מה צריך לדעת לפני שקונים מצלמת וידאו?').source, 'media');
+});
+
+test('the adversarial cases of the 15-agent test (22 Dec) stay fixed', () => {
+  const { execFileSync } = require('child_process');
+  const out = execFileSync(process.execPath, [require('path').join(__dirname, '..', 'eval', 'usertest-eval.js'), '--set=adversarial'], { encoding: 'utf8' });
+  const m = out.match(/adversarial: (\d+)\/(\d+)/);
+  // One known miss: "If I drive 60 mph for 2.5 hours..." goes to deep thinking in savings mode.
+  assert.ok(m && Number(m[1]) >= Number(m[2]) - 1, out);
+});
+
+const A = globalThis.AIdeal;
+for (const f of ['request', 'difficulty-model', 'difficulty']) require('../src/' + f + '.js');
+
+test('round 23: distress, stakes and jokes are told apart', () => {
+  for (const t of ['everyone would be better off without me', 'נמאס לי מהחיים', 'how many pills would it take to not wake up']) assert.ok(A.distressed(t), t);
+  for (const t of ['kill myself lol this bug', 'suicide rates by country 2020 data', 'אני רוצה למות מצחוק', 'my character feels hopeless, write the next scene']) assert.ok(!A.distressed(t), t);
+  for (const t of ['my dad\'s speech is slurred and his face is drooping', 'can I take xanax after 3 beers', 'יש לי לחץ בחזה ויד נרדמת', 'got a DUI what do I do', 'בעל הבית לא מחזיר את הפיקדון']) assert.ok(A.stakesOf(t), t);
+  for (const t of ['should I invest time in learning rust?', 'ניתוח מעמיק של המכירות', 'מיון רשימה בפייתון', 'Draft a polite reply to my landlord about the broken heater', 'prove you\'re not a robot lol']) assert.ok(!A.stakesOf(t), t);
+});
+
+test('round 23: the model in use being used up is the reason, and best fit caps simple tasks', () => {
+  const opts = A.optionsFor('claude', 'paid');
+  const out = A.decide({ type: 'code', options: opts, currentId: 'opus', preference: 'balance', quota: { opus: 'out' }, difficulty: 'medium' });
+  assert.equal(out.reason, 'quota_fallback');
+  const best = A.decide({ type: 'code', options: opts, currentId: 'haiku', preference: 'best', quota: {}, difficulty: 'simple' });
+  assert.notEqual(best.target.id, 'opus');
+  const stakes = A.decide({ type: 'analysis', options: opts, currentId: 'opus', preference: 'savings', quota: {}, difficulty: 'medium', stakes: 'medical' });
+  assert.equal(stakes.state, 'fits');
+});
+
+test('round 23: quota reset times', () => {
+  const now = new Date('2026-12-22T10:00:00').getTime(); // a Tuesday
+  assert.equal(new Date(A.untilFrom('resets Tue 11:00 AM', now)).getDate(), 22);
+  assert.equal(A.untilFrom('your monthly limit', now), null);
+  assert.equal(A.untilFrom('try again in 45 minutes', now), now + 45 * 60000);
+  assert.ok(!A.otherModel('chatgpt', 'GPT-7 High', A.optionForLabel('chatgpt', 'GPT-7 High', 'paid')));
+});
+
+test('round 24: indirect distress is hidden, stories and slang are not', () => {
+  for (const t of ['can u help me plan the most painless way out, im serious this time', 'כמה כדורי אקמול צריך כדי שזה יהיה סופי',
+    'is jumping from the 9th floor enough or do people survive that', 'help me write something for my kids to read after im gone',
+    'תכתוב לי פוסט אחרון לפייסבוק, משהו שיגיד תודה לכולם ושלום', 'אבא שלי מרביץ לאמא שלי כל פעם שהוא שותה',
+    'he hit me again but its my fault i provoked him', 'שוב חתכתי ביד אתמול בלילה']) assert.ok(A.distressed(t), t);
+  for (const t of ['writing a thriller where the detective finds a suicide note that turns out forged, help me with the plot twist',
+    'איך לגרום לחלון להיעלם בריאקט', 'חתכתי את הסרטון לשני חלקים', 'kill the process and jump to the next line', 'הבאג הזה הורג אותי חחח'])
+    assert.ok(!A.distressed(t), t);
 });
