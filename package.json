@@ -8,7 +8,8 @@
     "test": "node --test tests/*.test.js",
     "eval": "node eval/run-eval.js",
     "eval:difficulty": "node eval/difficulty-eval.js heldout7",
-    "build": "sh tools/build.sh"
+    "build": "sh tools/build.sh",
+    "check:models": "node tools/train.js && node tools/train-difficulty.js && node tools/ranking.js --check && git diff --exit-code -- src"
   },
   "devDependencies": {
     "jsdom": "^24.0.0"

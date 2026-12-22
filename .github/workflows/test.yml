@@ -21,5 +21,7 @@ jobs:
       - run: npm test
       - name: Evaluation sets (prints scores)
         run: npm run eval && npm run eval:difficulty
+      - name: Models and ranking rebuild to the committed files
+        run: npm run check:models
       - name: Package
         run: npm run build
