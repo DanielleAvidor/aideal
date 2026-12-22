@@ -483,7 +483,7 @@
     const d = state.lastDecision;
     const v = (globalThis.chrome && chrome.runtime && chrome.runtime.getManifest) ? chrome.runtime.getManifest().version : '?';
     const lines = [
-      `AIdeal ${v} page check, ${siteKey}, ${location.pathname.split('/')[1] || '/'}`,
+      `AIdeal ${v} page check, ${siteKey}, ${location.pathname.split('/')[1] || '/'}, selectors last checked live ${SITE.liveChecked || 'never'}`,
       `plan ${planOf()}, preference ${(state.settings && state.settings.preference) || '?'}`,
       `input: ${which(SITE.input) || 'NOT FOUND'}`,
       `send: ${which(SITE.send) || 'NOT FOUND'}`,

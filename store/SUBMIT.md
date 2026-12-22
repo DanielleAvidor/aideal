@@ -91,6 +91,29 @@ The content script shows the recommendation badge above the message box, reads t
 
 **Privacy policy URL:** https://github.com/DanielleAvidor/aideal/blob/main/PRIVACY.md
 
+## Test instructions tab (for the reviewer)
+
+Paste this, so the reviewer doesn't see an empty badge and think the extension is broken:
+
+```
+AIdeal needs no account of its own and no login to any AIdeal service. It works on chatgpt.com, claude.ai and
+gemini.google.com while you are signed in to them; a free ChatGPT account is enough to see it work.
+
+1. After installing, the settings page opens. Press "Turn on AIdeal". Leave the plans as they are (Free).
+2. Open chatgpt.com, signed in to a free account, and start a new chat.
+3. Type, without sending: "Prove that the square root of 2 is irrational, step by step".
+   A small badge appears above the message box: Analysis, a recommendation for the "Think" option and a Switch button.
+   Press Switch: the model picker moves to Think. Nothing is sent until you press send yourself.
+4. Clear the box and type: "What is 72 Fahrenheit in Celsius?". The badge says the current Instant option fits.
+5. Type "thanks!": no badge (nothing to recommend).
+6. On claude.ai the badge only recommends (Claude's terms don't allow automated use), so there is no Switch button.
+   On gemini.google.com without a Google AI plan there is only one option, so AIdeal shows nothing there; this is
+   expected.
+
+AIdeal never sends anything over the network: the message is read in the page to pick a recommendation. Automatic
+switching is off by default (settings page).
+```
+
 ## Distribution tab
 - Payment: free.
 - Visibility: **Unlisted** for the beta (only people with the link can install, and they get updates automatically), then Public after the beta.
@@ -101,5 +124,5 @@ The content script shows the recommendation badge above the message box, reads t
 - The contact email set in the account may be shown on the listing; choose the address to show.
 
 ## Right before pressing Submit
-- Re-check the ChatGPT and Gemini pickers on the live sites, since ChatGPT changes its picker often. If they changed, fix, bump the version, rebuild and upload the new zip.
+- Run docs/LIVE-CHECK.md on the live sites, since ChatGPT changes its picker often. If something changed, fix, bump the version, rebuild and upload the new zip.
 - Review usually takes from a few days to a few weeks for a new extension with site access.

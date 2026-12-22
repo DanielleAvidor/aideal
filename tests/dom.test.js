@@ -1,5 +1,6 @@
 // Badge behaviour on fake pages that imitate each site. Needs jsdom (npm install).
-// The real sites' markup is UNVERIFIED: these pages only check AIdeal's own logic.
+// These are fake pages, not the live markup: they check AIdeal's own logic. The live sites are checked by hand with
+// docs/LIVE-CHECK.md before each release.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');

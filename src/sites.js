@@ -1,10 +1,10 @@
 // Per-site data: where things are on each page, which options the picker offers, and their level.
-// UNVERIFIED: selectors and option labels come from public sources and the stage 0 prototype design.
-// They must be checked against the prototype reports from a signed-in browser before release.
+// Selectors and option labels were last checked on the live sites, in a signed-in Chrome, on the date in each site's
+// liveChecked (README "Status"; commit 972648b and the 1.0.4 to 1.0.10 live tests). Sites change their pages often:
+// before every release, run the checklist in docs/LIVE-CHECK.md and update liveChecked.
 // Ranks come from src/ranking.js (built by tools/ranking.js from public benchmark results); the level placeholders
 // below are used only for an option the ranking doesn't cover.
-// Options and plans checked against each provider's help and pricing pages on 22 Dec 2026 (labels still UNVERIFIED
-// in a signed-in browser).
+// Options and plans checked against each provider's help and pricing pages on 22 Dec 2026.
 (function (root) {
   const PLACEHOLDER = {
     light: { short: 90, summary: 80, writing: 60, code: 50, analysis: 40 },
@@ -42,7 +42,7 @@
       name: 'ChatGPT',
       hosts: ['chatgpt.com'],
       canSwitch: true,
-      verified: false,
+      liveChecked: '2026-12-22',
       input: ['#prompt-textarea', 'div.ProseMirror[contenteditable="true"]', 'textarea'],
       send: ['button[data-testid="send-button"]', 'button[aria-label="Send prompt"]', 'button[aria-label="Send"]', 'form button[type="submit"]'],
       picker: ['[data-testid="model-switcher-dropdown-button"]', 'button[aria-label="Select ChatGPT model"]', 'button[data-testid*="model" i]', 'button[aria-label*="model" i]'],
@@ -77,7 +77,7 @@
       hosts: ['claude.ai'],
       // Stage 0: the consumer terms bar access "through automated or non-human means", so no switching.
       canSwitch: false,
-      verified: false,
+      liveChecked: '2026-12-22',
       input: ['div.ProseMirror[contenteditable="true"]', 'div[contenteditable="true"][role="textbox"]', 'textarea'],
       send: ['button[aria-label="Send message"]', 'button[aria-label="Send Message"]'],
       picker: ['[data-testid="model-selector-dropdown"]', 'button[data-testid*="model" i]', 'button[aria-label*="model" i]'],
@@ -98,7 +98,7 @@
       name: 'Gemini',
       hosts: ['gemini.google.com'],
       canSwitch: true,
-      verified: false,
+      liveChecked: '2026-12-22',
       input: ['rich-textarea [contenteditable="true"]', 'div[contenteditable="true"][role="textbox"]', 'textarea'],
       send: ['button.send-button', '.send-button button', 'button[aria-label="Send message"]', 'button[aria-label="שליחת הודעה"]'],
       picker: ['[data-test-id="bard-mode-menu-button"]', 'button[data-test-id*="mode" i]', 'button[aria-label*="mode" i]'],

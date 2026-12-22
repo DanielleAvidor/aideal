@@ -1,6 +1,6 @@
 // AIdeal page helpers: finding the message box and the model picker on the page, and switching the model the way a
-// person would (open the picker, pick the item). Used by content.js; selectors come from sites.js and are UNVERIFIED
-// until the prototype reports from a signed-in browser.
+// person would (open the picker, pick the item). Used by content.js; selectors come from sites.js (see liveChecked
+// there and docs/LIVE-CHECK.md).
 (function (root) {
   function makePage({ SITE, siteKey, S, planOf }) {
     const A = root.AIdeal;
@@ -101,7 +101,7 @@
     }
 
     const MENU_SEL = '[role="menu"],[role="listbox"]';
-    // Conversation turns on each site (UNVERIFIED): never read for notices.
+    // Conversation turns on each site: never read for notices.
     const TURNS = '[data-message-author-role],[data-testid^="conversation-turn"],.font-user-message,.font-claude-message,user-query,model-response,message-content';
     const ITEM_SEL = '[role="menuitem"],[role="menuitemradio"],[role="option"]';
     const SKIP_ITEM = /upgrade|get plus|get pro|try |learn more|שדרג|לשדרג|מידע נוסף/i;
