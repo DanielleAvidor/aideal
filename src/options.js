@@ -1,0 +1,204 @@
+// Settings page: consent, pause, tools and plans, preference, what is stored and deleting it.
+const HE = (navigator.language || '').toLowerCase().startsWith('he');
+const T = HE ? {
+  consentTitle: 'לפני שמתחילים',
+  consentText: 'AIdeal קורא את הטקסט שמוקלד בתיבת ההודעה ב-ChatGPT, ב-Claude וב-Gemini, רק במחשב הזה וכדי לזהות את סוג המשימה. הוא גם קורא הודעות קצרות של האתר על מכסה. הטקסט לא נשמר ולא יוצא מהמחשב: הוא מועבר רק לתוסף עצמו, ואם המודל המובנה של Chrome כבר נמצא במחשב, גם אליו. נשמרים במחשב רק ההגדרות, סימוני "נגמרה המכסה" ותיקונים לסוג המשימה.',
+  consentBtn: 'להפעיל את AIdeal', consentDone: 'AIdeal פועל.',
+  reloadNote: 'בלשוניות של ChatGPT, Claude או Gemini שכבר היו פתוחות צריך לרענן את העמוד פעם אחת.',
+  pauseLabel: 'להשהות את AIdeal (בלי למחוק נתונים)',
+  toolsTitle: 'כלים ומנויים', none: 'לא בשימוש', free: 'חינמי', paid: 'בתשלום', pro: 'בתשלום, התוכנית הגבוהה',
+  prefTitle: 'מה חשוב',
+  best: ['הכי מתאים למשימה', 'תמיד המודל שמדורג הכי גבוה לסוג המשימה.'],
+  balance: ['איזון (ברירת מחדל)', 'מודל קל למשימות פשוטות, מודל חזק כשצריך, וחיסכון כשהמכסה נמוכה.'],
+  savings: ['חיסכון', 'הרמה הנמוכה ביותר שמספיקה למשימה.'],
+  dataTitle: 'מה נשמר במחשב', dataText: 'הגדרות, סימוני "נגמרה המכסה" ותיקונים לסוג המשימה. בלי תוכן של הודעות.',
+  stats: (q, c) => `סימוני מכסה: ${q} · תיקונים: ${c}`,
+  outItem: (site, opt, until) => `${site}, ${opt}: המכסה סומנה כגמורה עד ${until}`,
+  noticeItem: (site, opt, st) => `${site}, ${opt}: האתר הודיע על מכסה ${st === 'out' ? 'שנגמרה' : 'נמוכה'}`,
+  corrItem: (word, type, n) => `"${word}" ← ${type} (${n >= 2 ? 'נלמד' : 'תיקון אחד, נלמד אחרי שניים'})`,
+  types: { short: 'שאלה קצרה', summary: 'סיכום', writing: 'כתיבה', code: 'קוד', analysis: 'ניתוח וחשיבה' },
+  del: 'למחוק', wipe: 'למחוק את כל הנתונים ולכבות את AIdeal', wiped: 'הכול נמחק ו-AIdeal כבוי',
+  privacy: 'מדיניות פרטיות',
+  nanoTitle: 'זיהוי חכם יותר',
+  nanoText: 'כשרשימות המילים לא בטוחות, AIdeal משווה את ההודעה לדוגמאות מתויגות שמגיעות עם התוסף. אם המודל המובנה של Chrome (Gemini Nano) כבר נמצא במחשב, AIdeal שואל גם אותו. הכול רץ במחשב הזה, ושום טקסט לא יוצא ממנו. תמיכה בעברית במודל של Chrome עדיין חלקית.',
+  nanoLabel: 'להשתמש במודל המובנה של Chrome כשהוא זמין',
+  nanoStates: { available: 'המודל של Chrome מוכן במחשב הזה.', downloadable: 'אפשר להוריד את המודל של Chrome. ההורדה גדולה וצריך לפחות 22GB פנויים.',
+    downloading: 'המודל של Chrome בהורדה.', unavailable: 'המחשב הזה לא עומד בדרישות של המודל של Chrome. AIdeal ממשיך עם הדוגמאות.',
+    unsupported: 'הגרסה הזאת של Chrome לא תומכת במודל המובנה. AIdeal ממשיך עם הדוגמאות.' },
+  nanoDownload: 'להוריד את המודל של Chrome', nanoProgress: (p) => `הורדה: ${p}%`,
+} : {
+  consentTitle: 'Before you start',
+  consentText: 'AIdeal reads the text typed in the message box on ChatGPT, Claude and Gemini, only on this computer, to detect the task type. It also reads short site notices about quota. The text is never saved and never leaves this computer: it goes only to the extension itself and, if Chrome\'s built-in model is already on this computer, to that model. Only settings, "quota ran out" marks and task-type corrections are stored on this computer.',
+  consentBtn: 'Turn on AIdeal', consentDone: 'AIdeal is on.',
+  reloadNote: 'ChatGPT, Claude or Gemini tabs that were already open need one page reload.',
+  pauseLabel: 'Pause AIdeal (keeps your data)',
+  toolsTitle: 'Tools and plans', none: 'Not used', free: 'Free', paid: 'Paid', pro: 'Paid, top plan',
+  prefTitle: 'What matters',
+  best: ['Best fit for the task', 'Always the model ranked highest for the task type.'],
+  balance: ['Balance (default)', 'A light model for simple tasks, a strong one when needed, saving when quota is low.'],
+  savings: ['Savings', 'The lowest level that is enough for the task.'],
+  dataTitle: 'What is stored on this computer', dataText: 'Settings, "quota ran out" marks and task-type corrections. No message content.',
+  stats: (q, c) => `Quota marks: ${q} · Corrections: ${c}`,
+  outItem: (site, opt, until) => `${site}, ${opt}: marked as used up until ${until}`,
+  noticeItem: (site, opt, st) => `${site}, ${opt}: the site reported ${st === 'out' ? 'no quota left' : 'low quota'}`,
+  corrItem: (word, type, n) => `"${word}" → ${type} (${n >= 2 ? 'learned' : 'one correction, learned after two'})`,
+  types: { short: 'Short question', summary: 'Summary', writing: 'Writing', code: 'Code', analysis: 'Analysis' },
+  del: 'Delete', wipe: 'Delete all data and turn AIdeal off', wiped: 'Everything deleted, AIdeal is off',
+  privacy: 'Privacy policy',
+  nanoTitle: 'Smarter detection',
+  nanoText: "When the word lists aren't sure, AIdeal compares the message with labeled examples that ship with the extension. If Chrome's built-in model (Gemini Nano) is already on this computer, AIdeal asks it too. Everything runs on this computer; no text leaves it. Hebrew support in Chrome's model is still partial.",
+  nanoLabel: "Use Chrome's built-in model when available",
+  nanoStates: { available: "Chrome's model is ready on this computer.", downloadable: "Chrome's model can be downloaded. The download is large and needs at least 22 GB free.",
+    downloading: "Chrome's model is downloading.", unavailable: "This computer doesn't meet the requirements of Chrome's model. AIdeal keeps using the examples.",
+    unsupported: "This version of Chrome doesn't support the built-in model. AIdeal keeps using the examples." },
+  nanoDownload: "Download Chrome's model", nanoProgress: (p) => `Downloading: ${p}%`,
+};
+document.documentElement.dir = HE ? 'rtl' : 'ltr';
+document.documentElement.lang = HE ? 'he' : 'en';
+const $ = (id) => document.getElementById(id);
+for (const id of ['consentTitle', 'consentText', 'consentBtn', 'reloadNote', 'pauseLabel', 'toolsTitle', 'prefTitle', 'nanoTitle', 'nanoText', 'nanoLabel', 'nanoDownload', 'dataTitle', 'dataText', 'wipe', 'privacy']) $(id).textContent = T[id];
+$('ver').textContent = chrome.runtime.getManifest().version;
+
+const SITES = [['chatgpt', 'ChatGPT'], ['claude', 'Claude'], ['gemini', 'Gemini']];
+const SITE_NAME = Object.fromEntries(SITES);
+const store = chrome.storage.local;
+
+async function getSettings() {
+  const d = await store.get('settings');
+  return Object.assign({ consent: false, off: false, preference: 'balance', plans: {}, nano: true }, d.settings);
+}
+async function save(patch) {
+  const s = await getSettings();
+  await store.set({ settings: Object.assign(s, patch) });
+}
+const li = (text, onDelete) => {
+  const item = document.createElement('li');
+  item.textContent = text;
+  const b = document.createElement('button');
+  b.textContent = T.del;
+  b.setAttribute('aria-label', T.del + ': ' + text);
+  b.addEventListener('click', async () => { await onDelete(); render(); });
+  item.append(b);
+  return item;
+};
+
+async function render() {
+  const s = await getSettings();
+  $('consentBtn').hidden = s.consent && !s.off;
+  $('consentDone').hidden = !s.consent || s.off;
+  $('consentDone').textContent = T.consentDone;
+  $('reloadNote').hidden = !s.consent || s.off;
+  $('pauseRow').hidden = !s.consent;
+  $('pause').checked = !!s.off;
+
+  $('tools').replaceChildren(...SITES.map(([key, name]) => {
+    const label = document.createElement('label');
+    label.textContent = name + ': ';
+    const sel = document.createElement('select');
+    // Plan names are the provider's own; unknown sites fall back to Free / Paid / Paid, top plan.
+    const site = (globalThis.AIdeal && globalThis.AIdeal.SITES && globalThis.AIdeal.SITES[key]) || {};
+    const plans = ['none'].concat(Object.keys(site.plans || { free: 1, paid: 1, pro: 1 }));
+    for (const v of plans) {
+      const o = document.createElement('option');
+      o.value = v; o.textContent = v === 'none' ? T.none : ((site.planNames && site.planNames[v]) || T[v] || v);
+      sel.append(o);
+    }
+    sel.value = s.plans[key] || 'paid';
+    sel.addEventListener('change', async () => {
+      const cur = await getSettings();
+      await save({ plans: Object.assign({}, cur.plans, { [key]: sel.value }) });
+    });
+    label.append(sel);
+    return label;
+  }));
+
+  $('prefs').replaceChildren(...['best', 'balance', 'savings'].map((p) => {
+    const label = document.createElement('label');
+    const r = document.createElement('input');
+    r.type = 'radio'; r.name = 'pref'; r.value = p; r.checked = s.preference === p;
+    r.addEventListener('change', () => save({ preference: p }));
+    const t = document.createElement('strong'); t.textContent = ' ' + T[p][0];
+    const d = document.createElement('div'); d.className = 'muted'; d.textContent = T[p][1];
+    label.append(r, t, d);
+    return label;
+  }));
+
+  $('nanoOn').checked = s.nano !== false;
+  renderNano();
+
+  const d = await store.get(['quota', 'corrections']);
+  const quota = d.quota || {};
+  const corrections = d.corrections || {};
+  const now = Date.now();
+  const items = [];
+  let qn = 0;
+  for (const [site, opts] of Object.entries(quota)) {
+    for (const [opt, rec] of Object.entries(opts || {})) {
+      const delOne = async () => {
+        const cur = (await store.get('quota')).quota || {};
+        if (cur[site]) { delete cur[site][opt]; await store.set({ quota: cur }); }
+      };
+      if (rec && rec.manualOutUntil && rec.manualOutUntil > now) {
+        qn++;
+        items.push(li(T.outItem(SITE_NAME[site] || site, opt, new Date(rec.manualOutUntil).toLocaleString(HE ? 'he-IL' : undefined)), delOne));
+      } else if (rec && rec.notice) {
+        qn++;
+        items.push(li(T.noticeItem(SITE_NAME[site] || site, opt, rec.notice.state), delOne));
+      }
+    }
+  }
+  for (const [key, counts] of Object.entries(corrections)) {
+    const word = key.split(':').slice(1).join(':');
+    const [type, n] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0] || [];
+    if (!type) continue;
+    items.push(li(T.corrItem(word, T.types[type] || type, n), async () => {
+      const cur = (await store.get('corrections')).corrections || {};
+      delete cur[key];
+      await store.set({ corrections: cur });
+    }));
+  }
+  $('dataStats').textContent = T.stats(qn, Object.keys(corrections).length);
+  $('dataList').replaceChildren(...items);
+}
+
+// Chrome's built-in model: status, and the download, which Chrome allows only after a click.
+const NANO_OPTS = { expectedInputs: [{ type: 'text', languages: ['en'] }], expectedOutputs: [{ type: 'text', languages: ['en'] }] };
+async function nanoAvailability() {
+  if (typeof LanguageModel === 'undefined') return 'unsupported';
+  try { return await LanguageModel.availability(NANO_OPTS); } catch (e) { return 'unavailable'; }
+}
+// The worker is where AIdeal asks the model, so its answer is the one shown.
+const workerState = () => new Promise((res) => {
+  try { chrome.runtime.sendMessage({ type: 'nanoState' }, (r) => res((!chrome.runtime.lastError && r && r.state) || null)); } catch (e) { res(null); }
+});
+async function renderNano() {
+  const st = (await workerState()) || (await nanoAvailability());
+  $('nanoStatus').textContent = T.nanoStates[st] || T.nanoStates.unavailable;
+  $('nanoDownload').hidden = st !== 'downloadable' && st !== 'downloading';
+}
+$('nanoOn').addEventListener('change', () => save({ nano: $('nanoOn').checked }));
+$('nanoDownload').addEventListener('click', async () => {
+  $('nanoDownload').disabled = true;
+  try {
+    const session = await LanguageModel.create({
+      ...NANO_OPTS,
+      monitor(m) { m.addEventListener('downloadprogress', (e) => { $('nanoStatus').textContent = T.nanoProgress(Math.round(e.loaded * 100)); }); },
+    });
+    session.destroy();
+  } catch (e) { /* the status line shows what Chrome reports */ }
+  $('nanoDownload').disabled = false;
+  renderNano();
+});
+
+$('consentBtn').addEventListener('click', async () => { await save({ consent: true, off: false }); render(); });
+$('pause').addEventListener('change', async () => { await save({ off: $('pause').checked }); render(); });
+// Stay in step with changes made from the badge while this page is open.
+chrome.storage.onChanged.addListener(() => render());
+$('wipe').addEventListener('click', async () => {
+  await store.clear();
+  // Remember only that AIdeal is off, so the pages don't ask for approval again.
+  await store.set({ settings: { consent: false, off: true } });
+  $('wipe').textContent = T.wiped;
+  render();
+});
+render();

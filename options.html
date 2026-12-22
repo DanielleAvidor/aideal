@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AIdeal</title>
+  <style>
+    body{font:15px/1.5 system-ui,sans-serif;max-width:640px;margin:32px auto;padding:0 16px;color:#1f2328}
+    h1{font-size:22px}h2{font-size:17px;margin-top:28px}
+    .card{border:1px solid #d0d7de;border-radius:10px;padding:14px 16px;margin:12px 0}
+    .consent{border-color:#8250df}
+    label{display:block;margin:6px 0}
+    select{font:inherit}
+    button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid #d0d7de;background:#f6f8fa;cursor:pointer}
+    button.primary{background:#8250df;color:#fff;border-color:#8250df}
+    .muted{color:#57606a;font-size:13px}
+    .ok{color:#1a7f37}
+    ul{padding-inline-start:20px}li{margin:4px 0}li button{padding:1px 8px;font-size:13px;margin-inline-start:8px}
+    @media (prefers-color-scheme: dark){body{background:#22272e;color:#adbac7}.card{border-color:#444c56}
+      button{background:#2d333b;color:#adbac7;border-color:#444c56}.muted{color:#768390}}
+  </style>
+</head>
+<body>
+  <h1>AIdeal</h1>
+  <div class="card consent" id="consentCard">
+    <h2 id="consentTitle"></h2>
+    <p id="consentText"></p>
+    <button class="primary" id="consentBtn"></button>
+    <p class="ok" id="consentDone" hidden></p>
+    <p class="muted" id="reloadNote" hidden></p>
+    <label id="pauseRow" hidden><input type="checkbox" id="pause"> <span id="pauseLabel"></span></label>
+  </div>
+
+  <h2 id="toolsTitle"></h2>
+  <div class="card" id="tools"></div>
+
+  <h2 id="prefTitle"></h2>
+  <div class="card" id="prefs"></div>
+
+  <h2 id="nanoTitle"></h2>
+  <div class="card">
+    <p id="nanoText"></p>
+    <label><input type="checkbox" id="nanoOn"> <span id="nanoLabel"></span></label>
+    <p class="muted" id="nanoStatus"></p>
+    <button id="nanoDownload" hidden></button>
+  </div>
+
+  <h2 id="dataTitle"></h2>
+  <div class="card">
+    <p id="dataText"></p>
+    <p class="muted" id="dataStats"></p>
+    <ul id="dataList"></ul>
+    <button id="wipe"></button>
+  </div>
+
+  <p class="muted"><a id="privacy" href="privacy.html" target="_blank"></a> · v<span id="ver"></span></p>
+  <script src="src/ranking.js"></script>
+  <script src="src/sites.js"></script>
+  <script src="src/options.js"></script>
+</body>
+</html>
