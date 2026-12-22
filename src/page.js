@@ -1,0 +1,148 @@
+// AIdeal page helpers: finding the message box and the model picker on the page, and switching the model the way a
+// person would (open the picker, pick the item). Used by content.js; selectors come from sites.js and are UNVERIFIED
+// until the prototype reports from a signed-in browser.
+(function (root) {
+  function makePage({ SITE, siteKey, S, planOf }) {
+    const A = root.AIdeal;
+    const visible = (el) => !!el && el.isConnected && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+    const first = (sels) => {
+      for (const s of sels) {
+        const el = [...document.querySelectorAll(s)].find(visible);
+        if (el) return el;
+      }
+      return null;
+    };
+    const cache = {};
+    const cached = (name, find) => {
+      const c = cache[name];
+      if (c && c.isConnected && visible(c)) return c;
+      cache[name] = find();
+      return cache[name];
+    };
+    const getInput = () => cached('input', () => first(SITE.input));
+    const getKnownPicker = () => cached('picker', () => first(SITE.picker));
+
+    const labelOf = (el) => (el ? ((el.textContent || '').replace(/\s+/g, ' ').trim() || el.getAttribute('aria-label') || '') : '');
+    const textOf = (el) => (el ? ('value' in el && typeof el.value === 'string' ? el.value : el.innerText || el.textContent || '') : '');
+    const EDITABLE = 'textarea,input,[contenteditable]:not([contenteditable="false"]),[role="textbox"]';
+    const isEditable = (n) => !!(n.isContentEditable || (n.closest && n.closest(EDITABLE)));
+
+    // Used only to point at the picker; switching uses the known selectors alone.
+    function findPicker() {
+      const known = getKnownPicker();
+      if (known) return known;
+      const re = new RegExp(SITE.pickerText, 'i');
+      const input = getInput();
+      const cands = [...document.querySelectorAll('button,[role="button"]')]
+        .filter(visible)
+        .filter((b) => (b.hasAttribute('aria-haspopup') || b.hasAttribute('aria-expanded')) && re.test(labelOf(b)));
+      if (!cands.length) return null;
+      if (!input) return cands[0];
+      const r = input.getBoundingClientRect();
+      const dist = (b) => { const q = b.getBoundingClientRect(); return Math.hypot(q.left - r.left, q.top - r.top); };
+      return cands.sort((a, b) => dist(a) - dist(b))[0];
+    }
+
+    const MENU_SEL = '[role="menu"],[role="listbox"]';
+    // Conversation turns on each site (UNVERIFIED): never read for notices.
+    const TURNS = '[data-message-author-role],[data-testid^="conversation-turn"],.font-user-message,.font-claude-message,user-query,model-response,message-content';
+    const ITEM_SEL = '[role="menuitem"],[role="menuitemradio"],[role="option"]';
+    const SKIP_ITEM = /upgrade|get plus|get pro|try |learn more|שדרג|לשדרג|מידע נוסף/i;
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    async function press(el) {
+      const r = el.getBoundingClientRect();
+      const o = { bubbles: true, cancelable: true, composed: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, button: 0 };
+      el.dispatchEvent(new PointerEvent('pointerdown', { ...o, pointerType: 'mouse', isPrimary: true }));
+      el.dispatchEvent(new MouseEvent('mousedown', o));
+      el.dispatchEvent(new PointerEvent('pointerup', { ...o, pointerType: 'mouse', isPrimary: true }));
+      el.dispatchEvent(new MouseEvent('mouseup', o));
+      await sleep(150);
+    }
+    const pageEscape = () => {
+      const o = { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true };
+      (document.activeElement || document.body).dispatchEvent(new KeyboardEvent('keydown', o));
+    };
+
+    // The menu that a press opened: the one the picker names, or one that was not there before.
+    function openedMenu(picker, before) {
+      const id = picker && picker.getAttribute('aria-controls');
+      const named = id && document.getElementById(id);
+      if (named && visible(named)) return named;
+      const pid = picker && picker.id && typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(picker.id) : null;
+      const labelled = pid && document.querySelector(`[aria-labelledby="${pid}"]`);
+      if (labelled && visible(labelled) && labelled.matches(MENU_SEL)) return labelled;
+      return [...document.querySelectorAll(MENU_SEL)].filter(visible).find((m) => !before.has(m)) || null;
+    }
+    function itemsIn(menu) {
+      return [...menu.querySelectorAll(ITEM_SEL)].filter(visible).filter((i) =>
+        !i.closest('a[href]') && !i.matches('a[href]') && i.getAttribute('aria-disabled') !== 'true' && !SKIP_ITEM.test(i.textContent || ''));
+    }
+
+    // An item's own name: its first line of text, without the description under it.
+    function itemName(i) {
+      const lines = (i.innerText || i.textContent || '').split('\n').map((l) => l.trim()).filter(Boolean);
+      return lines[0] || i.getAttribute('aria-label') || '';
+    }
+
+    // Switching runs only after the user presses "Switch" in the badge.
+    async function switchTo(target) {
+      const picker = getKnownPicker();
+      if (!picker) return false;
+      // Only switch from a state we understand.
+      if (!A.optionForLabel(siteKey, labelOf(picker), planOf())) return false;
+      const opened = [];
+      let before = new Set([...document.querySelectorAll(MENU_SEL)]);
+      await press(picker);
+      if (!openedMenu(picker, before)) { picker.click(); await sleep(300); }
+      let menu = openedMenu(picker, before);
+      for (let level = 0; level < 2 && menu; level++) {
+        opened.push(menu);
+        // The item whose own name maps to the target, never one that only mentions it in a description.
+        const item = itemsIn(menu).find((i) => {
+          const o = A.optionForLabel(siteKey, itemName(i), planOf());
+          return o && o.id === target.id;
+        });
+        if (!item) break;
+        const opensSub = item.getAttribute('aria-haspopup') === 'menu' || item.getAttribute('aria-haspopup') === 'true';
+        before = new Set([...document.querySelectorAll(MENU_SEL)]);
+        item.click();
+        await sleep(opensSub ? 300 : 0);
+        if (!opensSub) break;
+        menu = openedMenu(item, before);
+      }
+      // Close only a menu that AIdeal opened and that is still open.
+      if (opened.some((m) => m.isConnected && visible(m))) pageEscape();
+      cache.picker = null;
+      for (let t = 0; t < 5; t++) {
+        await sleep(250);
+        const now = A.optionForLabel(siteKey, labelOf(getKnownPicker()), planOf());
+        if (now && now.id === target.id) return true;
+        cache.picker = null;
+      }
+      return false;
+    }
+
+    const outlined = new WeakMap(); // element -> { style, timer }
+    function highlightPicker() {
+      const p = findPicker();
+      if (!p) return false;
+      p.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      let rec = outlined.get(p);
+      if (rec) clearTimeout(rec.timer);
+      else { rec = { style: [p.style.outline, p.style.outlineOffset] }; outlined.set(p, rec); }
+      p.style.outline = '3px solid #8250df';
+      p.style.outlineOffset = '3px';
+      rec.timer = setTimeout(() => {
+        p.style.outline = rec.style[0];
+        p.style.outlineOffset = rec.style[1];
+        outlined.delete(p);
+      }, 5000);
+      return true;
+    }
+
+    return { visible, first, cached, getInput, getKnownPicker, labelOf, textOf, EDITABLE, TURNS, isEditable, findPicker, switchTo, highlightPicker };
+  }
+
+  root.AIdeal = Object.assign(root.AIdeal || {}, { makePage });
+})(typeof globalThis !== 'undefined' ? globalThis : this);

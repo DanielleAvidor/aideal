@@ -1,0 +1,232 @@
+// AIdeal badge: the small recommendation shown above the message box, in a closed shadow DOM positioned over the
+// page (never inside the site's own markup), with its menu, screen-reader announcements and theme. Used by content.js.
+(function (g) {
+  function makeBadge(ctx) {
+    const { state, S, SITE, alive, store, page, actions } = ctx;
+    const { visible, first, cached, getInput } = page;
+    const teardown = (...a) => actions.teardown(...a);
+    const currentOption = (...a) => actions.currentOption(...a);
+    const chatKey = (...a) => actions.chatKey(...a);
+    const evaluate = (...a) => actions.evaluate(...a);
+    const correct = (...a) => actions.correct(...a);
+    const onSwitch = (...a) => actions.onSwitch(...a);
+    const markOut = (...a) => actions.markOut(...a);
+
+    const host = document.createElement('div');
+    host.style.cssText = 'position:fixed;z-index:2147483647;top:-1000px;left:-1000px;';
+    const root = host.attachShadow({ mode: 'closed' });
+    root.innerHTML = `
+      <style>
+        .wrap{position:relative;--bg:#fff;--fg:#1f2328;--line:#d0d7de;--btn:#f6f8fa;--muted:#57606a;--ok:#1a7f37;--warn:#7d4e00}
+        .wrap.dark{--bg:#22272e;--fg:#cdd9e5;--line:#545d68;--btn:#2d333b;--muted:#a3afbc;--ok:#57ab5a;--warn:#daaa3f}
+        .b{direction:${S.dir};display:flex;gap:6px;align-items:center;font:12px/1.3 system-ui,sans-serif;background:var(--bg);color:var(--fg);
+          border:1px solid var(--line);border-radius:999px;padding:3px 6px;box-shadow:0 1px 4px rgba(0,0,0,.12);white-space:nowrap}
+        button{font:inherit;border:1px solid var(--line);background:var(--btn);border-radius:999px;padding:2px 8px;cursor:pointer;color:inherit}
+        button:focus-visible{outline:2px solid #2f81f7;outline-offset:1px}
+        .ok{color:var(--ok)}.warn{color:var(--warn)}.muted{color:var(--muted)}
+        .menu{direction:${S.dir};position:absolute;bottom:110%;${S.dir === 'rtl' ? 'right' : 'left'}:0;background:var(--bg);color:var(--fg);
+          border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.15);padding:4px;display:flex;flex-direction:column;gap:2px;
+          font:12px/1.3 system-ui,sans-serif}
+        .menu button{border:none;border-radius:6px;text-align:start;background:none}
+        .menu button:hover,.menu button:focus-visible{background:var(--btn)}
+        .dot{width:12px;height:12px;padding:0;border:none;border-radius:50%;background:var(--muted)}
+        .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+        [hidden]{display:none!important}
+      </style>
+      <div class="wrap" id="wrap"><div class="b" id="b"></div><div class="menu" id="menu" role="menu" hidden></div>
+        <span class="sr" id="live" role="status" aria-live="polite"></span></div>`;
+    document.documentElement.appendChild(host);
+    const wrap = root.getElementById('wrap');
+    const badge = root.getElementById('b');
+    const menu = root.getElementById('menu');
+    const live = root.getElementById('live');
+
+    // Follow the site's own theme, not only the system setting.
+    function siteIsDark() {
+      const bg = getComputedStyle(document.body).backgroundColor || '';
+      const m = bg.match(/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+%?))?\s*\)$/);
+      if (m && !(m[4] !== undefined && parseFloat(m[4]) === 0)) {
+        const [r, g, b] = [m[1], m[2], m[3]].map(Number);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b < 128;
+      }
+      const html = document.documentElement;
+      const scheme = getComputedStyle(html).colorScheme || '';
+      if (/^dark$/.test(scheme.trim())) return true;
+      if (/^light$/.test(scheme.trim())) return false;
+      const mode = (html.getAttribute('data-theme') || html.getAttribute('data-mode') || document.body.getAttribute('data-theme') || '').toLowerCase();
+      if (mode.includes('dark')) return true;
+      if (mode.includes('light')) return false;
+      const cls = html.className + ' ' + document.body.className;
+      if (/\bdark\b/i.test(cls)) return true;
+      if (/\blight\b/i.test(cls)) return false;
+      return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    }
+
+    let placeQueued = false;
+    function place() {
+      if (placeQueued) return;
+      placeQueued = true;
+      requestAnimationFrame(() => {
+        placeQueued = false;
+        const off = () => { host.style.top = '-1000px'; };
+        if (badge.hidden) return off();
+        // Stay out of the way of the site's own dialogs.
+        if ([...document.querySelectorAll('[aria-modal="true"],dialog[open]')].some(visible)) return off();
+        const input = getInput();
+        const send = cached('send', () => first(SITE.send));
+        if (!input && !send) return off();
+        // Above the whole message box, so the badge never covers the text being typed.
+        const box = (input && (input.closest('form') || input.parentElement)) || send;
+        const r = box.getBoundingClientRect();
+        const a = (send || box).getBoundingClientRect();
+        const w = host.getBoundingClientRect().width || 200;
+        host.style.top = Math.max(4, r.top - 34) + 'px';
+        const left = S.dir === 'rtl' && !send ? r.left : a.right - w;
+        host.style.left = Math.max(4, Math.min(window.innerWidth - w - 4, left)) + 'px';
+      });
+    }
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, true);
+
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+    let menuOpener = null;
+    function closeMenu(restoreFocus) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      if (restoreFocus && menuOpener) menuOpener.focus();
+      if (menuOpener) menuOpener.setAttribute('aria-expanded', 'false');
+    }
+    function showMenu(opener, items) {
+      menuOpener = opener;
+      opener.setAttribute('aria-expanded', 'true');
+      menu.replaceChildren(...items.map(([label, fn]) => {
+        const b = el('button', null, label);
+        b.setAttribute('role', 'menuitem');
+        b.tabIndex = -1;
+        b.addEventListener('click', () => { closeMenu(true); fn(); });
+        return b;
+      }));
+      menu.hidden = false;
+      const btns = [...menu.children];
+      if (btns[0]) btns[0].focus();
+    }
+    menu.addEventListener('keydown', (e) => {
+      const btns = [...menu.children];
+      const i = btns.indexOf(root.activeElement);
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); btns[(i + 1) % btns.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); btns[(i - 1 + btns.length) % btns.length].focus(); }
+      else if (e.key === 'Tab') closeMenu(false);
+    });
+    const menuButton = (label, aria) => {
+      const b = el('button', null, label);
+      if (aria) b.setAttribute('aria-label', aria);
+      b.setAttribute('aria-haspopup', 'menu');
+      b.setAttribute('aria-expanded', 'false');
+      return b;
+    };
+
+    function announce(summary) {
+      if (summary === state.lastSummary) return;
+      state.lastSummary = summary;
+      live.textContent = summary ? 'AIdeal: ' + summary : '';
+    }
+    function hide() {
+      badge.hidden = true;
+      closeMenu(false);
+      announce('');
+      place();
+    }
+
+    function render(type, decision) {
+      wrap.classList.toggle('dark', siteIsDark());
+      if (menuOpener && !menuOpener.isConnected) closeMenu(false);
+      const focused = root.activeElement;
+      const focusKey = focused && badge.contains(focused) ? focused.dataset.k : null;
+      badge.replaceChildren();
+      badge.hidden = false;
+      if (!state.settings.consent) {
+        const b = el('button', null, S.needConsent);
+        b.addEventListener('click', () => { if (alive()) chrome.runtime.sendMessage({ type: 'openOptions' }); else teardown(); });
+        const later = el('button', null, S.notNow);
+        later.addEventListener('click', async () => {
+          if (!alive()) return teardown();
+          const d = await store.get('settings');
+          await store.set({ settings: Object.assign({}, d.settings, { off: true }) });
+          hide();
+        });
+        badge.append(b, later);
+        announce(S.needConsent);
+        return place();
+      }
+      if (!decision || decision.state === 'none') return hide();
+
+      const typeName = type === 'unclear' ? S.unclearLong : S.types[type];
+      const typeBtn = menuButton(type === 'unclear' ? S.unclear : S.types[type], S.fixType + ' ' + typeName);
+      typeBtn.dataset.k = 'type';
+      typeBtn.addEventListener('click', () => showMenu(typeBtn, Object.keys(S.types).map((t) => [S.types[t], () => correct(t)])));
+      badge.append(typeBtn);
+
+      const known = !!currentOption();
+      const quiet = decision.state === 'switch' && !state.expanded && (state.ignored[chatKey()] || 0) >= 3;
+      let summary = typeName;
+
+      if (quiet) {
+        const d = el('button', 'dot');
+        d.setAttribute('aria-label', S.quietLabel + ' ' + S.levels[decision.target.level]);
+        d.title = S.levels[decision.target.level];
+        d.dataset.k = 'act';
+        d.addEventListener('click', () => { state.expanded = true; state.ignored[chatKey()] = 0; evaluate(); });
+        badge.append(d);
+      } else if (decision.state === 'unclear') {
+        summary = S.unclearLong;
+      } else if (decision.state === 'quota_out') {
+        badge.append(el('span', 'warn', S.quotaOut));
+        summary += ', ' + S.quotaOut;
+      } else if (decision.state === 'fits') {
+        badge.append(el('span', 'ok', '✓ ' + S.fits));
+        summary += ', ' + S.fits;
+        if (decision.lowQuota) { badge.append(el('span', 'warn', S.lowQuota)); summary += ', ' + S.lowQuota; }
+      } else {
+        const reason = S.reasons[decision.reason] || '';
+        badge.append(el('span', null, S.levels[decision.target.level]));
+        const reasonEl = el('span', 'muted', reason);
+        // Why a task counts as complex, in a few words (a tooltip and part of the announcement).
+        const why = decision.reason === 'hard_task' && state.difficultyWhy && S.why[state.difficultyWhy];
+        if (why) { reasonEl.title = why; summary += ', ' + why; }
+        badge.append(reasonEl);
+        summary += ', ' + S.levels[decision.target.level] + ', ' + reason;
+        if (decision.lowQuota) { badge.append(el('span', 'warn', S.lowQuota)); summary += ', ' + S.lowQuota; }
+        // When the current model can't be read, AIdeal only points at the picker.
+        const canSwitch = SITE.canSwitch && known;
+        const act = el('button', null, canSwitch ? S.switchBtn : S.whereBtn);
+        act.dataset.k = 'act';
+        act.addEventListener('click', () => onSwitch(decision.target, canSwitch));
+        badge.append(act);
+      }
+      const more = menuButton('⋯', S.more);
+      more.dataset.k = 'more';
+      more.addEventListener('click', () => showMenu(more, [[S.outBtn, markOut]]));
+      badge.append(more);
+      announce(summary);
+      place();
+      // Keep keyboard focus where it was after a re-render.
+      if (focusKey) {
+        const again = [...badge.querySelectorAll('button')].find((b) => b.dataset.k === focusKey);
+        if (again) again.focus();
+      }
+    }
+
+    function flash(cls, text) {
+      badge.replaceChildren(el('span', cls, text));
+      badge.hidden = false;
+      announce(text);
+      place();
+    }
+
+    return { host, badge, place, closeMenu, hide, render, flash };
+  }
+
+  g.AIdeal = Object.assign(g.AIdeal || {}, { makeBadge });
+})(typeof globalThis !== 'undefined' ? globalThis : this);

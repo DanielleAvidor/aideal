@@ -1,0 +1,353 @@
+// AIdeal content script: the badge next to the send button.
+// Reads the message box only to classify it, in memory. Nothing is sent anywhere.
+(function () {
+  if (window.__aidealV1) return;
+  window.__aidealV1 = true;
+
+  const A = globalThis.AIdeal;
+  const siteKey = A.siteForHost(location.hostname);
+  if (!siteKey) return;
+  const SITE = A.SITES[siteKey];
+  const S = A.strings();
+
+  const state = {
+    settings: null,
+    quota: {},          // optionId -> { notice?, manualOutUntil? }: no message counts are kept
+    corrections: {},    // "type:word" -> { chosenType: count }
+    manualType: null,   // the user's correction for the current draft
+    classified: null,   // the last classification before any correction
+    ignored: {},        // chat path -> number of switch suggestions sent without switching (memory only)
+    lastDecision: null,
+    lastSummary: '',
+    lastSendAt: 0,
+    correctedThisDraft: false,
+    timer: null,
+    dead: false,
+  };
+
+  // After the extension is updated or removed, the old script stays in open tabs without an API.
+  const alive = () => !state.dead && !!(globalThis.chrome && chrome.runtime && chrome.runtime.id);
+
+  // ---------- page helpers and switching (page.js) ----------
+  const planOf = () => (state.settings && state.settings.plans[siteKey]) || 'paid';
+  const {
+    visible, first, cached, getInput, labelOf, textOf, EDITABLE, TURNS, isEditable, findPicker, switchTo, highlightPicker,
+  } = A.makePage({ SITE, siteKey, S, planOf });
+
+  // ---------- storage ----------
+  const store = chrome.storage.local;
+  async function load() {
+    if (!alive()) return teardown();
+    const d = await store.get(['settings', 'quota', 'corrections']);
+    state.settings = Object.assign({ consent: false, off: false, preference: 'balance', plans: {}, nano: true }, d.settings);
+    if (typeof refreshNano === 'function' && state.settings.consent) refreshNano();
+    state.quota = (d.quota && d.quota[siteKey]) || {};
+    state.corrections = d.corrections || {};
+  }
+  async function saveQuota() {
+    if (!alive()) return teardown();
+    const d = await store.get('quota');
+    const all = d.quota || {};
+    all[siteKey] = state.quota;
+    await store.set({ quota: all });
+  }
+  chrome.storage.onChanged.addListener(() => load().then(schedule));
+
+  // ---------- badge (badge.js) ----------
+  const { host, badge, place, closeMenu, hide, render, flash } = A.makeBadge({
+    state, S, SITE, alive, store,
+    page: { visible, first, cached, getInput },
+    actions: {
+      teardown: () => teardown(), currentOption: () => currentOption(), chatKey: () => chatKey(),
+      evaluate: (...a) => evaluate(...a), correct: (...a) => correct(...a), onSwitch: (...a) => onSwitch(...a), markOut: (...a) => markOut(...a),
+    },
+  });
+
+  // ---------- behaviour ----------
+  const currentOption = () => A.optionForLabel(siteKey, labelOf(findPicker()), planOf());
+  // A new chat starts on a landing path and moves to its own address after the first message.
+  const LANDING = /^\/(|new|app|chat|c|g\/[^/]+)\/?$/;
+  const chatKey = () => location.pathname;
+  let lastPath = location.pathname;
+  function followPath() {
+    const now = location.pathname;
+    if (now === lastPath) return;
+    if (LANDING.test(lastPath) && state.ignored[lastPath]) {
+      state.ignored[now] = (state.ignored[now] || 0) + state.ignored[lastPath];
+    }
+    delete state.ignored[lastPath];
+    lastPath = now;
+    state.expanded = false;
+  }
+
+  function availableOptions() {
+    const list = A.optionsFor(siteKey, planOf());
+    // The option in use is offered even if the chosen plan doesn't list it (the plan setting may be out of date),
+    // so a user already on it isn't told to switch away on every message.
+    const cur = currentOption();
+    return cur && !list.some((o) => o.id === cur.id) ? list.concat(cur) : list;
+  }
+
+  function quotaMap() {
+    const now = Date.now();
+    const m = {};
+    for (const o of SITE.options) m[o.id] = A.quotaState(state.quota[o.id], now, null);
+    return m;
+  }
+
+  // Learns only from a matched list word, and only once the user has corrected it twice.
+  function classifyWithCorrections(text) {
+    let c = A.detect(text);
+    // Chrome's built-in model, when it already answered for this exact text.
+    const known = c.source === 'none' && nano.answers.get(text);
+    if (known && known.type) c = { ...c, type: known.type, confidence: 1, source: 'nano' };
+    const key = c.keys && c.keys[0];
+    const learned = key && state.corrections[key];
+    if (learned) {
+      const [t, n] = Object.entries(learned).sort((a, b) => b[1] - a[1])[0];
+      if (n >= 2) return { ...c, type: t, confidence: 1, learned: true };
+    }
+    return c;
+  }
+
+  // ---------- Chrome's built-in model (optional, on this computer) ----------
+  const nano = { state: 'unknown', answers: new Map(), pending: null, next: null };
+  function refreshNano() {
+    if (!alive()) return;
+    if (state.settings && state.settings.nano === false) { nano.state = 'off'; return; }
+    try {
+      chrome.runtime.sendMessage({ type: 'nanoState' }, (r) => {
+        if (chrome.runtime.lastError) return;
+        nano.state = (r && r.state) || 'unavailable';
+        // While Chrome is still downloading the model, look again in a minute.
+        if (nano.state === 'downloading' || nano.state === 'downloadable') setTimeout(refreshNano, 60000);
+      });
+    } catch (e) { nano.state = 'unavailable'; }
+  }
+  // Ask only once typing has paused for 1.5 s, so the model doesn't run on every keystroke pause.
+  let nanoTimer = null;
+  function scheduleNano(text) {
+    if (nano.state !== 'available') return;
+    const known = nano.answers.get(text);
+    if (known && (known.type || known.difficulty || Date.now() - known.at < 30000)) return;
+    clearTimeout(nanoTimer);
+    nanoTimer = setTimeout(() => { if (textOf(getInput()).trim() === text) askNano(text); }, 1500);
+  }
+
+  // One question at a time; while one is out, only the newest text waits. A failed answer is kept for 30 s.
+  function askNano(text) {
+    if (nano.state !== 'available' || !alive()) return;
+    const known = nano.answers.get(text);
+    if (known && (known.type || Date.now() - known.at < 30000)) return;
+    if (nano.pending) { if (nano.pending !== text) nano.next = text; return; }
+    nano.pending = text;
+    try {
+      chrome.runtime.sendMessage({ type: 'nanoClassify', text }, (r) => {
+        nano.pending = null;
+        const ok = !chrome.runtime.lastError && r;
+        const type = ok && r.type ? r.type : null;
+        const difficulty = ok && r.difficulty ? r.difficulty : null;
+        nano.answers.set(text, { type, difficulty, at: Date.now() });
+        if (nano.answers.size > 50) nano.answers.delete(nano.answers.keys().next().value);
+        // Only if the message hasn't changed while the model was thinking.
+        if ((type || difficulty) && textOf(getInput()).trim() === text) evaluate();
+        const next = nano.next;
+        nano.next = null;
+        if (next && textOf(getInput()).trim() === next) askNano(next);
+      });
+    } catch (e) { nano.pending = null; }
+  }
+
+  const active = () => state.settings && !state.settings.off && (state.settings.plans[siteKey] || 'paid') !== 'none';
+
+  function evaluate() {
+    clearTimeout(state.timer);
+    if (!alive()) return teardown();
+    if (!state.settings) return;
+    followPath();
+    if (!active()) return hide();
+    if (!state.settings.consent) return render(null, null);
+    const text = textOf(getInput()).trim();
+    if (!text) {
+      state.manualType = null; state.classified = null; state.lastDecision = null; state.correctedThisDraft = false;
+      return hide();
+    }
+    const auto = classifyWithCorrections(text);
+    state.classified = auto;
+    const type = state.manualType || auto.type;
+    // Difficulty from fixed rules. Chrome's model, while unmeasured, may only turn "medium" into "hard", and only
+    // when the rules already saw a sign of a hard task; never for a type the user set by hand.
+    const diff = A.difficultyOf(text, type);
+    let difficulty = diff.level;
+    const fromNano = nano.answers.get(text);
+    // Savings mode spends deep thinking only on clearly hard tasks, and a raise from Chrome's model is never clear,
+    // so there it would change nothing: Chrome's model is not asked for it.
+    const mayRaise = !state.manualType && difficulty === 'medium' && diff.points >= 1 && state.settings.preference !== 'savings';
+    if (mayRaise && fromNano && fromNano.difficulty === 'hard') difficulty = 'hard';
+    // Chrome's model is asked when the other layers aren't sure of the type, or when it could raise the difficulty,
+    // never for Hebrew, which Chrome doesn't list as supported, and only after a pause in typing (see scheduleNano).
+    const notHebrew = !/[\u0590-\u05FF]/.test(text);
+    if (notHebrew && (auto.source === 'none' || mayRaise)) scheduleNano(text);
+    state.difficulty = difficulty;
+    state.difficultyWhy = difficulty === 'hard' && diff.why.length ? diff.why[0] : null;
+    const cur = currentOption();
+    const decision = A.decide({
+      type, options: availableOptions(), currentId: cur && cur.id,
+      preference: state.settings.preference, quota: quotaMap(), difficulty,
+      // Chrome's model may raise a task to hard, but that alone never makes it clearly hard.
+      clearlyHard: diff.level === 'hard' && diff.clear !== false,
+    });
+    state.lastDecision = decision;
+    render(type, decision);
+  }
+
+  function schedule() {
+    clearTimeout(state.timer);
+    state.timer = setTimeout(evaluate, 300);
+  }
+
+  async function correct(type) {
+    state.manualType = type;
+    const c = state.classified;
+    const key = c && c.keys && c.keys[0];
+    // One correction per draft at most, and only when it changes the type.
+    if (key && type !== c.type && !c.learned && !state.correctedThisDraft && alive()) {
+      state.correctedThisDraft = true;
+      const d = await store.get('corrections');
+      const all = d.corrections || {};
+      all[key] = all[key] || {};
+      all[key][type] = (all[key][type] || 0) + 1;
+      await store.set({ corrections: all });
+      state.corrections = all;
+    }
+    evaluate();
+  }
+
+  async function onSwitch(target, canSwitch) {
+    state.ignored[chatKey()] = 0;
+    if (!canSwitch) {
+      flash('muted', highlightPicker() ? S.whereHint : S.pickerNotFound);
+      setTimeout(schedule, 5000);
+      return;
+    }
+    const ok = await switchTo(target);
+    if (!ok) highlightPicker();
+    flash(ok ? 'ok' : 'warn', ok ? '✓ ' + S.switched : S.switchFailed);
+    setTimeout(schedule, 2500);
+  }
+
+  async function markOut() {
+    const cur = currentOption();
+    if (!cur) return flash('warn', S.pickerNotFound);
+    state.quota[cur.id] = A.markOut(state.quota[cur.id], Date.now(), null);
+    await saveQuota();
+    evaluate();
+  }
+
+  // A send counts only once, and only if the message box empties afterwards.
+  function onSend() {
+    const now = Date.now();
+    if (now - state.lastSendAt < 800) return;
+    evaluate(); // the decision as it stood at the moment of sending
+    const d = state.lastDecision;
+    if (!d) return;
+    state.lastSendAt = now;
+    const counts = d.state === 'switch' && !!currentOption();
+    setTimeout(() => {
+      if (textOf(getInput()).trim()) return; // not sent (blocked, or a newline in a long message)
+      followPath();
+      if (counts) state.ignored[chatKey()] = (state.ignored[chatKey()] || 0) + 1;
+      state.manualType = null;
+      state.correctedThisDraft = false;
+      schedule();
+    }, 300);
+  }
+
+  const onInput = (e) => { if (e.target instanceof Element && isEditable(e.target)) schedule(); };
+  const onKey = (e) => {
+    if (e.key !== 'Enter' || e.shiftKey || e.isComposing || !state.settings || !state.settings.consent || !active()) return;
+    const input = getInput();
+    if (input && (e.target === input || input.contains(e.target)) && textOf(input).trim()) onSend();
+  };
+  const onClick = (e) => {
+    if (e.composedPath().includes(host)) return;
+    closeMenu(false);
+    if (!state.settings || !state.settings.consent || !active()) return;
+    const t = e.target instanceof Element && e.target.closest(SITE.send.join(','));
+    if (t) onSend();
+  };
+  document.addEventListener('input', onInput, true);
+  document.addEventListener('keydown', onKey, true);
+  document.addEventListener('click', onClick, true);
+
+  // Quota notices: short texts the site adds in alerts, dialogs or next to the message box,
+  // never anything inside the box itself.
+  let pending = [];
+  let scanTimer = null;
+  function scan() {
+    scanTimer = null;
+    const nodes = pending;
+    pending = [];
+    if (!alive()) return teardown();
+    if (!state.settings || !state.settings.consent || !active()) return;
+    const input = getInput();
+    // The area around the message box, unless it also holds the conversation.
+    let zone = input && (input.closest('form') || input.parentElement?.parentElement?.parentElement);
+    if (zone && zone.querySelector(TURNS)) zone = null;
+    // Never read anything the user writes (the box, or any area holding an editable field) or the conversation.
+    const readable = (n) => !isEditable(n) && !n.querySelector(EDITABLE) && !n.closest(TURNS) && !n.querySelector(TURNS)
+      && !(input && (input.contains(n) || n.contains(input)));
+    const candidates = [];
+    for (const n of nodes) {
+      if (!n.isConnected || host.contains(n)) continue;
+      const inZone = (zone && zone.contains(n)) || n.closest('[role="alert"],[role="status"],[role="dialog"],[role="alertdialog"]');
+      if (!inZone || n.closest(TURNS)) continue;
+      if (readable(n) && (n.textContent || '').trim().length <= 200) candidates.push(n);
+      // A re-rendered block may hold a short notice inside it.
+      else for (const c of [...n.querySelectorAll('*')].slice(0, 300)) if (readable(c) && (c.textContent || '').trim().length <= 200 && !c.firstElementChild) candidates.push(c);
+    }
+    for (const n of candidates) {
+      const text = (n.textContent || '').trim();
+      if (!text) continue;
+      const notice = A.noticeFromText(text, SITE, Date.now());
+      // Charge the notice to the model it names, or else to the one in use.
+      const named = notice && A.optionForLabel(siteKey, text.replace(/\b(upgrade to|get|try|switch to|use|using)\b[^.!?\n]*|\bhigh (demand|traffic|load)\b/gi, ' '), planOf());
+      const opt = named || (notice && currentOption());
+      if (notice && opt) {
+        state.quota[opt.id] = Object.assign({}, state.quota[opt.id], { notice });
+        saveQuota();
+        schedule();
+        return;
+      }
+    }
+  }
+  const observer = new MutationObserver((muts) => {
+    place(); // a site dialog may have opened or closed
+    if (!state.settings || !state.settings.consent) return;
+    for (const m of muts) for (const n of m.addedNodes) if (n instanceof Element) pending.push(n);
+    if (pending.length > 500) pending = pending.slice(-500);
+    if (!scanTimer && pending.length) scanTimer = setTimeout(scan, 250);
+  });
+
+  function teardown() {
+    if (state.dead) return;
+    state.dead = true;
+    observer.disconnect();
+    clearTimeout(state.timer);
+    document.removeEventListener('input', onInput, true);
+    document.removeEventListener('keydown', onKey, true);
+    document.removeEventListener('click', onClick, true);
+    window.removeEventListener('resize', place);
+    window.removeEventListener('scroll', place, true);
+    host.remove();
+  }
+
+  if (!document.body) return teardown();
+  load().then(() => {
+    observer.observe(document.body, { childList: true, subtree: true });
+    // Notices that were already on the page when it loaded.
+    pending.push(...document.querySelectorAll('[role="alert"],[role="status"],[role="alertdialog"]'));
+    scan();
+    schedule();
+  });
+})();
