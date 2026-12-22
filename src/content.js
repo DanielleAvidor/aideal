@@ -449,6 +449,7 @@
     state.dead = true;
     observer.disconnect();
     clearTimeout(state.timer);
+    clearTimeout(autoTimer);
     document.removeEventListener('input', onInput, true);
     document.removeEventListener('keydown', onKey, true);
     document.removeEventListener('click', onClick, true);

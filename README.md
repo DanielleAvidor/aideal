@@ -6,9 +6,9 @@ A Chrome extension that tells you, before you press send, which model fits the t
 
 ![The AIdeal badge above a message box, recommending deep thinking for an analysis task (illustration on a sample page)](store/screenshots/screenshot-1-en.png)
 
-**Status:** works on a sample page and in automated page tests; the first test on the live sites is in progress.
+**Status (1.0.6, 22 Dec 2026):** tested on the live sites in a signed-in Chrome. Switching on ChatGPT's new picker passed 20 of 20 model and level combinations, Gemini switching works with its Hebrew menu, and Claude gets recommendations only. A first round of real users is under way; their reports so far are fixed (see the changelog in the commits).
 
-<!-- DEMO: add a short GIF here after the Chrome test on the real sites (docs/demo.gif). -->
+**Install walkthrough:** a 25-second video in Hebrew, [docs/install-video-he.mp4](docs/install-video-he.mp4).
 
 ## Try it (5 minutes, no coding)
 
@@ -25,7 +25,9 @@ Chrome may warn about extensions in developer mode; that is normal for an extens
 
 Chat apps now offer several models and reasoning levels in one picker: a fast one, a stronger one, a "thinking" one, sometimes a premium one with a small weekly allowance. Most people leave the picker where it is. Quick questions burn the strong model's allowance, and hard tasks get a weak answer from the fast one.
 
-AIdeal shows a small badge above the message box: the task type it sees, the option it recommends for your plan and preference (savings, balance or best fit), and a Switch button on sites where switching is allowed.
+AIdeal shows a small badge above the message box: the task type it sees, the option it recommends for your plan and preference (savings, balance or best fit), the model you are on now, and a Switch button on sites where switching is allowed. **⋯ > Why this suggestion?** shows what it detected (type, difficulty and the reason), your mode and plan, and what it knows about your quota. It can't see how much quota is left: it only knows what the site's own limit notices say and what you mark with "My quota ran out".
+
+An optional setting, off by default, switches automatically on ChatGPT and Gemini: once per message, after you stop typing, never while a site menu is open. Claude never switches automatically.
 
 ## How it works
 
@@ -80,12 +82,12 @@ Run them yourself: `npm run eval` (add `-- --real` for realistic pastes) and `np
 
 Compared with the word lists alone, most of the gain is coverage: on the four sets the word lists alone ask the user about 57 of 248 messages, while the hybrid asks about 3.
 
-**Real users:** not measured yet. <!-- REAL-USER NUMBERS: add after the Chrome test and a first round of users. -->
+**Real users:** no accuracy number yet. The first users' reports were about the interface (a garbled model name on ChatGPT work plans, wanting a reason for each pick, quota, automatic switching), and all four are handled in 1.0.6.
 
 ## Honest limits
 
 - **Synthetic data.** The training and test messages were written by AI models and labeled by separate AI labelers, not collected from real users. Real messages are messier; real-user numbers are the measure that matters.
-- **Unverified site details.** Selectors and picker labels in `src/sites.js` come from public sources and are marked UNVERIFIED until they are checked in a signed-in browser on each site. Sites change their pages often.
+- **Site pages change.** Selectors and picker labels in `src/sites.js` were checked on the live sites on 22 Dec 2026, but ChatGPT changed its picker twice that day and work plans look different. A site change can break switching until a new version; the badge then points to the picker instead.
 - **Benchmarks are a proxy.** No public benchmark measures chat summaries on their own, so summaries share the writing score. Some picker options stand for an assumed reasoning level (each assumption is labeled in `tools/ranking.js`). Scores within 3 points are treated as a tie.
 - **Chrome's built-in model is unmeasured** in this setup; it is only asked when the example model isn't sure.
 

@@ -14,7 +14,7 @@ Recommend, before a message is sent, which model to use inside the AI chat the u
 
 ## Permission justifications
 - **storage:** saves the user's settings, "quota ran out" marks and task-type corrections on the computer. No message content.
-- **Site access (chatgpt.com, claude.ai, gemini.google.com):** shows the recommendation badge next to the send button and reads the message box locally to detect the task type. On ChatGPT and Gemini it can switch the model when the user presses "Switch".
+- **Site access (chatgpt.com, claude.ai, gemini.google.com):** shows the recommendation badge next to the send button and reads the message box locally to detect the task type. On ChatGPT and Gemini it can switch the model when the user presses "Switch", or by itself if the user turns on the optional automatic switching (off by default).
 
 ## Data use disclosures (Privacy practices tab)
 - Collects: "Website content" (text typed in the message box), read locally only. Nothing is transmitted.
@@ -28,7 +28,9 @@ Recommend, before a message is sent, which model to use inside the AI chat the u
 
 ## Images (ready)
 - Screenshots, 1280×800, in English and Hebrew: store/screenshots/screenshot-1…4-{en,he}.png.
-  1. The badge on a sample chat page. 2. The three levels. 3. The settings page. 4. Privacy.
+  1. A complex task on a sample chat page labeled "Claude Pro": the badge recommends Opus 5.6 instead of Sonnet 5.6.
+  2. A short summary on a sample chat page labeled "ChatGPT Plus": the badge suggests a lighter level to save quota.
+  3. The settings page. 4. Privacy.
 - Small promo tile, 440×280: store/screenshots/promo-tile-{en,he}.png.
 - Each chat image says it is an illustration of the real badge on a sample page, and that AIdeal is not affiliated
   with OpenAI, Anthropic or Google. The sample page imitates none of the three sites.
@@ -37,4 +39,4 @@ Recommend, before a message is sent, which model to use inside the AI chat the u
 
 ## Still needed before submitting
 - A contact address in the privacy policy.
-- Site selectors verified with the reports from the first test on the real sites.
+- A last check of the site selectors right before submitting, since ChatGPT changes its picker often.
