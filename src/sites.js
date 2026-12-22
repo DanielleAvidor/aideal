@@ -20,8 +20,18 @@
   };
   // premium: an option with a tight weekly allowance or extra charges (usage credits). Only "best fit" recommends it.
   // name: the option as the site's own menu shows it, used on the badge's button.
+  // On ChatGPT a level belongs to a model ("6.2 Sol High"), so the name carries the model's own short name too.
   const NAMES = { xhigh: 'Extra High', pro: 'Pro', auto: 'Auto' };
-  const opt = (site, id, match, level, extra) => Object.assign({ id, match, level, name: NAMES[id] || id[0].toUpperCase() + id.slice(1), rank: rankOf(site, id, level) }, extra || {});
+  const nameOf = (site, id) => {
+    const base = NAMES[id] || id[0].toUpperCase() + id.slice(1);
+    const r = ranking();
+    const row = r && r.sites[site] && r.sites[site][id];
+    if (!row || !row.model) return base;
+    if (site === 'chatgpt') return `${row.model.replace(/^GPT-/, '')} ${base}`;
+    if (site === 'claude') return row.model.replace(/^Claude /, '');
+    return base;
+  };
+  const opt = (site, id, match, level, extra) => Object.assign({ id, match, level, name: nameOf(site, id), rank: rankOf(site, id, level) }, extra || {});
 
   const SITES = {
     chatgpt: {

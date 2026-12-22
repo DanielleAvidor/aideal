@@ -103,7 +103,7 @@ test('after delete or pause: no badge and no nag', { skip }, async () => {
 test('switching picks the item in the menu it opened, skips upgrade links', { skip }, async () => {
   const p = await page('https://chatgpt.com/c/1', GPT, ON, gptSetup);
   await p.type('#prompt-textarea', ANALYSIS);
-  assert.match(p.badge().textContent, /Analysis.*Better: High.*Switch/);
+  assert.match(p.badge().textContent, /Analysis.*Better: 6.2 Sol High.*Switch/);
   p.button('Switch').click();
   await wait(1500);
   assert.equal(p.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'High');
@@ -297,7 +297,7 @@ test("Chrome's built-in model: asked after a pause, may only turn medium into ha
   await wait(1700);
   assert.equal(asked.length, 1);
   assert.match(p.badge().textContent, /Writing/);
-  assert.match(p.badge().textContent, /Better: High/);
+  assert.match(p.badge().textContent, /Better: 6.2 Sol High/);
   // Medium with no sign of a hard task: not asked at all.
   await p.type('#prompt-textarea', 'Write a short thank-you note to my neighbours for the plants');
   await wait(1700);
