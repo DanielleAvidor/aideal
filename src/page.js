@@ -20,7 +20,20 @@
       return cache[name];
     };
     const getInput = () => cached('input', () => first(SITE.input));
-    const getKnownPicker = () => cached('picker', () => first(SITE.picker));
+    // A button whose label only mentions the model is not the picker: ChatGPT shows "Dismiss model retirement notice"
+    // next to an older model (live test, 22 Dec), and the loose selectors matched it first, so Switch pressed it and
+    // failed. Such buttons are skipped, and within a selector one that opens a menu wins.
+    const NOT_PICKER = /dismiss|close|notice|banner|retire|upgrade|learn more|סגור|סגירה|לסגור|הודעה/i;
+    function findKnownPicker(sels) {
+      for (const s of sels) {
+        const els = [...document.querySelectorAll(s)].filter(visible)
+          .filter((el) => !NOT_PICKER.test(el.getAttribute('aria-label') || '') && !NOT_PICKER.test(el.textContent || ''));
+        const el = els.find((e) => e.hasAttribute('aria-haspopup') || e.hasAttribute('aria-expanded')) || els[0];
+        if (el) return el;
+      }
+      return null;
+    }
+    const getKnownPicker = () => cached('picker', () => findKnownPicker(SITE.picker));
 
     const labelOf = (el) => (el ? ((el.textContent || '').replace(/\s+/g, ' ').trim() || el.getAttribute('aria-label') || '') : '');
     const textOf = (el) => (el ? ('value' in el && typeof el.value === 'string' ? el.value : el.innerText || el.textContent || '') : '');
@@ -117,15 +130,16 @@
         // The first row names the model and the level, on one line ("6.2 Sol High") or two ("5.6 Luna" / "Medium").
         const head = () => { const r = menu.querySelector('[role="menuitem"]'); return r ? itemLines(r).join(' ') : ''; };
         // A different model first (newer picker, 22 Dec): the first row opens the model list in the same menu, and
-        // picking "GPT-6.2 Sol" there keeps the menu open on its slider.
-        if (A.otherModel(siteKey, head(), target)) {
+        // picking "GPT-6.2 Sol" there keeps the menu open on its slider. The "Default" slider mixes two models
+        // (6.2 Sol Instant to High, then 6.3 Astra), so a step that lands on another model also picks the model.
+        const pickModel = async () => {
           const row = menu.querySelector('[role="menuitem"]');
           if (row) { row.click(); await sleep(400); }
           const want = target.model.toLowerCase();
           const radio = [...document.querySelectorAll('[role="menuitemradio"]')].filter(visible)
             .find((i) => itemName(i).toLowerCase() === want);
           last.items.push(['model: ' + (radio ? itemName(radio) : 'not found')]);
-          if (!radio) { pageEscape(); return false; }
+          if (!radio) return false;
           radio.click();
           await sleep(500);
           if (!(menu.isConnected && visible(menu))) {
@@ -136,13 +150,20 @@
             opened.push(menu);
           }
           slider = menu.querySelector('[role="slider"]');
-          if (!slider || A.otherModel(siteKey, head(), target)) { pageEscape(); return false; }
-        }
+          return !!slider && !A.otherModel(siteKey, head(), target);
+        };
+        if (A.otherModel(siteKey, head(), target) && !(await pickModel())) { pageEscape(); return false; }
         const key = (k) => slider.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, bubbles: true }));
         const rank = (o) => (o ? ['light', 'advanced', 'deep'].indexOf(o.level) : -1);
         slider.focus();
-        const max = Number(slider.getAttribute('aria-valuemax') || 4);
-        for (let step = 0; step <= max + 1; step++) {
+        let modelPicked = false;
+        for (let step = 0; step <= 8; step++) {
+          if (A.otherModel(siteKey, head(), target)) {
+            if (modelPicked || !(await pickModel())) break;
+            modelPicked = true;
+            slider.focus();
+          }
+          const max = Number(slider.getAttribute('aria-valuemax') || 4);
           const o = A.optionForLabel(siteKey, head(), planOf());
           last.items.push([head().slice(0, 40)]);
           if (o && o.id === target.id) { last.picked = head().slice(0, 40); break; }

@@ -42,7 +42,7 @@
       verified: false,
       input: ['#prompt-textarea', 'div.ProseMirror[contenteditable="true"]', 'textarea'],
       send: ['button[data-testid="send-button"]', 'button[aria-label="Send prompt"]', 'button[aria-label="Send"]', 'form button[type="submit"]'],
-      picker: ['[data-testid="model-switcher-dropdown-button"]', 'button[data-testid*="model" i]', 'button[aria-label*="model" i]'],
+      picker: ['[data-testid="model-switcher-dropdown-button"]', 'button[aria-label="Select ChatGPT model"]', 'button[data-testid*="model" i]', 'button[aria-label*="model" i]'],
       pickerText: '(chatgpt|gpt|instant|light|think|thinking|pro|auto|medium|high)',
       // The picker pairs a model with a reasoning level; AIdeal works with the level. Free and Go show Instant and
       // Think (GPT-5.6 Luna); Plus shows Instant (or Light), Medium, High and, in the newer picker, Extra High; Pro, Business and Enterprise add Extra High and Pro.

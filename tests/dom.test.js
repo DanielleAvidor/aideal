@@ -344,3 +344,69 @@ test('page check: reports what was found, copies a report without the typed text
   assert.ok(copied && /input: /.test(copied) && /picker: /.test(copied), copied);
   assert.ok(!copied.includes(ANALYSIS.slice(0, 20)), 'the report holds the typed text');
 });
+
+// ChatGPT's newer picker (seen 22 Dec): the button names model and level; its menu's first row ("5.6" / "High") opens
+// the model list in the same menu, and a slider sets the level. "Default" mixes two models on one slider. Next to an
+// older model the page shows a "Dismiss model retirement notice" button, which the loose selectors used to match.
+function newPicker(w, start) {
+  const d = w.document;
+  const LV = { std: ['Light', 'Medium', 'High', 'Extra High'], old: ['Instant', 'Medium', 'High'],
+    def: [['6.2 Sol', 'Instant'], ['6.2 Sol', 'Medium'], ['6.2 Sol', 'High'], ['6.3 Astra', 'Light'], ['6.3 Astra', 'Medium']] };
+  const st = { model: start.model, at: start.at };
+  const steps = () => (st.model === 'Default' ? LV.def : (st.model === '5.6' ? LV.old : LV.std).map((l) => [st.model, l]));
+  const label = () => steps()[st.at].join(' ');
+  const picker = d.querySelector('button[aria-label="Select ChatGPT model"]');
+  picker.textContent = label();
+  d.querySelector('button[aria-label="Dismiss model retirement notice"]').addEventListener('click', () => { w.__dismissed = true; });
+  const close = () => { const m = d.getElementById('pk'); if (m) { m.remove(); picker.textContent = label(); } };
+  d.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  picker.addEventListener('pointerdown', () => {
+    if (d.getElementById('pk')) return close();
+    const m = d.createElement('div');
+    m.id = 'pk'; m.setAttribute('role', 'menu');
+    const draw = () => {
+      const [mo, lv] = steps()[st.at];
+      m.innerHTML = `<div role="menuitem">${mo}\n${lv}</div><div role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="${steps().length - 1}" aria-valuenow="${st.at}"></div>`;
+      m.querySelector('[role=menuitem]').addEventListener('click', () => {
+        const list = d.createElement('div');
+        list.innerHTML = ['Default', 'GPT-6.3 Astra', 'GPT-6.2 Sol', 'GPT-5.6'].map((x) => `<div role="menuitemradio">${x}</div>`).join('');
+        list.querySelectorAll('[role=menuitemradio]').forEach((r) => r.addEventListener('click', () => {
+          st.model = r.textContent === 'Default' ? 'Default' : r.textContent.replace(/^GPT-/, '');
+          st.at = Math.min(st.at, steps().length - 1);
+          draw();
+        }));
+        m.append(list);
+      });
+      m.querySelector('[role=slider]').addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') st.at = Math.min(st.at + 1, steps().length - 1);
+        if (e.key === 'ArrowLeft') st.at = Math.max(st.at - 1, 0);
+        draw(); m.querySelector('[role=slider]').focus();
+      });
+    };
+    draw();
+    d.body.append(m);
+  });
+}
+const NEW_GPT = `<body><form><div id="prompt-textarea" contenteditable="true"></div><button type="button" data-testid="send-button">send</button></form>
+  <button aria-label="Dismiss model retirement notice">×</button><button aria-label="Select ChatGPT model" aria-haspopup="menu"></button></body>`;
+
+test('newer ChatGPT picker: switches from an older model and past the notice button, and across the Default slider', { skip }, async () => {
+  const cases = [
+    [{ model: '5.6', at: 2 }, 'medium', '6.2 Sol Medium'],
+    [{ model: '5.6', at: 0 }, 'xhigh', '6.2 Sol Extra High'],
+    [{ model: 'Default', at: 1 }, 'xhigh', '6.2 Sol Extra High'],
+    [{ model: 'Default', at: 4 }, 'high', '6.2 Sol High'],
+    [{ model: '6.3 Astra', at: 0 }, 'instant', '6.2 Sol Light'],
+    [{ model: '6.2 Sol', at: 3 }, 'medium', '6.2 Sol Medium'],
+  ];
+  for (const [start, id, end] of cases) {
+    const p = await page('https://chatgpt.com/', NEW_GPT, ON, (w) => newPicker(w, start));
+    const A = p.w.AIdeal;
+    const P = A.makePage({ SITE: A.SITES.chatgpt, siteKey: 'chatgpt', S: A.STRINGS.en, planOf: () => 'paid' });
+    const ok = await P.switchTo(A.optionsFor('chatgpt', 'paid').find((o) => o.id === id));
+    const btn = p.d.querySelector('button[aria-label="Select ChatGPT model"]').textContent;
+    assert.ok(ok, `${JSON.stringify(start)} -> ${id}: ended on "${btn}" ${JSON.stringify(P.lastSwitch().items)}`);
+    assert.equal(btn, end);
+    assert.ok(!p.w.__dismissed, 'pressed the retirement notice');
+  }
+});
