@@ -3,35 +3,32 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:1280px;height:800px;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-body{background:radial-gradient(1200px 700px at 85% 0%,#2e2a6e 0%,#141634 45%,#0b0d1f 100%);color:#fff;position:relative}
-.copy{position:absolute;top:96px;inset-inline-start:84px;width:430px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:22px;margin-bottom:38px}
+body{background:#f4f6fb;color:#0f172a;position:relative;
+ background-image:radial-gradient(#dfe4ef 1.2px,transparent 1.2px);background-size:22px 22px}
+body::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(244,246,251,1) 0%,rgba(244,246,251,.92) 38%,rgba(244,246,251,0) 70%)}
+.copy{position:absolute;top:92px;inset-inline-start:64px;width:400px;z-index:1}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;margin-bottom:34px;letter-spacing:-.01em}
 .brand img{width:44px;height:44px}
-h1{font-size:46px;line-height:1.1;margin:0 0 20px;letter-spacing:-.02em}
-h1 em{font-style:normal;background:linear-gradient(90deg,#2dd4bf,#818cf8 50%,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
-p.sub{font-size:19px;line-height:1.5;color:#c7cbe6;margin:0}
-.note{position:absolute;bottom:22px;inset-inline-end:28px;font-size:12px;color:#8b90b5}
-.stage{position:absolute;top:110px;inset-inline-end:70px;width:640px;height:560px;border-radius:22px;background:#f8fafc;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;color:#0f172a}
-.bar{height:44px;background:#eef2f7;display:flex;align-items:center;gap:8px;padding:0 16px}
-.bar i{width:11px;height:11px;border-radius:50%;background:#cbd5e1;display:block}
-.msgs{padding:26px 28px;display:grid;gap:14px}
-.me{justify-self:end;max-width:78%;background:#e2e8f0;border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.45}
-.ai{max-width:85%;display:grid;gap:7px}
-.ai span{display:block;height:10px;border-radius:5px;background:#e2e8f0}
-.composer{position:absolute;left:24px;right:24px;bottom:24px;min-height:96px;border-radius:18px;background:#fff;border:1px solid #e2e8f0;box-shadow:0 2px 10px rgba(15,23,42,.06);padding:14px 16px 52px;font-size:15px;line-height:1.5}
-.send{position:absolute;inset-inline-end:14px;bottom:12px;width:34px;height:34px;border-radius:50%;background:#0f172a}
-.rows{position:absolute;top:120px;inset-inline-end:70px;width:640px;display:grid;gap:34px}
-.rowc{background:#f8fafc;border-radius:18px;padding:52px 22px 18px;position:relative;color:#0f172a;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.rowc .cap{position:absolute;top:14px;inset-inline-start:22px;font-size:13px;font-weight:600;color:#64748b}
-.rowc .box{height:46px;border-radius:14px;background:#fff;border:1px solid #e2e8f0;position:relative;display:flex;align-items:center;padding:0 14px;color:#64748b;font-size:14px}
-.rowc .box .send{width:28px;height:28px;bottom:8px}
-.frame{position:absolute;top:110px;inset-inline-end:70px;width:620px;height:600px;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);background:#f8fafc}
+h1{font-size:44px;line-height:1.06;margin:0 0 20px;letter-spacing:-.03em;font-weight:800}
+h1 em{font-style:normal;color:#4f46e5}
+p.sub{font-size:19px;line-height:1.5;color:#475569;margin:0}
+.bars{display:flex;gap:7px;align-items:flex-end;margin-top:34px}
+.bars i{display:block;width:14px;border-radius:4px}
+.note{position:absolute;bottom:20px;inset-inline-end:28px;font-size:12px;color:#94a3b8;z-index:1}
+.cards{position:absolute;top:92px;inset-inline-end:36px;width:760px;display:grid;gap:24px;z-index:1}
+.card{background:#fff;border-radius:20px;padding:58px 22px 46px;position:relative;box-shadow:0 1px 2px rgba(15,23,42,.06),0 18px 40px rgba(15,23,42,.10);border:1px solid #e6e9f2}
+.card .tag{position:absolute;bottom:12px;inset-inline-start:22px;font-size:12.5px;font-weight:700;color:#334155;background:#eef1f8;border-radius:999px;padding:4px 10px}
+.card .tag b{color:#4f46e5;font-weight:700}
+.box{min-height:48px;border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0;position:relative;display:flex;align-items:center;padding:10px 54px 10px 14px;font-size:15px;line-height:1.45;color:#0f172a}
+[dir=rtl] .box{padding:10px 14px 10px 54px}
+.send{position:absolute;inset-inline-end:9px;bottom:9px;width:30px;height:30px;border-radius:50%;background:#0f172a}
+.frame{position:absolute;top:104px;inset-inline-end:70px;width:620px;height:600px;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px rgba(15,23,42,.14);background:#f8fafc;z-index:1;border:1px solid #e6e9f2}
 .frame iframe{border:0;width:820px;height:880px;transform:scale(.756);transform-origin:top left}
 [dir=rtl] .frame iframe{transform-origin:top right}
-.priv{position:absolute;top:150px;inset-inline-end:90px;width:600px;display:grid;gap:16px}
-.pc{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 20px}
-.pc .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:700;color:#0b0d1f}
-.pc b{font-size:19px;display:block;margin-bottom:2px}.pc span{color:#c7cbe6;font-size:15px}
+.priv{position:absolute;top:150px;inset-inline-end:90px;width:600px;display:grid;gap:16px;z-index:1}
+.pc{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center;background:#fff;border:1px solid #e6e9f2;border-radius:18px;padding:18px 20px;box-shadow:0 10px 30px rgba(15,23,42,.07)}
+.pc .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff}
+.pc b{font-size:19px;display:block;margin-bottom:2px}.pc span{color:#475569;font-size:15px}
 </style></head><body>
 <script>document.documentElement.dir=LANG==='he'?'rtl':'ltr';document.documentElement.lang=LANG;</script>
 <script src="../../src/strings.js"></script>
@@ -39,57 +36,70 @@ p.sub{font-size:19px;line-height:1.5;color:#c7cbe6;margin:0}
 <script>
 const he=LANG==='he';
 const C={
- en:{h:['The right model for <em>every task</em>','A small badge above the message box suggests the model level that fits what you are writing, and switches it in one click.'],
-     h2:['Light, advanced or <em>deep thinking</em>','The level meter shows the recommendation at a glance: one bar for a quick question, three for a hard problem.'],
+ en:{h:['Know which model to use <em>before you send</em>','As you type in ChatGPT, Claude or Gemini, AIdeal names the model that fits the task, and why.'],
+     h2:['Don’t spend your <em>strongest model</em> on easy tasks','When a lighter model is enough, AIdeal says so, and your quota lasts for the hard problems.'],
      h3:['Set up in <em>under a minute</em>','Choose your plan in each tool and what matters to you: best fit, balance or savings.'],
      h4:['Your messages <em>stay with you</em>','Everything runs inside Chrome on your computer.'],
      note:'Illustration: AIdeal\u2019s real badge on a sample chat page. Not affiliated with OpenAI, Anthropic or Google.',
      me:'Our churn rose 4% after the price change. Which factors could explain it, and how would you test each one?',
      typed:'Compare three ways to cut churn and pick one…',
-     cap:['Quick question','Code fix','Hard analysis'],
-     ex:['What year did the Berlin Wall fall?','Why does this loop never end?','Plan a pricing experiment with three variants'],
+     t1:[['Claude','Pro'],['ChatGPT','Plus'],['Gemini','Google AI Pro']],
+     ex1:['Plan a pricing experiment with three variants and tell me how to measure each one','Fix this function: it returns undefined when the list is empty','Write a short note to my manager that I\u2019m running 30 minutes late'],
+     ex2:['What year did the Berlin Wall fall?','Summarize this paragraph in two bullet points','Compare three ways to cut churn and pick one, with the risks of each'],
+     site:'on',
      p:[['No account, no server','AIdeal never sends anything over the network.'],['Nothing saved from your messages','Text is read in memory to pick a level, then dropped.'],['Open source','MIT-licensed code you can read and check on GitHub.']]},
- he:{h:['המודל הנכון <em>לכל משימה</em>','תג קטן מעל תיבת ההודעה מציע את רמת המודל שמתאימה למה שאתם כותבים, ומחליף אותה בלחיצה.'],
-     h2:['קל, מתקדם או <em>חשיבה מעמיקה</em>','מד הרמות מראה את ההמלצה במבט: פס אחד לשאלה מהירה, שלושה לבעיה קשה.'],
+ he:{h:['יודעים באיזה מודל להשתמש <em>לפני ששולחים</em>','תוך כדי כתיבה ב-ChatGPT, ב-Claude או ב-Gemini, AIdeal אומר איזה מודל מתאים למשימה, ולמה.'],
+     h2:['לא מבזבזים את <em>המודל החזק</em> על משימות קלות','כשמודל קל מספיק, AIdeal אומר את זה, והמכסה נשארת לבעיות הקשות.'],
      h3:['מוכן <em>בפחות מדקה</em>','בוחרים תוכנית בכל כלי ומה חשוב לכם: הכי מתאים, איזון או חיסכון.'],
      h4:['ההודעות <em>נשארות אצלכם</em>','הכול רץ בתוך Chrome במחשב שלכם.'],
      note:'המחשה: התג האמיתי של AIdeal על דף צ\u2019אט לדוגמה. אין קשר ל-OpenAI, ל-Anthropic או ל-Google.',
      me:'הנטישה עלתה ב-4% אחרי שינוי המחיר. אילו גורמים יכולים להסביר את זה, ואיך בודקים כל אחד?',
      typed:'תשווה שלוש דרכים להוריד נטישה ותבחר אחת…',
-     cap:['שאלה מהירה','תיקון קוד','ניתוח קשה'],
-     ex:['באיזו שנה נפלה חומת ברלין?','למה הלולאה הזאת לא נגמרת?','תכנן ניסוי תמחור עם שלוש גרסאות'],
+     t1:[['Claude','Pro'],['ChatGPT','Plus'],['Gemini','Google AI Pro']],
+     ex1:['תכנן ניסוי תמחור עם שלוש גרסאות ותגיד איך מודדים כל אחת','תתקן את הפונקציה הזאת, היא מחזירה undefined כשהרשימה ריקה','תכתוב הודעה קצרה למנהל שאני מאחרת בחצי שעה'],
+     ex2:['באיזו שנה נפלה חומת ברלין?','תסכם את הפסקה הזאת בשתי נקודות','תשווה שלוש דרכים להוריד נטישה ותבחר אחת, עם הסיכונים של כל אחת'],
+     site:'',
      p:[['בלי חשבון ובלי שרת','AIdeal לא שולח שום דבר ברשת.'],['שום דבר מההודעות לא נשמר','הטקסט נקרא בזיכרון כדי לבחור רמה, ונזרק.'],['קוד פתוח','קוד ברישיון MIT שאפשר לקרוא ולבדוק ב-GitHub.']]}
 }[LANG];
-const A=globalThis.AIdeal,S=A.strings();
+const A=globalThis.AIdeal,S=A.strings(LANG);
 function badgeFor(input,send,type,dec,cur){
-  const b=A.makeBadge({state:{settings:{consent:true},ignored:{},expanded:false,difficultyWhy:'reasoning'},S,SITE:{send:['#'+send.id],canSwitch:true},alive:()=>true,store:{get:async()=>({}),set:async()=>{}},
+  const b=A.makeBadge({state:{settings:{consent:true},ignored:{},expanded:false,difficultyWhy:'reasoning'},S,SITE:{send:['#'+send.id],canSwitch:dec.canSwitch!==false},alive:()=>true,store:{get:async()=>({}),set:async()=>{}},
    page:{visible:()=>true,first:(s)=>document.querySelector(s[0]),cached:(k,f)=>f(),getInput:()=>input},
-   actions:{teardown(){},currentOption:()=>cur?{id:'c',level:cur}:null,chatKey:()=>'k',evaluate(){},correct(){},onSwitch(){},markOut(){},diagnose(){}}});
+   actions:{teardown(){},currentOption:()=>cur||null,chatKey:()=>'k',evaluate(){},correct(){},onSwitch(){},markOut(){},diagnose(){}}});
   b.render(type,dec);
 }
-const head=(h)=>`<div class="copy"><div class="brand"><img src="../../icons/icon128.png">AIdeal</div><h1>${h[0]}</h1><p class="sub">${h[1]||''}</p></div>`;
+// Options as the extension names them (src/sites.js), so the images show what users will see.
+const O={opus:{id:'opus',level:'deep',name:'Opus 5.6'},sonnet:{id:'sonnet',level:'advanced',name:'Sonnet 5.6'},haiku:{id:'haiku',level:'light',name:'Haiku 5.5'},
+ instant:{id:'instant',level:'light',name:'6.2 Sol Instant'},medium:{id:'medium',level:'advanced',name:'6.2 Sol Medium'},high:{id:'high',level:'deep',name:'6.2 Sol High'},
+ neon:{id:'neon',level:'deep',name:'Neon'},helium:{id:'helium',level:'advanced',name:'Helium'}};
+const bars='<div class="bars"><i style="height:16px;background:#0f766e"></i><i style="height:26px;background:#4f46e5"></i><i style="height:36px;background:#9333ea"></i></div>';
+const head=(h)=>`<div class="copy"><div class="brand"><img src="../../icons/icon128.png">AIdeal</div><h1>${h[0]}</h1><p class="sub">${h[1]||''}</p>${bars}</div>`;
+const card=(i,tag,text)=>`<div class="card"><div class="tag" dir="ltr"><b>${tag[0]}</b> · ${tag[1]}</div><div class="box"><span id="in${i}">${text}</span><span class="send" id="s${i}"></span></div></div>`;
 let html='';
-if(SHOT==='1'){
- html=head(C.h)+`<div class="stage"><div class="bar"><i></i><i></i><i></i></div><div class="msgs"><div class="me">${C.me}</div><div class="ai"><span style="width:92%"></span><span style="width:80%"></span><span style="width:86%"></span><span style="width:55%"></span></div></div>
- <div class="composer"><div id="in">${C.typed}</div><span class="send" id="snd"></span></div></div><div class="note">${C.note}</div>`;
+if(SHOT==='1'||SHOT==='2'){
+ const ex=SHOT==='1'?C.ex1:C.ex2;
+ html=head(SHOT==='1'?C.h:C.h2)+'<div class="cards">'+ex.map((t,i)=>card(i,C.t1[i],t)).join('')+`</div><div class="note">${C.note}</div>`;
  document.body.insertAdjacentHTML('beforeend',html);
- badgeFor(document.getElementById('in'),document.getElementById('snd'),'analysis',{state:'switch',target:{id:'high',level:'deep'},reason:'hard_task'},'light');
-}else if(SHOT==='2'){
- html=head(C.h2)+'<div class="rows">'+[0,1,2].map(i=>`<div class="rowc"><div class="cap">${C.cap[i]}</div><div class="box"><span id="in${i}">${C.ex[i]}</span><span class="send" id="s${i}"></span></div></div>`).join('')+`</div><div class="note">${C.note}</div>`;
- document.body.insertAdjacentHTML('beforeend',html);
- badgeFor(document.getElementById('in0'),document.getElementById('s0'),'short',{state:'switch',target:{id:'instant',level:'light'},reason:'enough_light'},'deep');
- badgeFor(document.getElementById('in1'),document.getElementById('s1'),'code',{state:'switch',target:{id:'medium',level:'advanced'},reason:'better_code'},'light');
- badgeFor(document.getElementById('in2'),document.getElementById('s2'),'analysis',{state:'fits',target:{id:'high',level:'deep'},reason:'x'},'deep');
+ const el=(i)=>[document.getElementById('in'+i),document.getElementById('s'+i)];
+ if(SHOT==='1'){
+  badgeFor(...el(0),'analysis',{state:'switch',target:O.opus,reason:'hard_task',canSwitch:false},O.sonnet);
+  badgeFor(...el(1),'code',{state:'switch',target:O.medium,reason:'better_code'},O.instant);
+  badgeFor(...el(2),'writing',{state:'switch',target:O.helium,reason:'step_down'},O.neon);
+ }else{
+  badgeFor(...el(0),'short',{state:'switch',target:O.haiku,reason:'step_down',canSwitch:false},O.opus);
+  badgeFor(...el(1),'summary',{state:'switch',target:O.instant,reason:'step_down'},O.high);
+  badgeFor(...el(2),'analysis',{state:'fits',target:O.neon,reason:'x'},O.neon);
+ }
 }else if(SHOT==='3'){
  html=head(C.h3)+`<div class="frame"><iframe src="options-harness.html?consent=1"></iframe></div>`;
  document.body.insertAdjacentHTML('beforeend',html);
 }else if(SHOT==='4'){
- const col=['#2dd4bf','#818cf8','#c084fc'];
+ const col=['#0f766e','#4f46e5','#9333ea'];
  html=head(C.h4)+'<div class="priv">'+C.p.map((x,i)=>`<div class="pc"><div class="ic" style="background:${col[i]}">${i+1}</div><div><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('')+'</div>';
  document.body.insertAdjacentHTML('beforeend',html);
 }else if(SHOT==='tile'){
  document.body.style.cssText='width:440px;height:280px';
- html=`<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><img src="../../icons/icon128.png" style="width:84px;height:84px"><div style="font-size:34px;font-weight:800;margin-top:10px">AIdeal</div><div style="font-size:16px;color:#c7cbe6;margin-top:4px">${he?'המודל הנכון לכל משימה':'The right model for every task'}</div></div></div>`;
+ html=`<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:1"><div><img src="../../icons/icon128.png" style="width:84px;height:84px"><div style="font-size:34px;font-weight:800;margin-top:10px;letter-spacing:-.02em">AIdeal</div><div style="font-size:16px;color:#475569;margin-top:4px">${he?'איזה מודל מתאים, ולמה':'Which model fits, and why'}</div></div></div>`;
  document.body.insertAdjacentHTML('beforeend',html);
 }
 </script></body></html>

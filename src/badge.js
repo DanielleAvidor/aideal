@@ -231,8 +231,11 @@
         badge.append(el('span', 'warn', S.quotaOut));
         summary += ', ' + S.quotaOut;
       } else if (decision.state === 'fits') {
-        badge.append(el('span', 'ok', '✓ ' + S.fits));
-        summary += ', ' + S.fits;
+        // Name the model that fits, so the user knows what was checked ("✓ Sonnet 5.6 fits").
+        const fitName = decision.target && decision.target.name;
+        const fitText = fitName ? S.fitsName(fitName) : S.fits;
+        badge.append(el('span', 'ok', '✓ ' + fitText));
+        summary += ', ' + fitText;
         if (decision.lowQuota) { badge.append(el('span', 'warn', S.lowQuota)); summary += ', ' + S.lowQuota; }
       } else {
         const reason = S.reasons[decision.reason] || '';
@@ -242,6 +245,9 @@
         const lvlEl = el('span', 'lvl', name ? `${S.recommend(name)} (${S.levelHint[decision.target.level]})` : S.levels[decision.target.level]);
         lvlEl.title = S.levels[decision.target.level];
         badge.append(lvlEl);
+        // The model in use, so the advice reads as a change from something ("instead of Sonnet 5.6").
+        const now = currentOption();
+        if (name && now && now.name && now.id !== decision.target.id) badge.append(el('span', 'muted', S.instead(now.name)));
         const reasonEl = el('span', 'muted', reason);
         // Why a task counts as complex, in a few words (a tooltip and part of the announcement).
         const why = decision.reason === 'hard_task' && state.difficultyWhy && S.why[state.difficultyWhy];

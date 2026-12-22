@@ -21,12 +21,12 @@ function simulate({ site = 'chatgpt', plan = 'paid', current, pref = 'balance', 
   let badge;
   if (dec.state === 'none') badge = '(hidden)';
   else if (dec.state === 'unclear' || d.type === 'unclear') badge = `[${S.unclearLong}]`;
-  else if (dec.state === 'fits') badge = `[${typeName}] ✓ ${S.fits}`;
+  else if (dec.state === 'fits') badge = `[${typeName}] ✓ ${S.fitsName(dec.target.name)}`;
   else if (dec.state === 'quota_out') badge = `[${typeName}] ${S.quotaOut}`;
   else {
     const name = dec.target.name;
     const btn = A.SITES[site].canSwitch ? S.switchBtn : S.whereBtn;
-    badge = `[${typeName}] ${S.recommend(name)} (${S.levelHint[dec.target.level]}) · ${S.reasons[dec.reason] || ''} · (${btn})`;
+    badge = `[${typeName}] ${S.recommend(name)} (${S.levelHint[dec.target.level]}) ${S.instead(cur.name)} · ${S.reasons[dec.reason] || ''} · (${btn})`;
   }
   return { site, plan, current: cur.name, type: d.type, typeSource: d.source, difficulty: diff.level, decision: dec.state,
     target: dec.target ? dec.target.name : null, reason: dec.reason || null, badge, text };
