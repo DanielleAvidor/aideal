@@ -349,3 +349,16 @@ test('src/ranking.js matches a fresh build from data/aa-scores.json', () => {
   // Throws if the check fails; never rewrites the file.
   require('child_process').execFileSync(process.execPath, [path.join(__dirname, '..', 'tools', 'ranking.js'), '--check']);
 });
+
+test('ChatGPT older model in the picker ("5.6 High"): moves to the newer model at no lower level, never "fits" or a step down', () => {
+  const A = globalThis.AIdeal;
+  const o = A.optionsFor('chatgpt', 'paid');
+  assert.equal(A.otherModel('chatgpt', '5.6 High', A.optionForLabel('chatgpt', '5.6 High', 'paid')), true);
+  assert.equal(A.otherModel('chatgpt', '6.2 Sol High', A.optionForLabel('chatgpt', '6.2 Sol High', 'paid')), false);
+  assert.equal(A.otherModel('chatgpt', 'Instant', A.optionForLabel('chatgpt', 'Instant', 'paid')), false);
+  const r = A.decide({ type: 'code', options: o, currentId: 'high', preference: 'balance', quota: {}, difficulty: 'medium', other: { level: 'deep', name: '5.6 High' } });
+  assert.equal(r.state, 'switch'); assert.equal(r.target.id, 'high'); assert.equal(r.reason, 'newer_model');
+  // On the newer model already, a medium task on High is not told to step down.
+  const f = A.decide({ type: 'code', options: o, currentId: 'high', preference: 'balance', quota: {}, difficulty: 'medium' });
+  assert.equal(f.state, 'fits');
+});

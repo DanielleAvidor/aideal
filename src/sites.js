@@ -31,7 +31,8 @@
     if (site === 'claude') return row.model.replace(/^Claude /, '');
     return base;
   };
-  const opt = (site, id, match, level, extra) => Object.assign({ id, match, level, name: nameOf(site, id), rank: rankOf(site, id, level) }, extra || {});
+  const modelOf = (site, id) => { const r = ranking(); const row = r && r.sites[site] && r.sites[site][id]; return (row && row.model) || ''; };
+  const opt = (site, id, match, level, extra) => Object.assign({ id, match, level, name: nameOf(site, id), rank: rankOf(site, id, level), model: modelOf(site, id) }, extra || {});
 
   const SITES = {
     chatgpt: {
@@ -42,9 +43,9 @@
       input: ['#prompt-textarea', 'div.ProseMirror[contenteditable="true"]', 'textarea'],
       send: ['button[data-testid="send-button"]', 'button[aria-label="Send prompt"]', 'button[aria-label="Send"]', 'form button[type="submit"]'],
       picker: ['[data-testid="model-switcher-dropdown-button"]', 'button[data-testid*="model" i]', 'button[aria-label*="model" i]'],
-      pickerText: '(chatgpt|gpt|instant|think|thinking|pro|auto|medium|high)',
+      pickerText: '(chatgpt|gpt|instant|light|think|thinking|pro|auto|medium|high)',
       // The picker pairs a model with a reasoning level; AIdeal works with the level. Free and Go show Instant and
-      // Think (GPT-5.6 Luna); Plus shows Instant, Medium and High; Pro, Business and Enterprise add Extra High and Pro.
+      // Think (GPT-5.6 Luna); Plus shows Instant (or Light), Medium, High and, in the newer picker, Extra High; Pro, Business and Enterprise add Extra High and Pro.
       // cost: relative use of the plan's allowance, which breaks ties between options of about the same rank.
       options: [
         opt('chatgpt', 'pro', '\\bpro\\b', 'deep', { premium: true, cost: 5 }),
@@ -54,10 +55,12 @@
         opt('chatgpt', 'think', '\\bthink(ing)?\\b', 'advanced', { cost: 2 }),
         opt('chatgpt', 'instant', 'instant|light', 'light', { cost: 1 }),
       ],
-      plans: { free: ['instant', 'think'], paid: ['instant', 'medium', 'high'], pro: ['instant', 'medium', 'high', 'xhigh', 'pro'] },
+      plans: { free: ['instant', 'think'], paid: ['instant', 'medium', 'high', 'xhigh'], pro: ['instant', 'medium', 'high', 'xhigh', 'pro'] },
       planNames: { free: 'Free / Go', paid: 'Plus', pro: 'Pro / Business / Enterprise' },
       // On Free and Go, "Instant" is a different model (GPT-5.6 Luna), ranked separately.
       planRank: { free: { instant: 'free_instant' } },
+      // On Plus, Extra High uses the allowance fastest: recommended only under "best fit", like Pro (see decision.js).
+      planPremium: { paid: ['xhigh'] },
       quotaLow: '(\\d+)\\s+(messages?|responses?)\\s+(left|remaining)|נותרו\\s+(\\d+)',
       quotaOut: "you've (reached|hit) (the|your) .*limit|usage limit|הגעת למגבלה",
     },
@@ -131,11 +134,27 @@
     const s = SITES[siteKey];
     const ids = s.plans[plan] || s.plans.paid;
     const over = (s.planRank && s.planRank[plan]) || {};
+    const prem = (s.planPremium && s.planPremium[plan]) || [];
     return s.options.filter((o) => ids.includes(o.id))
-      .map((o) => (over[o.id] ? Object.assign({}, o, { rank: rankOf(siteKey, over[o.id], o.level), name: nameOf(siteKey, over[o.id]).replace(/ Free_instant$/, ' Instant') }) : o));
+      .map((o) => (prem.includes(o.id) ? Object.assign({}, o, { premium: true }) : o))
+      .map((o) => (over[o.id] ? Object.assign({}, o, { rank: rankOf(siteKey, over[o.id], o.level), model: modelOf(siteKey, over[o.id]), name: nameOf(siteKey, over[o.id]).replace(/ Free_instant$/, ' Instant') }) : o));
   }
 
-  const api = { SITES, siteForHost, optionForLabel, optionsFor, LEVELS: ['light', 'advanced', 'deep'] };
+  // ChatGPT's picker names a model and a level ("5.6 High", "6.2 Sol Medium", "5.6 Luna Medium"). The model part,
+  // in lower case without "GPT-": '' when the label names a level only ("Instant").
+  const LEVEL_WORDS = /\b(extra[ -]?high|x-?high|high|medium|light|instant|think(ing)?|standard|pro|auto)\b/gi;
+  function modelInLabel(siteKey, label) {
+    if (siteKey !== 'chatgpt' || !label) return '';
+    return label.replace(/chatgpt/gi, ' ').replace(LEVEL_WORDS, ' ').replace(/\bgpt-?/gi, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+  const shortModel = (model) => (model || '').replace(/^(GPT-|Claude )/i, '').trim().toLowerCase();
+  // True when the label names a model other than the option's own (an older model kept in "Older models").
+  function otherModel(siteKey, label, option) {
+    const m = modelInLabel(siteKey, label);
+    return !!(m && option && option.model && m !== shortModel(option.model));
+  }
+
+  const api = { SITES, siteForHost, optionForLabel, optionsFor, modelInLabel, shortModel, otherModel, LEVELS: ['light', 'advanced', 'deep'] };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AIdeal = Object.assign(root.AIdeal || {}, api);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

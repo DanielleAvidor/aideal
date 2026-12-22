@@ -111,10 +111,33 @@
       last.menu = !!menu;
       // ChatGPT now sets the level with a slider in the menu: each step names its model and level in the menu's
       // first row ("6.2 Sol Medium"). Step toward the target until that row names it.
-      const slider = menu && menu.querySelector('[role="slider"]');
+      let slider = menu && menu.querySelector('[role="slider"]');
       if (slider) {
         opened.push(menu);
-        const head = () => { const r = menu.querySelector('[role="menuitem"]'); return r ? itemName(r) : ''; };
+        // The first row names the model and the level, on one line ("6.2 Sol High") or two ("5.6 Luna" / "Medium").
+        const head = () => { const r = menu.querySelector('[role="menuitem"]'); return r ? itemLines(r).join(' ') : ''; };
+        // A different model first (newer picker, 22 Dec): the first row opens the model list in the same menu, and
+        // picking "GPT-6.2 Sol" there keeps the menu open on its slider.
+        if (A.otherModel(siteKey, head(), target)) {
+          const row = menu.querySelector('[role="menuitem"]');
+          if (row) { row.click(); await sleep(400); }
+          const want = target.model.toLowerCase();
+          const radio = [...document.querySelectorAll('[role="menuitemradio"]')].filter(visible)
+            .find((i) => itemName(i).toLowerCase() === want);
+          last.items.push(['model: ' + (radio ? itemName(radio) : 'not found')]);
+          if (!radio) { pageEscape(); return false; }
+          radio.click();
+          await sleep(500);
+          if (!(menu.isConnected && visible(menu))) {
+            before = new Set([...document.querySelectorAll(MENU_SEL)]);
+            await press(picker);
+            menu = openedMenu(picker, before);
+            if (!menu) return false;
+            opened.push(menu);
+          }
+          slider = menu.querySelector('[role="slider"]');
+          if (!slider || A.otherModel(siteKey, head(), target)) { pageEscape(); return false; }
+        }
         const key = (k) => slider.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, bubbles: true }));
         const rank = (o) => (o ? ['light', 'advanced', 'deep'].indexOf(o.level) : -1);
         slider.focus();
@@ -155,8 +178,9 @@
       cache.picker = null;
       for (let t = 0; t < 5; t++) {
         await sleep(250);
-        const now = A.optionForLabel(siteKey, labelOf(getKnownPicker()), planOf());
-        if (now && now.id === target.id) { last.result = true; return true; }
+        const label = labelOf(getKnownPicker());
+        const now = A.optionForLabel(siteKey, label, planOf());
+        if (now && now.id === target.id && !A.otherModel(siteKey, label, target)) { last.result = true; return true; }
         cache.picker = null;
       }
       return false;

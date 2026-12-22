@@ -8,7 +8,7 @@
       reasons: { enough_light: 'כי מודל קל מספיק לזה', better_writing: 'כי הוא כותב טוב יותר', better_code: 'כי הוא כותב קוד טוב יותר',
         better_thinking: 'כי זה דורש חשיבה', saves_quota: 'כי מודל קל מספיק, וזה חוסך מכסה',
         hard_task: 'כי זו משימה מורכבת', medium_task: 'כי זו לא שאלה קלה', simple_task: 'כי זו משימה פשוטה',
-        step_down: 'מספיק לזה, וחוסך מכסה' },
+        step_down: 'מספיק לזה, וחוסך מכסה', newer_model: 'כי הוא הדגם החדש שמחליף את הישן' },
       // Model names are wrapped in a first-strong isolate so "6.2 Sol Medium" keeps its order inside Hebrew text.
       recommend: (n) => `עדיף \u2068${n}\u2069`, instead: (n) => `במקום \u2068${n}\u2069`, fitsName: (n) => `\u2068${n}\u2069 מתאים`,
       levelHint: { light: 'קל', advanced: 'מתקדם', deep: 'חשיבה מעמיקה' },
@@ -31,7 +31,7 @@
       reasons: { enough_light: 'a light model is enough', better_writing: 'it writes better', better_code: 'it writes better code',
         better_thinking: 'this needs reasoning', saves_quota: 'a light model is enough and saves quota',
         hard_task: "it's a complex task", medium_task: "it's more than a quick question", simple_task: "it's a simple task",
-        step_down: 'enough for this, saves quota' },
+        step_down: 'enough for this, saves quota', newer_model: "it's the newer model that replaces the older one" },
       recommend: (n) => `Better: ${n}`, instead: (n) => `instead of ${n}`, fitsName: (n) => `${n} fits`,
       levelHint: { light: 'light', advanced: 'advanced', deep: 'deep thinking' },
       mediaNote: (k) => `${k} request: another model won't change the result`, mediaKinds: { image: 'Picture', video: 'Video', audio: 'Song or voice' },

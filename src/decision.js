@@ -48,7 +48,9 @@
     return null;
   }
 
-  function decide({ type, options, currentId, preference, quota, difficulty, clearlyHard = true }) {
+  // other: the picker is on a model AIdeal has no rank for (ChatGPT's "Older models", e.g. "5.6 High"), given as
+  //   { level, name }. The recommendation then moves to the current model at no lower level, unless the task is simple.
+  function decide({ type, options, currentId, preference, quota, difficulty, clearlyHard = true, other = null }) {
     const pref = SPEC[preference] ? preference : 'balance';
     const q = (id) => (quota && quota[id]) || 'unknown';
     if (!options || options.length < 2) return { state: 'none' };
@@ -105,6 +107,14 @@
       }
     }
 
+    if (other) {
+      if (difficulty !== 'simple' && idx(target.level) < idx(other.level)) {
+        const same = pickAtLevel(cands, other.level, type, other.level, currentId);
+        if (same) target = same;
+      }
+      return { state: 'switch', target, reason: 'newer_model', lowQuota };
+    }
+
     const current = options.find((o) => o.id === currentId);
     if (current && q(current.id) !== 'out') {
       // Compared with every usable option, premium included: a user who chose ChatGPT Pro isn't told to leave it.
@@ -113,6 +123,12 @@
       const closeEnough = current.level === target.level && top2.includes(current.id) && q(current.id) !== 'low';
       if (sameAsTarget || closeEnough) {
         return { state: 'fits', target: current, reason, lowQuota: q(current.id) === 'low' };
+      }
+      // A task of medium difficulty isn't moved down from deep thinking: the user chose more than enough, and a step
+      // down for real work (building a site) reads as wrong (live test, 22 Dec). Only simple tasks step down.
+      if (idx(target.level) < idx(current.level) && difficulty === 'medium' && current.level === 'deep'
+        && q(current.id) !== 'low' && !current.premium) {
+        return { state: 'fits', target: current, reason, lowQuota: false };
       }
       // A step down says why it is enough and what it saves, never why the task needs more.
       if (idx(target.level) < idx(current.level)) reason = 'step_down';

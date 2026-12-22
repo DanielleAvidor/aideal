@@ -60,7 +60,7 @@
     state, S, SITE, alive, store,
     page: { visible, first, cached, getInput },
     actions: {
-      teardown: () => teardown(), currentOption: () => currentOption(), chatKey: () => chatKey(),
+      teardown: () => teardown(), currentOption: () => shownCurrent(), chatKey: () => chatKey(),
       evaluate: (...a) => evaluate(...a), correct: (...a) => correct(...a), onSwitch: (...a) => onSwitch(...a), markOut: (...a) => markOut(...a),
       diagnose: (...a) => diagnose(...a),
       // Switching needs the picker found by its own selectors; one found only by its text can just be pointed at.
@@ -70,6 +70,18 @@
 
   // ---------- behaviour ----------
   const currentOption = () => A.optionForLabel(siteKey, labelOf(findPicker()), planOf());
+  // The picker is on a model AIdeal has no rank for (ChatGPT's "Older models": "5.6 High"): its level, and its name
+  // as the picker shows it, for the badge's "instead of".
+  const otherCurrent = () => {
+    const label = labelOf(findPicker());
+    const cur = A.optionForLabel(siteKey, label, planOf());
+    return cur && A.otherModel(siteKey, label, cur) ? { level: cur.level, name: label.replace(/^chatgpt\s*/i, '').trim() } : null;
+  };
+  // What the badge names as the model in use.
+  const shownCurrent = () => {
+    const o = otherCurrent();
+    return o ? { id: 'other', name: o.name, level: o.level } : currentOption();
+  };
   // A new chat starts on a landing path and moves to its own address after the first message.
   const LANDING = /^\/(|new|app|chat|c|g\/[^/]+)\/?$/;
   const chatKey = () => location.pathname;
@@ -179,6 +191,12 @@
       state.manualType = null; state.classified = null; state.lastDecision = null; state.correctedThisDraft = false;
       return hide();
     }
+    // With no language chosen in the settings, the badge follows what the user writes: Hebrew text, Hebrew badge,
+    // even on a page and browser set to English (live test, 22 Dec).
+    if (!state.settings.lang) {
+      const he = /[\u0590-\u05FF]/.test(text) || A.hebrew();
+      if ((S.dir === 'rtl') !== he) Object.assign(S, A.strings(he ? 'he' : 'en'));
+    }
     const auto = classifyWithCorrections(text);
     state.classified = auto;
     // A picture, video or song comes from the site's own tool, not from a stronger model: no advice.
@@ -203,7 +221,7 @@
     const cur = currentOption();
     const decision = A.decide({
       type, options: availableOptions(), currentId: cur && cur.id,
-      preference: state.settings.preference, quota: quotaMap(), difficulty,
+      preference: state.settings.preference, quota: quotaMap(), difficulty, other: otherCurrent(),
       // Chrome's model may raise a task to hard, but that alone never makes it clearly hard.
       clearlyHard: diff.level === 'hard' && diff.clear !== false,
     });
