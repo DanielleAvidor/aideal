@@ -1,0 +1,15 @@
+{
+  "name": "aideal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AIdeal Chrome extension",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "eval": "node eval/run-eval.js",
+    "eval:difficulty": "node eval/difficulty-eval.js heldout7",
+    "build": "sh tools/build.sh"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}
