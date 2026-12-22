@@ -1,0 +1,129 @@
+// Per-site data: where things are on each page, which options the picker offers, and their level.
+// UNVERIFIED: selectors and option labels come from public sources and the stage 0 prototype design.
+// They must be checked against the prototype reports from a signed-in browser before release.
+// Ranks come from src/ranking.js (built by tools/ranking.js from public benchmark results); the level placeholders
+// below are used only for an option the ranking doesn't cover.
+// Options and plans checked against each provider's help and pricing pages on 22 Dec 2026 (labels still UNVERIFIED
+// in a signed-in browser).
+(function (root) {
+  const PLACEHOLDER = {
+    light: { short: 90, summary: 80, writing: 60, code: 50, analysis: 40 },
+    advanced: { short: 85, summary: 88, writing: 85, code: 85, analysis: 75 },
+    deep: { short: 80, summary: 85, writing: 88, code: 92, analysis: 95 },
+  };
+  const ranking = () => (root.AIdeal && root.AIdeal.RANKING)
+    || (typeof require !== 'undefined' ? require('./ranking.js').RANKING : null);
+  const rankOf = (site, id, level) => {
+    const r = ranking();
+    const row = r && r.sites[site] && r.sites[site][id];
+    return Object.assign({}, row ? row.rank : PLACEHOLDER[level]);
+  };
+  // premium: an option with a tight weekly allowance or extra charges (usage credits). Only "best fit" recommends it.
+  const opt = (site, id, match, level, extra) => Object.assign({ id, match, level, rank: rankOf(site, id, level) }, extra || {});
+
+  const SITES = {
+    chatgpt: {
+      name: 'ChatGPT',
+      hosts: ['chatgpt.com'],
+      canSwitch: true,
+      verified: false,
+      input: ['#prompt-textarea', 'div.ProseMirror[contenteditable="true"]', 'textarea'],
+      send: ['button[data-testid="send-button"]', 'button[aria-label="Send prompt"]'],
+      picker: ['[data-testid="model-switcher-dropdown-button"]', 'button[data-testid*="model" i]', 'button[aria-label*="model" i]'],
+      pickerText: '(chatgpt|gpt|instant|think|thinking|pro|auto|medium|high)',
+      // The picker pairs a model with a reasoning level; AIdeal works with the level. Free and Go show Instant and
+      // Think (GPT-5.6 Luna); Plus shows Instant, Medium and High; Pro, Business and Enterprise add Extra High and Pro.
+      // cost: relative use of the plan's allowance, which breaks ties between options of about the same rank.
+      options: [
+        opt('chatgpt', 'pro', '\\bpro\\b', 'deep', { premium: true, cost: 5 }),
+        opt('chatgpt', 'xhigh', 'extra[ -]?high|x-?high', 'deep', { cost: 4 }),
+        opt('chatgpt', 'high', '\\bhigh\\b|thinking', 'deep', { cost: 3 }),
+        opt('chatgpt', 'medium', 'medium|standard', 'advanced', { cost: 2 }),
+        opt('chatgpt', 'think', '\\bthink(ing)?\\b', 'advanced', { cost: 2 }),
+        opt('chatgpt', 'instant', 'instant|light', 'light', { cost: 1 }),
+      ],
+      plans: { free: ['instant', 'think'], paid: ['instant', 'medium', 'high'], pro: ['instant', 'medium', 'high', 'xhigh', 'pro'] },
+      planNames: { free: 'Free / Go', paid: 'Plus', pro: 'Pro / Business / Enterprise' },
+      // On Free and Go, "Instant" is a different model (GPT-5.6 Luna), ranked separately.
+      planRank: { free: { instant: 'free_instant' } },
+      quotaLow: '(\\d+)\\s+(messages?|responses?)\\s+(left|remaining)|נותרו\\s+(\\d+)',
+      quotaOut: "you've (reached|hit) (the|your) .*limit|usage limit|הגעת למגבלה",
+    },
+    claude: {
+      name: 'Claude',
+      hosts: ['claude.ai'],
+      // Stage 0: the consumer terms bar access "through automated or non-human means", so no switching.
+      canSwitch: false,
+      verified: false,
+      input: ['div.ProseMirror[contenteditable="true"]', 'div[contenteditable="true"][role="textbox"]', 'textarea'],
+      send: ['button[aria-label="Send message"]', 'button[aria-label="Send Message"]'],
+      picker: ['[data-testid="model-selector-dropdown"]', 'button[data-testid*="model" i]', 'button[aria-label*="model" i]'],
+      pickerText: '(claude|opus|sonnet|haiku|fable)',
+      // Free: Sonnet and Haiku. Pro adds Opus (Fable only on usage credits); Max and above include Fable.
+      options: [
+        opt('claude', 'fable', 'fable', 'deep', { premium: true, cost: 4 }),
+        opt('claude', 'opus', 'opus', 'deep', { cost: 3 }),
+        opt('claude', 'sonnet', 'sonnet', 'advanced', { cost: 2 }),
+        opt('claude', 'haiku', 'haiku', 'light', { cost: 1 }),
+      ],
+      plans: { free: ['haiku', 'sonnet'], paid: ['haiku', 'sonnet', 'opus'], pro: ['haiku', 'sonnet', 'opus', 'fable'] },
+      planNames: { free: 'Free', paid: 'Pro', pro: 'Max / Team / Enterprise' },
+      quotaLow: '(\\d+)\\s+messages?\\s+remaining|נותרו\\s+(\\d+)',
+      quotaOut: 'out of (free )?messages|usage limit reached|limit (will )?reset',
+    },
+    gemini: {
+      name: 'Gemini',
+      hosts: ['gemini.google.com'],
+      canSwitch: true,
+      verified: false,
+      input: ['rich-textarea [contenteditable="true"]', 'div[contenteditable="true"][role="textbox"]', 'textarea'],
+      send: ['button.send-button', 'button[aria-label="Send message"]'],
+      picker: ['[data-test-id="bard-mode-menu-button"]', 'button[data-test-id*="mode" i]', 'button[aria-label*="mode" i]'],
+      pickerText: '(auto|helium|neon|carbon|fast|thinking|pro|flash)',
+      // Without a Google AI plan the app picks the model (Auto); AI Plus adds Helium, AI Pro adds Neon, AI Ultra adds
+      // Carbon. A model picked without a thinking level runs at Low, so Auto and Helium share one measurement.
+      options: [
+        opt('gemini', 'carbon', 'carbon', 'deep', { cost: 4 }),
+        opt('gemini', 'neon', 'neon', 'deep', { cost: 3 }),
+        opt('gemini', 'helium', 'helium', 'advanced', { cost: 2 }),
+        opt('gemini', 'auto', '\\bauto\\b', 'light', { cost: 1 }),
+      ],
+      plans: { free: ['auto'], plus: ['auto', 'helium'], paid: ['auto', 'helium', 'neon'], pro: ['auto', 'helium', 'neon', 'carbon'] },
+      planNames: { free: 'No Google AI plan', plus: 'Google AI Plus', paid: 'Google AI Pro', pro: 'Google AI Ultra' },
+      quotaLow: 'limit (is )?(close|almost)|נותרו',
+      quotaOut: "you've reached your .*limit|limit (will )?reset|הגעת למגבלה",
+    },
+  };
+
+  function siteForHost(hostname) {
+    for (const [key, s] of Object.entries(SITES)) {
+      if (s.hosts.some((h) => hostname === h || hostname.endsWith('.' + h))) return key;
+    }
+    return null;
+  }
+
+  // Maps the picker's visible label to one of the site's options: the plan's own options first, since one label can
+  // mean different options on different plans ("Thinking" is Think on Free and High on Plus).
+  function optionForLabel(siteKey, label, plan) {
+    const s = SITES[siteKey];
+    if (!s || !label) return null;
+    const l = label.toLowerCase();
+    // Options are listed most specific first ("pro" before "thinking").
+    const lists = plan ? [optionsFor(siteKey, plan), s.options] : [s.options];
+    for (const list of lists) for (const o of list) if (new RegExp(o.match, 'i').test(l)) return o;
+    return null;
+  }
+
+  // The options a plan offers, with ranks for that plan's models.
+  function optionsFor(siteKey, plan) {
+    const s = SITES[siteKey];
+    const ids = s.plans[plan] || s.plans.paid;
+    const over = (s.planRank && s.planRank[plan]) || {};
+    return s.options.filter((o) => ids.includes(o.id))
+      .map((o) => (over[o.id] ? Object.assign({}, o, { rank: rankOf(siteKey, over[o.id], o.level) }) : o));
+  }
+
+  const api = { SITES, siteForHost, optionForLabel, optionsFor, LEVELS: ['light', 'advanced', 'deep'] };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.AIdeal = Object.assign(root.AIdeal || {}, api);
+})(typeof globalThis !== 'undefined' ? globalThis : this);

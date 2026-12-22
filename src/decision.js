@@ -1,0 +1,122 @@
+// AIdeal decision mechanism (PRD section 7): fixed rules, same input -> same recommendation.
+// decide({ type, options, currentId, preference, quota, difficulty, clearlyHard }) ->
+//   clearlyHard: false lets savings mode keep a hard-looking task on the advanced model (difficulty.js clear).
+//   { state: 'fits' | 'switch' | 'unclear' | 'quota_out' | 'none', target, reason, lowQuota }
+(function (root) {
+  const LEVELS = ['light', 'advanced', 'deep'];
+  const idx = (level) => LEVELS.indexOf(level);
+
+  // What each preference asks for, per task type: a level, or the best rank for a task.
+  // The "savings" column doubles as the minimum level the task needs.
+  const SPEC = {
+    best: { short: { level: 'light' }, summary: { rank: 'summary' }, writing: { rank: 'writing' }, code: { rank: 'code' }, analysis: { level: 'deep' } },
+    balance: { short: { level: 'light' }, summary: { level: 'light' }, writing: { rank: 'writing' }, code: { rank: 'code' }, analysis: { level: 'deep' } },
+    savings: { short: { level: 'light' }, summary: { level: 'light' }, writing: { level: 'light' }, code: { level: 'advanced' }, analysis: { level: 'advanced' } },
+  };
+  const MIN_LEVEL = { short: 'light', summary: 'light', writing: 'light', code: 'advanced', analysis: 'advanced' };
+
+  // Difficulty moves the level within the table: a hard task (multi-step reasoning or careful judgment) gets deep
+  // thinking whatever its type; a simple one gets at most the type's minimum (except under "best fit", which never lowers).
+  const HARD_FLOOR = { short: 'deep', summary: 'deep', writing: 'deep', code: 'deep', analysis: 'deep' };
+
+  const REASON = {
+    short: 'enough_light', summary: 'enough_light', writing: 'better_writing', code: 'better_code', analysis: 'better_thinking',
+  };
+
+  // Ranks within TIE points of each other are a tie (benchmark noise, assumed reasoning levels): the current option
+  // wins a tie, then the one that uses less of the plan's allowance.
+  const TIE = 3;
+  function byRank(task, currentId) {
+    return (a, b) => {
+      const d = b.rank[task] - a.rank[task];
+      if (Math.abs(d) >= TIE) return d;
+      return ((b.id === currentId) - (a.id === currentId)) || ((a.cost || 0) - (b.cost || 0)) || d;
+    };
+  }
+
+  // Best option at a level; if the level is missing, the closest level above, then below (never below min).
+  function pickAtLevel(cands, level, task, min, currentId) {
+    const order = [idx(level)];
+    for (let d = 1; d < LEVELS.length; d++) order.push(idx(level) + d, idx(level) - d);
+    for (const i of order) {
+      if (i < idx(min) || i < 0 || i >= LEVELS.length) continue;
+      const at = cands.filter((o) => o.level === LEVELS[i]).sort(byRank(task, currentId));
+      if (at.length) return at[0];
+    }
+    return null;
+  }
+
+  function decide({ type, options, currentId, preference, quota, difficulty, clearlyHard = true }) {
+    const pref = SPEC[preference] ? preference : 'balance';
+    const q = (id) => (quota && quota[id]) || 'unknown';
+    if (!options || options.length < 2) return { state: 'none' };
+    if (!SPEC[pref][type]) return { state: 'unclear' };
+
+    const usable = options.filter((o) => q(o.id) !== 'out');
+    if (!usable.length) return { state: 'quota_out' };
+    // Premium options (ChatGPT Pro, Claude Fable: tight weekly allowance or extra charges) are recommended only under
+    // "best fit", unless nothing else is left.
+    const regular = usable.filter((o) => !o.premium);
+    const cands = pref === 'best' || !regular.length ? usable : regular;
+
+    const spec = SPEC[pref][type];
+    const min = MIN_LEVEL[type];
+    let target = spec.level
+      ? pickAtLevel(cands, spec.level, type, min, currentId)
+      : cands.slice().sort(byRank(spec.rank, currentId))[0];
+    if (!target) target = cands.slice().sort(byRank(type, currentId))[0];
+
+    let reason = REASON[type];
+    let floor = min;
+    // Savings mode spends deep thinking only on clearly hard tasks; one that only looks hard gets the advanced model.
+    const hardFloor = pref === 'savings' && !clearlyHard ? 'advanced' : HARD_FLOOR[type];
+    if (difficulty === 'hard' && idx(hardFloor) > idx(target.level)) {
+      const up = pickAtLevel(cands, hardFloor, type, hardFloor, currentId);
+      if (up) { target = up; reason = 'hard_task'; }
+    }
+    // A medium task needs a capable model: never the light one. It isn't lowered from deep thinking either: the
+    // rules miss many hard tasks phrased casually, and a hard task on a weaker model is the costlier mistake
+    // (round 11: capping medium at "advanced" in balance saved deep thinking on 9 of 42 messages but sent 3 more
+    // hard tasks below it).
+    if (difficulty === 'medium' && idx(target.level) < idx('advanced')) {
+      const up = pickAtLevel(cands, 'advanced', type, 'advanced', currentId);
+      if (up) { target = up; reason = 'medium_task'; }
+    }
+    if (difficulty === 'hard') floor = LEVELS[Math.max(idx(min), Math.min(idx(hardFloor), idx(target.level)))];
+    if (difficulty === 'medium') floor = LEVELS[Math.max(idx(min), Math.min(idx('advanced'), idx(target.level)))];
+    if (difficulty === 'simple' && pref !== 'best' && idx(target.level) > idx(min)) {
+      const down = pickAtLevel(cands, min, type, min, currentId);
+      if (down) { target = down; reason = 'simple_task'; }
+    }
+    let lowQuota = false;
+    if (q(target.id) === 'low') {
+      const sameLevel = cands.filter((o) => o.level === target.level && o.id !== target.id && q(o.id) !== 'low')
+        .sort(byRank(type, currentId))[0];
+      const lower = LEVELS[idx(target.level) - 1];
+      if (sameLevel) {
+        target = sameLevel;
+      } else if (pref === 'balance' && lower && idx(lower) >= idx(floor)) {
+        const down = cands.filter((o) => o.level === lower && q(o.id) !== 'low').sort(byRank(type, currentId))[0];
+        if (down) { target = down; reason = 'saves_quota'; } else lowQuota = true;
+      } else {
+        lowQuota = true;
+      }
+    }
+
+    const current = options.find((o) => o.id === currentId);
+    if (current && q(current.id) !== 'out') {
+      // Compared with every usable option, premium included: a user who chose ChatGPT Pro isn't told to leave it.
+      const top2 = usable.filter((o) => o.level === current.level).sort(byRank(type, currentId)).slice(0, 2).map((o) => o.id);
+      const sameAsTarget = current.id === target.id;
+      const closeEnough = current.level === target.level && top2.includes(current.id) && q(current.id) !== 'low';
+      if (sameAsTarget || closeEnough) {
+        return { state: 'fits', target: current, reason, lowQuota: q(current.id) === 'low' };
+      }
+    }
+    return { state: 'switch', target, reason, lowQuota };
+  }
+
+  const api = { decide, SPEC, MIN_LEVEL, TIE };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.AIdeal = Object.assign(root.AIdeal || {}, api);
+})(typeof globalThis !== 'undefined' ? globalThis : this);
