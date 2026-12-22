@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <!-- Install walkthrough, 25 seconds, 720x1280, drawn frame by frame by tools/install-video.mjs (draw(t) in seconds).
-     An illustration: the screens are simplified stand-ins, not copies of any site. -->
+     Real screens (marked "מסך אמיתי") come from store/video-src/ (not in git: screenshots taken in a real browser, with the
+     account name, avatar and chat list painted over). Steps that happen in Chrome's own pages or on the computer are
+     drawn as simplified illustrations (marked "המחשה"). -->
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:720px;height:1280px;overflow:hidden}
@@ -60,6 +62,14 @@
   .end .ok{font-size:150px;line-height:1;color:#5eead4}
   .end h2{font-size:64px;margin-top:20px}
   .end p{font-size:34px;color:#c7c9ff;margin-top:24px;line-height:1.35}
+  .vp{position:absolute;left:40px;top:370px;width:640px;overflow:hidden;border-radius:22px;background:#fdfdfd;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .vp img{position:absolute;max-width:none}
+  .kind{position:absolute;z-index:12;bottom:12px;right:12px;font-size:19px;font-weight:700;padding:5px 14px;border-radius:14px;background:rgba(15,23,42,.78);color:#fff;direction:rtl}
+  .kind.real{background:#0f766e}
+  .call{position:absolute;left:40px;right:40px;border-radius:22px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16);padding:22px 26px;direction:rtl;text-align:right}
+  .call .big{font-size:40px;font-weight:800;color:#fff;line-height:1.2}
+  .call .big b{color:#a5b4fc}
+  .call .sm{font-size:28px;color:#c7c9ff;margin-top:10px;line-height:1.3}
   .note{position:absolute;bottom:70px;left:48px;right:48px;text-align:center;font-size:22px;color:rgba(255,255,255,.55);line-height:1.4}
 </style>
 </head>
@@ -93,86 +103,108 @@ function cursorHtml(t, keys, clicks) {
 const bar = (url) => `<div class="bar"><span class="c"></span><span class="c"></span><span class="c"></span><div class="url">${url}</div></div>`;
 const fade = (t, a, d = .3) => clamp((t - a) / d);
 
+// A real screenshot shown through a viewport: rect = [sx, sy, sw] in image pixels (height follows the viewport).
+const IMG = { github: [1440, 708], 'github-menu': [1440, 708], 'chat-badge': [1440, 652], 'chat-switched': [1440, 652], 'opts-1': [1000, 900], 'opts-2': [1000, 900] };
+const lerp = (a, b, k) => a + (b - a) * k;
+const lerpRect = (a, b, k) => a.map((v, i) => lerp(v, b[i], ease(k)));
+function rectAt(t, keys) { // keys: [time, rect]
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) return lerpRect(keys[i - 1][1], keys[i][1], (t - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]));
+  return keys[keys.length - 1][1];
+}
+const W = 640;
+function layer(name, rect, opacity = 1) {
+  const [iw] = IMG[name], k = W / rect[2];
+  return `<img src="../video-src/${name}.png" style="left:${-rect[0] * k}px;top:${-rect[1] * k}px;width:${iw * k}px;opacity:${opacity}">`;
+}
+const toVp = (rect, x, y) => { const k = W / rect[2]; return [(x - rect[0]) * k, (y - rect[1]) * k]; };
+// Cursor given in image pixels, drawn in the viewport.
+function vpCursor(t, rect, keys, clicks) {
+  const [x, y] = cursorAt(t, keys);
+  const [vx, vy] = toVp(rect, x, y);
+  return cursorHtml(t, [[0, vx, vy]], clicks);
+}
+const real = (h, inner) => `<div class="vp" style="height:${h}px">${inner}<div class="kind real">מסך אמיתי</div></div>`;
+const drawn = '<div class="kind">המחשה</div>';
+
 const SCENES = [
-  { from: 0, to: 2.5, step: 0, cap: ['איך מתקינים את AIdeal', 'תוסף לכרום שממליץ באיזה מודל AI להשתמש'],
-    draw: (t) => `<div class="end" style="top:420px;opacity:${fade(t, .1, .5)}"><img src="../../icons/icon128.png" style="width:190px;height:190px;border-radius:40px"><h2>6 צעדים קצרים</h2><p>בכרום במחשב, בערך 5 דקות</p></div>` },
-  { from: 2.5, to: 6, step: 1, cap: ['1. נכנסים לדף של AIdeal ב-GitHub', '<span class="ltr">Code</span> ואז <span class="ltr">Download ZIP</span>'],
+  { from: 0, to: 2.0, step: 0, cap: ['איך מתקינים את AIdeal', 'תוסף לכרום שממליץ באיזה מודל AI להשתמש'],
+    draw: (t) => `<div class="end" style="top:430px;opacity:${fade(t, .05, .4)}"><img src="../../icons/icon128.png" style="width:190px;height:190px;border-radius:40px"><h2>6 צעדים קצרים</h2><p>בכרום במחשב, בערך 5 דקות</p></div>` },
+  { from: 2.0, to: 5.6, step: 1, cap: ['1. מורידים את התוסף מ-GitHub', 'לוחצים <span class="ltr">Code</span> ואז <span class="ltr">Download ZIP</span>'],
     draw: (t) => {
-      const open = t >= 3.8, done = t >= 5.0;
-      return `<div class="screen">${bar('github.com/DanielleAvidor/aideal')}<div class="body">
-        <div style="font-size:30px;font-weight:700">DanielleAvidor / <span style="color:#3b3fd8">aideal</span></div>
-        <div style="margin-top:10px;font-size:22px;color:#666">Chrome extension · MIT</div>
-        <div style="position:absolute;right:30px;top:110px"><span class="btn green">&lt;&gt; Code ▾</span></div>
-        ${open ? `<div class="menu" style="right:30px;top:180px;width:300px"><div style="color:#888;font-size:20px">Clone</div><div class="${t >= 4.4 ? 'hl' : ''}">⬇ Download ZIP</div></div>` : ''}
-        <div style="position:absolute;left:30px;right:30px;top:330px">
-          <div style="height:22px;background:#e3e5ee;border-radius:8px;width:80%"></div>
-          <div style="height:22px;background:#e3e5ee;border-radius:8px;width:62%;margin-top:16px"></div>
-          <div style="height:22px;background:#e3e5ee;border-radius:8px;width:70%;margin-top:16px"></div>
-        </div>
-        ${done ? `<div class="toast" style="opacity:${fade(t, 5.0)}">⬇ <span class="ltr">aideal-main.zip</span> ירד</div>` : ''}
-        </div>${cursorHtml(t, [[2.6, 300, 560], [3.6, 560, 198], [4.2, 560, 198], [4.8, 470, 335]], [3.8, 5.0])}</div>`;
+      const A = [100, 91, 940], B = [520, 190, 560];
+      const rect = rectAt(t, [[2.0, A], [3.3, A], [4.1, B]]);
+      const menu = t >= 3.35;
+      const img = menu ? layer('github', rect) + layer('github-menu', rect, fade(t, 3.35, .2)) : layer('github', rect);
+      const done = t >= 4.95;
+      return real(460, img + vpCursor(t, rect, [[2.0, 640, 520], [3.0, 962, 212], [3.4, 962, 212], [4.5, 700, 532]], [3.25, 4.75]))
+        + (done ? `<div class="call" style="top:860px;opacity:${fade(t, 4.95)}"><div class="big">⬇ הקובץ <span class="ltr">aideal-main.zip</span> ירד</div><div class="sm">הכתובת: <span class="ltr">github.com/DanielleAvidor/aideal</span></div></div>`
+          : `<div class="call" style="top:860px"><div class="sm">הכתובת: <span class="ltr">github.com/DanielleAvidor/aideal</span></div></div>`);
     } },
-  { from: 6, to: 8.5, step: 2, cap: ['2. פותחים את קובץ ה-ZIP', 'בתיקיית ההורדות, בלחיצה כפולה'],
+  { from: 5.6, to: 7.6, step: 2, cap: ['2. פותחים את קובץ ה-ZIP', 'בתיקיית ההורדות, בלחיצה כפולה'],
     draw: (t) => {
-      const opened = t >= 7.1;
+      const opened = t >= 6.5;
       return `<div class="screen">${bar('Downloads')}<div class="body">
-        <div class="file ${t >= 6.7 && !opened ? 'sel' : ''}"><span class="ic zip"></span>aideal-main.zip</div>
-        ${opened ? `<div style="opacity:${fade(t, 7.1)}"><div class="file sel"><span class="ic fold"></span>aideal-main</div>
+        <div class="file ${t >= 6.2 && !opened ? 'sel' : ''}"><span class="ic zip"></span>aideal-main.zip</div>
+        ${opened ? `<div style="opacity:${fade(t, 6.5)}"><div class="file sel"><span class="ic fold"></span>aideal-main</div>
           <div style="margin-left:70px"><div class="file"><span class="ic doc"></span>manifest.json</div><div class="file"><span class="ic fold"></span>src</div><div class="file"><span class="ic fold"></span>icons</div></div></div>` : ''}
-        </div>${cursorHtml(t, [[6.1, 420, 500], [6.6, 200, 125]], [6.8, 6.95])}</div>`;
+        </div>${cursorHtml(t, [[5.65, 420, 500], [6.1, 200, 125]], [6.2, 6.35])}${drawn}</div>`;
     } },
-  { from: 8.5, to: 11.5, step: 3, cap: ['3. כותבים בכרום <span class="ltr">chrome://extensions</span>', 'ומדליקים את <span class="ltr">Developer mode</span>'],
+  { from: 7.6, to: 10.4, step: 3, cap: ['3. כותבים בכרום <span class="ltr">chrome://extensions</span>', 'ומדליקים את <span class="ltr">Developer mode</span>'],
     draw: (t) => {
-      const on = t >= 9.9;
-      const typed = 'chrome://extensions'.slice(0, Math.floor(clamp((t - 8.6) / .9) * 19));
-      return `<div class="screen">${bar(typed + (t < 9.5 ? '|' : ''))}<div class="body">
+      const on = t >= 9.2;
+      const typed = 'chrome://extensions'.slice(0, Math.floor(clamp((t - 7.7) / .9) * 19));
+      return `<div class="screen">${bar(typed + (t < 8.7 ? '|' : ''))}<div class="body">
         <div style="display:flex;align-items:center"><div style="font-size:32px;font-weight:700">Extensions</div>
           <div style="margin-left:auto;display:flex;align-items:center;gap:14px;font-size:24px">Developer mode <div class="toggle ${on ? 'on' : ''}"><b></b></div></div></div>
-        ${on ? `<div style="margin-top:34px;display:flex;gap:14px;opacity:${fade(t, 10.0)}"><span class="btn grey">Load unpacked</span><span class="btn grey">Pack extension</span></div>` : ''}
-        </div>${cursorHtml(t, [[8.6, 320, 520], [9.6, 575, 118]], [9.9])}</div>`;
+        ${on ? `<div style="margin-top:34px;display:flex;gap:14px;opacity:${fade(t, 9.3)}"><span class="btn grey">Load unpacked</span><span class="btn grey">Pack extension</span></div>` : ''}
+        </div>${cursorHtml(t, [[7.7, 320, 520], [8.9, 575, 118]], [9.15])}${drawn}</div>`;
     } },
-  { from: 11.5, to: 15, step: 4, cap: ['4. לוחצים <span class="ltr">Load unpacked</span>', 'ובוחרים את התיקייה שיש בה <span class="ltr">manifest.json</span>'],
+  { from: 10.4, to: 13.4, step: 4, cap: ['4. לוחצים <span class="ltr">Load unpacked</span>', 'ובוחרים את התיקייה שיש בה <span class="ltr">manifest.json</span>'],
     draw: (t) => {
-      const dialog = t >= 12.3 && t < 14.4, card = t >= 14.5;
+      const dialog = t >= 11.1 && t < 12.9, card = t >= 12.95;
       return `<div class="screen">${bar('chrome://extensions')}<div class="body">
         <div style="display:flex;align-items:center"><div style="font-size:32px;font-weight:700">Extensions</div>
           <div style="margin-left:auto;display:flex;align-items:center;gap:14px;font-size:24px">Developer mode <div class="toggle on"><b></b></div></div></div>
-        <div style="margin-top:34px;display:flex;gap:14px"><span class="btn ${t >= 12.1 && t < 12.5 ? 'blue' : 'grey'}">Load unpacked</span><span class="btn grey">Pack extension</span></div>
-        ${card ? `<div class="card" style="margin-top:30px;opacity:${fade(t, 14.5)}"><img src="../../icons/icon128.png" style="width:70px;height:70px;border-radius:14px"><div><div style="font-size:28px;font-weight:700">AIdeal <span style="font-weight:400;color:#777">1.0.4</span></div><div style="font-size:22px;color:#555">Picks the right AI model for each message</div></div><div class="toggle on" style="margin-left:auto"><b></b></div></div>` : ''}
-        ${dialog ? `<div class="menu" style="left:40px;right:40px;top:120px;padding:20px;opacity:${fade(t, 12.3, .2)}">
+        <div style="margin-top:34px;display:flex;gap:14px"><span class="btn ${t >= 10.95 && t < 11.3 ? 'blue' : 'grey'}">Load unpacked</span><span class="btn grey">Pack extension</span></div>
+        ${card ? `<div class="card" style="margin-top:30px;opacity:${fade(t, 12.95)}"><img src="../../icons/icon128.png" style="width:70px;height:70px;border-radius:14px"><div><div style="font-size:28px;font-weight:700">AIdeal <span style="font-weight:400;color:#777">1.0.4</span></div><div style="font-size:22px;color:#555">Picks the right AI model for each message</div></div><div class="toggle on" style="margin-left:auto"><b></b></div></div>` : ''}
+        ${dialog ? `<div class="menu" style="left:40px;right:40px;top:120px;padding:20px;opacity:${fade(t, 11.1, .2)}">
             <div style="font-size:22px;color:#777">Downloads ›</div>
             <div class="file sel"><span class="ic fold"></span>aideal-main</div>
             <div class="file"><span class="ic zip"></span>aideal-main.zip</div>
-            <div style="text-align:right;margin-top:10px"><span class="btn ${t >= 13.8 ? 'blue' : 'grey'}">Select</span></div></div>` : ''}
-        </div>${cursorHtml(t, [[11.6, 400, 520], [12.0, 160, 194], [12.6, 160, 194], [13.2, 240, 294], [13.6, 480, 454]], [12.1, 13.3, 13.9])}</div>`;
+            <div style="text-align:right;margin-top:10px"><span class="btn ${t >= 12.4 ? 'blue' : 'grey'}">Select</span></div></div>` : ''}
+        </div>${cursorHtml(t, [[10.45, 400, 520], [10.85, 160, 194], [11.4, 160, 194], [11.9, 240, 294], [12.25, 480, 454]], [10.95, 12.0, 12.45])}${drawn}</div>`;
     } },
-  { from: 15, to: 18, step: 5, cap: ['5. בוחרים עברית ואת התוכנית שלכם', 'ולוחצים להפעיל'],
+  { from: 13.4, to: 16.8, step: 5, cap: ['5. בדף שנפתח בוחרים עברית', 'לוחצים להפעיל ומסמנים את התוכנית'],
     draw: (t) => {
-      const he = t >= 15.7, on = t >= 17.1;
-      return `<div class="screen">${bar('AIdeal · הגדרות')}<div class="body rtl">
-        <div style="font-size:34px;font-weight:800">ברוכים הבאים ל-AIdeal</div>
-        <div style="margin-top:34px;font-size:26px;color:#555">שפה</div>
-        <div class="seg" style="margin-top:10px"><span class="${he ? 'on' : ''}">עברית</span><span class="${he ? '' : 'on'}">English</span></div>
-        <div style="margin-top:30px;font-size:26px;color:#555">התוכנית שלי ב-ChatGPT</div>
-        <div class="seg" style="margin-top:10px"><span>Free</span><span class="${t >= 16.3 ? 'on' : ''}">Plus</span><span>Pro</span></div>
-        <div style="margin-top:44px"><span class="btn ${on ? 'green' : 'blue'}" style="font-size:30px;padding:18px 34px">${on ? '✓ AIdeal פועל' : 'להפעיל את AIdeal'}</span></div>
-        </div>${cursorHtml(t, [[15.05, 300, 560], [15.5, 546, 236], [16.0, 546, 236], [16.2, 450, 366], [16.6, 450, 366], [16.9, 450, 474]], [15.6, 16.25, 17.0])}</div>`;
+      const A = [150, 10, 700], B = [130, 60, 740];
+      const on = t >= 15.2;
+      const rect = on ? B : A;
+      const img = on ? layer('opts-2', rect, fade(t, 15.2, .25)) : layer('opts-1', rect);
+      return real(600, (on ? layer('opts-1', A, 1 - fade(t, 15.2, .25)) : '') + img
+        + (on ? '' : vpCursor(t, rect, [[13.45, 400, 700], [14.0, 256, 54], [14.4, 256, 54], [14.9, 732, 596]], [14.15, 15.05])))
+        + `<div class="call" style="top:1000px"><div class="sm">${on ? 'AIdeal פועל. כאן בוחרים גם את התוכנית בכל אתר, למשל ChatGPT Plus.' : 'אם הדף לא נפתח לבד, לוחצים על סמל התוסף בכרום.'}</div></div>`;
     } },
-  { from: 18, to: 22.5, step: 6, cap: ['6. מרעננים את הצ׳אט וכותבים כרגיל', 'התג אומר איזה מודל עדיף ולמה'],
+  { from: 16.8, to: 22.6, step: 6, cap: ['6. מרעננים את ChatGPT וכותבים', 'התג אומר איזה מודל עדיף ולמה'],
     draw: (t) => {
-      const msg = 'אני רוצה לבנות אתר ממש מגניב של מתכונים';
-      const typed = msg.slice(0, Math.floor(clamp((t - 18.6) / 1.6) * msg.length));
-      const show = t >= 20.4, switched = t >= 21.9;
-      return `<div class="screen">${bar('chatgpt.com')}<div class="body rtl" style="padding:0">
-        <div style="position:absolute;top:30px;left:0;right:0;text-align:center;font-size:30px;color:#888">צ׳אט AI</div>
-        ${show ? `<div class="badge" style="opacity:${fade(t, 20.4)}"><span class="chip">קוד</span>${switched
-          ? '<span class="rec">✓ הוחלף ל-<span class="ltr">6.2 Sol Medium</span></span>'
-          : '<span class="rec">עדיף <span class="ltr">6.2 Sol Medium</span> (מתקדם)</span> <span class="mut">במקום <span class="ltr">6.2 Sol Instant</span> · כי הוא כותב קוד טוב יותר</span><span class="sw">להחליף</span>'}</div>` : ''}
-        <div class="chatbox">${typed || '<span style="color:#aaa">כותבים כאן...</span>'}</div>
-        </div>${cursorHtml(t, [[18.05, 300, 400], [21.3, 300, 400], [21.7, 520, 510]], [21.8])}</div>`;
+      const C1 = [500, 200, 790], C2 = [840, 250, 440], C3 = [505, 250, 440];
+      const switched = t >= 21.2;
+      let img, rect;
+      if (!switched) {
+        rect = rectAt(t, [[16.8, C1], [17.9, C1], [18.7, C2], [20.0, C2], [20.7, C3]]);
+        img = layer('chat-badge', rect);
+      } else {
+        rect = rectAt(t, [[21.2, C3], [21.8, C2]]);
+        img = layer('chat-badge', rect, 1 - fade(t, 21.2, .25)) + layer('chat-switched', rect, fade(t, 21.2, .25));
+      }
+      const cur = !switched ? vpCursor(t, rect, [[16.8, 700, 520], [20.4, 700, 520], [20.95, 593, 284]], [21.05]) : '';
+      const call = switched
+        ? `<div class="big">✓ הוחלף ל-<b class="ltr">6.2 Sol Medium</b></div><div class="sm">לחיצה אחת, והבורר של ChatGPT כבר על המודל הנכון.</div>`
+        : `<div class="big">עדיף <b class="ltr">6.2 Sol Medium</b></div><div class="sm">במקום <span class="ltr">5.6 Luna Medium</span>, כי הוא הדגם החדש שמחליף את הישן. לחיצה על "להחליף" מחליפה.</div>`;
+      return real(240, img + cur) + `<div class="call" style="top:650px;opacity:${fade(t, 18.0)}">${call}</div>`;
     } },
-  { from: 22.5, to: 25.01, step: 7, cap: ['', ''],
-    draw: (t) => `<div class="end" style="opacity:${fade(t, 22.5, .4)}"><div class="ok">✓</div><h2>זהו, מוכן</h2><p>בכל הודעה AIdeal ממליץ על המודל המתאים.<br>ההודעות נשארות במחשב שלכם.</p></div>` },
+  { from: 22.6, to: 25.01, step: 7, cap: ['', ''],
+    draw: (t) => `<div class="end" style="opacity:${fade(t, 22.6, .4)}"><div class="ok">✓</div><h2>זהו, מוכן</h2><p>בכל הודעה AIdeal ממליץ על המודל המתאים.<br>ההודעות נשארות במחשב שלכם.</p></div>` },
 ];
 
 function draw(t) {
