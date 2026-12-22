@@ -12,11 +12,11 @@ function simulate({ site = 'chatgpt', plan = 'paid', current, pref = 'balance', 
   const opts = A.optionsFor(site, plan);
   const cur = opts.find((o) => o.id === current) || opts.slice().sort((a, b) => (a.cost || 0) - (b.cost || 0))[0];
   const d = A.detect(text);
-  if (d.source === 'chat') return { site, plan, current: cur.name, text, badge: '(hidden: no task)' };
+  if (d.source === 'chat' || (d.signals || []).includes('needs context')) return { site, plan, current: cur.name, text, badge: '(hidden: no task)' };
   if (d.source === 'media') return { site, plan, current: cur.name, text, badge: `(${S.mediaNote(S.mediaKinds[d.media] || S.mediaKinds.image)})` };
   const diff = A.difficultyOf(text, d.type);
   const dec = A.decide({ type: d.type, options: opts, currentId: cur.id, preference: pref, quota: {}, difficulty: diff.level,
-    clearlyHard: diff.level === 'hard' && diff.clear !== false });
+    clearlyHard: diff.level === 'hard' && diff.clear !== false, soft: A.softMedium(diff, d.type) });
   const typeName = d.type === 'unclear' ? S.unclear : S.types[d.type];
   let badge;
   if (dec.state === 'none') badge = '(hidden)';

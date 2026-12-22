@@ -26,7 +26,7 @@
         // Everyday developer tools and terms.
         'npm', 'pip', 'git', 'docker', 'div', 'terminal', 'command line', 'compiler', 'database', 'localhost', 'json', 'api', 'async',
         'node.js', 'syntax', 'repo', 'deploy', 'bash', 'shell', 'one-liner', 'vlookup', 'xlookup', 'pivot table', 'spreadsheet', 'react',
-        'build a website', 'build a site', 'build me a website', 'landing page', 'web app', 'build an app'],
+        'build a website', 'build a site', 'build me a website', 'landing page', 'web app', 'build an app', 'postgres', 'postgresql', 'mysql'],
     },
     summary: {
       he: ['תסכם', 'תסכמי', 'סכם', 'סכמי', 'סיכום', 'תקציר', 'העיקר', 'עיקרי', 'נקודות עיקריות', 'בקצרה את',
@@ -37,13 +37,14 @@
     writing: {
       he: ['תכתוב', 'תכתבי', 'כתוב', 'כתבי', 'נסח', 'נסחי', 'תנסח', 'תנסחי', 'ניסוח', 'מייל', 'מכתב', 'פוסט', 'שיר',
         'תתרגם', 'תתרגמי', 'תרגם', 'תרגמי', 'הגהה', 'תגיה', 'מכתב המלצה', 'קורות חיים',
-        'לכתוב', 'לנסח', 'לתרגם', 'נוסח', 'ברכה', 'טקסט', 'סלוגן',
+        'לכתוב', 'לנסח', 'לתרגם', 'נוסח', 'ברכה', 'טקסט', 'סלוגן', 'מערך שיעור', 'מערכי שיעור', 'תסריט', 'מחוון',
         // Fixing typos ("תקן שגיאות" is spelling, not a bug): SPELLING turns the phrase into this word.
         'הגהה'],
       en: ['write', 'draft', 'rewrite', 'reply', 'email', 'letter', 'post', 'poem', 'essay', 'cover letter', 'translate',
         'proofread', 'paraphrase', 'sound more', 'sound less', 'make this sound', 'professional tone', 'caption',
         'compose', 'bio', 'note to', 'message to', 'word a', 'wording', 'phrasing', 'speech', 'toast',
-        'polish this', 'polish my', 'polish the', 'slogan', 'tagline', 'headline', 'come up with', 'joke'],
+        'polish this', 'polish my', 'polish the', 'slogan', 'tagline', 'headline', 'come up with', 'joke', 'lesson plan', 'rubric',
+        'reword', 'rephrase', 'subject line', 'subject lines', 'pr description'],
     },
     analysis: {
       he: ['נתח', 'נתחי', 'לנתח', 'השווה', 'השווי', 'השוואה', 'תכנן', 'תכנני', 'הוכח', 'הוכיחי', 'מה כדאי', 'היית בוחר',
@@ -98,7 +99,12 @@
   // Common phrases where a list word means something else.
   // Typos and spelling, which the code list would read as a bug ("שגיאה").
   const SPELLING = /(?<=(תקן|תקני|תתקן|תתקני)\s+(לי\s+)?(את\s+)?)ה?שגיאות(\s+(כתיב|הקלדה|ניסוח))?|שגיאות\s+(כתיב|הקלדה|ניסוח)/g;
-  const NOT_TASK = /קוד\s+(הנחה|קופון|לבוש|גישה|כניסה)|(promo|discount|coupon|zip|dress|area|postal)\s+code|שרת\s+ה|\bpolish (language|people|food|city|cities|history)/gi;
+  const NOT_TASK = /קוד\s+(הנחה|קופון|לבוש|גישה|כניסה)|(promo|discount|coupon|zip|dress|area|postal)\s+code|שרת\s+ה|\bpolish (language|people|food|city|cities|history)|(משימת|פעילות|שיעור)\s+סיכום/gi;
+  // In sales and marketing an SQL is a sales-qualified lead, not a database query (10-agent test, 22 Dec).
+  const SALES_SQL = /\bmqls?\b|\bleads?\b|לידים|ליד(\s|$)|\bfunnel\b|משפך/i;
+  const REASONING_ASK = /\bworth\b|שווה ל|\bunder (the )?(gdpr|ccpa|hipaa|law|act|section|article)\b|לפי (חוק|תיקון|סעיף|תקנות|פקודת)|^\s*(if|suppose|אם|נניח)\s|\bexplain\b|תסביר|\bwhy\b|\bwhat would happen\b|\bwhat if\b|\bany idea\b|\bfor me\b|\bshould (i|we)\b|\bsecond-order\b|\bvalid\b|(^|\s)ו?למה(\s|$)|מתאים לי|כדאי לי|עדיף לי|בשבילי/i;
+  // Asking to make something: a question about a term is a quick question, a request to write or build is not.
+  const MAKE_VERB = /\b(write|draft|create|build|design|plan|make|generate|compose|prepare|outline|list)\b|(^|\s)ו?(תכתוב|תכתבי|כתוב|כתבי|תבנה|תבני|תכין|תכיני|תנסח|תנסחי|תתכנן|תתכנני|תיצור|תיצרי|תן|תני)(\s|$)/i;
   // Words whose plural ending would make another word (שיר → שירות, "service").
   const NO_PLURAL = new Set(['שיר', 'נוסח']);
 
@@ -194,6 +200,7 @@
 
     let lower = instructionPart(t).toLowerCase();
     if (v1) lower = lower.replace(SPELLING, ' הגהה ').replace(NOT_TASK, ' ');
+    if (v1 && SALES_SQL.test(lower)) lower = lower.replace(/\bsqls?\b/g, ' ');
     if (v1 && READ_ASK.test(lower)) { scores.summary += 3; signals.push('asks what the text says'); lower = lower.replace(READ_ASK, ' '); }
     const lists = compile(words);
     for (const type of TYPES) {
@@ -228,6 +235,17 @@
     if (questions >= 2 && t.length > 50) { scores.analysis += 2; signals.push('several questions'); }
 
     const ranked = PRECEDENCE.slice().sort((a, b) => scores[b] - scores[a]);
+
+    // A one-line question under 90 characters that asks to make nothing ("what year did the first iPhone come out",
+    // "מתי המועד האחרון להגשת ערעור?") is a quick question, even when a noun or two from the lists appears in it.
+    // The example model called such questions analysis or writing, which sent them to a stronger model (10-agent test).
+    // Not a question that asks why, what if, how to, or which is right for me (reasoning), and not one that only
+    // makes sense in the chat ("and the last one?", "נו?").
+    const quick = v1 && !structural && t.length <= 90 && !t.includes('\n') && t.split(/\s+/).length >= 4
+      && (QUESTION_START.test(t) || /^\s*(what|who|where|when)'s\s/i.test(t) || /\?\s*\S{0,12}\s*$/.test(t))
+      && !/^\s*(how|why|איך|למה)(\s|$)/i.test(t) && !REASONING_ASK.test(t) && !(t.length <= 40 && FOLLOW_UP.test(t)) && !VAGUE_HELP.test(t)
+      && !MAKE_VERB.test(t) && !hitsBy.analysis && !hitsBy.summary && PRECEDENCE.every((x) => !scores[x] || weakOnly[x]) && !READ_ASK.test(t.toLowerCase());
+    if (quick) return done('short', 1, signals.concat('quick question'));
 
     if (scores[ranked[0]] === 0) {
       const nWords = t.split(/\s+/).length;

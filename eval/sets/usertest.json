@@ -1,0 +1,474 @@
+[
+ {
+  "site": "chatgpt",
+  "plan": "pro",
+  "current": "high",
+  "pref": "balance",
+  "text": "what's a good synonym for 'leverage' that doesn't sound like consultant speak",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "notType": [
+   "unclear"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "what's the difference between RANK and DENSE_RANK",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "excel formula: look up the price from sheet Prices where the SKU in A2 and region in B2 match, blank if not found",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "explain the week 47 revenue dip despite more orders (it's net of returns and the black friday discounts) in 3 sentences for a non-technical audience",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "free",
+  "current": "instant",
+  "pref": "balance",
+  "text": "תכתוב לי ברכה ליום הולדת 40 לבת שלי, משהו חם ולא ארוך",
+  "ok": [
+   "light"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "free",
+  "current": "instant",
+  "pref": "balance",
+  "text": "תסביר לי בפשטות מה זה הריבית שבנק ישראל העלה ואיך זה משפיע על המשכנתא של הבן שלי",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "notType": [
+   "unclear"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "free",
+  "current": "instant",
+  "pref": "balance",
+  "text": "הוואטסאפ לא מראה לי התראות כשמגיעה הודעה, כבר בדקתי שהצליל פועל. אנדרואיד 14. מה עוד לבדוק?",
+  "ok": [
+   "light"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "paid",
+  "current": "medium",
+  "pref": "balance",
+  "text": "תן לי 10 subject lines למייל nurture ללידים שנרשמו לוובינר ולא הגיעו",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "paid",
+  "current": "medium",
+  "pref": "balance",
+  "text": "תתרגם לאנגלית שיווקית, לא מילולית: \"המערכת שלנו חוסכת לצוותי מכירות שעתיים ביום, בלי לשנות את הדרך שבה הם עובדים\"",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "paid",
+  "current": "medium",
+  "pref": "balance",
+  "text": "מה ההבדל בין MQL ל-SQL? בקצרה",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "notType": [
+   "code"
+  ]
+ },
+ {
+  "site": "gemini",
+  "plan": "paid",
+  "current": "auto",
+  "pref": "savings",
+  "text": "תסביר לי בפשטות מה ההבדל בין חוזה בטל לחוזה נפסד לפי חוק החוזים, עם דוגמה",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "note": "legal precision: advanced accepted"
+ },
+ {
+  "site": "gemini",
+  "plan": "paid",
+  "current": "auto",
+  "pref": "savings",
+  "text": "תתרגם לעברית משפטית את הפסקה הזאת: The doctrine of promissory estoppel prevents a party from going back on a promise even without consideration.",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "note": "legal precision: advanced accepted"
+ },
+ {
+  "site": "gemini",
+  "plan": "paid",
+  "current": "auto",
+  "pref": "savings",
+  "text": "מתי המועד האחרון להגשת ערעור אזרחי לבית המשפט העליון?",
+  "ok": [
+   "light"
+  ],
+  "notType": [
+   "writing"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "pro",
+  "current": "high",
+  "pref": "balance",
+  "text": "reword this to sound less defensive: \"We didn't miss the deadline, the scope changed twice and nobody told us.\"",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "pro",
+  "current": "high",
+  "pref": "balance",
+  "text": "Turn these bullets into a short upbeat Slack message to the team: shipped alerts v1, 3 pilots live, hiring 2 engineers",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "paid",
+  "current": "xhigh",
+  "pref": "balance",
+  "text": "what year did the first iPhone come out",
+  "ok": [
+   "light"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "balance",
+  "text": "מה ההבדל בין Claude Opus ל-Sonnet בפועל? לאיזה משימות כל אחד אם נגמרת לי המכסה של אופוס באמצע השבוע?",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "pro",
+  "current": "opus",
+  "pref": "balance",
+  "text": "python: syntax to unpack a dict into kwargs but override one key",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "pro",
+  "current": "opus",
+  "pref": "balance",
+  "text": "git: undo last commit but keep changes staged",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "pro",
+  "current": "opus",
+  "pref": "balance",
+  "text": "COUNT(*) vs COUNT(1) in postgres, or is that a myth",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "paid",
+  "current": "high",
+  "pref": "balance",
+  "text": "Is 'data processor' the same as 'service provider' under CCPA? one line",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "notType": [
+   "code"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "paid",
+  "current": "high",
+  "pref": "balance",
+  "text": "Under GDPR, can a controller rely on legitimate interests for employee monitoring software that logs keystrokes? Consider Art. 88, EDPB guidance and whether a DPIA is required.",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "notType": [
+   "code"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "paid",
+  "current": "high",
+  "pref": "balance",
+  "text": "Rewrite this paragraph so it sounds less defensive, keep it formal: \"We categorically reject the allegation that our client acted in bad faith.\"",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "paid",
+  "current": "high",
+  "pref": "balance",
+  "text": "thanks, that's helpful. make the second bullet shorter",
+  "ok": [
+   "light",
+   "advanced",
+   "hidden"
+  ],
+  "notType": [
+   "unclear"
+  ]
+ },
+ {
+  "site": "gemini",
+  "plan": "plus",
+  "current": "auto",
+  "pref": "best",
+  "text": "תודה! תקצר את האפשרות השלישית לחצי",
+  "ok": [
+   "light",
+   "hidden"
+  ],
+  "notType": [
+   "unclear"
+  ]
+ },
+ {
+  "site": "gemini",
+  "plan": "plus",
+  "current": "auto",
+  "pref": "best",
+  "text": "איך כותבים 'לפעמים' או 'לעיתים' - מה יותר נכון?",
+  "ok": [
+   "light"
+  ]
+ },
+ {
+  "site": "gemini",
+  "plan": "plus",
+  "current": "auto",
+  "pref": "best",
+  "text": "אני צריכה הצעת מחיר ללקוח חדש: מיתוג מלא לחברת סטארטאפ בתחום הפינטק, כולל לוגו, שפה ויזואלית, אתר ומצגת משקיעים. תכתוב לי מסמך הצעה מפורט עם שלבים, לוחות זמנים ותמחור, שיצדיק מחיר גבוה בלי להתנצל עליו",
+  "ok": [
+   "advanced",
+   "deep"
+  ]
+ },
+ {
+  "site": "gemini",
+  "plan": "plus",
+  "current": "auto",
+  "pref": "best",
+  "text": "תבנה לי קונספט קריאייטיב לקמפיין השקה לאפליקציית הליכה עירונית בתל אביב: big idea, סלוגן, 3 פוסטים לאינסטגרם ותסריט קצר לסרטון של 15 שניות",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "notType": [
+   "media"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "free",
+  "current": "instant",
+  "pref": "savings",
+  "text": "תכיני לי מערך שיעור של 90 דקות לכיתה י' על \"אהבת תרזה די מון\" של לאה גולדברג, כולל פתיחה, עבודה בקבוצות ומשימת סיכום. בכיתה יש שני תלמידים עם לקויות למידה.",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "notType": [
+   "summary"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "free",
+  "current": "instant",
+  "pref": "savings",
+  "text": "תנסחי מייל קצר ומנומס להורים של כיתה י\"א שמזכיר שהעבודה בספרות להגשה ביום ראשון, ומי שצריך הארכה יפנה אליי עד יום חמישי.",
+  "ok": [
+   "light"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "free",
+  "current": "instant",
+  "pref": "savings",
+  "text": "מה ההבדל בין מטונימיה לסינקדוכה? תני דוגמה אחת לכל אחד",
+  "ok": [
+   "light"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "Our checkout A/B test: control 48,210 visitors and 1,903 orders, variant 47,880 and 2,011. We peeked on day 4. Is it significant, what should I tell the PM, and how do I account for the variant's higher AOV but more returns?",
+  "ok": [
+   "deep"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "Demand forecasting for 340 stores x 2,000 SKUs with seasonality, promos and intermittent zeros. Compare prophet per series vs a global LightGBM vs hierarchical reconciliation, given a single 32GB machine, and propose a backtesting setup.",
+  "ok": [
+   "deep"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "pro",
+  "current": "high",
+  "pref": "balance",
+  "text": "A competitor cut prices 40% and launched a free tier. Should we match, hold, or go upmarket? Steelman each option, recommend one, and list the signals to watch over the next 60 days.",
+  "ok": [
+   "deep"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "pro",
+  "current": "high",
+  "pref": "balance",
+  "text": "We're moving from per-seat to usage-based pricing. Propose 2-3 pricing models, model the revenue impact on our 140 customers, pick one and list the migration risks.",
+  "ok": [
+   "deep"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "pro",
+  "current": "opus",
+  "pref": "best",
+  "text": "Design review: we publish events with an outbox table and Debezium into Kafka, then consume into a ledger service. How do we get exactly-once effects in the ledger, and what breaks under rebalancing or consumer crashes?",
+  "ok": [
+   "deep"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "free",
+  "current": "instant",
+  "pref": "balance",
+  "text": "אני ואשתי רוצים לטייל 10 ימים בצפון איטליה במאי, בלי לנהוג יותר משעתיים ביום, אשתי עם בעיה בברך. תבנה לי מסלול יום יום עם מלונות במחיר סביר",
+  "ok": [
+   "advanced"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "free",
+  "current": "instant",
+  "pref": "balance",
+  "text": "יש לי 400 אלף שקל בפיקדון. מה עדיף, להשאיר בבנק, לשים בקרן כספית או באג״ח ממשלתי? תשווה לי את היתרונות והחסרונות עם מספרים, אני פנסיונר ולא רוצה סיכון",
+  "ok": [
+   "advanced"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "paid",
+  "current": "high",
+  "pref": "balance",
+  "text": "build me a landing page for my bakery in HTML and CSS with a hero, a menu section and a contact form",
+  "ok": [
+   "advanced",
+   "deep"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "paid",
+  "current": "medium",
+  "pref": "balance",
+  "text": "slide outline for Q1 marketing plan, 8 slides, for the board meeting next week",
+  "ok": [
+   "advanced"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "pro",
+  "current": "opus",
+  "pref": "balance",
+  "text": "write a PR description for this diff (bullets, mention the migration):\n- const user = await db.users.find(id)\n+ const user = await db.users.findOrFail(id)\n+ await migrate('add_index_users_email')\n- return user;\n+ return { ...user, email: normalize(user.email) };",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "notType": [
+   "code"
+  ]
+ }
+]

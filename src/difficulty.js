@@ -43,8 +43,10 @@
     judge: rx("\\bcritique\\b|\\bevaluate\\b|\\bassess\\b|\\bwhat('s| is) (wrong|missing|weak)\\b|\\bweak points\\b|\\bflaws?\\b|\\bis (it|this) (a )?(good|fair|valid)\\b",
       he('ביקורת|תעריך|תעריכי|מה חסר|מה לא בסדר|נקודות חלשות|הוגן')),
     // Light jobs that stay light even with a long paste, when the request itself is short.
-    light: rx('\\bfix (the )?(typos?|spelling|grammar)\\b|\\btypos? only\\b|\\bspell ?check\\b|\\btl;?dr\\b|\\btranslate\\b|\\bin one (line|sentence)\\b|\\bone-liner\\b|\\bregex\\b|\\bformula\\b|\\bvlookup\\b|\\bcaption\\b|\\bslogan\\b|\\bsubject lines?\\b|\\btitle for\\b',
-      he('תקן שגיאות|תקני שגיאות|תתקן שגיאות|תתקני שגיאות|שגיאות כתיב|תרגם|תרגמי|תתרגם|תתרגמי|במשפט אחד|בשורה אחת|נוסחה|נוסחת|סלוגן|כיתוב|כותרת')),
+    // Also asks to keep it short or simple ("in 3 sentences", "בפשטות", "משהו חם ולא ארוך"): the 10-agent test of
+    // 22 Dec found these sent to deep thinking because the example model saw a long-looking request.
+    light: rx('\\bfix (the )?(typos?|spelling|grammar)\\b|\\btypos? only\\b|\\bspell ?check\\b|\\btl;?dr\\b|\\btranslate\\b|\\bin (one|two|three|\\d) (lines?|sentences?)\\b|\\bone[- ]line(r)?\\b|\\bregex\\b|\\bformula\\b|\\bvlookup\\b|\\bcaption\\b|\\bslogan\\b|\\bsubject lines?\\b|\\btitle for\\b|\\bshort(er|en)?\\b|\\bbrief(ly)?\\b|\\bin simple terms\\b|\\bsimply\\b|\\breword\\b|\\brephrase\\b|\\brewrite (this|it|the) (sentence|paragraph|line|message|email)\\b|\\bsound (more|less)\\b|\\bsynonym\\b',
+      he('תקן שגיאות|תקני שגיאות|תתקן שגיאות|תתקני שגיאות|שגיאות כתיב|תרגם|תרגמי|תתרגם|תתרגמי|במשפט אחד|בשורה אחת|בכמה משפטים|נוסחה|נוסחת|סלוגן|כיתוב|כותרת|קצר|קצרה|קצרים|לא ארוך|בקצרה|בפשטות|תקצר|תקצרי|נרדפת')),
     // Summaries that need structure, not just shortening.
     structured: rx('\\bby (topic|theme|owner|date)\\b|\\baction items\\b|\\bdecisions\\b', he('לפי נושאים|לפי נושא|לפי אחראי|לפי תאריך|משימות|החלטות|בטבלה')),
   };
@@ -84,7 +86,7 @@
   // How the rules and the model are combined, chosen by 5-fold cross-validation on the training data, with similar
   // messages kept in one fold and a cost table where a hard task called simple costs most: hard if either says so
   // (unless the model is confident it's simple), simple only when both lean that way or the model is sure.
-  const MODEL_HARD = 0.35, MODEL_SIMPLE = 0.4, MODEL_SIMPLE_ALONE = 0.65, MODEL_VETO = 0.6;
+  const MODEL_HARD = 0.35, MODEL_SIMPLE = 0.4, MODEL_SIMPLE_ALONE = 0.65, MODEL_VETO = 0.6, MODEL_HARD_ALONE = 0.45, MODEL_CAP_UP = 0.6, MODEL_CAP_MEDIUM = 0.7;
   // "Clearly hard", which savings mode needs before it spends deep thinking: the rules say hard and the model agrees
   // a little, or the model alone is confident and hard is its top answer. Chosen on the same cross-validation
   // (tools/clear-hard-cv.js): medium and simple tasks sent to deep thinking 64 -> 26, and 110 of 182 hard tasks stay there.
@@ -126,20 +128,46 @@
 
     // A light job counts only when the request is short or opens with it ("translate this contract and flag unfair
     // clauses" is not light).
-    const light = (reqLen <= 120 || RULES.light.test(req.slice(0, 40))) && has('light');
+    // ...and only when it asks for one thing: "big idea, slogan, 3 posts and a script" is not a light job.
+    // ...and never with strict conditions ("the legal meaning must stay exactly the same", "it HAS to rhyme").
+    const strict = /\bexactly\b|\bmust\b|\bhas to\b|\bdo not\b|\bdon't change\b|\blegal(ly)?\b|\bkeep the (same|meaning|syllables)\b|\bkeep (the|my|his|her|their) (voice|tone|slang|meaning)\b|\bclauses?\b|\brider\b|\bcontract\b|\bbrief\b|סעיף|חוזה|בריף|בדיוק|חייב|חייבת|משפטי|משפטית|אסור|לשמור על/i.test(req);
+    const light = !strict && hard === 0 && ((reqLen <= 160 && parts <= 1) || RULES.light.test(req.slice(0, 40))) && has('light');
+    // A one-line question that asks to make nothing, with no sign of a hard task: a quick question.
+    const QUICK_START = /^\s*(what|who|when|where|which|how|is|are|does|do|did|can|should|what's|how's|מה|מי|מתי|איפה|איך|כמה|האם|איזה|איזו)(\s|$)/i;
+    const pasted = t.length - reqLen > 300;
+    const quick = reqLen <= (type === 'code' ? 65 : 90) && !pasted && !req.includes('\n') && hard === 0 && nums < 3
+      && (type === 'code' || QUICK_START.test(req) || /\?\s*\S{0,12}\s*$/.test(req))
+      && !/\b(write|draft|create|build|design|plan|generate|prepare)\b|(^|\s)ו?(תכתוב|תכתבי|תבנה|תבני|תכין|תכיני|תתכנן|תתכנני)(\s|$)/i.test(req)
+      // Asking why, what would happen, or which fits me is reasoning, not a quick fact.
+      && !/\bworth\b|שווה ל|\bunder (the )?(gdpr|ccpa|hipaa|law|act|section|article)\b|לפי (חוק|תיקון|סעיף|תקנות|פקודת)|^\s*(if|suppose|אם|נניח)\s|\bexplain (how|why)\b|תסביר איך|תסביר למה|\? ?תסביר|\bwhy\b|\bwhat would happen\b|\bany idea\b|\bfor me\b|\bshould i\b|(^|\s)ו?למה(\s|$)|מתאים לי|כדאי לי|עדיף לי/i.test(req);
+    if (quick) why.push('quick question');
 
     let level;
     if (type === 'short') level = hard >= 2 ? 'medium' : 'simple';
     else if (type === 'summary') level = has('judge') ? 'hard' : t.length > 6000 || has('structured') ? 'medium' : 'simple';
-    else if (light) level = hard >= 2 ? 'medium' : 'simple';
+    else if (light || quick) level = hard >= 2 ? 'medium' : 'simple';
     else level = hard >= 2 ? 'hard' : 'medium';
+    // Rule levels the model may raise by one step only, and only when it is fairly sure.
+    // A summary with a question about it ("what do they actually want from me, anything to worry about?") is not capped.
+    const capped = level === 'simple' && (light || quick || type === 'short' || (type === 'summary' && reqLen <= 60 && !req.includes('?')));
 
     const p = modelProbs(t);
     let clear = level === 'hard';
+    if (p && capped) {
+      // A light job, a quick question or a plain summary: the model may make it medium, never hard. Round 21 (10-agent
+      // test): "10 subject lines", "תסביר לי בפשטות" and "git: undo last commit" went to deep thinking.
+      if ((p[2] >= MODEL_CAP_UP || p[1] >= MODEL_CAP_MEDIUM) && p[0] < MODEL_SIMPLE) level = 'medium';
+      // A summary is short only in the request; the material can make it hard ("into the 3-4 real underlying issues").
+      if (!light && !quick && type === 'summary' && p[2] >= 0.65) level = 'hard';
+      return { level, why, points: hard, probs: p, clear: false };
+    }
     if (p) {
       const ruleLevel = level;
       const ruleHard = ruleLevel === 'hard' && p[0] < MODEL_VETO;
-      if (ruleHard || p[2] >= MODEL_HARD) level = 'hard';
+      // With no sign of a hard task in the rules, the model alone needs more confidence (0.35 -> 0.45): at 0.35 a
+      // birthday greeting, a WhatsApp question and a parents' email went to deep thinking (10-agent test, 22 Dec).
+      const modelHard = hard === 0 ? MODEL_HARD_ALONE : MODEL_HARD;
+      if (ruleHard || p[2] >= modelHard) level = 'hard';
       else if ((ruleLevel === 'simple' && p[0] >= MODEL_SIMPLE) || p[0] >= MODEL_SIMPLE_ALONE) level = 'simple';
       else level = 'medium';
       if (level === 'hard' && ruleLevel !== 'hard') why.unshift('like hard examples');
@@ -149,7 +177,14 @@
     return { level, why, points: hard, probs: p, clear };
   }
 
-  const api = { difficultyOf, difficultyRequest: request, difficultyModelInput: modelInput };
+  // A medium task with no sign of a hard one: at most one rule point and the model not leaning hard. Balance may
+  // suggest stepping down from deep thinking for it (decision.js soft).
+  // Analysis needs a cleaner bill: no rule point at all and the model further from hard (a logic puzzle at 0.32 is hard).
+  const softMedium = (d, type) => !!d && d.level === 'medium' && (type === 'analysis'
+    ? d.points === 0 && (!d.probs || d.probs[2] < 0.3)
+    : d.points <= 1 && (!d.probs || d.probs[2] < 0.35));
+
+  const api = { difficultyOf, softMedium, difficultyRequest: request, difficultyModelInput: modelInput };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AIdeal = Object.assign(root.AIdeal || {}, api);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -57,7 +57,10 @@ test('decision follows the preference table', () => {
   const d = (type, pref, cur, quota) => decide({ type, options: CLAUDE, currentId: cur, preference: pref, quota });
   assert.equal(d('short', 'balance', 'opus').target.id, 'haiku');
   assert.equal(d('summary', 'balance', 'opus').target.id, 'haiku');
-  assert.equal(d('analysis', 'balance', 'haiku').target.id, 'opus');
+  // Balance: analysis gets the advanced model, deep thinking only when the task is hard (round 21, 10-agent test).
+  assert.equal(decide({ type: 'analysis', options: CLAUDE, currentId: 'haiku', preference: 'balance', difficulty: 'medium', soft: true }).target.id, 'sonnet');
+  assert.equal(decide({ type: 'analysis', options: CLAUDE, currentId: 'haiku', preference: 'balance', difficulty: 'medium' }).target.id, 'opus', 'might be hard');
+  assert.equal(decide({ type: 'analysis', options: CLAUDE, currentId: 'haiku', preference: 'balance', difficulty: 'hard' }).target.id, 'opus');
   assert.equal(d('code', 'savings', 'opus').target.id, 'sonnet');
   assert.equal(d('writing', 'savings', 'opus').target.id, 'haiku');
   assert.equal(d('short', 'balance', 'haiku').state, 'fits');
@@ -67,8 +70,8 @@ test('decision follows the preference table', () => {
 test('quota rule', () => {
   const d = (type, pref, quota) => decide({ type, options: CLAUDE, currentId: 'haiku', preference: pref, quota });
   // Balance + low quota on the target: one level down, not below the task minimum.
-  const r = d('analysis', 'balance', { opus: 'low' });
-  assert.equal(r.target.id, 'sonnet');
+  const r = d('writing', 'balance', { sonnet: 'low' });
+  assert.equal(r.target.id, 'haiku');
   assert.equal(r.reason, 'saves_quota');
   // Code minimum is advanced: low quota on sonnet with opus as target stays at the minimum or above.
   assert.ok(['sonnet', 'opus'].includes(d('code', 'balance', { opus: 'low' }).target.id));
@@ -147,14 +150,28 @@ test('difficulty moves the level within the table', () => {
   assert.equal(d('writing', 'hard', 'savings').reason, 'hard_task');
   assert.equal(d('summary', 'medium').target.level, 'advanced');
   assert.equal(d('summary', 'simple').target.level, 'light');
-  assert.equal(d('analysis', 'simple').target.level, 'advanced', 'never below the type minimum');
+  assert.equal(d('analysis', 'simple').target.level, 'light', 'a simple question needs no more than a light model');
+  assert.equal(d('code', 'simple').target.level, 'advanced', 'never below the type minimum');
   assert.equal(d('code', 'hard', 'savings').target.level, 'deep');
-  assert.equal(d('analysis', 'simple', 'best').target.level, 'deep', 'best fit never lowers');
+  assert.equal(decide({ type: 'analysis', options: CL, currentId: 'opus', preference: 'best', quota: {}, difficulty: 'simple' }).state, 'fits', 'best fit never lowers');
   // Low quota on the deep model: a hard task doesn't drop below deep in balance.
   const low = decide({ type: 'analysis', options: CL, currentId: 'haiku', preference: 'balance', quota: { opus: 'low' }, difficulty: 'hard' });
   assert.equal(low.target.level, 'deep');
   assert.equal(low.lowQuota, true);
   assert.equal(d('unclear', 'hard').state, 'unclear');
+  // Round 21 (10-agent test): on a top model, a medium task with no sign of a hard one gets a step down in balance,
+  // not under best fit, and not when it only might be hard.
+  const top = (soft, preference = 'balance') => decide({ type: 'writing', options: CL, currentId: 'opus', preference, quota: {}, difficulty: 'medium', soft });
+  assert.equal(top(true).state, 'switch');
+  assert.equal(top(true).target.id, 'sonnet');
+  assert.equal(top(true).reason, 'step_down');
+  assert.equal(top(false).state, 'fits');
+  assert.equal(top(true, 'best').state, 'fits');
+  // Best fit doesn't push a simple task up from the light model.
+  assert.equal(decide({ type: 'analysis', options: CL, currentId: 'haiku', preference: 'best', quota: {}, difficulty: 'simple' }).state, 'fits');
+  // A plan with no deep level: a hard task still moves up to the advanced one (Google AI Plus).
+  const plus = SITES.gemini.options.filter((o) => ['auto', 'helium'].includes(o.id));
+  assert.equal(decide({ type: 'writing', options: plus, currentId: 'auto', preference: 'best', quota: {}, difficulty: 'hard' }).target.id, 'helium');
 });
 
 test('difficulty: ordinary words and pasted text are not signs of a hard task', () => {
@@ -361,4 +378,11 @@ test('ChatGPT older model in the picker ("5.6 High"): moves to the newer model a
   // On the newer model already, a medium task on High is not told to step down.
   const f = A.decide({ type: 'code', options: o, currentId: 'high', preference: 'balance', quota: {}, difficulty: 'medium' });
   assert.equal(f.state, 'fits');
+});
+
+test('the cases simulated users flagged (10-agent test, 22 Dec) stay fixed', () => {
+  const { execFileSync } = require('child_process');
+  const out = execFileSync(process.execPath, [require('path').join(__dirname, '..', 'eval', 'usertest-eval.js')], { encoding: 'utf8' });
+  const m = out.match(/usertest: (\d+)\/(\d+)/);
+  assert.ok(m && Number(m[1]) >= Number(m[2]) - 1, out);
 });

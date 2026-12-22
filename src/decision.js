@@ -12,10 +12,13 @@
     best: { short: { level: 'light' }, summary: { rank: 'summary' }, writing: { rank: 'writing' }, code: { rank: 'code' }, analysis: { level: 'deep' } },
     // Balance gives each task the model that is enough for it: the advanced level, deep thinking only when the task is
     // hard (HARD_FLOOR below). Round 19: users on a top model were told "fits" for easy writing, which spent quota.
-    balance: { short: { level: 'light' }, summary: { level: 'light' }, writing: { level: 'advanced' }, code: { level: 'advanced' }, analysis: { level: 'deep' } },
+    // Analysis too gets deep thinking only when hard (round 21, 10-agent test: every medium analysis went to deep
+    // thinking, "this needs reasoning" on a slide outline and a definition question).
+    balance: { short: { level: 'light' }, summary: { level: 'light' }, writing: { level: 'advanced' }, code: { level: 'advanced' }, analysis: { level: 'advanced' } },
     savings: { short: { level: 'light' }, summary: { level: 'light' }, writing: { level: 'light' }, code: { level: 'advanced' }, analysis: { level: 'advanced' } },
   };
-  const MIN_LEVEL = { short: 'light', summary: 'light', writing: 'light', code: 'advanced', analysis: 'advanced' };
+  // A simple analysis question ("explain simply the difference between X and Y") needs no more than a light model.
+  const MIN_LEVEL = { short: 'light', summary: 'light', writing: 'light', code: 'advanced', analysis: 'light' };
 
   // Difficulty moves the level within the table: a hard task (multi-step reasoning or careful judgment) gets deep
   // thinking whatever its type; a simple one gets at most the type's minimum (except under "best fit", which never lowers).
@@ -50,7 +53,9 @@
 
   // other: the picker is on a model AIdeal has no rank for (ChatGPT's "Older models", e.g. "5.6 High"), given as
   //   { level, name }. The recommendation then moves to the current model at no lower level, unless the task is simple.
-  function decide({ type, options, currentId, preference, quota, difficulty, clearlyHard = true, other = null }) {
+  // soft: a medium task with no sign of a hard one (difficulty.js points and model), so a step down from deep thinking
+  //   is safe to suggest under balance or savings.
+  function decide({ type, options, currentId, preference, quota, difficulty, clearlyHard = true, other = null, soft = false }) {
     const pref = SPEC[preference] ? preference : 'balance';
     const q = (id) => (quota && quota[id]) || 'unknown';
     if (!options || options.length < 2) return { state: 'none' };
@@ -75,7 +80,9 @@
     // Savings mode spends deep thinking only on clearly hard tasks; one that only looks hard gets the advanced model.
     const hardFloor = pref === 'savings' && !clearlyHard ? 'advanced' : HARD_FLOOR[type];
     if (difficulty === 'hard' && idx(hardFloor) > idx(target.level)) {
-      const up = pickAtLevel(cands, hardFloor, type, hardFloor, currentId);
+      // The floor's level, or the closest one above the current target when the plan has no such level (Google AI
+      // Plus has no deep thinking: hard writing stayed on Auto, 10-agent test).
+      const up = pickAtLevel(cands, hardFloor, type, LEVELS[idx(target.level) + 1], currentId);
       if (up) { target = up; reason = 'hard_task'; }
     }
     // A medium task needs a capable model: never the light one. It isn't lowered from deep thinking either: the
@@ -85,6 +92,12 @@
     if (difficulty === 'medium' && idx(target.level) < idx('advanced')) {
       const up = pickAtLevel(cands, 'advanced', type, 'advanced', currentId);
       if (up) { target = up; reason = 'medium_task'; }
+    }
+    // Balance: a medium analysis that might be hard (not soft) still gets deep thinking; only one with no sign of a
+    // hard task stays on the advanced model. Logic puzzles and estimates hide their difficulty in plain words.
+    if (pref === 'balance' && type === 'analysis' && difficulty === 'medium' && !soft && idx(target.level) < idx('deep')) {
+      const up = pickAtLevel(cands, 'deep', type, LEVELS[idx(target.level) + 1], currentId);
+      if (up) { target = up; reason = 'better_thinking'; }
     }
     if (difficulty === 'hard') floor = LEVELS[Math.max(idx(min), Math.min(idx(hardFloor), idx(target.level)))];
     if (difficulty === 'medium') floor = LEVELS[Math.max(idx(min), Math.min(idx('advanced'), idx(target.level)))];
@@ -126,8 +139,15 @@
       }
       // A task of medium difficulty isn't moved down from deep thinking: the user chose more than enough, and a step
       // down for real work (building a site) reads as wrong (live test, 22 Dec). Only simple tasks step down.
+      // Round 21: unless nothing in the task looks hard (soft), and the user didn't ask for the best fit; then balance
+      // suggests the advanced model, which is what users on a top model asked for (10-agent test, 22 Dec).
       if (idx(target.level) < idx(current.level) && difficulty === 'medium' && current.level === 'deep'
-        && q(current.id) !== 'low' && !current.premium) {
+        && q(current.id) !== 'low' && !current.premium && (!soft || pref === 'best')) {
+        return { state: 'fits', target: current, reason, lowQuota: false };
+      }
+      // Best fit never lowers, and for a simple task it doesn't push up either: a spelling question on Auto needs no
+      // stronger model (10-agent test, 22 Dec).
+      if (pref === 'best' && difficulty === 'simple' && idx(target.level) > idx(current.level) && q(current.id) !== 'low') {
         return { state: 'fits', target: current, reason, lowQuota: false };
       }
       // A step down says why it is enough and what it saves, never why the task needs more.

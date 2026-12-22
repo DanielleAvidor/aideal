@@ -7,7 +7,7 @@
       levels: { light: 'מודל קל', advanced: 'מודל מתקדם', deep: 'חשיבה מעמיקה' },
       reasons: { enough_light: 'כי מודל קל מספיק לזה', better_writing: 'כי הוא כותב טוב יותר', better_code: 'כי הוא כותב קוד טוב יותר',
         better_thinking: 'כי זה דורש חשיבה', saves_quota: 'כי מודל קל מספיק, וזה חוסך מכסה',
-        hard_task: 'כי זו משימה מורכבת', medium_task: 'כי זו לא שאלה קלה', simple_task: 'כי זו משימה פשוטה',
+        hard_task: 'כי זו משימה מורכבת', medium_task: 'כי זו לא משימה קלה', simple_task: 'כי זו משימה פשוטה',
         step_down: 'מספיק לזה, וחוסך מכסה', newer_model: 'כי הוא הדגם החדש שמחליף את הישן' },
       // Model names are wrapped in a first-strong isolate so "6.2 Sol Medium" keeps its order inside Hebrew text.
       recommend: (n) => `עדיף \u2068${n}\u2069`, instead: (n) => `במקום \u2068${n}\u2069`, fitsName: (n) => `\u2068${n}\u2069 מתאים`,

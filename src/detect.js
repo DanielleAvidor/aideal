@@ -26,12 +26,16 @@
   function chatOnly(text) { return CHAT.test(text || ''); }
   // Everyday device how-to ("how do I make the letters bigger on my phone"): a quick answer, not code.
   const DEVICE = /(טלפון|פלאפון|אייפון|סמסונג|אנדרואיד|וואטסאפ|ווטסאפ|ווצאפ|אינסטגרם|פייסבוק|טיקטוק|iphone|android|samsung|whatsapp|instagram|facebook|tiktok)/i;
-  const HOW_TO = /(^|\s)(איך|איפה|מה עושים|למה לא)(\s|$)|\bhow (do|can|to)\b|\bwhere (do|is|are)\b/i;
+  const HOW_TO = /(^|\s)(איך|איפה|מה עושים|למה לא|מה עוד|מה לבדוק)(\s|$)|לא מראה|לא עובד|לא מצליח|\bhow (do|can|to)\b|\bwhere (do|is|are)\b|\bnot (working|showing)\b|\bdoesn't work\b/i;
+  // A brief for a campaign or a script mentions a video but asks for text: not a media request (10-agent test).
+  const TEXT_BRIEF = /תסריט|קונספט|קמפיין|סלוגן|פוסטים|קופי|\b(script|concept|campaign|brief|slogan|copy|storyboard)\b/i;
+  // The example model called legal and privacy questions code ("software that logs keystrokes"). Code needs a sign of code.
+  const CODE_HINT = /[{};=<>`]|\(\)|\b(code|function|script|bug|error|python|javascript|typescript|java|sql|query|regex|excel|formula|api|json|html|css|git|docker|bash|terminal|postgres|mysql|pandas|react|node|npm|class|method|variable|compile|deploy|server|database|repo|button|screen|layout|scroll|website|web ?page|navbar|font|mobile)\b|קוד|באג|פונקציה|סקריפט|שאילתה|אקסל|נוסחה|גיט|שרת|פייתון/i;
   const MEDIA_KIND = [['video', /סרטון|סרטונים|וידאו|אנימציה|video|animation/i], ['audio', /לחן|מנגינה|קריינות|melody|voice/i]];
   function mediaKind(text) { for (const [k, r] of MEDIA_KIND) if (r.test(text)) return k; return 'image'; }
   function mediaRequest(text) {
     const t = (text || '').slice(0, 400);
-    return MEDIA.test(t) && MEDIA_ASK.test(t);
+    return MEDIA.test(t) && MEDIA_ASK.test(t) && !TEXT_BRIEF.test(t);
   }
 
   // -> { type, confidence, source: 'words' | 'examples' | 'none' | 'media', keys, askModel }
@@ -47,8 +51,11 @@
     if (wordsAreSure(k)) return { type: k.type, confidence: k.confidence, source: 'words', keys: k.keys, signals: k.signals, askModel: false };
     const e = A.examplesClassify ? A.examplesClassify(text) : null;
     if (e && e.prob >= EXAMPLES_MIN) {
-      return { type: e.type, confidence: e.prob, source: 'examples', keys: [], signals: k.signals.concat('examples'), askModel: true };
+      const type = e.type === 'code' && !CODE_HINT.test(text) ? 'analysis' : e.type;
+      return { type, confidence: e.prob, source: 'examples', keys: [], signals: k.signals.concat('examples'), askModel: true };
     }
+    // "Explain ..." with nothing else to go on is a request to explain something: analysis, not "?" (10-agent test).
+    if (/\bexplain\b|(^|\s)ו?(תסביר|תסבירי|להסביר)(\s|$)/i.test(text) && !k.signals.includes('needs context')) return { type: 'analysis', confidence: 0.4, source: 'words', keys: [], signals: k.signals.concat('asks to explain'), askModel: true };
     return { type: 'unclear', confidence: e ? e.prob : 0, source: 'none', keys: k.keys, signals: k.signals, askModel: true };
   }
 

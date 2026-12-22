@@ -209,7 +209,10 @@
     const auto = classifyWithCorrections(text);
     state.classified = auto;
     // A picture, video or song comes from the site's own tool, not from a stronger model: no advice.
-    if (auto.source === 'chat' && !state.manualType) { state.lastDecision = null; return hide(); }
+    // A follow-up that only makes sense in the chat ("make it shorter", "the second one") gets no badge: "task type
+    // unclear" on half their messages was noise (10-agent test, 22 Dec).
+    const followUp = (auto.signals || []).includes('needs context');
+    if ((auto.source === 'chat' || followUp) && !state.manualType) { state.lastDecision = null; return hide(); }
     if (auto.source === 'media' && !state.manualType) { state.lastDecision = { state: 'media', media: auto.media }; return render('unclear', state.lastDecision); }
     const type = state.manualType || auto.type;
     // Difficulty from fixed rules. Chrome's model, while unmeasured, may only turn "medium" into "hard", and only
@@ -233,6 +236,7 @@
       preference: state.settings.preference, quota: quotaMap(), difficulty, other: otherCurrent(),
       // Chrome's model may raise a task to hard, but that alone never makes it clearly hard.
       clearlyHard: diff.level === 'hard' && diff.clear !== false,
+      soft: difficulty === 'medium' && A.softMedium(diff, type),
     });
     state.lastDecision = decision;
     render(type, decision);
