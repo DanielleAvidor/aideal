@@ -1,0 +1,326 @@
+// Badge behaviour on fake pages that imitate each site. Needs jsdom (npm install).
+// The real sites' markup is UNVERIFIED: these pages only check AIdeal's own logic.
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+let JSDOM;
+try { ({ JSDOM } = require('jsdom')); } catch (e) { JSDOM = null; }
+const skip = JSDOM ? false : 'jsdom is not installed';
+
+const SRC = path.join(__dirname, '..', 'src');
+const FILES = require('../manifest.json').content_scripts[0].js.map((f) => f.replace('src/', ''))
+  .map((f) => fs.readFileSync(path.join(SRC, f), 'utf8'));
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function page(url, html, settings, setup) {
+  const dom = new JSDOM(html, { url, runScripts: 'outside-only', pretendToBeVisual: true });
+  const w = dom.window;
+  Object.defineProperty(w.navigator, 'language', { value: 'en-US', configurable: true });
+  w.PointerEvent = class extends w.MouseEvent {};
+  w.Element.prototype.getClientRects = function () { return this.isConnected && !this.closest('[hidden]') ? [{}] : []; };
+  w.Element.prototype.scrollIntoView = function () {};
+  Object.defineProperty(w.HTMLElement.prototype, 'innerText', { get() { return this.textContent; }, set(v) { this.textContent = v; }, configurable: true });
+  const data = { settings };
+  const sent = [];
+  const network = [];
+  w.chrome = {
+    runtime: { id: 'test', lastError: null, sendMessage: (m, cb) => { sent.push(m); if (cb && w.__reply) setTimeout(() => cb(w.__reply(m)), 5); } },
+    storage: {
+      local: {
+        get: async (k) => { const o = {}; (Array.isArray(k) ? k : [k]).forEach((x) => { if (data[x] !== undefined) o[x] = JSON.parse(JSON.stringify(data[x])); }); return o; },
+        set: async (o) => { Object.assign(data, JSON.parse(JSON.stringify(o))); },
+        clear: async () => { for (const k of Object.keys(data)) delete data[k]; },
+      },
+      onChanged: { addListener() {} },
+    },
+  };
+  w.fetch = () => { network.push('fetch'); throw new Error('network'); };
+  w.XMLHttpRequest = function () { network.push('xhr'); throw new Error('network'); };
+  w.WebSocket = function () { network.push('ws'); throw new Error('network'); };
+  w.navigator.sendBeacon = () => { network.push('beacon'); return false; };
+  if (setup) setup(w);
+  let shadow;
+  const orig = w.Element.prototype.attachShadow;
+  w.Element.prototype.attachShadow = function (o) { shadow = orig.call(this, { ...o, mode: 'open' }); return shadow; };
+  FILES.forEach((f) => w.eval(f));
+  await wait(50);
+  const d = w.document;
+  const type = async (sel, text) => {
+    const i = d.querySelector(sel);
+    i.textContent = text;
+    i.dispatchEvent(new w.Event('input', { bubbles: true }));
+    await wait(450);
+  };
+  const badge = () => shadow.getElementById('b');
+  const button = (label) => [...badge().querySelectorAll('button')].find((b) => b.textContent === label);
+  return { w, d, data, sent, network, type, badge, button, shadow: () => shadow };
+}
+
+// A ChatGPT-like page whose picker opens a new role=menu on pointerdown, like Radix menus.
+const GPT = `<body><form><div id="prompt-textarea" contenteditable="true"></div><button type="button" data-testid="send-button">send</button></form>
+  <button data-testid="model-switcher-dropdown-button" aria-haspopup="menu">Instant</button>
+  <div role="menu" id="other"><div role="menuitem">High contrast</div></div></body>`;
+function gptSetup(w) {
+  const d = w.document;
+  const picker = d.querySelector('[data-testid=model-switcher-dropdown-button]');
+  picker.addEventListener('pointerdown', () => {
+    if (d.getElementById('models')) return d.getElementById('models').remove();
+    const m = d.createElement('div');
+    m.id = 'models'; m.setAttribute('role', 'menu');
+    m.innerHTML = '<a href="/upgrade" role="menuitem">Upgrade to Pro</a><div role="menuitem">Instant</div><div role="menuitem">Medium</div><div role="menuitem">High</div>';
+    m.querySelectorAll('div[role=menuitem]').forEach((i) => i.addEventListener('click', () => { picker.textContent = i.textContent; m.remove(); }));
+    m.querySelector('a').addEventListener('click', (e) => { e.preventDefault(); w.__upgradeClicked = true; });
+    d.body.append(m);
+  });
+  d.getElementById('other').querySelector('[role=menuitem]').addEventListener('click', () => { w.__wrongMenu = true; });
+  // The site empties the box when a message is sent.
+  d.querySelector('[data-testid=send-button]').addEventListener('click', () => { d.getElementById('prompt-textarea').textContent = ''; });
+}
+const ON = { consent: true, preference: 'balance', plans: { chatgpt: 'paid' } };
+const ANALYSIS = 'Analyze the pros and cons of remote work for a small startup';
+
+test('without consent: only a button that opens the settings, nothing else', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, { consent: false }, gptSetup);
+  await p.type('#prompt-textarea', ANALYSIS);
+  assert.match(p.badge().textContent, /^AIdeal: approval needed/);
+  p.badge().querySelector('button').click();
+  assert.deepEqual(p.sent.filter((m) => m.type === 'openOptions'), [{ type: 'openOptions' }]);
+  p.button('Not now').click();
+  await wait(50);
+  assert.equal(p.data.settings.off, true);
+  assert.equal(p.badge().hidden, true);
+});
+
+test('after delete or pause: no badge and no nag', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, { consent: false, off: true }, gptSetup);
+  await p.type('#prompt-textarea', ANALYSIS);
+  assert.equal(p.badge().hidden, true);
+});
+
+test('switching picks the item in the menu it opened, skips upgrade links', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, ON, gptSetup);
+  await p.type('#prompt-textarea', ANALYSIS);
+  assert.match(p.badge().textContent, /Analysis.*Deep thinking.*Switch/);
+  p.button('Switch').click();
+  await wait(1500);
+  assert.equal(p.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'High');
+  assert.ok(!p.w.__wrongMenu, 'clicked an item in an unrelated menu');
+  assert.ok(!p.w.__upgradeClicked, 'clicked an upgrade link');
+  assert.match(p.badge().textContent, /Switched/);
+});
+
+test('unknown current model: only points at the picker, never opens it', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT.replace('>Instant</button>', '>Something new</button>'), ON, gptSetup);
+  await p.type('#prompt-textarea', ANALYSIS);
+  assert.equal(p.button('Switch'), undefined);
+  p.button('Where to switch').click();
+  await wait(100);
+  assert.equal(p.d.getElementById('models'), null, 'opened the site menu');
+  assert.match(p.badge().textContent, /highlighted menu/);
+});
+
+test('switching ignores items that only mention the target in a description', { skip }, async () => {
+  const html = '<body><rich-textarea><div contenteditable="true"></div></rich-textarea><button class="send-button">s</button><button data-test-id="bard-mode-menu-button" aria-haspopup="menu">Auto</button></body>';
+  const p = await page('https://gemini.google.com/app', html, { consent: true, preference: 'balance', plans: { gemini: 'paid' } }, (w) => {
+    const d = w.document;
+    const picker = d.querySelector('[data-test-id=bard-mode-menu-button]');
+    picker.addEventListener('pointerdown', () => {
+      const m = d.createElement('div');
+      m.setAttribute('role', 'menu');
+      m.innerHTML = '<div role="menuitem">Auto\nPicks Helium or Neon for you</div><div role="menuitem">Helium\nFaster than Neon</div><div role="menuitem">Neon\nDeeper analysis</div>';
+      m.querySelectorAll('[role=menuitem]').forEach((i) => i.addEventListener('click', () => { picker.textContent = i.textContent.split('\n')[0]; m.remove(); }));
+      d.body.append(m);
+    });
+    Object.defineProperty(w.HTMLElement.prototype, 'innerText', { get() { return this.textContent; }, configurable: true });
+  });
+  await p.type('rich-textarea [contenteditable]', 'Compare two job offers and tell me which is better');
+  const sw = p.button('Switch');
+  assert.ok(sw, p.badge().textContent);
+  sw.click();
+  await wait(1500);
+  assert.equal(p.d.querySelector('[data-test-id=bard-mode-menu-button]').textContent, 'Neon');
+});
+
+test('sends: counted once, only when the box empties; quiet after three ignored suggestions', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, ON, gptSetup);
+  const input = p.d.getElementById('prompt-textarea');
+  const send = p.d.querySelector('[data-testid=send-button]');
+  // Enter that does not send (box stays full) is not counted.
+  await p.type('#prompt-textarea', ANALYSIS);
+  input.dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  await wait(400);
+  for (let n = 0; n < 3; n++) {
+    await wait(850);
+    await p.type('#prompt-textarea', ANALYSIS);
+    // Enter and click together are one send.
+    input.dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    send.click();
+    await wait(400);
+    if (n === 1) {
+      await wait(850);
+      await p.type('#prompt-textarea', ANALYSIS);
+      assert.ok(p.button('Switch'), 'went quiet after two sends: a send was counted twice');
+      input.textContent = '';
+    }
+  }
+  await wait(850);
+  await p.type('#prompt-textarea', ANALYSIS);
+  assert.equal(p.button('Switch'), undefined, 'still suggesting after 3 ignored');
+  const dot = p.badge().querySelector('.dot');
+  assert.ok(dot && /Quiet suggestion/.test(dot.getAttribute('aria-label')));
+  dot.click();
+  assert.ok(p.button('Switch'), 'the quiet dot should open the full suggestion');
+  assert.equal(p.data.quota, undefined, 'message counts must not be stored');
+});
+
+test('quota notices: ignores the user typing, reads the site alert', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, ON, gptSetup);
+  const input = p.d.getElementById('prompt-textarea');
+  const para = p.d.createElement('p');
+  para.textContent = "you've reached your usage limit";
+  input.append(para);
+  input.dispatchEvent(new p.w.Event('input', { bubbles: true }));
+  await wait(500);
+  assert.equal(p.data.quota, undefined, 'read the text box as a site notice');
+  const alert = p.d.createElement('div');
+  alert.setAttribute('role', 'alert');
+  alert.textContent = "You've reached your usage limit for High.";
+  p.d.body.append(alert);
+  await wait(500);
+  assert.ok(p.data.quota.chatgpt.high.notice, 'site notice not stored under the model it names');
+  assert.equal(p.data.quota.chatgpt.high.notice.state, 'out');
+  assert.equal(p.data.quota.chatgpt.instant, undefined);
+  // An upsell after the notice must not move it to the model the upsell names.
+  const up = p.d.createElement('div');
+  up.setAttribute('role', 'alert');
+  up.textContent = "You've reached your usage limit for Medium. Upgrade to Pro for higher limits.";
+  p.d.body.append(up);
+  await wait(500);
+  assert.ok(p.data.quota.chatgpt.medium && p.data.quota.chatgpt.medium.notice);
+  assert.equal(p.data.quota.chatgpt.pro, undefined);
+  // A conversation turn is never read, even in a live region.
+  const turn = p.d.createElement('div');
+  turn.setAttribute('role', 'status');
+  turn.innerHTML = '<div data-message-author-role="assistant">Instant has a usage limit reached message sometimes.</div>';
+  p.d.body.append(turn);
+  await wait(500);
+  assert.ok(!p.data.quota.chatgpt.instant, 'read a conversation turn as a notice');
+});
+
+test('corrections: learned from the matched word after two, ignored when nothing changed', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, ON, gptSetup);
+  const pick = async (label) => {
+    p.badge().querySelector('button').click();
+    const item = [...p.shadow().getElementById('menu').querySelectorAll('button')].find((b) => b.textContent === label);
+    item.click();
+    await wait(50);
+  };
+  await p.type('#prompt-textarea', ANALYSIS);
+  await pick('Analysis'); // same type: not a correction
+  assert.equal(p.data.corrections, undefined);
+  await pick('Writing');
+  await pick('Writing'); // same draft: counts once
+  const key = Object.keys(p.data.corrections)[0];
+  assert.match(key, /^analysis:/);
+  assert.equal(p.data.corrections[key].writing, 1);
+  // A second draft with the same word: now learned.
+  p.d.getElementById('prompt-textarea').textContent = '';
+  p.d.getElementById('prompt-textarea').dispatchEvent(new p.w.Event('input', { bubbles: true }));
+  await wait(400);
+  await p.type('#prompt-textarea', ANALYSIS);
+  await pick('Writing');
+  assert.equal(p.data.corrections[key].writing, 2);
+  p.d.getElementById('prompt-textarea').textContent = '';
+  p.d.getElementById('prompt-textarea').dispatchEvent(new p.w.Event('input', { bubbles: true }));
+  await wait(400);
+  await p.type('#prompt-textarea', ANALYSIS);
+  assert.match(p.badge().querySelector('button').textContent, /Writing/);
+});
+
+test('menus and announcements are accessible', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, ON, gptSetup);
+  await p.type('#prompt-textarea', ANALYSIS);
+  const live = p.shadow().getElementById('live');
+  assert.match(live.textContent, /Analysis/);
+  const more = [...p.badge().querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === 'More');
+  assert.ok(more);
+  more.click();
+  const menu = p.shadow().getElementById('menu');
+  assert.equal(menu.hidden, false);
+  assert.equal(menu.getAttribute('role'), 'menu');
+  assert.equal(menu.querySelector('button').getAttribute('role'), 'menuitem');
+  menu.dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  assert.equal(menu.hidden, true);
+  assert.equal(more.getAttribute('aria-expanded'), 'false');
+});
+
+test('Claude: points at the picker, never switches', { skip }, async () => {
+  const html = '<body><div class="ProseMirror" contenteditable="true"></div><button aria-label="Send message">s</button><button data-testid="model-selector-dropdown" aria-haspopup="menu">Claude Haiku</button></body>';
+  let clicked = false;
+  const p = await page('https://claude.ai/chat/1', html, ON, (w) => {
+    w.document.querySelector('[data-testid=model-selector-dropdown]').addEventListener('click', () => { clicked = true; });
+  });
+  await p.type('.ProseMirror', ANALYSIS);
+  assert.equal(p.button('Switch'), undefined);
+  p.button('Where to switch').click();
+  await wait(50);
+  assert.match(p.badge().textContent, /highlighted menu/);
+  assert.equal(clicked, false, 'pressed the Claude picker');
+  assert.match(p.d.querySelector('[data-testid=model-selector-dropdown]').style.outline, /solid/);
+});
+
+test('nothing is sent over the network', { skip }, async () => {
+  const p = await page('https://gemini.google.com/app', '<body><rich-textarea><div contenteditable="true"></div></rich-textarea><button class="send-button">s</button><button data-test-id="bard-mode-menu-button" aria-haspopup="menu">Fast</button></body>', ON);
+  await p.type('rich-textarea [contenteditable]', ANALYSIS);
+  assert.match(p.badge().textContent, /Analysis/);
+  assert.deepEqual(p.network, []);
+});
+
+test("Chrome's built-in model: asked after a pause, may only turn medium into hard, never for Hebrew", { skip }, async () => {
+  const asked = [];
+  let answer = { type: 'analysis', difficulty: 'hard' };
+  const p = await page('https://chatgpt.com/c/1', GPT, { consent: true, preference: 'balance', plans: { chatgpt: 'paid' } }, (w) => {
+    gptSetup(w);
+    w.__reply = (m) => {
+      if (m.type === 'nanoState') return { state: 'available' };
+      if (m.type === 'nanoClassify') { asked.push(m.text); return answer; }
+      return {};
+    };
+  });
+  await wait(50);
+  // Medium with one sign of a hard task: asked after the pause, and "hard" raises the level.
+  await p.type('#prompt-textarea', 'Write a short post weighing remote and office work for our team blog');
+  assert.equal(asked.length, 0, 'asked before the pause');
+  await wait(1700);
+  assert.equal(asked.length, 1);
+  assert.match(p.badge().textContent, /Writing/);
+  assert.match(p.badge().textContent, /Deep thinking/);
+  // Medium with no sign of a hard task: not asked at all.
+  await p.type('#prompt-textarea', 'Write a short thank-you note to my neighbours for the plants');
+  await wait(1700);
+  assert.equal(asked.length, 1);
+  assert.doesNotMatch(p.badge().textContent, /Complex task/);
+  // Hebrew is never sent to Chrome's model, which doesn't list Hebrew as supported.
+  await p.type('#prompt-textarea', 'תכתוב פוסט קצר ששוקל עבודה מהבית מול עבודה מהמשרד, בהתחשב בצוות שלנו');
+  await wait(1700);
+  assert.equal(asked.length, 1);
+});
+
+test("Chrome's built-in model is not asked to raise a task in savings mode, where it would change nothing", { skip }, async () => {
+  const asked = [];
+  const p = await page('https://chatgpt.com/c/1', GPT, { consent: true, preference: 'savings', plans: { chatgpt: 'paid' } }, (w) => {
+    gptSetup(w);
+    w.__reply = (m) => {
+      if (m.type === 'nanoState') return { state: 'available' };
+      if (m.type === 'nanoClassify') { asked.push(m.text); return { type: 'writing', difficulty: 'hard' }; }
+      return {};
+    };
+  });
+  await wait(50);
+  await p.type('#prompt-textarea', 'Write a short post weighing remote and office work for our team blog');
+  await wait(1700);
+  assert.equal(asked.length, 0);
+  assert.match(p.badge().textContent, /Writing/);
+  assert.doesNotMatch(p.badge().textContent, /Complex task/);
+});

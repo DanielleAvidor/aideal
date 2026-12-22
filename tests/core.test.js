@@ -1,0 +1,347 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const { classify, PRD_WORDS } = require('../src/classifier.js');
+const { decide } = require('../src/decision.js');
+const { quotaState, countSend, markOut, noticeFromText } = require('../src/quota.js');
+const { SITES, optionForLabel, siteForHost } = require('../src/sites.js');
+const { evaluate } = require('../eval/run-eval.js');
+
+const opts = (site, ids) => SITES[site].options.filter((o) => ids.includes(o.id));
+const CLAUDE = opts('claude', ['haiku', 'sonnet', 'opus']);
+const GEMINI = opts('gemini', ['auto', 'helium', 'neon']);
+
+test('classifier meets the PRD target on the 50 sample messages', () => {
+  const v1 = evaluate();
+  assert.ok(v1.correct >= 45, `v1 ${v1.correct}/50`);
+  const prd = evaluate(PRD_WORDS);
+  assert.ok(prd.correct >= 40, `prd ${prd.correct}/50`);
+});
+
+test('held-out sets: no regressions, and reasoning tasks are rarely called short', () => {
+  const { evaluate: ev, heldout, heldout2, heldout3 } = require('../eval/run-eval.js');
+  // heldout and heldout2 were used to find gaps; heldout3 scored 25/40 clean, then 27/40 after the review fixes.
+  assert.ok(ev(undefined, heldout).correct >= 47, 'heldout');
+  assert.ok(ev(undefined, heldout2).correct >= 37, 'heldout2');
+  assert.ok(ev(undefined, heldout3).correct >= 27, 'heldout3');
+  const { expand } = require('../eval/run-eval.js');
+  const probes = require('../eval/sets/probes.js').map(([id, text, expected]) => ({ id, text, expected }));
+  const all = [...heldout, ...heldout2, ...heldout3, ...probes];
+  // The costly mistake: a confident answer that sends the task to a lighter model than it needs.
+  const LEVEL = { short: 0, summary: 0, writing: 1, code: 1, analysis: 2 };
+  const down = all.filter((m) => { const g = classify(expand(m.text)).type; return g !== 'unclear' && g !== m.expected && LEVEL[g] < LEVEL[m.expected]; });
+  assert.ok(down.length <= 4, `sent to a lighter model: ${down.map((m) => m.id)}`);
+});
+
+test('classifier basics', () => {
+  assert.equal(classify('').type, 'unclear');
+  assert.equal(classify('מה השעה בטוקיו?').type, 'short');
+  assert.equal(classify('קיבלתי נקודות טובות במבחן').type, 'short', '"קוד" inside "נקודות" is not code');
+  assert.equal(classify('```\nx = 1\n```\nwhy does this fail?').type, 'code');
+  assert.equal(classify('המשך').type, 'unclear');
+});
+
+test('mixed tasks: code wins only with real code, not with a passing word', () => {
+  assert.equal(classify('Draft an email to the team about the new dress code').type, 'writing');
+  assert.equal(classify('Write a LinkedIn post about my Java trip').type, 'writing');
+  assert.equal(classify('תסכם את המאמר על Human Error').type, 'summary');
+  assert.equal(classify('Summarize the `README` file').type, 'summary');
+  assert.equal(classify('Error: my bank card was declined, write a complaint email').type, 'writing');
+  assert.equal(classify('TypeError: x is undefined, and write a note to QA').type, 'code');
+  assert.equal(classify('Error: Cannot find module `./db.js`').type, 'code');
+  assert.equal(classify('יש לי באגים בסקריפטים').type, 'code', 'Hebrew plural');
+  assert.notEqual(classify('איזה שירות סטרימינג הכי שווה לי').type, 'writing', 'שירות is not שיר');
+  assert.deepEqual(classify('TypeError: x is undefined, and write a note to QA').keys, [], 'learn only from the winning type');
+});
+
+test('decision follows the preference table', () => {
+  const d = (type, pref, cur, quota) => decide({ type, options: CLAUDE, currentId: cur, preference: pref, quota });
+  assert.equal(d('short', 'balance', 'opus').target.id, 'haiku');
+  assert.equal(d('summary', 'balance', 'opus').target.id, 'haiku');
+  assert.equal(d('analysis', 'balance', 'haiku').target.id, 'opus');
+  assert.equal(d('code', 'savings', 'opus').target.id, 'sonnet');
+  assert.equal(d('writing', 'savings', 'opus').target.id, 'haiku');
+  assert.equal(d('short', 'balance', 'haiku').state, 'fits');
+  assert.equal(d('unclear', 'balance', 'haiku').state, 'unclear');
+});
+
+test('quota rule', () => {
+  const d = (type, pref, quota) => decide({ type, options: CLAUDE, currentId: 'haiku', preference: pref, quota });
+  // Balance + low quota on the target: one level down, not below the task minimum.
+  const r = d('analysis', 'balance', { opus: 'low' });
+  assert.equal(r.target.id, 'sonnet');
+  assert.equal(r.reason, 'saves_quota');
+  // Code minimum is advanced: low quota on sonnet with opus as target stays at the minimum or above.
+  assert.ok(['sonnet', 'opus'].includes(d('code', 'balance', { opus: 'low' }).target.id));
+  // Best fit + low quota: no change, flagged.
+  const b = d('analysis', 'best', { opus: 'low' });
+  assert.equal(b.target.id, 'opus');
+  assert.equal(b.lowQuota, true);
+  // Out: never recommended.
+  assert.notEqual(d('analysis', 'best', { opus: 'out' }).target.id, 'opus');
+  assert.equal(d('short', 'balance', { haiku: 'out', sonnet: 'out', opus: 'out' }).state, 'quota_out');
+});
+
+test('decision with one option shows nothing', () => {
+  assert.equal(decide({ type: 'code', options: GEMINI.slice(0, 1), currentId: 'auto', preference: 'balance' }).state, 'none');
+});
+
+test('quota estimate', () => {
+  const now = Date.now();
+  assert.equal(quotaState({}, now, null), 'unknown');
+  assert.equal(quotaState(markOut({}, now, null), now + 1000, null), 'out');
+  assert.equal(quotaState({ notice: { state: 'low', at: now } }, now + 1000, null), 'low');
+  let r = {};
+  for (let i = 0; i < 8; i++) r = countSend(r, now, { windowHours: 3, messages: 10 });
+  assert.equal(quotaState(r, now, { windowHours: 3, messages: 10 }), 'low');
+  assert.equal(noticeFromText("You've reached your usage limit", SITES.chatgpt, now).state, 'out');
+  assert.equal(noticeFromText('hello', SITES.chatgpt, now), null);
+});
+
+test('sites', () => {
+  assert.equal(siteForHost('chatgpt.com'), 'chatgpt');
+  assert.equal(siteForHost('gemini.google.com'), 'gemini');
+  assert.equal(siteForHost('example.com'), null);
+  assert.equal(SITES.claude.canSwitch, false);
+  assert.equal(optionForLabel('gemini', 'Gemini 4 Neon').id, 'neon');
+  assert.equal(optionForLabel('gemini', 'Helium').id, 'helium');
+  assert.equal(optionForLabel('gemini', 'Auto').id, 'auto');
+  assert.equal(optionForLabel('chatgpt', 'Extra High').id, 'xhigh');
+  assert.equal(optionForLabel('chatgpt', 'High').id, 'high');
+  assert.equal(optionForLabel('chatgpt', 'Think').id, 'think');
+  assert.equal(optionForLabel('chatgpt', 'Pro').id, 'pro');
+  assert.equal(optionForLabel('claude', 'Claude Sonnet').id, 'sonnet');
+});
+
+test('hybrid detector on the sets it was never trained on', () => {
+  const { evaluate: ev, heldout3, heldout4 } = require('../eval/run-eval.js');
+  const h3 = ev('hybrid', heldout3);
+  const h4 = ev('hybrid', heldout4);
+  // Round 10, after the stricter leakage guard: 33/40 and 43/48, two tasks sent to a lighter model.
+  assert.ok(h3.correct >= 33, `heldout3 ${h3.correct}`);
+  assert.ok(h4.correct >= 43, `heldout4 ${h4.correct}`);
+  assert.ok(h3.lighter + h4.lighter <= 2, `sent lighter: ${h3.lighter + h4.lighter}`);
+});
+
+test('long typed paragraphs are read, not treated as an empty paste', () => {
+  require('../src/examples.js');
+  require('../src/examples-model.js');
+  const { detect } = require('../src/detect.js');
+  const en = 'My brother and I inherited a small flat in Haifa from our grandmother. He wants to sell it right away because prices are high, I would rather rent it out for a few years and decide later, and our mother thinks we should let our cousin live there for cheap. We also have a small mortgage left on it. What are our options?';
+  const he = 'אני מתלבטת כבר חודשים אם לקנות דירה עכשיו או לחכות שנה-שנתיים. הריבית גבוהה, המחירים לא יורדים, ויש לי הון עצמי של כ-600 אלף. ההורים שלי אומרים לקנות כמה שיותר מהר, וחברים אומרים שהשוק עומד להירגע. מה הייתם עושים במקומי, לקנות או לחכות?';
+  for (const t of [en, he]) assert.ok(['analysis', 'unclear'].includes(detect(t).type), detect(t).type);
+});
+
+test('the example model ships with the extension and is small', () => {
+  const fs = require('fs');
+  const size = fs.statSync(require.resolve('../src/examples-model.js')).size;
+  assert.ok(size < 200 * 1024, `${size} bytes`);
+  const manifest = require('../manifest.json');
+  for (const f of ['src/examples.js', 'src/examples-model.js', 'src/detect.js']) assert.ok(manifest.content_scripts[0].js.includes(f), f);
+  assert.deepEqual(manifest.permissions, ['storage']);
+});
+
+test('difficulty moves the level within the table', () => {
+  const CL = SITES.claude.options;
+  const d = (type, difficulty, preference = 'balance') => decide({ type, options: CL, currentId: 'haiku', preference, quota: {}, difficulty });
+  assert.equal(d('writing', 'hard').target.level, 'deep');
+  assert.equal(d('writing', 'hard', 'savings').reason, 'hard_task');
+  assert.equal(d('summary', 'medium').target.level, 'advanced');
+  assert.equal(d('summary', 'simple').target.level, 'light');
+  assert.equal(d('analysis', 'simple').target.level, 'advanced', 'never below the type minimum');
+  assert.equal(d('code', 'hard', 'savings').target.level, 'deep');
+  assert.equal(d('analysis', 'simple', 'best').target.level, 'deep', 'best fit never lowers');
+  // Low quota on the deep model: a hard task doesn't drop below deep in balance.
+  const low = decide({ type: 'analysis', options: CL, currentId: 'haiku', preference: 'balance', quota: { opus: 'low' }, difficulty: 'hard' });
+  assert.equal(low.target.level, 'deep');
+  assert.equal(low.lowQuota, true);
+  assert.equal(d('unclear', 'hard').state, 'unclear');
+});
+
+test('difficulty: ordinary words and pasted text are not signs of a hard task', () => {
+  require('../src/examples.js');
+  require('../src/examples-model.js');
+  const { detect } = require('../src/detect.js');
+  const { difficultyOf } = require('../src/difficulty.js');
+  const level = (t) => difficultyOf(t, detect(t).type).level;
+  for (const t of ['improve this sentence: the budget was approved yesterday', 'write a thank-you note for the pricing page redesign',
+    'תכתוב פונקציה שעובדת רק בפייתון', 'write a LinkedIn post about our new strategy', 'כתבי פוסט לינקדאין על האסטרטגיה החדשה שלנו',
+    'what is the weight of a liter of milk']) assert.notEqual(level(t), 'hard', t);
+  const email = 'Hi team,\nQuick recap of today.\nDecisions: we keep the pricing strategy as is.\nAction items: Dana owns the schema design.\nNext sync Thursday.\nThanks, Avi\n'.repeat(4);
+  assert.equal(detect('Summarize this email in 2 lines\n' + email).type, 'summary');
+  assert.equal(level('Summarize this email in 2 lines\n' + email), 'simple');
+  const code = 'class SchemaDesign {\n  constructor(strategy) {\n    this.strategy = strategy;\n  }\n  price() { return 1; }\n}\n'.repeat(6);
+  assert.notEqual(level('add a docstring\n' + code), 'hard');
+  // And real signs still count.
+  assert.equal(level('Should we hire a senior engineer or two juniors with our budget? Consider ramp-up and risk.'), 'hard');
+  assert.equal(level('my checkout total is wrong only for some users, about 1 in 50 orders, and I cannot reproduce it'), 'hard');
+});
+
+// Development tier: heldout5 was used to shape the decision rules (round 11), so it's a regression guard, not a clean score.
+test('difficulty on the labeled sets: no hard task is called simple, fewer go to weak models', () => {
+  const { sets, score, endToEnd } = require('../eval/difficulty-eval.js');
+  const all = sets();
+  for (const name of ['dev', 'heldout5']) assert.equal(score(all[name]).hardAsSimple, 0, name);
+  // heldout5 (independent labeler, clean): round 11 numbers.
+  const h5 = score(all.heldout5);
+  assert.ok(h5.ok >= 28, `difficulty right ${h5.ok}/${h5.n}`);
+  assert.ok(endToEnd(all.heldout5, 'savings').tooWeak <= 10, 'savings too weak');
+  assert.ok(endToEnd(all.heldout5, 'balance').tooWeak <= 3, 'balance too weak');
+});
+
+test('difficulty model on the clean seventh set (written before it was trained)', () => {
+  const { sets, score, endToEnd } = require('../eval/difficulty-eval.js');
+  const h7 = sets().heldout7;
+  const s = score(h7);
+  // Round 13 (shared typed-request rule, 48 independently labeled code pastes, thresholds re-chosen by cross-validation):
+  // 33/56 right, 14 of 18 hard tasks found, 1 hard called simple, 3 simple called hard. Round 12: 32/56, 17/18, 1, 5., 17 of 18 hard tasks found
+  // (rules alone: 31/56, 4 of 18), 1 hard called simple, 5 simple called hard.
+  assert.ok(s.ok >= 33, `right ${s.ok}/${s.n}`);
+  assert.ok(s.hardFound >= 14, `hard found ${s.hardFound}/${s.hardN}`);
+  assert.ok(s.hardAsSimple <= 1, `hard called simple ${s.hardAsSimple}`);
+  assert.ok(s.simpleAsHard <= 3, `simple called hard ${s.simpleAsHard}`);
+  // Balance: hard tasks below deep thinking 2 -> 1 (the type's own floor catches the rest), deep thinking used 42 of 56.
+  const bal = endToEnd(h7, 'balance');
+  assert.ok(bal.hardTooWeak <= 1);
+  assert.ok(bal.deep <= 42, `balance deep ${bal.deep}`);
+  // Savings (round 13): deep thinking only when clearly hard. Deep used 33 -> 19 of 56, medium or simple tasks on
+  // deep 16 -> 5, and 15 of 18 hard tasks still get it (the other 3 get the advanced model, never the light one).
+  const sav = endToEnd(h7, 'savings');
+  assert.ok(sav.deep <= 19, `savings deep ${sav.deep}`);
+  assert.ok((sav.mediumDeep || 0) + sav.tooStrong <= 5, `savings non-hard on deep`);
+  assert.ok(sav.hardTooWeak <= 3, `savings hard below deep ${sav.hardTooWeak}`);
+  const size = require('fs').statSync(require.resolve('../src/difficulty-model.js')).size;
+  assert.ok(size < 100 * 1024, `${size} bytes`);
+  assert.ok(require('../manifest.json').content_scripts[0].js.includes('src/difficulty-model.js'));
+});
+
+test('the difficulty model reads what was typed, not the pasted text', () => {
+  const { difficultyModelInput } = require('../src/difficulty.js');
+  const paste = 'The board will decide whether to cut capacity or raise prices; the strategy looks risky.\n'.repeat(20);
+  const input = difficultyModelInput('just fix the typos please\n' + paste);
+  assert.ok(!/strategy|board|prices/.test(input), input);
+  assert.match(input, /pastedtext$/);
+});
+
+test('difficulty is the same with realistic pastes as with the test filler', () => {
+  const { execFileSync } = require('child_process');
+  const run = (args) => execFileSync(process.execPath, [require.resolve('../eval/difficulty-eval.js'), 'heldout7', ...args]).toString().split('\n')[0];
+  const std = run([]);
+  const real = run(['--real']);
+  assert.equal(real.replace(/^heldout7: /, ''), std.replace(/^heldout7: /, ''));
+});
+
+test('savings mode keeps a hard-looking task on the advanced model unless it is clearly hard', () => {
+  const { decide } = require('../src/decision.js');
+  const { SITES } = require('../src/sites.js');
+  const base = { type: 'code', options: SITES.claude.options, currentId: 'haiku', quota: {}, difficulty: 'hard' };
+  const lvl = (o) => decide({ ...base, ...o }).target.level;
+  assert.equal(lvl({ preference: 'savings', clearlyHard: true }), 'deep');
+  assert.equal(lvl({ preference: 'savings', clearlyHard: false }), 'advanced');
+  assert.equal(lvl({ preference: 'balance', clearlyHard: false }), 'deep');
+  assert.equal(lvl({ preference: 'savings', clearlyHard: false, difficulty: 'medium' }), 'advanced');
+  // With the model loaded, "clear" needs the model to agree with the rules.
+  require('../src/difficulty-model.js');
+  const D = require('../src/difficulty.js');
+  const ruleHard = 'Design the database schema and the API architecture for a booking system, step by step, and weigh the trade-offs';
+  const withModel = D.difficultyOf(ruleHard, 'code');
+  assert.equal(withModel.level, 'hard');
+  assert.equal(withModel.clear, withModel.probs[2] >= 0.3);
+  // Without the model, a hard verdict from the rules alone counts as clear (the model can't disagree).
+  const saved = globalThis.AIdeal.DIFFICULTY_MODEL;
+  const file = require.resolve('../src/difficulty.js');
+  delete globalThis.AIdeal.DIFFICULTY_MODEL;
+  delete require.cache[file];
+  try {
+    const rulesOnly = require(file).difficultyOf(ruleHard, 'code');
+    assert.ok(!rulesOnly.probs);
+    assert.equal(rulesOnly.level, 'hard');
+    assert.equal(rulesOnly.clear, true);
+  } finally { globalThis.AIdeal.DIFFICULTY_MODEL = saved; delete require.cache[file]; require(file); }
+});
+
+test('the typed request survives a pasted email that ends with a question or a greeting', () => {
+  require('../src/difficulty-model.js');
+  const { typedRequest } = require('../src/request.js');
+  const { difficultyRequest } = require('../src/difficulty.js');
+  const email = 'Hi Dana,\n\n' + Array.from({ length: 6 }, (_, i) => `Point ${i + 1}: the revenue chart and the hiring section on page ${i + 2} still use the old figures.`).join('\n') + '\n\nCan you send me the final deck by Thursday?';
+  assert.match(typedRequest('Draft a polite reply to this email:\n' + email, 300).request, /^Draft a polite reply/);
+  assert.equal(typedRequest(email + '\nwrite a reply that says yes', 300).request, 'write a reply that says yes');
+  assert.equal(typedRequest('היי דנה,\n' + email.slice(9) + '\nכתוב תשובה מנומסת', 300).request, 'כתוב תשובה מנומסת');
+  // A single long paragraph keeps its end, where the ask often is.
+  const para = 'I am writing an essay about the printing press and how it changed the way people shared ideas. '.repeat(8) + 'Please translate this to Hebrew.';
+  assert.match(typedRequest(para, 300).request, /translate this to Hebrew\.$/);
+  // A pasted email is not a "long request" for difficulty.
+  assert.ok(!/Point 3/.test(difficultyRequest('Draft a polite reply to this email:\n' + email)));
+});
+
+test('a realistic paste does not change the type of a typed request', () => {
+  const { detect } = require('../src/detect.js');
+  const article = Array.from({ length: 25 }, (_, i) => `The committee met on day ${i + 1} to review the budget and the hiring plan for next year.`).join('\n');
+  const codeBlock = Array.from({ length: 25 }, (_, i) => `const value${i} = compute(${i}); if (value${i} > limit) { return value${i}; }`).join('\n');
+  for (const ask of ['translate this to English please', 'summarize this in two lines', 'fix the bug in this function please']) {
+    const alone = detect(ask).type;
+    assert.equal(detect(ask + '\n' + article).type, alone, ask + ' + article');
+  }
+  assert.equal(detect('fix the bug in this function please\n' + codeBlock).type, 'code');
+});
+
+test('ranks come from the benchmark table, per plan, and premium options only under best fit', () => {
+  const { RANKING } = require('../src/ranking.js');
+  const { optionsFor } = require('../src/sites.js');
+  assert.equal(RANKING.meta.source, 'Artificial Analysis');
+  for (const [site, opts] of Object.entries(SITES)) {
+    for (const o of opts.options) assert.ok(RANKING.sites[site][o.id], `${site} ${o.id} has no rank`);
+  }
+  for (const site of Object.keys(RANKING.sites)) for (const r of Object.values(RANKING.sites[site])) {
+    for (const v of Object.values(r.rank)) assert.ok(v >= 0 && v <= 100);
+  }
+  // Higher levels of one model rank higher, and a site's light option ranks below its deep one on code and analysis.
+  const cg = optionsFor('chatgpt', 'pro');
+  const r = (id, t) => cg.find((o) => o.id === id).rank[t];
+  assert.ok(r('instant', 'analysis') < r('medium', 'analysis') && r('medium', 'analysis') < r('high', 'analysis'));
+  const cl = optionsFor('claude', 'paid');
+  assert.ok(cl.find((o) => o.id === 'haiku').rank.code < cl.find((o) => o.id === 'opus').rank.code);
+  // Free ChatGPT's Instant is another model, ranked separately.
+  assert.ok(optionsFor('chatgpt', 'free').find((o) => o.id === 'instant').rank.code < r('instant', 'code'));
+  assert.deepEqual(optionsFor('gemini', 'free').map((o) => o.id), ['auto']);
+  // ChatGPT Pro and Claude Fable: only "best fit" recommends them.
+  const pick = (pref) => decide({ type: 'analysis', options: cg, currentId: 'instant', preference: pref, quota: {}, difficulty: 'hard' }).target.id;
+  assert.equal(pick('best'), 'pro');
+  assert.notEqual(pick('balance'), 'pro');
+  const fable = decide({ type: 'code', options: optionsFor('claude', 'pro'), currentId: 'haiku', preference: 'balance', quota: {} }).target.id;
+  assert.notEqual(fable, 'fable');
+});
+
+test('ranking review fixes: plan-aware labels, ties go to the current or cheaper option, a premium choice is kept', () => {
+  const { optionsFor } = require('../src/sites.js');
+  const { TIE } = require('../src/decision.js');
+  // Every plan lists real options.
+  for (const [site, s] of Object.entries(SITES)) for (const ids of Object.values(s.plans)) {
+    for (const id of ids) assert.ok(s.options.some((o) => o.id === id), `${site} ${id}`);
+  }
+  // "Thinking" is Think on Free and High on Plus.
+  assert.equal(optionForLabel('chatgpt', 'Thinking', 'free').id, 'think');
+  assert.equal(optionForLabel('chatgpt', 'Thinking', 'paid').id, 'high');
+  // A near tie goes to the option that uses less of the allowance: hard code in savings on the Pro plan gets High,
+  // not Extra High, when their code ranks are within TIE points.
+  const cg = optionsFor('chatgpt', 'pro');
+  const r = (id) => cg.find((o) => o.id === id).rank.code;
+  if (Math.abs(r('xhigh') - r('high')) < TIE) {
+    assert.equal(decide({ type: 'code', options: cg, currentId: 'instant', preference: 'savings', quota: {}, difficulty: 'hard' }).target.id, 'high');
+  }
+  // A user already on ChatGPT Pro doing hard analysis in balance isn't told to leave it.
+  assert.equal(decide({ type: 'analysis', options: cg, currentId: 'pro', preference: 'balance', quota: {}, difficulty: 'hard' }).state, 'fits');
+  // With every regular option out of quota, a premium one is still offered.
+  const out = { instant: 'out', medium: 'out', high: 'out', xhigh: 'out' };
+  assert.equal(decide({ type: 'code', options: cg, currentId: 'instant', preference: 'balance', quota: out }).target.id, 'pro');
+  // Gemini AI Plus has its own row.
+  assert.deepEqual(optionsFor('gemini', 'plus').map((o) => o.id), ['helium', 'auto']);
+});
+
+test('src/ranking.js matches a fresh build from data/aa-scores.json', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const before = fs.readFileSync(path.join(__dirname, '..', 'src', 'ranking.js'), 'utf8');
+  require('child_process').execFileSync(process.execPath, [path.join(__dirname, '..', 'tools', 'ranking.js')]);
+  assert.equal(fs.readFileSync(path.join(__dirname, '..', 'src', 'ranking.js'), 'utf8'), before);
+});
