@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- Install walkthrough, 25 seconds, 720x1280, drawn frame by frame by tools/install-video.mjs (draw(t) in seconds).
+     An illustration: the screens are simplified stand-ins, not copies of any site. -->
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:720px;height:1280px;overflow:hidden}
+  body{font-family:"Heebo","Assistant","Rubik","Noto Sans Hebrew","Arial",sans-serif;color:#fff;
+    background:radial-gradient(120% 80% at 50% 0%,#2e2a6e 0%,#141634 55%,#0b0d1f 100%)}
+  .brand{position:absolute;top:44px;right:48px;left:48px;display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700}
+  .brand img{width:52px;height:52px;border-radius:12px}
+  .dots{margin-inline-start:auto;display:flex;gap:8px;direction:ltr}
+  .dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.22);display:block}
+  .dots i.on{background:#5eead4}
+  .cap{position:absolute;top:140px;right:48px;left:48px;height:200px}
+  .cap h1{font-size:50px;line-height:1.15;font-weight:800}
+  .cap p{margin-top:14px;font-size:32px;color:#c7c9ff;line-height:1.3}
+  .ltr{direction:ltr;unicode-bidi:isolate}
+  .screen{position:absolute;top:370px;left:40px;width:640px;height:700px;border-radius:26px;background:#f6f7fb;color:#1c1d2b;
+    overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .bar{height:64px;background:#e6e8f0;display:flex;align-items:center;gap:12px;padding:0 18px;direction:ltr}
+  .bar .c{width:13px;height:13px;border-radius:50%;background:#c3c6d4}
+  .url{flex:1;height:38px;border-radius:19px;background:#fff;display:flex;align-items:center;padding:0 18px;font-size:22px;color:#444;direction:ltr}
+  .body{position:absolute;top:64px;left:0;right:0;bottom:0;padding:30px;direction:ltr;text-align:left}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;font-weight:700;font-size:24px;padding:12px 22px}
+  .green{background:#2da44e;color:#fff}
+  .grey{background:#e3e5ee;color:#222}
+  .blue{background:#4f46e5;color:#fff}
+  .menu{position:absolute;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:10px;font-size:24px}
+  .menu div{padding:14px 18px;border-radius:10px}
+  .menu .hl{background:#eef0ff}
+  .file{display:flex;align-items:center;gap:16px;font-size:26px;padding:14px 16px;border-radius:12px}
+  .file .ic{width:56px;height:46px;border-radius:8px;flex:none}
+  .zip{background:linear-gradient(#cfd3e0,#aeb4c8)}
+  .fold{background:linear-gradient(#7cc7ff,#3d8bd8)}
+  .doc{background:#fff;border:2px solid #cfd3e0}
+  .sel{background:#dbe4ff}
+  .toggle{width:76px;height:42px;border-radius:21px;background:#c3c6d4;position:relative;transition:none}
+  .toggle b{position:absolute;top:4px;left:4px;width:34px;height:34px;border-radius:50%;background:#fff}
+  .toggle.on{background:#4f46e5}.toggle.on b{left:38px}
+  .card{border-radius:18px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:22px;display:flex;gap:18px;align-items:center}
+  .rtl{direction:rtl;text-align:right}
+  .seg{display:inline-flex;border-radius:14px;overflow:hidden;border:2px solid #c9ccda}
+  .seg span{padding:12px 26px;font-size:26px}
+  .seg .on{background:#4f46e5;color:#fff}
+  .chatbox{position:absolute;left:30px;right:30px;bottom:40px;min-height:96px;border-radius:30px;background:#fff;border:2px solid #d5d8e4;
+    display:flex;align-items:center;padding:0 26px;font-size:28px;direction:rtl}
+  .badge{position:absolute;left:30px;right:30px;bottom:150px;border-radius:22px;background:#fff;border:2px solid #d9dbea;
+    box-shadow:0 8px 26px rgba(30,30,80,.15);padding:16px 20px;font-size:25px;line-height:1.45;direction:rtl;text-align:right}
+  .badge .chip{display:inline-block;border:2px solid #d9dbea;border-radius:16px;padding:2px 14px;margin-inline-end:8px}
+  .badge .rec{color:#3b3fd8;font-weight:700}
+  .badge .mut{color:#6b6f85}
+  .badge .sw{display:inline-block;background:#4f46e5;color:#fff;border-radius:16px;padding:4px 18px;font-weight:700;margin-inline-start:6px}
+  .toast{position:absolute;left:50%;transform:translateX(-50%);bottom:30px;background:#1c1d2b;color:#fff;border-radius:16px;padding:14px 24px;font-size:24px;white-space:nowrap;direction:rtl}
+  .cursor{position:absolute;width:44px;height:44px;pointer-events:none;z-index:10}
+  .ring{position:absolute;width:70px;height:70px;border-radius:50%;border:5px solid #5eead4;z-index:9}
+  .end{position:absolute;top:400px;left:48px;right:48px;text-align:center}
+  .end .ok{font-size:150px;line-height:1;color:#5eead4}
+  .end h2{font-size:64px;margin-top:20px}
+  .end p{font-size:34px;color:#c7c9ff;margin-top:24px;line-height:1.35}
+  .note{position:absolute;bottom:70px;left:48px;right:48px;text-align:center;font-size:22px;color:rgba(255,255,255,.55);line-height:1.4}
+</style>
+</head>
+<body>
+<div class="brand"><img src="../../icons/icon128.png">AIdeal<div class="dots" id="dots"></div></div>
+<div class="cap" id="cap"></div>
+<div id="stage"></div>
+<div class="note">המחשה של שלבי ההתקנה. AIdeal לא קשור ל-OpenAI, ל-Anthropic או ל-Google.</div>
+<script>
+const CURSOR = '<svg viewBox="0 0 24 24" width="44" height="44"><path d="M4 2l15 11-6.5 1.2L16 21l-3 1.3-3.2-6.8L4 20z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>';
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+// Cursor path: list of [time, x, y] keys (inside the screen), and click times.
+function cursorAt(t, keys) {
+  if (t <= keys[0][0]) return keys[0].slice(1);
+  for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) {
+    const [t0, x0, y0] = keys[i - 1], [t1, x1, y1] = keys[i];
+    const k = ease((t - t0) / (t1 - t0)); return [x0 + (x1 - x0) * k, y0 + (y1 - y0) * k];
+  }
+  return keys[keys.length - 1].slice(1);
+}
+function cursorHtml(t, keys, clicks) {
+  const [x, y] = cursorAt(t, keys);
+  let ring = '';
+  for (const c of clicks) if (t >= c && t < c + .45) {
+    const k = (t - c) / .45, s = 0.5 + k * 0.9;
+    ring = `<div class="ring" style="left:${x - 35}px;top:${y - 35}px;transform:scale(${s});opacity:${1 - k}"></div>`;
+  }
+  return ring + `<div class="cursor" style="left:${x - 6}px;top:${y - 4}px">${CURSOR}</div>`;
+}
+const bar = (url) => `<div class="bar"><span class="c"></span><span class="c"></span><span class="c"></span><div class="url">${url}</div></div>`;
+const fade = (t, a, d = .3) => clamp((t - a) / d);
+
+const SCENES = [
+  { from: 0, to: 2.5, step: 0, cap: ['איך מתקינים את AIdeal', 'תוסף לכרום שממליץ באיזה מודל AI להשתמש'],
+    draw: (t) => `<div class="end" style="top:420px;opacity:${fade(t, .1, .5)}"><img src="../../icons/icon128.png" style="width:190px;height:190px;border-radius:40px"><h2>6 צעדים קצרים</h2><p>בכרום במחשב, בערך 5 דקות</p></div>` },
+  { from: 2.5, to: 6, step: 1, cap: ['1. נכנסים לדף של AIdeal ב-GitHub', '<span class="ltr">Code</span> ואז <span class="ltr">Download ZIP</span>'],
+    draw: (t) => {
+      const open = t >= 3.8, done = t >= 5.0;
+      return `<div class="screen">${bar('github.com/DanielleAvidor/aideal')}<div class="body">
+        <div style="font-size:30px;font-weight:700">DanielleAvidor / <span style="color:#3b3fd8">aideal</span></div>
+        <div style="margin-top:10px;font-size:22px;color:#666">Chrome extension · MIT</div>
+        <div style="position:absolute;right:30px;top:110px"><span class="btn green">&lt;&gt; Code ▾</span></div>
+        ${open ? `<div class="menu" style="right:30px;top:180px;width:300px"><div style="color:#888;font-size:20px">Clone</div><div class="${t >= 4.4 ? 'hl' : ''}">⬇ Download ZIP</div></div>` : ''}
+        <div style="position:absolute;left:30px;right:30px;top:330px">
+          <div style="height:22px;background:#e3e5ee;border-radius:8px;width:80%"></div>
+          <div style="height:22px;background:#e3e5ee;border-radius:8px;width:62%;margin-top:16px"></div>
+          <div style="height:22px;background:#e3e5ee;border-radius:8px;width:70%;margin-top:16px"></div>
+        </div>
+        ${done ? `<div class="toast" style="opacity:${fade(t, 5.0)}">⬇ <span class="ltr">aideal-main.zip</span> ירד</div>` : ''}
+        </div>${cursorHtml(t, [[2.6, 300, 560], [3.6, 560, 198], [4.2, 560, 198], [4.8, 470, 335]], [3.8, 5.0])}</div>`;
+    } },
+  { from: 6, to: 8.5, step: 2, cap: ['2. פותחים את קובץ ה-ZIP', 'בתיקיית ההורדות, בלחיצה כפולה'],
+    draw: (t) => {
+      const opened = t >= 7.1;
+      return `<div class="screen">${bar('Downloads')}<div class="body">
+        <div class="file ${t >= 6.7 && !opened ? 'sel' : ''}"><span class="ic zip"></span>aideal-main.zip</div>
+        ${opened ? `<div style="opacity:${fade(t, 7.1)}"><div class="file sel"><span class="ic fold"></span>aideal-main</div>
+          <div style="margin-left:70px"><div class="file"><span class="ic doc"></span>manifest.json</div><div class="file"><span class="ic fold"></span>src</div><div class="file"><span class="ic fold"></span>icons</div></div></div>` : ''}
+        </div>${cursorHtml(t, [[6.1, 420, 500], [6.6, 200, 125]], [6.8, 6.95])}</div>`;
+    } },
+  { from: 8.5, to: 11.5, step: 3, cap: ['3. כותבים בכרום <span class="ltr">chrome://extensions</span>', 'ומדליקים את <span class="ltr">Developer mode</span>'],
+    draw: (t) => {
+      const on = t >= 9.9;
+      const typed = 'chrome://extensions'.slice(0, Math.floor(clamp((t - 8.6) / .9) * 19));
+      return `<div class="screen">${bar(typed + (t < 9.5 ? '|' : ''))}<div class="body">
+        <div style="display:flex;align-items:center"><div style="font-size:32px;font-weight:700">Extensions</div>
+          <div style="margin-left:auto;display:flex;align-items:center;gap:14px;font-size:24px">Developer mode <div class="toggle ${on ? 'on' : ''}"><b></b></div></div></div>
+        ${on ? `<div style="margin-top:34px;display:flex;gap:14px;opacity:${fade(t, 10.0)}"><span class="btn grey">Load unpacked</span><span class="btn grey">Pack extension</span></div>` : ''}
+        </div>${cursorHtml(t, [[8.6, 320, 520], [9.6, 575, 118]], [9.9])}</div>`;
+    } },
+  { from: 11.5, to: 15, step: 4, cap: ['4. לוחצים <span class="ltr">Load unpacked</span>', 'ובוחרים את התיקייה שיש בה <span class="ltr">manifest.json</span>'],
+    draw: (t) => {
+      const dialog = t >= 12.3 && t < 14.4, card = t >= 14.5;
+      return `<div class="screen">${bar('chrome://extensions')}<div class="body">
+        <div style="display:flex;align-items:center"><div style="font-size:32px;font-weight:700">Extensions</div>
+          <div style="margin-left:auto;display:flex;align-items:center;gap:14px;font-size:24px">Developer mode <div class="toggle on"><b></b></div></div></div>
+        <div style="margin-top:34px;display:flex;gap:14px"><span class="btn ${t >= 12.1 && t < 12.5 ? 'blue' : 'grey'}">Load unpacked</span><span class="btn grey">Pack extension</span></div>
+        ${card ? `<div class="card" style="margin-top:30px;opacity:${fade(t, 14.5)}"><img src="../../icons/icon128.png" style="width:70px;height:70px;border-radius:14px"><div><div style="font-size:28px;font-weight:700">AIdeal <span style="font-weight:400;color:#777">1.0.4</span></div><div style="font-size:22px;color:#555">Picks the right AI model for each message</div></div><div class="toggle on" style="margin-left:auto"><b></b></div></div>` : ''}
+        ${dialog ? `<div class="menu" style="left:40px;right:40px;top:120px;padding:20px;opacity:${fade(t, 12.3, .2)}">
+            <div style="font-size:22px;color:#777">Downloads ›</div>
+            <div class="file sel"><span class="ic fold"></span>aideal-main</div>
+            <div class="file"><span class="ic zip"></span>aideal-main.zip</div>
+            <div style="text-align:right;margin-top:10px"><span class="btn ${t >= 13.8 ? 'blue' : 'grey'}">Select</span></div></div>` : ''}
+        </div>${cursorHtml(t, [[11.6, 400, 520], [12.0, 160, 194], [12.6, 160, 194], [13.2, 240, 294], [13.6, 480, 454]], [12.1, 13.3, 13.9])}</div>`;
+    } },
+  { from: 15, to: 18, step: 5, cap: ['5. בוחרים עברית ואת התוכנית שלכם', 'ולוחצים להפעיל'],
+    draw: (t) => {
+      const he = t >= 15.7, on = t >= 17.1;
+      return `<div class="screen">${bar('AIdeal · הגדרות')}<div class="body rtl">
+        <div style="font-size:34px;font-weight:800">ברוכים הבאים ל-AIdeal</div>
+        <div style="margin-top:34px;font-size:26px;color:#555">שפה</div>
+        <div class="seg" style="margin-top:10px"><span class="${he ? 'on' : ''}">עברית</span><span class="${he ? '' : 'on'}">English</span></div>
+        <div style="margin-top:30px;font-size:26px;color:#555">התוכנית שלי ב-ChatGPT</div>
+        <div class="seg" style="margin-top:10px"><span>Free</span><span class="${t >= 16.3 ? 'on' : ''}">Plus</span><span>Pro</span></div>
+        <div style="margin-top:44px"><span class="btn ${on ? 'green' : 'blue'}" style="font-size:30px;padding:18px 34px">${on ? '✓ AIdeal פועל' : 'להפעיל את AIdeal'}</span></div>
+        </div>${cursorHtml(t, [[15.05, 300, 560], [15.5, 546, 236], [16.0, 546, 236], [16.2, 450, 366], [16.6, 450, 366], [16.9, 450, 474]], [15.6, 16.25, 17.0])}</div>`;
+    } },
+  { from: 18, to: 22.5, step: 6, cap: ['6. מרעננים את הצ׳אט וכותבים כרגיל', 'התג אומר איזה מודל עדיף ולמה'],
+    draw: (t) => {
+      const msg = 'אני רוצה לבנות אתר ממש מגניב של מתכונים';
+      const typed = msg.slice(0, Math.floor(clamp((t - 18.6) / 1.6) * msg.length));
+      const show = t >= 20.4, switched = t >= 21.9;
+      return `<div class="screen">${bar('chatgpt.com')}<div class="body rtl" style="padding:0">
+        <div style="position:absolute;top:30px;left:0;right:0;text-align:center;font-size:30px;color:#888">צ׳אט AI</div>
+        ${show ? `<div class="badge" style="opacity:${fade(t, 20.4)}"><span class="chip">קוד</span>${switched
+          ? '<span class="rec">✓ הוחלף ל-<span class="ltr">6.2 Sol Medium</span></span>'
+          : '<span class="rec">עדיף <span class="ltr">6.2 Sol Medium</span> (מתקדם)</span> <span class="mut">במקום <span class="ltr">6.2 Sol Instant</span> · כי הוא כותב קוד טוב יותר</span><span class="sw">להחליף</span>'}</div>` : ''}
+        <div class="chatbox">${typed || '<span style="color:#aaa">כותבים כאן...</span>'}</div>
+        </div>${cursorHtml(t, [[18.05, 300, 400], [21.3, 300, 400], [21.7, 520, 510]], [21.8])}</div>`;
+    } },
+  { from: 22.5, to: 25.01, step: 7, cap: ['', ''],
+    draw: (t) => `<div class="end" style="opacity:${fade(t, 22.5, .4)}"><div class="ok">✓</div><h2>זהו, מוכן</h2><p>בכל הודעה AIdeal ממליץ על המודל המתאים.<br>ההודעות נשארות במחשב שלכם.</p></div>` },
+];
+
+function draw(t) {
+  const s = SCENES.find((x) => t >= x.from && t < x.to) || SCENES[SCENES.length - 1];
+  const capIn = fade(t, s.from, .35);
+  document.getElementById('cap').innerHTML = s.cap[0] ? `<h1 style="opacity:${capIn}">${s.cap[0]}</h1><p style="opacity:${capIn}">${s.cap[1]}</p>` : '';
+  document.getElementById('dots').innerHTML = [1, 2, 3, 4, 5, 6].map((i) => `<i class="${i <= s.step ? 'on' : ''}"></i>`).join('');
+  document.getElementById('stage').innerHTML = s.draw(t);
+}
+window.draw = draw;
+draw(Number(new URLSearchParams(location.search).get('t') || 0));
+</script>
+</body>
+</html>
