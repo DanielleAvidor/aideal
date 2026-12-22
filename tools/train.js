@@ -8,7 +8,7 @@ const { expand } = require('../eval/expand.js');
 
 const rows = (file) => require(file).map(([id, text, expected]) => ({ id, text, expected }));
 // Every fresh set the README reports is guarded, so no near-copy of a test message is trained on.
-const HELD = ['heldout3', 'heldout4', 'heldout5', 'heldout6', 'heldout7'].flatMap((s) => rows(`../eval/sets/${s}.js`));
+const HELD = ['heldout3', 'heldout4', 'heldout5', 'heldout6', 'heldout7', 'heldout8'].flatMap((s) => rows(`../eval/sets/${s}.js`));
 
 function grams(s) {
   s = ' ' + s.toLowerCase().replace(/\{[^}]*\}/g, '') + ' ';
@@ -34,6 +34,7 @@ function dataset() {
   for (const [type, list] of Object.entries(T)) for (const text of list) out.push({ text, expected: type, from: 'training' });
   for (const [text, type] of require('../data/training2.js')) out.push({ text, expected: type, from: 'training2' });
   for (const [text, type] of require('../data/training3.js')) out.push({ text, expected: type, from: 'training3' });
+  for (const b of ['training4a', 'training4b']) for (const [text, type] of require(`../data/${b}.js`)) out.push({ text, expected: type, from: b });
   const msgs = require('../eval/sets/messages.js').map((m) => ({ text: m.text, expected: m.expected, from: 'original' }));
   out.push(...msgs, ...rows('../eval/sets/heldout.js').map((m) => ({ ...m, from: 'heldout1' })),
     ...rows('../eval/sets/heldout2.js').map((m) => ({ ...m, from: 'heldout2' })), ...rows('../eval/sets/probes.js').map((m) => ({ ...m, from: 'probes' })));
@@ -42,7 +43,8 @@ function dataset() {
 }
 
 // Multinomial logistic regression, full-batch gradient descent with L2.
-function train(items, { epochs = 300, lr = 0.5, l2 = 1e-4 } = {}) {
+// 1200 epochs: chosen by 5-fold cross-validation on the training data only (300: 941, 600: 962, 1200: 973 of 1205 right).
+function train(items, { epochs = 1200, lr = 0.5, l2 = 1e-4 } = {}) {
   const k = CLASSES.length;
   const W = new Float32Array(SIZE * k);
   const B = new Float32Array(k);
@@ -119,7 +121,7 @@ function crossValidate(items, folds = 5) {
 
 if (require.main === module) {
   const { kept, dropped } = dataset();
-  console.log(`training items: ${kept.length} (dropped ${dropped} too close to held-out sets 3-7)`);
+  console.log(`training items: ${kept.length} (dropped ${dropped} too close to held-out sets 3-8)`);
   if (process.argv.includes('--cv')) {
     console.log('5-fold accuracy of the example model alone:', crossValidate(kept).toFixed(3));
     console.log('hybrid by threshold (ok / sent lighter / asked the user):');

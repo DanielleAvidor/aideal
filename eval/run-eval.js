@@ -15,6 +15,10 @@ const heldout4 = rows('./sets/heldout4.js');
 const heldout5 = rows('./sets/heldout5.js');
 const heldout6 = rows('./sets/heldout6.js');
 const heldout7 = rows('./sets/heldout7.js');
+const heldout8 = rows('./sets/heldout8.js');
+// The same sets with the labels settled by a second and third labeler (eval/sets/adjudicated.js).
+const ADJ = require('./sets/adjudicated.js');
+const adjudicated = (set) => set.map((m) => (ADJ[m.id] ? { ...m, expected: ADJ[m.id] } : m));
 
 const { expand: expandStd, expandReal } = require('./expand.js');
 const expand = require.main === module && process.argv.includes('--real') ? expandReal : expandStd;
@@ -47,7 +51,11 @@ const result = { prd: evaluate(PRD_WORDS), v1: evaluate(V1_WORDS), heldout: eval
   // heldout6: independent labeler, measured once in round 11 with no changes after.
   'hybrid heldout6': evaluate('hybrid', heldout6), 'words heldout6': evaluate(V1_WORDS, heldout6),
   // heldout7: independent labeler, written before the difficulty model (round 12).
-  'hybrid heldout7': evaluate('hybrid', heldout7), 'words heldout7': evaluate(V1_WORDS, heldout7) };
+  'hybrid heldout7': evaluate('hybrid', heldout7), 'words heldout7': evaluate(V1_WORDS, heldout7),
+  // heldout8: independent writer, no existing data seen, committed before the first run (round 18). Never tune on it.
+  'hybrid heldout8': evaluate('hybrid', heldout8), 'words heldout8': evaluate(V1_WORDS, heldout8),
+  'hybrid heldout5 adjudicated': evaluate('hybrid', adjudicated(heldout5)), 'hybrid heldout6 adjudicated': evaluate('hybrid', adjudicated(heldout6)),
+  'hybrid heldout7 adjudicated': evaluate('hybrid', adjudicated(heldout7)) };
 if (require.main !== module) { /* used by tests */ }
 else if (process.argv.includes('--json')) { console.log(JSON.stringify(result, null, 2)); }
 else {
@@ -56,4 +64,4 @@ else {
     for (const m of r.misses) console.log(`  #${m.id} expected ${m.expected}, got ${m.got} [${m.signals.join('; ')}]`);
   }
 }
-module.exports = { expand, evaluate, heldout, heldout2, heldout3, heldout4, heldout5, probes };
+module.exports = { expand, evaluate, heldout, heldout2, heldout3, heldout4, heldout5, heldout8, probes };

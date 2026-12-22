@@ -49,33 +49,36 @@ Each set was written and labeled before the code scored on it was first run. The
 
 **The story in two numbers.** The first word lists scored 48/50 (96%) on the 50 sample messages they had been tuned on, and 25/40 (62.5%) the first time they met a fresh set (heldout3; today's lists score 27/40 there). Every fresh set landed around 60 to 65%. The fix was a small model trained on separate data, a leakage guard that drops training items too similar to the test sets, and keeping each new set out of training.
 
-**Task type today** (word lists + example model, sets the type model was never trained on):
+**Task type today** (word lists + example model, on sets the model was never trained on):
 
 | Set | Written by | Correct |
 |---|---|---|
-| heldout5 | independent labeler | 35/48 (73%) |
-| heldout6 | independent labeler, adversarial | 33/50 (66%) |
-| heldout7 | independent labeler | 54/60 (90%) |
-| **All three** | | **122/158 (77%, 95% CI 70–83%)** |
+| heldout5 | independent labeler | 36/48 (75%) |
+| heldout6 | independent labeler, adversarial | 36/50 (72%) |
+| heldout7 | independent labeler | 55/60 (92%) |
+| heldout8 | independent writer who saw no data or code; first run | 79/90 (88%) |
+| **All four** | | **206/248 (83%, 95% CI 78–87%)** |
 
-So the 80% target is not shown yet. The leakage guard drops any training message that is too similar to a message in heldout3 to heldout7; an outside audit found that heldout5 and heldout6 had been left out of it, and adding them moved the headline from 126 to 122. The sets also share some templates with each other, and no second labeler has checked the labels, so the real uncertainty is wider than the interval above.
+heldout8 is the cleanest number: it was written, labeled, checked by a second labeler and committed (f8645d7) before any model ran on it, and it was run once. The two labelers agreed on all 90 messages there, so it may be easier than the earlier sets. heldout5 to heldout7 had been measured in earlier rounds, so they are not untouched. In round 18 the model got 600 more training messages from two independent writers and longer training (1200 epochs); both choices were made by cross-validation on the training data, without looking at any test set.
 
-heldout3 and heldout4 (34/40 and 42/48) are not in the headline: they guided earlier rounds. With realistic pasted text inside the messages (`--real`) the scores are the same, except heldout3 at 35/40 and heldout4 at 40/48.
+**Labels checked twice.** A blind second labeler relabeled heldout5 to heldout8 and agreed on 232 of 248 (Cohen's kappa 0.83 to 1.00 per set); a third labeler settled the 16 disagreements (`eval/sets/adjudicated.js`). With the settled labels the four sets score 204/248 (82%). The guide all labelers used is `eval/sets/LABELING.md`.
 
-How heldout7 was used: it was never trained on, but it was measured in several rounds, and after a reviewer found near-copies of its messages in new training data the difficulty model's guard was tightened (0.2 instead of 0.3). So it is a fair test of what the models learned, but no longer an untouched one.
+heldout3 and heldout4 (33/40 and 42/48) are not in the headline: they guided earlier rounds. With realistic pasted text inside the messages (`--real`) the scores are the same, except heldout3 at 34/40, heldout4 at 40/48 and heldout8 at 78/90.
 
-**Difficulty** (heldout7, 56 labeled messages): 33/56 right; 14 of 18 hard tasks found; 1 hard task called simple. End to end, for the 18 hard tasks:
+The leakage guard drops any training message too similar to a message in heldout3 to heldout8 (an outside audit found that heldout5 and heldout6 had once been left out of it). How heldout7 was used: it was never trained on, but it was measured in several rounds, and after a reviewer found near-copies of its messages in new training data the difficulty model's guard was tightened (0.2 instead of 0.3).
 
-| Preference | Deep thinking | Advanced | Light | Badge asks the type |
-|---|---|---|---|---|
-| Balance | 16 | 0 | 1 | 1 |
-| Savings | 14 | 2 | 1 | 1 |
+**Difficulty** (heldout7, 56 labeled messages): 33/56 right; 15 of 18 hard tasks found; 1 hard task called simple. End to end, for the 18 hard tasks:
 
-The task on the light model is a Fermi estimate that the type detector reads as a short question. Savings mode uses deep thinking on 19 of 56 messages (balance: 42).
+| Preference | Deep thinking | Advanced | Light |
+|---|---|---|---|
+| Balance | 17 | 0 | 1 |
+| Savings | 14 | 3 | 1 |
+
+The task on the light model is a Fermi estimate that the type detector reads as a short question. Savings mode uses deep thinking on 19 of 56 messages (balance: 44).
 
 Run them yourself: `npm run eval` (add `-- --real` for realistic pastes) and `npm run eval:difficulty`.
 
-Compared with the word lists alone, most of the gain is coverage: on the three sets the word lists alone ask the user about 39 of 158 messages, while the hybrid asks about 3.
+Compared with the word lists alone, most of the gain is coverage: on the four sets the word lists alone ask the user about 57 of 248 messages, while the hybrid asks about 3.
 
 **Real users:** not measured yet. <!-- REAL-USER NUMBERS: add after the Chrome test and a first round of users. -->
 
