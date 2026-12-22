@@ -21,6 +21,9 @@ const words = (s) => new Set(s.toLowerCase().replace(/\{[^}]*\}/g, '').split(/[^
 const jaccard = (a, b) => { let i = 0; for (const x of a) if (b.has(x)) i++; return i / (a.size + b.size - i); };
 const HELD = require('../eval/sets/heldout7.js').map((r) => r[1]);
 const heldG = HELD.map(grams), heldW = HELD.map(words);
+// heldout8 and heldout9 need no guard here: every file this model trains on (training, training2, training3 and
+// heldout3 to heldout6) was written before them (heldout8: round 18; heldout9: 22 Dec, store review). Any training file
+// added later must be guarded against both.
 // 0.2 after review: near-paraphrases of heldout7 slipped past 0.3.
 const GUARD = 0.2;
 const tooClose = (t) => { const g = grams(t), w = words(t); return heldG.some((h) => jaccard(g, h) >= GUARD) || heldW.some((h) => w.size && jaccard(w, h) >= GUARD); };

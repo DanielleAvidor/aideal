@@ -16,6 +16,7 @@ const heldout5 = rows('./sets/heldout5.js');
 const heldout6 = rows('./sets/heldout6.js');
 const heldout7 = rows('./sets/heldout7.js');
 const heldout8 = rows('./sets/heldout8.js');
+const heldout9 = rows('./sets/heldout9.js');
 // The same sets with the labels settled by a second and third labeler (eval/sets/adjudicated.js).
 const ADJ = require('./sets/adjudicated.js');
 const adjudicated = (set) => set.map((m) => (ADJ[m.id] ? { ...m, expected: ADJ[m.id] } : m));
@@ -54,6 +55,8 @@ const result = { prd: evaluate(PRD_WORDS), v1: evaluate(V1_WORDS), heldout: eval
   'hybrid heldout7': evaluate('hybrid', heldout7), 'words heldout7': evaluate(V1_WORDS, heldout7),
   // heldout8: independent writer, no existing data seen, committed before the first run (round 18). Never tune on it.
   'hybrid heldout8': evaluate('hybrid', heldout8), 'words heldout8': evaluate(V1_WORDS, heldout8),
+  // heldout9: the clean test set (store review, 22 Dec), committed before its first run. Report it; never tune on it.
+  'hybrid heldout9': evaluate('hybrid', heldout9), 'words heldout9': evaluate(V1_WORDS, heldout9),
   'hybrid heldout5 adjudicated': evaluate('hybrid', adjudicated(heldout5)), 'hybrid heldout6 adjudicated': evaluate('hybrid', adjudicated(heldout6)),
   'hybrid heldout7 adjudicated': evaluate('hybrid', adjudicated(heldout7)) };
 if (require.main !== module) { /* used by tests */ }
@@ -64,4 +67,4 @@ else {
     for (const m of r.misses) console.log(`  #${m.id} expected ${m.expected}, got ${m.got} [${m.signals.join('; ')}]`);
   }
 }
-module.exports = { expand, evaluate, heldout, heldout2, heldout3, heldout4, heldout5, heldout8, probes };
+module.exports = { expand, evaluate, heldout, heldout2, heldout3, heldout4, heldout5, heldout8, heldout9, probes };

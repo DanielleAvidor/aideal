@@ -8,6 +8,9 @@ const { expand } = require('../eval/expand.js');
 
 const rows = (file) => require(file).map(([id, text, expected]) => ({ id, text, expected }));
 // Every fresh set the README reports is guarded, so no near-copy of a test message is trained on.
+// heldout9 (the clean test set) is not in this list on purpose: every training file here was written before it, so
+// none can copy it, and guarding it would only drop ordinary look-alikes and bias the test low. Any training file added
+// after 22 Dec 2026 must be guarded against heldout9 too.
 const HELD = ['heldout3', 'heldout4', 'heldout5', 'heldout6', 'heldout7', 'heldout8'].flatMap((s) => rows(`../eval/sets/${s}.js`));
 
 function grams(s) {
