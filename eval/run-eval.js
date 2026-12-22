@@ -1,4 +1,5 @@
-// Runs the classifier on the 50 sample messages. Usage: node eval/run-eval.js [--json]
+// Task-type scores on every set. Usage: node eval/run-eval.js [--json] [--real]
+// --real fills the paste placeholders with realistic multi-line text instead of a repeated sentence.
 const { classify, PRD_WORDS, V1_WORDS } = require('../src/classifier.js');
 require('../src/examples.js');
 require('../src/examples-model.js');
@@ -15,7 +16,8 @@ const heldout5 = rows('./sets/heldout5.js');
 const heldout6 = rows('./sets/heldout6.js');
 const heldout7 = rows('./sets/heldout7.js');
 
-const { expand } = require('./expand.js');
+const { expand: expandStd, expandReal } = require('./expand.js');
+const expand = require.main === module && process.argv.includes('--real') ? expandReal : expandStd;
 
 const LEVEL = { short: 0, summary: 0, writing: 1, code: 1, analysis: 2, unclear: -1 };
 

@@ -51,7 +51,7 @@ const { SITES } = require('../src/sites.js');
 const LV = { light: 0, advanced: 1, deep: 2 };
 const NEED = { simple: 0, medium: 1, hard: 2 };
 function endToEnd(set, preference = 'balance', withDifficulty = true) {
-  const r = { n: 0, tooWeak: 0, hardTooWeak: 0, tooStrong: 0, asked: 0 };
+  const r = { n: 0, tooWeak: 0, hardTooWeak: 0, tooStrong: 0, asked: 0, hard: { deep: 0, advanced: 0, light: 0, asked: 0 } };
   for (const m of set) {
     if (!m.difficulty || m.difficulty === 'n/a') continue;
     const text = expand(m.text);
@@ -60,6 +60,7 @@ function endToEnd(set, preference = 'balance', withDifficulty = true) {
     const d = decide({ type, options: SITES.claude.options, currentId: 'haiku', preference, quota: {}, difficulty: df.level, clearlyHard: df.clear !== false });
     if (d.target && d.target.level === 'deep') { r.deep = (r.deep || 0) + 1; if (m.difficulty === 'medium') r.mediumDeep = (r.mediumDeep || 0) + 1; }
     r.n++;
+    if (m.difficulty === 'hard') r.hard[d.target ? d.target.level : 'asked']++;
     if (!d.target) { r.asked++; continue; }
     const got = LV[d.target.level];
     if (got < NEED[m.difficulty] && !(m.difficulty === 'medium' && got === 1)) { r.tooWeak++; if (m.difficulty === 'hard') r.hardTooWeak++; }
@@ -74,7 +75,7 @@ if (require.main === module) {
   for (const pref of ['balance', 'savings']) {
     for (const wd of [false, true]) {
       const r = endToEnd(all[name], pref, wd);
-      console.log(`${name} ${pref} ${wd ? 'with difficulty' : 'type only      '}: too weak ${r.tooWeak} (hard ${r.hardTooWeak}), simple on deep ${r.tooStrong}, medium on deep ${r.mediumDeep || 0}, deep used ${r.deep || 0}, "?" ${r.asked}, of ${r.n}`);
+      console.log(`${name} ${pref} ${wd ? 'with difficulty' : 'type only      '}: too weak ${r.tooWeak} (hard ${r.hardTooWeak}), simple on deep ${r.tooStrong}, medium on deep ${r.mediumDeep || 0}, deep used ${r.deep || 0}, "?" ${r.asked}, of ${r.n}; hard tasks: deep ${r.hard.deep}, advanced ${r.hard.advanced}, light ${r.hard.light}, "?" ${r.hard.asked}`);
     }
   }
 }

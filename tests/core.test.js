@@ -204,11 +204,14 @@ test('difficulty model on the clean seventh set (written before it was trained)'
   assert.ok(bal.hardTooWeak <= 1);
   assert.ok(bal.deep <= 42, `balance deep ${bal.deep}`);
   // Savings (round 13): deep thinking only when clearly hard. Deep used 33 -> 19 of 56, medium or simple tasks on
-  // deep 16 -> 5, and 15 of 18 hard tasks still get it (the other 3 get the advanced model, never the light one).
+  // deep 16 -> 5. Of the 18 hard tasks: 14 deep, 2 advanced, 1 light (a Fermi estimate the type detector calls a
+  // short question) and 1 where the badge asks the user for the type.
   const sav = endToEnd(h7, 'savings');
   assert.ok(sav.deep <= 19, `savings deep ${sav.deep}`);
   assert.ok((sav.mediumDeep || 0) + sav.tooStrong <= 5, `savings non-hard on deep`);
   assert.ok(sav.hardTooWeak <= 3, `savings hard below deep ${sav.hardTooWeak}`);
+  assert.ok(sav.hard.deep >= 14 && sav.hard.light <= 1, JSON.stringify(sav.hard));
+  assert.ok(bal.hard.deep >= 16 && bal.hard.light <= 1, JSON.stringify(bal.hard));
   const size = require('fs').statSync(require.resolve('../src/difficulty-model.js')).size;
   assert.ok(size < 100 * 1024, `${size} bytes`);
   assert.ok(require('../manifest.json').content_scripts[0].js.includes('src/difficulty-model.js'));
@@ -339,9 +342,7 @@ test('ranking review fixes: plan-aware labels, ties go to the current or cheaper
 });
 
 test('src/ranking.js matches a fresh build from data/aa-scores.json', () => {
-  const fs = require('fs');
   const path = require('path');
-  const before = fs.readFileSync(path.join(__dirname, '..', 'src', 'ranking.js'), 'utf8');
-  require('child_process').execFileSync(process.execPath, [path.join(__dirname, '..', 'tools', 'ranking.js')]);
-  assert.equal(fs.readFileSync(path.join(__dirname, '..', 'src', 'ranking.js'), 'utf8'), before);
+  // Throws if the check fails; never rewrites the file.
+  require('child_process').execFileSync(process.execPath, [path.join(__dirname, '..', 'tools', 'ranking.js'), '--check']);
 });

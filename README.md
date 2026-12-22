@@ -28,22 +28,33 @@ Claude is recommend-only: Anthropic's consumer terms don't allow automated use o
 
 ## Measurement
 
-Every number below comes from sets written and labeled before the code scored on them was run. Sets the models were trained on are reported separately and never as the headline.
+Each set was written and labeled before the code scored on it was first run. The sets are small (40 to 60 messages), so a few messages move a score by several points.
 
-**Task type**
+**The story in two numbers.** The first word lists scored 48/50 (96%) on the 50 sample messages they had been tuned on, and 25/40 (62%) the first time they met a fresh set (heldout3; today's lists score 27/40 there). Every fresh set landed around 60 to 65%. The fix was a small model trained on separate data, a leakage guard that drops training items too similar to the test sets, and keeping each new set out of training.
 
-| Stage | Set | Correct |
+**Task type today** (word lists + example model, sets the type model was never trained on):
+
+| Set | Written by | Correct |
 |---|---|---|
-| Word lists, tuned on the 50 sample messages | the same 50 | 48/50 (96%) |
-| The same word lists | a fresh set (heldout3) | 25/40 (62%) |
-| Word lists + example model (today) | heldout7: 60 messages, independent labeler, never trained on | 53/60 (88%) |
-| The same, with realistic pasted text inside the messages | heldout7 | 53/60 (88%) |
+| heldout5 | independent labeler | 38/48 (79%) |
+| heldout6 | independent labeler, adversarial | 35/50 (70%) |
+| heldout7 | independent labeler | 53/60 (88%) |
+| **All three** | | **126/158 (80%)** |
 
-The drop from 96% to 62% was the turning point: the word lists had been fitted to the messages they were scored on. Every fresh set scored 60 to 65%, so the fix was a model trained on separate data, a leakage guard that drops training items too similar to the test sets, and a rule that no test set is ever used for tuning.
+heldout3 and heldout4 (35/40 and 43/48) are not in the headline: they guided earlier rounds. With realistic pasted text inside the messages (`--real`) the scores are the same, except heldout4 at 41/48.
 
-**Difficulty** (heldout7, 56 labeled messages): 33/56 right; 14 of 18 hard tasks found; 1 hard task called simple. End to end in savings mode, deep thinking is used on 19 of 56 messages, 15 of 18 hard tasks get it, and the other 3 get the advanced model, never the light one.
+How heldout7 was used: it was never trained on, but it was measured in two rounds (12 and 13), and after a reviewer found near-copies of its messages in new training data the leakage guard was tightened. So it is a fair test of what the models learned, but no longer an untouched one.
 
-Run them yourself: `npm run eval` and `npm run eval:difficulty`.
+**Difficulty** (heldout7, 56 labeled messages): 33/56 right; 14 of 18 hard tasks found; 1 hard task called simple. End to end, for the 18 hard tasks:
+
+| Preference | Deep thinking | Advanced | Light | Badge asks the type |
+|---|---|---|---|---|
+| Balance | 16 | 0 | 1 | 1 |
+| Savings | 14 | 2 | 1 | 1 |
+
+The task on the light model is a Fermi estimate that the type detector reads as a short question. Savings mode uses deep thinking on 19 of 56 messages (balance: 42).
+
+Run them yourself: `npm run eval` (add `-- --real` for realistic pastes) and `npm run eval:difficulty`.
 
 **Real users:** not measured yet. <!-- REAL-USER NUMBERS: add after the Chrome test and a first round of users. -->
 
@@ -53,6 +64,10 @@ Run them yourself: `npm run eval` and `npm run eval:difficulty`.
 - **Unverified site details.** Selectors and picker labels in `src/sites.js` come from public sources and are marked UNVERIFIED until they are checked in a signed-in browser on each site. Sites change their pages often.
 - **Benchmarks are a proxy.** No public benchmark measures chat summaries on their own, so summaries share the writing score. Some picker options stand for an assumed reasoning level (each assumption is labeled in `tools/ranking.js`). Scores within 3 points are treated as a tie.
 - **Chrome's built-in model is unmeasured** in this setup; it is only asked when the example model isn't sure.
+
+## History
+
+The project was built before it was put under version control; the first commits import it one part at a time, so each part can be read on its own.
 
 ## Repository layout
 
@@ -76,7 +91,7 @@ npm run build             # dist/aideal-v1.zip, manifest at the root
 ```
 
 - `node tools/train.js --cv` and `node tools/train-difficulty.js --cv` retrain the two models with cross-validation.
-- `node tools/ranking.js --table` rebuilds `src/ranking.js` and prints the table. A test checks that the committed file matches a fresh build.
+- `node tools/ranking.js --table` rebuilds `src/ranking.js` and prints the table; `--check` (run by the tests) only verifies that the committed file is current.
 - To try it: run `npm run build`, extract the zip into a new folder, open `chrome://extensions`, turn on Developer mode and press "Load unpacked".
 
 ## License
