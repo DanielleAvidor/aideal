@@ -96,4 +96,4 @@ npm run build             # dist/aideal-v1.zip, manifest at the root
 
 ## License
 
-Not chosen yet.
+[MIT](LICENSE)
