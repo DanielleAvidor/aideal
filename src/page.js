@@ -79,6 +79,12 @@
         !i.closest('a[href]') && !i.matches('a[href]') && i.getAttribute('aria-disabled') !== 'true' && !SKIP_ITEM.test(i.textContent || ''));
     }
 
+    // Short lines of an item: its name, wherever the site puts it, without a long description.
+    function itemLines(i) {
+      const lines = (i.innerText || i.textContent || '').split('\n').map((l) => l.trim()).filter(Boolean);
+      const short = lines.filter((l) => l.length <= 24);
+      return short.length ? short : lines.slice(0, 1);
+    }
     // An item's own name: its first line of text, without the description under it.
     function itemName(i) {
       const lines = (i.innerText || i.textContent || '').split('\n').map((l) => l.trim()).filter(Boolean);
@@ -129,10 +135,12 @@
         opened.push(menu);
         last.items.push(itemsIn(menu).map((i) => itemName(i).slice(0, 40)).slice(0, 12));
         // The item whose own name maps to the target, never one that only mentions it in a description.
-        const item = itemsIn(menu).find((i) => {
-          const o = A.optionForLabel(siteKey, itemName(i), planOf());
-          return o && o.id === target.id;
-        });
+        // Gemini in Hebrew puts the description above the name ("ניתוח מעמיק יותר" / "Neon"), so each short line is
+        // tried; a long line is a description and may mention other models.
+        const isTarget = (label) => { const o = A.optionForLabel(siteKey, label, planOf()); return o && o.id === target.id; };
+        const items = itemsIn(menu);
+        const item = items.find((i) => isTarget(itemName(i)))
+          || items.find((i) => itemLines(i).some((line) => line.split(/\s+/).length <= 2 && isTarget(line)));
         if (!item) break;
         last.picked = itemName(item).slice(0, 40);
         const opensSub = item.getAttribute('aria-haspopup') === 'menu' || item.getAttribute('aria-haspopup') === 'true';

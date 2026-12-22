@@ -37,7 +37,9 @@
     writing: {
       he: ['תכתוב', 'תכתבי', 'כתוב', 'כתבי', 'נסח', 'נסחי', 'תנסח', 'תנסחי', 'ניסוח', 'מייל', 'מכתב', 'פוסט', 'שיר',
         'תתרגם', 'תתרגמי', 'תרגם', 'תרגמי', 'הגהה', 'תגיה', 'מכתב המלצה', 'קורות חיים',
-        'לכתוב', 'לנסח', 'לתרגם', 'נוסח', 'ברכה', 'טקסט', 'סלוגן'],
+        'לכתוב', 'לנסח', 'לתרגם', 'נוסח', 'ברכה', 'טקסט', 'סלוגן',
+        // Fixing typos ("תקן שגיאות" is spelling, not a bug): SPELLING turns the phrase into this word.
+        'הגהה'],
       en: ['write', 'draft', 'rewrite', 'reply', 'email', 'letter', 'post', 'poem', 'essay', 'cover letter', 'translate',
         'proofread', 'paraphrase', 'sound more', 'sound less', 'make this sound', 'professional tone', 'caption',
         'compose', 'bio', 'note to', 'message to', 'word a', 'wording', 'phrasing', 'speech', 'toast',
@@ -94,6 +96,8 @@
   const VERB_ONLY_VAV = new Set(['סכם', 'סכמי', 'נתח', 'נתחי', 'נסח', 'נסחי', 'כתוב', 'כתבי', 'תרגם', 'תרגמי', 'הוכח', 'הוכיחי',
     'תכנן', 'תכנני', 'השווה', 'השווי', 'תמצת', 'תמצתי']);
   // Common phrases where a list word means something else.
+  // Typos and spelling, which the code list would read as a bug ("שגיאה").
+  const SPELLING = /(?<=(תקן|תקני|תתקן|תתקני)\s+(לי\s+)?(את\s+)?)ה?שגיאות(\s+(כתיב|הקלדה|ניסוח))?|שגיאות\s+(כתיב|הקלדה|ניסוח)/g;
   const NOT_TASK = /קוד\s+(הנחה|קופון|לבוש|גישה|כניסה)|(promo|discount|coupon|zip|dress|area|postal)\s+code|שרת\s+ה|\bpolish (language|people|food|city|cities|history)/gi;
   // Words whose plural ending would make another word (שיר → שירות, "service").
   const NO_PLURAL = new Set(['שיר', 'נוסח']);
@@ -189,7 +193,7 @@
     if (inline) { scores.code += 3; signals.push('inline code'); structural = true; }
 
     let lower = instructionPart(t).toLowerCase();
-    if (v1) lower = lower.replace(NOT_TASK, ' ');
+    if (v1) lower = lower.replace(SPELLING, ' הגהה ').replace(NOT_TASK, ' ');
     if (v1 && READ_ASK.test(lower)) { scores.summary += 3; signals.push('asks what the text says'); lower = lower.replace(READ_ASK, ' '); }
     const lists = compile(words);
     for (const type of TYPES) {

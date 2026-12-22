@@ -132,7 +132,7 @@
     const ids = s.plans[plan] || s.plans.paid;
     const over = (s.planRank && s.planRank[plan]) || {};
     return s.options.filter((o) => ids.includes(o.id))
-      .map((o) => (over[o.id] ? Object.assign({}, o, { rank: rankOf(siteKey, over[o.id], o.level) }) : o));
+      .map((o) => (over[o.id] ? Object.assign({}, o, { rank: rankOf(siteKey, over[o.id], o.level), name: nameOf(siteKey, over[o.id]).replace(/ Free_instant$/, ' Instant') }) : o));
   }
 
   const api = { SITES, siteForHost, optionForLabel, optionsFor, LEVELS: ['light', 'advanced', 'deep'] };

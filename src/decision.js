@@ -10,7 +10,9 @@
   // The "savings" column doubles as the minimum level the task needs.
   const SPEC = {
     best: { short: { level: 'light' }, summary: { rank: 'summary' }, writing: { rank: 'writing' }, code: { rank: 'code' }, analysis: { level: 'deep' } },
-    balance: { short: { level: 'light' }, summary: { level: 'light' }, writing: { rank: 'writing' }, code: { rank: 'code' }, analysis: { level: 'deep' } },
+    // Balance gives each task the model that is enough for it: the advanced level, deep thinking only when the task is
+    // hard (HARD_FLOOR below). Round 19: users on a top model were told "fits" for easy writing, which spent quota.
+    balance: { short: { level: 'light' }, summary: { level: 'light' }, writing: { level: 'advanced' }, code: { level: 'advanced' }, analysis: { level: 'deep' } },
     savings: { short: { level: 'light' }, summary: { level: 'light' }, writing: { level: 'light' }, code: { level: 'advanced' }, analysis: { level: 'advanced' } },
   };
   const MIN_LEVEL = { short: 'light', summary: 'light', writing: 'light', code: 'advanced', analysis: 'advanced' };
@@ -112,6 +114,8 @@
       if (sameAsTarget || closeEnough) {
         return { state: 'fits', target: current, reason, lowQuota: q(current.id) === 'low' };
       }
+      // A step down says why it is enough and what it saves, never why the task needs more.
+      if (idx(target.level) < idx(current.level)) reason = 'step_down';
     }
     return { state: 'switch', target, reason, lowQuota };
   }

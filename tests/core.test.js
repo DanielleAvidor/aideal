@@ -200,9 +200,12 @@ test('difficulty model on the clean seventh set (written before it was trained)'
   assert.ok(s.hardAsSimple <= 1, `hard called simple ${s.hardAsSimple}`);
   assert.ok(s.simpleAsHard <= 3, `simple called hard ${s.simpleAsHard}`);
   // Balance: hard tasks below deep thinking 2 -> 1 (the type's own floor catches the rest), deep thinking used 44 of 56 (round 18; 42 before).
+  // Round 19: balance gives writing and code the advanced level unless the task is hard (users on a top model were
+  // told "fits" for easy writing). Deep thinking 44 -> 29 of 56, non-hard tasks on deep 10 -> 4, at the cost of one
+  // more hard task on the advanced level (1 -> 2 of 18).
   const bal = endToEnd(h7, 'balance');
-  assert.ok(bal.hardTooWeak <= 1);
-  assert.ok(bal.deep <= 44, `balance deep ${bal.deep}`);
+  assert.ok(bal.hardTooWeak <= 2, `balance hard below deep ${bal.hardTooWeak}`);
+  assert.ok(bal.deep <= 29, `balance deep ${bal.deep}`);
   // Savings (round 13): deep thinking only when clearly hard. Deep used 33 -> 19 of 56, medium or simple tasks on
   // deep 16 -> 5. Of the 18 hard tasks (round 18): 14 deep, 3 advanced, 1 light (a Fermi estimate the type detector
   // calls a short question).

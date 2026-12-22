@@ -182,7 +182,8 @@
     const auto = classifyWithCorrections(text);
     state.classified = auto;
     // A picture, video or song comes from the site's own tool, not from a stronger model: no advice.
-    if (auto.source === 'media' && !state.manualType) { state.lastDecision = null; return hide(); }
+    if (auto.source === 'chat' && !state.manualType) { state.lastDecision = null; return hide(); }
+    if (auto.source === 'media' && !state.manualType) { state.lastDecision = { state: 'media', media: auto.media }; return render('unclear', state.lastDecision); }
     const type = state.manualType || auto.type;
     // Difficulty from fixed rules. Chrome's model, while unmeasured, may only turn "medium" into "hard", and only
     // when the rules already saw a sign of a hard task; never for a type the user set by hand.

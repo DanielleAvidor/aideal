@@ -196,6 +196,14 @@
         return place();
       }
       if (!decision || decision.state === 'none') return hide();
+      // A picture, video or song request: a quiet note instead of advice, so the badge doesn't look broken.
+      if (decision.state === 'media') {
+        setLevel(null);
+        const note = S.mediaNote(S.mediaKinds[decision.media] || S.mediaKinds.image);
+        badge.append(el('span', 'muted', note));
+        announce(note);
+        return place();
+      }
 
       const level = decision.target ? decision.target.level : null;
       setLevel(level);
@@ -231,7 +239,7 @@
         // Which model, by the name the site's own menu uses, and why, in plain words ("Better: Opus, it's a
         // complex task"). The level name stays as a tooltip; the meter already shows it.
         const name = decision.target.name || '';
-        const lvlEl = el('span', 'lvl', name ? S.recommend(name) : S.levels[decision.target.level]);
+        const lvlEl = el('span', 'lvl', name ? `${S.recommend(name)} (${S.levelHint[decision.target.level]})` : S.levels[decision.target.level]);
         lvlEl.title = S.levels[decision.target.level];
         badge.append(lvlEl);
         const reasonEl = el('span', 'muted', reason);
