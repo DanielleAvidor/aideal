@@ -257,19 +257,19 @@
       `plan ${planOf()}, preference ${(state.settings && state.settings.preference) || '?'}`,
       `input: ${which(SITE.input) || 'NOT FOUND'}`,
       `send: ${which(SITE.send) || 'NOT FOUND'}`,
-      `picker: ${known ? which(SITE.picker) : picker ? 'found by text only' : 'NOT FOUND'}${label ? ` "${label}"` : ''} -> ${opt ? opt.id : 'unknown option'}`,
+      `picker: ${known ? (SITE.picker.find((s) => known.matches(s)) || 'cached') : picker ? 'found by text only' : 'NOT FOUND'}${label ? ` "${label}"` : ''} -> ${opt ? opt.id : 'unknown option'}`,
       `last decision: ${d ? `${d.state} ${d.target ? d.target.id : ''}` : 'none yet'}`,
-      `last switch: ${sw ? `to ${sw.target}, picker ${sw.picker}, menu ${sw.menu}, items ${JSON.stringify(sw.items)}, picked "${sw.picked}", ${sw.result ? 'OK' : 'FAILED'}` : 'none yet'}`,
+      `last switch: ${sw ? `to ${sw.target}, picker ${sw.picker}, menu ${sw.menu}, items ${JSON.stringify(sw.items)}, picked ${JSON.stringify(sw.picked)}, ${sw.result ? 'OK' : 'FAILED'}` : 'none yet'}`,
     ];
     const ok = (x) => (x ? '✓' : '✗');
-    const short = `${S.diagInput} ${ok(which(SITE.input))} · ${S.diagSend} ${ok(which(SITE.send))} · ${S.diagPicker} ${ok(known)}${opt ? ` (${label})` : ''}`;
+    const short = `${S.diagInput} ${ok(which(SITE.input))} · ${S.diagSend} ${ok(which(SITE.send))} · ${S.diagPicker} ${ok(known)}${opt ? ` (${label})` : known ? ` ("${label}" ?)` : ''}`;
     return { text: lines.join('\n'), short, allFound: !!(which(SITE.input) && which(SITE.send) && known && opt) };
   }
   async function diagnose() {
     const r = pageReport();
     let copied = false;
     try { await navigator.clipboard.writeText(r.text); copied = true; } catch (e) { copied = false; }
-    flash(r.allFound ? 'ok' : 'warn', r.short + (copied ? ' · ' + S.diagCopied : ''));
+    flash(r.allFound ? 'ok' : 'warn', r.short + ' · ' + (copied ? S.diagCopied : S.diagCopyFailed));
     setTimeout(schedule, 8000);
   }
 
