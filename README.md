@@ -6,7 +6,7 @@ A Chrome extension that tells you, before you press send, which model fits the t
 
 ![The AIdeal badge above a message box, recommending deep thinking for an analysis task (illustration on a sample page)](store/screenshots/screenshot-1-en.png)
 
-**Status (1.0.8, 22 Dec 2026):** tested on the live sites in a signed-in Chrome. Switching on ChatGPT's new picker passed 20 of 20 model and level combinations, Gemini switching works with its Hebrew menu, and Claude gets recommendations only. A first round of real users is under way; their reports so far are fixed (see the changelog in the commits).
+**Status (1.0.9, 22 Dec 2026):** tested on the live sites in a signed-in Chrome. Switching on ChatGPT's new picker passed 20 of 20 model and level combinations, Gemini switching works with its Hebrew menu, and Claude gets recommendations only. A first round of real users is under way; their reports so far are fixed (see the changelog in the commits).
 
 **Install walkthrough:** a 25-second video in Hebrew, [docs/install-video-he.mp4](docs/install-video-he.mp4).
 

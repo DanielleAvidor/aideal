@@ -70,12 +70,26 @@
 
     const spec = SPEC[pref][type];
     const min = MIN_LEVEL[type];
+    // Best fit: among options that tie on rank, the stronger one (a user who asked for the best fit on Google AI Plus
+    // gets Helium for client copy, not Auto; 10-agent re-test).
+    const bestOrder = (a, b) => {
+      const d = b.rank[spec.rank] - a.rank[spec.rank];
+      return Math.abs(d) >= TIE ? d : (idx(b.level) - idx(a.level)) || byRank(spec.rank, currentId)(a, b);
+    };
     let target = spec.level
       ? pickAtLevel(cands, spec.level, type, min, currentId)
-      : cands.slice().sort(byRank(spec.rank, currentId))[0];
+      : cands.slice().sort(pref === 'best' ? bestOrder : byRank(spec.rank, currentId))[0];
     if (!target) target = cands.slice().sort(byRank(type, currentId))[0];
 
     let reason = REASON[type];
+    // A best-fit pick that won only on the tie-break is not better at the task: say why it's suggested instead
+    // ("כי הוא כותב טוב יותר" for Helium over Auto, which share one measurement, was a false claim; re-test 2).
+    if (pref === 'best' && !spec.level) {
+      const plain = cands.slice().sort(byRank(spec.rank, currentId))[0];
+      if (plain && plain.id !== target.id && Math.abs(plain.rank[spec.rank] - target.rank[spec.rank]) < TIE) {
+        reason = difficulty === 'hard' ? 'hard_task' : 'medium_task';
+      }
+    }
     let floor = min;
     // Savings mode spends deep thinking only on clearly hard tasks; one that only looks hard gets the advanced model.
     const hardFloor = pref === 'savings' && !clearlyHard ? 'advanced' : HARD_FLOOR[type];
@@ -131,6 +145,12 @@
     const current = options.find((o) => o.id === currentId);
     if (current && q(current.id) !== 'out') {
       // Compared with every usable option, premium included: a user who chose ChatGPT Pro isn't told to leave it.
+      // Best fit on deep thinking, simple task: say that the advanced model is enough, so the badge tells something
+      // ("✓ Opus fits" on every message told a Max user nothing; 10-agent re-test). Never below the advanced model.
+      if (pref === 'best' && difficulty === 'simple' && current.level === 'deep' && idx(target.level) >= idx(current.level)) {
+        const lighter = pickAtLevel(cands.filter((o) => !o.premium), 'advanced', type, 'advanced', currentId);
+        if (lighter && lighter.level === 'advanced') return { state: 'switch', target: lighter, reason: 'step_down', lowQuota: false };
+      }
       const top2 = usable.filter((o) => o.level === current.level).sort(byRank(type, currentId)).slice(0, 2).map((o) => o.id);
       const sameAsTarget = current.id === target.id;
       const closeEnough = current.level === target.level && top2.includes(current.id) && q(current.id) !== 'low';

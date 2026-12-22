@@ -37,14 +37,15 @@
     writing: {
       he: ['תכתוב', 'תכתבי', 'כתוב', 'כתבי', 'נסח', 'נסחי', 'תנסח', 'תנסחי', 'ניסוח', 'מייל', 'מכתב', 'פוסט', 'שיר',
         'תתרגם', 'תתרגמי', 'תרגם', 'תרגמי', 'הגהה', 'תגיה', 'מכתב המלצה', 'קורות חיים',
-        'לכתוב', 'לנסח', 'לתרגם', 'נוסח', 'ברכה', 'טקסט', 'סלוגן', 'מערך שיעור', 'מערכי שיעור', 'תסריט', 'מחוון',
+        'לכתוב', 'לנסח', 'לתרגם', 'נוסח', 'ברכה', 'טקסט', 'סלוגן', 'מערך שיעור', 'מערכי שיעור', 'תסריט', 'מחוון', 'שאלות אמריקאיות', 'בוחן', 'הודעת סלאק',
         // Fixing typos ("תקן שגיאות" is spelling, not a bug): SPELLING turns the phrase into this word.
         'הגהה'],
       en: ['write', 'draft', 'rewrite', 'reply', 'email', 'letter', 'post', 'poem', 'essay', 'cover letter', 'translate',
         'proofread', 'paraphrase', 'sound more', 'sound less', 'make this sound', 'professional tone', 'caption',
         'compose', 'bio', 'note to', 'message to', 'word a', 'wording', 'phrasing', 'speech', 'toast',
         'polish this', 'polish my', 'polish the', 'slogan', 'tagline', 'headline', 'come up with', 'joke', 'lesson plan', 'rubric',
-        'reword', 'rephrase', 'subject line', 'subject lines', 'pr description'],
+        'reword', 'rephrase', 'subject line', 'subject lines', 'pr description', 'postmortem', 'post-mortem', 'slack message',
+        'investor update', 'board update', 'release notes', 'announcement', 'okrs', 'problem statement', 'quiz'],
     },
     analysis: {
       he: ['נתח', 'נתחי', 'לנתח', 'השווה', 'השווי', 'השוואה', 'תכנן', 'תכנני', 'הוכח', 'הוכיחי', 'מה כדאי', 'היית בוחר',

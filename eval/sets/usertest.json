@@ -470,5 +470,229 @@
   "notType": [
    "code"
   ]
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "pandas: I need a 7 day rolling average of sales per store, but groupby keeps messing up the index and I get NaNs everywhere",
+  "ok": [
+   "advanced"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "Postgres: query that returns each customer's second purchase date and the days between their first and second purchase, excluding customers with only one order",
+  "ok": [
+   "advanced"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "This query is slow on 400M rows: WHERE DATE(created_at) = '2026-12-01' even though created_at is indexed. How do I speed it up?",
+  "ok": [
+   "advanced"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "sonnet",
+  "pref": "balance",
+  "text": "Design a cohort retention table for Looker on BigQuery: monthly signup cohorts, weekly retention, which grain and partitioning should I use?",
+  "ok": [
+   "advanced",
+   "deep"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "pro",
+  "current": "opus",
+  "pref": "best",
+  "text": "git: undo last commit but keep changes staged",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "pro",
+  "current": "opus",
+  "pref": "best",
+  "text": "Go: what's the difference between context deadline exceeded and context canceled in grpc?",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "notType": [
+   "unclear"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "pro",
+  "current": "opus",
+  "pref": "balance",
+  "text": "bash one-liner to find files over 100MB in /var/log modified in the last 2 days",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "pro",
+  "current": "opus",
+  "pref": "balance",
+  "text": "Turn these facts into a 5-6 bullet Slack postmortem for the team: deploy at 14:02, error rate jumped to 8%, rollback at 14:20, root cause was a missing index, fix shipped at 16:00",
+  "ok": [
+   "light",
+   "advanced"
+  ],
+  "notType": [
+   "analysis",
+   "code"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "pro",
+  "current": "opus",
+  "pref": "best",
+  "text": "getting this in prod, what's going on?\npanic: runtime error: invalid memory address or nil pointer dereference\n[signal SIGSEGV: segmentation violation code=0x1 addr=0x0 pc=0x4a2f1c]\ngoroutine 42 [running]:\nmain.(*Server).handleOrder(0x0, 0xc0001a2000)\n\t/app/server.go:118 +0x3c\nnet/http.HandlerFunc.ServeHTTP(...)",
+  "ok": [
+   "deep",
+   "advanced"
+  ],
+  "notType": [
+   "summary"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "pro",
+  "current": "high",
+  "pref": "balance",
+  "text": "Write the problem statement and success metrics section of a PRD for 'smart alerts': primary metric, 2 guardrail metrics, v1 non-goals",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "notTarget": [
+   "xhigh",
+   "pro"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "pro",
+  "current": "high",
+  "pref": "balance",
+  "text": "Draft Q1 OKRs: 3 objectives with 3 key results each for a 20-person B2B SaaS company",
+  "ok": [
+   "advanced",
+   "deep"
+  ],
+  "notTarget": [
+   "xhigh",
+   "pro"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "pro",
+  "current": "high",
+  "pref": "balance",
+  "text": "SOC 2 Type I vs Type II: which one do bank buyers usually require?",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "paid",
+  "current": "high",
+  "pref": "balance",
+  "text": "What's the deadline for answering a DSAR under UK GDPR, and when can it be extended?",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "free",
+  "current": "instant",
+  "pref": "savings",
+  "text": "תמליצי לי על 5 סיפורים קצרים בעברית שמתאימים לכיתה ט'",
+  "ok": [
+   "light"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "free",
+  "current": "instant",
+  "pref": "savings",
+  "text": "תכתבי 10 שאלות אמריקאיות על הרומן \"זה עם הפנים אלינו\" עם מפתח תשובות",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "free",
+  "current": "instant",
+  "pref": "savings",
+  "text": "תבני לי לוח זמנים לבדיקת 60 עבודות במהלך חנוכה, 8 ימים, בלי לעבוד בשבת",
+  "ok": [
+   "light",
+   "advanced"
+  ]
+ },
+ {
+  "site": "gemini",
+  "plan": "plus",
+  "current": "auto",
+  "pref": "best",
+  "text": "תן לי 10 רעיונות לסלוגן שנון וקצר למותג קפה קטן בפלורנטין, בלי קלישאות של בוקר טוב",
+  "ok": [
+   "advanced"
+  ]
+ },
+ {
+  "site": "chatgpt",
+  "plan": "paid",
+  "current": "medium",
+  "pref": "balance",
+  "text": "תקצר את זה ל-2 משפטים: Our platform helps sales teams save two hours a day by automatically logging calls, drafting follow-up emails and updating the CRM, so reps can spend more time with customers and less time on admin work.",
+  "ok": [
+   "light"
+  ],
+  "notType": [
+   "analysis"
+  ]
+ },
+ {
+  "site": "claude",
+  "plan": "paid",
+  "current": "opus",
+  "pref": "balance",
+  "text": "Review my prompt and list what's ambiguous, don't rewrite it: \"You are a data analyst. Look at the sales data and tell me what matters. Be concise.\"",
+  "ok": [
+   "light",
+   "advanced"
+  ]
  }
 ]

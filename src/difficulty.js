@@ -45,14 +45,15 @@
     // Light jobs that stay light even with a long paste, when the request itself is short.
     // Also asks to keep it short or simple ("in 3 sentences", "בפשטות", "משהו חם ולא ארוך"): the 10-agent test of
     // 22 Dec found these sent to deep thinking because the example model saw a long-looking request.
-    light: rx('\\bfix (the )?(typos?|spelling|grammar)\\b|\\btypos? only\\b|\\bspell ?check\\b|\\btl;?dr\\b|\\btranslate\\b|\\bin (one|two|three|\\d) (lines?|sentences?)\\b|\\bone[- ]line(r)?\\b|\\bregex\\b|\\bformula\\b|\\bvlookup\\b|\\bcaption\\b|\\bslogan\\b|\\bsubject lines?\\b|\\btitle for\\b|\\bshort(er|en)?\\b|\\bbrief(ly)?\\b|\\bin simple terms\\b|\\bsimply\\b|\\breword\\b|\\brephrase\\b|\\brewrite (this|it|the) (sentence|paragraph|line|message|email)\\b|\\bsound (more|less)\\b|\\bsynonym\\b',
-      he('תקן שגיאות|תקני שגיאות|תתקן שגיאות|תתקני שגיאות|שגיאות כתיב|תרגם|תרגמי|תתרגם|תתרגמי|במשפט אחד|בשורה אחת|בכמה משפטים|נוסחה|נוסחת|סלוגן|כיתוב|כותרת|קצר|קצרה|קצרים|לא ארוך|בקצרה|בפשטות|תקצר|תקצרי|נרדפת')),
+    light: rx('\\bfix (the )?(typos?|spelling|grammar)\\b|\\btypos? only\\b|\\bspell ?check\\b|\\btl;?dr\\b|\\btranslate\\b|\\bin (one|two|three|\\d) (lines?|sentences?)\\b|\\bone[- ]line(r)?\\b|\\bregex\\b|\\bformula\\b|\\bvlookup\\b|\\bcaption\\b|\\bsubject lines?\\b|\\btitle for\\b|\\bshort(er|en)?\\b|\\bbrief(ly)?\\b|\\bin simple terms\\b|\\bsimply\\b|\\breword\\b|\\brephrase\\b|\\brewrite (this|it|the) (sentence|paragraph|line|message|email)\\b|\\bsound (more|less)\\b|\\bsynonym\\b',
+      he('תקן שגיאות|תקני שגיאות|תתקן שגיאות|תתקני שגיאות|שגיאות כתיב|תרגם|תרגמי|תתרגם|תתרגמי|במשפט אחד|בשורה אחת|בכמה משפטים|נוסחה|נוסחת|קצר|קצרה|קצרים|לא ארוך|בקצרה|בפשטות|תקצר|תקצרי|נרדפת|כיתוב|כותרת')),
     // Summaries that need structure, not just shortening.
     structured: rx('\\bby (topic|theme|owner|date)\\b|\\baction items\\b|\\bdecisions\\b', he('לפי נושאים|לפי נושא|לפי אחראי|לפי תאריך|משימות|החלטות|בטבלה')),
   };
   const QUESTION_WORDS = new RegExp(he('איך|מה|איזה|איזו|האם|למה|כמה', '[וש]?'), 'g');
 
-  function numbersIn(s) { return (s.match(/\d[\d,.]*%?/g) || []).length; }
+  // A date (2026-12-01, 22/12) is one number, not three: "WHERE DATE(created_at) = '2026-12-01'" is no word problem.
+  function numbersIn(s) { return (s.replace(/\b\d{4}-\d{1,2}-\d{1,2}\b|\b\d{1,2}[./]\d{1,2}[./]\d{2,4}\b/g, ' 1 ').match(/\d[\d,.]*%?/g) || []).length; }
   const dataRows = (t) => t.slice(0, 20000).split('\n').filter((l) => l.length < 200 && (l.match(/[,\t|]/g) || []).length >= 2).length;
 
   // The difficulty model (tools/train-difficulty.js): the same character and word patterns as the example model,
@@ -86,7 +87,7 @@
   // How the rules and the model are combined, chosen by 5-fold cross-validation on the training data, with similar
   // messages kept in one fold and a cost table where a hard task called simple costs most: hard if either says so
   // (unless the model is confident it's simple), simple only when both lean that way or the model is sure.
-  const MODEL_HARD = 0.35, MODEL_SIMPLE = 0.4, MODEL_SIMPLE_ALONE = 0.65, MODEL_VETO = 0.6, MODEL_HARD_ALONE = 0.45, MODEL_CAP_UP = 0.6, MODEL_CAP_MEDIUM = 0.7;
+  const MODEL_HARD = 0.35, MODEL_SIMPLE = 0.4, MODEL_SIMPLE_ALONE = 0.65, MODEL_VETO = 0.6, MODEL_HARD_ALONE = 0.54, MODEL_CAP_UP = 0.6, MODEL_CAP_MEDIUM = 0.7;
   // "Clearly hard", which savings mode needs before it spends deep thinking: the rules say hard and the model agrees
   // a little, or the model alone is confident and hard is its top answer. Chosen on the same cross-validation
   // (tools/clear-hard-cv.js): medium and simple tasks sent to deep thinking 64 -> 26, and 110 of 182 hard tasks stay there.
@@ -130,12 +131,14 @@
     // clauses" is not light).
     // ...and only when it asks for one thing: "big idea, slogan, 3 posts and a script" is not a light job.
     // ...and never with strict conditions ("the legal meaning must stay exactly the same", "it HAS to rhyme").
-    const strict = /\bexactly\b|\bmust\b|\bhas to\b|\bdo not\b|\bdon't change\b|\blegal(ly)?\b|\bkeep the (same|meaning|syllables)\b|\bkeep (the|my|his|her|their) (voice|tone|slang|meaning)\b|\bclauses?\b|\brider\b|\bcontract\b|\bbrief\b|סעיף|חוזה|בריף|בדיוק|חייב|חייבת|משפטי|משפטית|אסור|לשמור על/i.test(req);
-    const light = !strict && hard === 0 && ((reqLen <= 160 && parts <= 1) || RULES.light.test(req.slice(0, 40))) && has('light');
+    const strict = /\bexactly\b|\bmust\b|\bhas to\b|\bdo not\b|\bdon't change\b|\blegal(ly)?\b|\bkeep the (same|meaning|syllables)\b|\bkeep (the|my|his|her|their) (voice|tone|slang|meaning)\b|\bclauses?\b|\brider\b|\bcontract\b|\bbrief\b|סעיף|חוזה|בריף|בדיוק|חייב|חייבת|משפטי(ת)?(?=$|[\s,.;:!?])|אסור|לשמור על/i.test(req);
+    // Creative copy (slogans, names, witty lines) is the product itself for many users, not a light job.
+    const creative = /\b(slogans?|taglines?|witty|brand names?|naming)\b|סלוגן|שנון|שנונה|שם למותג|שמות למותג|קריאייטיב/i.test(req);
+    const light = !strict && !creative && hard === 0 && ((reqLen <= 160 && parts <= 1) || RULES.light.test(req.slice(0, 40))) && has('light');
     // A one-line question that asks to make nothing, with no sign of a hard task: a quick question.
     const QUICK_START = /^\s*(what|who|when|where|which|how|is|are|does|do|did|can|should|what's|how's|מה|מי|מתי|איפה|איך|כמה|האם|איזה|איזו)(\s|$)/i;
     const pasted = t.length - reqLen > 300;
-    const quick = reqLen <= (type === 'code' ? 65 : 90) && !pasted && !req.includes('\n') && hard === 0 && nums < 3
+    const quick = reqLen <= (type === 'code' ? 65 : 90) && !pasted && !t.includes('\n') && hard === 0 && nums < 3
       && (type === 'code' || QUICK_START.test(req) || /\?\s*\S{0,12}\s*$/.test(req))
       && !/\b(write|draft|create|build|design|plan|generate|prepare)\b|(^|\s)ו?(תכתוב|תכתבי|תבנה|תבני|תכין|תכיני|תתכנן|תתכנני)(\s|$)/i.test(req)
       // Asking why, what would happen, or which fits me is reasoning, not a quick fact.
@@ -182,7 +185,7 @@
   // Analysis needs a cleaner bill: no rule point at all and the model further from hard (a logic puzzle at 0.32 is hard).
   const softMedium = (d, type) => !!d && d.level === 'medium' && (type === 'analysis'
     ? d.points === 0 && (!d.probs || d.probs[2] < 0.3)
-    : d.points <= 1 && (!d.probs || d.probs[2] < 0.35));
+    : d.points <= 1 && (!d.probs || d.probs[2] < 0.5));
 
   const api = { difficultyOf, softMedium, difficultyRequest: request, difficultyModelInput: modelInput };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -15,7 +15,8 @@ for (const c of cases) {
   else if (r.target) level = (opts.find((o) => o.name === r.target) || {}).level;
   else level = r.typeSource === 'media' || /\(.*(סרטון|video|תמונה|image)/.test(r.badge) ? 'media' : 'unclear';
   const type = level === 'hidden' ? 'hidden' : r.type || (level === 'media' ? 'media' : 'unclear');
-  const good = c.ok.includes(level) && !(c.notType || []).includes(type) && !(c.notType || []).includes(level);
+  const tid = r.target && (opts.find((o) => o.name === r.target) || {}).id;
+  const good = !(c.notTarget || []).includes(tid) && c.ok.includes(level) && !(c.notType || []).includes(type) && !(c.notType || []).includes(level);
   if (good) ok++;
   rows.push(`${good ? 'ok ' : 'BAD'} ${level.padEnd(8)} ${String(type).padEnd(9)} ${r.badge.slice(0, 90)} | ${c.text.slice(0, 60)}`);
 }
