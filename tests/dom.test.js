@@ -480,6 +480,71 @@ test('automatic switching: focus goes back to the box, a chat change cancels it,
   assert.equal(sent.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'Instant', 'switched after the message was sent');
 });
 
+// Store review (22 Dec): a switch takes a moment, and the user may keep typing or press Enter meanwhile.
+// jsdom has no trusted events; __aidealTrustSynthetic lets the test's keydown stand in for a real keypress.
+const userKey = (w, el, key) => { const ev = new w.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }); el.dispatchEvent(ev); return ev; };
+function slowGptSetup(w, { lateMenu = 0, lands = null, noInstant = false } = {}) {
+  const d = w.document;
+  const picker = d.querySelector('[data-testid=model-switcher-dropdown-button]');
+  picker.addEventListener('pointerdown', () => setTimeout(() => {
+    if (d.getElementById('models')) return;
+    const m = d.createElement('div');
+    m.id = 'models'; m.setAttribute('role', 'menu');
+    m.innerHTML = (noInstant && picker.textContent !== 'Instant' ? '' : '<div role="menuitem">Instant</div>') + '<div role="menuitem">Medium</div><div role="menuitem">High</div>';
+    m.querySelectorAll('div[role=menuitem]').forEach((i) => i.addEventListener('click', () => {
+      picker.textContent = lands && lands[i.textContent] ? lands[i.textContent] : i.textContent; m.remove();
+    }));
+    d.body.append(m);
+  }, lateMenu));
+  d.addEventListener('keydown', (e) => { if (e.key === 'Escape' && d.getElementById('models')) d.getElementById('models').remove(); });
+  w.__aidealTrustSynthetic = true;
+}
+
+test('while a switch runs, Enter is held back and the badge asks to press it again', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, ON, (w) => slowGptSetup(w, { lateMenu: 200 }));
+  const box = p.d.getElementById('prompt-textarea');
+  box.focus();
+  await p.type('#prompt-textarea', ANALYSIS);
+  p.button('Switch').click();
+  await wait(60);
+  const ev = userKey(p.w, box, 'Enter');
+  assert.equal(ev.defaultPrevented, true, 'Enter went through during the switch');
+  await wait(1500);
+  assert.equal(p.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'High');
+  assert.match(p.badge().textContent, /Switched.*Press Enter again to send/);
+});
+
+test('typing during a switch stops it, closes the menu and keeps focus in the box', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, ON, (w) => slowGptSetup(w, { lateMenu: 100 }));
+  const box = p.d.getElementById('prompt-textarea');
+  box.focus();
+  await p.type('#prompt-textarea', ANALYSIS);
+  p.button('Switch').click();
+  await wait(40);
+  const ev = userKey(p.w, box, 'a');
+  assert.equal(ev.defaultPrevented, false, 'the keystroke was swallowed');
+  await wait(1200);
+  assert.equal(p.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'Instant');
+  assert.equal(p.d.getElementById('models'), null, 'the site menu was left open');
+  assert.equal(p.d.activeElement, box);
+  assert.match(p.badge().textContent, /Stopped switching because you kept typing/);
+});
+
+test('a switch that lands on the wrong option is undone, or the badge says where the picker is', { skip }, async () => {
+  const undo = await page('https://chatgpt.com/c/1', GPT, ON, (w) => slowGptSetup(w, { lands: { High: 'Medium' } }));
+  await undo.type('#prompt-textarea', ANALYSIS);
+  undo.button('Switch').click();
+  await wait(4000);
+  assert.equal(undo.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'Instant', 'not put back');
+  assert.doesNotMatch(undo.badge().textContent, /The picker is on/);
+
+  const stuck = await page('https://chatgpt.com/c/1', GPT, ON, (w) => slowGptSetup(w, { lands: { High: 'Medium' }, noInstant: true }));
+  await stuck.type('#prompt-textarea', ANALYSIS);
+  stuck.button('Switch').click();
+  await wait(4000);
+  assert.match(stuck.badge().textContent, /Couldn't switch.*The picker is on Medium/);
+});
+
 // A model the site's own menu shows locked for this account is never recommended (user request, 22 Dec).
 test('a locked option in the site menu is never recommended again', { skip }, async () => {
   const p = await page('https://chatgpt.com/c/1', GPT, ON, (w) => {

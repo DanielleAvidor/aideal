@@ -473,3 +473,13 @@ test('round 24: indirect distress is hidden, stories and slang are not', () => {
     'איך לגרום לחלון להיעלם בריאקט', 'חתכתי את הסרטון לשני חלקים', 'kill the process and jump to the next line', 'הבאג הזה הורג אותי חחח'])
     assert.ok(!A.distressed(t), t);
 });
+
+// Store review (22 Dec): technical and everyday phrases hid the badge as if they were distress.
+test('distress needs a person and a context: "purge the cache", "hit me up" and "my cat touched me" keep the badge', () => {
+  for (const t of ['how do I purge the redis cache in docker', 'purge old logs older than 30 days with a cron job',
+    'write a function that marks worthless rows in pandas', 'is this coin worthless now?', 'the market feels hopeless for small caps, analyze this',
+    'my cat touched me with her paw, write a cute caption', 'hit me up with 5 blog post ideas', 'hit me with your best regex for emails',
+    'beats me why this test fails, can you look', 'this song really hits me, write a review']) assert.ok(!A.distressed(t), t);
+  for (const t of ['I feel so worthless and hopeless', "i'm worthless", 'everything feels hopeless', 'I binge and then purge after every meal',
+    'my husband hits me when he drinks', 'my uncle touched me when I was a kid', 'he beats me', 'she slapped me again']) assert.ok(A.distressed(t), t);
+});

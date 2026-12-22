@@ -116,9 +116,14 @@
       el.dispatchEvent(new MouseEvent('mouseup', o));
       await sleep(150);
     }
-    const pageEscape = () => {
+    // Escape goes to the menu itself, never to whatever has focus: by then focus may be back in the message box, and
+    // an Escape there could clear or close something of the user's (store review, 22 Dec).
+    const pageEscape = (menus) => {
       const o = { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true };
-      (document.activeElement || document.body).dispatchEvent(new KeyboardEvent('keydown', o));
+      const at = (menus || []).find((m) => m && m.isConnected && visible(m)) || document.activeElement || document.body;
+      const ev = new KeyboardEvent('keydown', o);
+      ev[OWN] = true;
+      at.dispatchEvent(ev);
     };
 
     // The menu that a press opened: the one the picker names, or one that was not there before.
@@ -183,6 +188,19 @@
     // What the last switch saw, for the page check (labels of the site's own menu, never message text).
     let last = null;
     const lastSwitch = () => last;
+    // A switch takes a second or more and moves focus into the site's menu. While it runs (store review, 22 Dec):
+    // - Enter and the send button are held back, so a message never goes out with a model halfway through the change;
+    // - any other key the user types stops the switch and puts focus and caret back in the message box at once, so the
+    //   keystroke lands there and not in the site's menu or slider;
+    // - a switch that fails after it changed something is undone once, and the badge says where the picker ended up.
+    let aborted = false;
+    const isSendKey = (e) => e.key === 'Enter' && !e.shiftKey && !e.isComposing;
+    const MODIFIERS = /^(Shift|Control|Alt|Meta|CapsLock|Tab|Escape|Fn|OS)$/;
+    // Events AIdeal dispatches itself carry this mark and are never taken for the user. The page tests run in jsdom,
+    // where no event is trusted, and set __aidealTrustSynthetic to stand in for a real keypress; a page can't set it,
+    // since content scripts run in their own world.
+    const OWN = '__aidealOwn';
+    const fromUser = (e) => !e[OWN] && (e.isTrusted || root.__aidealTrustSynthetic === true);
     // Switching moves focus into the site's menu; it goes back to where the user was, caret included (round 22: an
     // automatic switch took focus from the message box mid-sentence and never gave it back).
     async function switchTo(target) {
@@ -190,10 +208,37 @@
       const sel = typeof getSelection === 'function' ? getSelection() : null;
       const range = sel && sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
       let userMoved = false;
-      const onKey = (e) => { if (e.isTrusted) userMoved = true; };
-      document.addEventListener('keydown', onKey, true);
-      try { return await switchInner(target); } finally {
-        document.removeEventListener('keydown', onKey, true);
+      let blockedSend = false;
+      aborted = false;
+      const backToBox = () => {
+        if (!had || !had.isConnected || !isEditable(had) || document.activeElement === had || typeof had.focus !== 'function') return;
+        had.focus({ preventScroll: true });
+        if (range && sel) { try { sel.removeAllRanges(); sel.addRange(range); } catch (e) { /* the range may be gone */ } }
+      };
+      const onKey = (e) => {
+        if (!fromUser(e)) return;
+        if (isSendKey(e)) {
+          // Held back, not lost: the badge asks the user to press Enter again once the switch is over.
+          e.preventDefault(); e.stopImmediatePropagation(); blockedSend = true; backToBox();
+          return;
+        }
+        if (MODIFIERS.test(e.key) || e.ctrlKey || e.metaKey || e.altKey) return;
+        // Focus moves before the browser inserts the character, so the keystroke goes into the message box.
+        userMoved = true; aborted = true; backToBox();
+      };
+      const onClick = (e) => {
+        if (!fromUser(e) || !(e.target instanceof Element) || !e.target.closest(SITE.send.join(','))) return;
+        e.preventDefault(); e.stopImmediatePropagation(); blockedSend = true;
+      };
+      window.addEventListener('keydown', onKey, true);
+      window.addEventListener('click', onClick, true);
+      try {
+        const ok = await switchInner(target, true);
+        if (last) { last.blockedSend = blockedSend; last.stopped = aborted; }
+        return ok;
+      } finally {
+        window.removeEventListener('keydown', onKey, true);
+        window.removeEventListener('click', onClick, true);
         // Only when focus is still in the site's menu or nowhere: if the user clicked or typed elsewhere meanwhile,
         // that is where they are now (round 23).
         const now = document.activeElement;
@@ -207,18 +252,39 @@
         }
       }
     }
-    async function switchInner(target) {
-      last = { target: target.id, picker: false, label: '', menu: false, items: [], picked: '', result: false };
+    async function switchInner(target, mayUndo) {
+      last = { target: target.id, picker: false, label: '', menu: false, items: [], picked: '', result: false, endLabel: '', undone: false };
       const picker = getKnownPicker();
       if (!picker) return false;
       last.picker = true;
-      last.label = labelOf(picker).slice(0, 60);
+      const startLabel = labelOf(picker);
+      last.label = startLabel.slice(0, 60);
       // Only switch from a state we understand.
-      if (!A.optionForLabel(siteKey, labelOf(picker), planOf())) return false;
+      const startOpt = A.optionForLabel(siteKey, startLabel, planOf());
+      if (!startOpt) return false;
+      const ok = await switchSteps(target, picker);
+      if (ok) return true;
+      // Failed: if the picker no longer shows what it showed before, put it back once, unless the user is typing (that
+      // would take focus from them again) or the start was an older model AIdeal can't pick by name.
+      cache.picker = null;
+      const endLabel = labelOf(getKnownPicker());
+      last.endLabel = endLabel.slice(0, 60);
+      if (mayUndo && !aborted && endLabel && endLabel !== startLabel && !(A.otherModel && A.otherModel(siteKey, startLabel, startOpt))) {
+        const first = last;
+        const undone = await switchInner(Object.assign({}, startOpt, { model: startOpt.model }), false);
+        cache.picker = null;
+        first.undone = undone;
+        first.endLabel = labelOf(getKnownPicker()).slice(0, 60);
+        last = first;
+      }
+      return false;
+    }
+    async function switchSteps(target, picker) {
       const opened = [];
       let before = new Set([...document.querySelectorAll(MENU_SEL)]);
+      const before0 = before;
       await press(picker);
-      if (!openedMenu(picker, before)) { picker.click(); await sleep(300); }
+      if (!openedMenu(picker, before) && !aborted) { picker.click(); await sleep(300); }
       let menu = openedMenu(picker, before);
       last.menu = !!menu;
       // ChatGPT now sets the level with a slider in the menu: each step names its model and level in the menu's
@@ -252,16 +318,18 @@
           slider = menu.querySelector('[role="slider"]');
           return !!slider && !A.differentModel(siteKey, head(), target);
         };
-        if (A.differentModel(siteKey, head(), target) && !(await pickModel())) { pageEscape(); return false; }
-        const key = (k) => slider.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, bubbles: true }));
+        if (A.differentModel(siteKey, head(), target) && (aborted || !(await pickModel()))) { pageEscape(opened); return false; }
+        const key = (k) => { const ev = new KeyboardEvent('keydown', { key: k, code: k, bubbles: true }); ev[OWN] = true; slider.dispatchEvent(ev); };
         const rank = (o) => (o ? ['light', 'advanced', 'deep'].indexOf(o.level) : -1);
-        slider.focus();
+        if (!aborted) slider.focus();
         const startAt = Number(slider.getAttribute('aria-valuenow'));
         let modelPicked = false;
         for (let step = 0; step <= 8; step++) {
+          if (aborted) break;
           if (A.differentModel(siteKey, head(), target)) {
             if (modelPicked || !(await pickModel())) break;
             modelPicked = true;
+            if (aborted) break;
             slider.focus();
           }
           const max = Number(slider.getAttribute('aria-valuemax') || 4);
@@ -283,7 +351,7 @@
         }
         menu = null;
       }
-      for (let level = 0; level < 2 && menu; level++) {
+      for (let level = 0; level < 2 && menu && !aborted; level++) {
         opened.push(menu);
         last.items.push(itemsIn(menu).map((i) => itemName(i).slice(0, 40)).slice(0, 12));
         // The item whose own name maps to the target, never one that only mentions it in a description.
@@ -304,7 +372,14 @@
         menu = openedMenu(item, before);
       }
       // Close only a menu that AIdeal opened and that is still open.
-      if (opened.some((m) => m.isConnected && visible(m))) pageEscape();
+      if (opened.some((m) => m.isConnected && visible(m))) pageEscape(opened);
+      if (aborted) {
+        // Stopped before the menu showed: a menu that opens late is closed too, so nothing is left hanging open.
+        if (!opened.length) await sleep(300);
+        const late = openedMenu(picker, before0);
+        if (late && !opened.includes(late)) pageEscape([late]);
+        return false;
+      }
       cache.picker = null;
       for (let t = 0; t < 5; t++) {
         await sleep(250);

@@ -411,9 +411,22 @@
       state.autoDone = true;
       const ok = await runSwitch(d.target);
       if (ok) state.autoTo = { chat, id: d.target.id };
-      flash(ok ? 'ok' : 'warn', ok ? '✓ ' + S.autoSwitched(d.target.name) : S.switchFailed);
+      const r = switchResult(ok, S.autoSwitched(d.target.name));
+      flash(r.cls, r.text);
       setTimeout(schedule, 2500);
     }, AUTO_WAIT);
+  }
+  // What the badge says after a switch: done, stopped because the user typed, or failed, plus where the picker ended up
+  // when a failed switch changed it, and a reminder to press Enter again when a send was held back (store review).
+  function switchResult(ok, okText) {
+    const sw = lastSwitch() || {};
+    const parts = [];
+    if (ok) parts.push('✓ ' + okText);
+    else if (sw.stopped) parts.push(S.switchStopped);
+    else parts.push(S.switchFailed);
+    if (!ok && sw.endLabel && sw.endLabel !== sw.label && !sw.undone) parts.push(S.leftOn(sw.endLabel.replace(/^chatgpt\s*/i, '')));
+    if (sw.blockedSend) parts.push(S.sendAgain);
+    return { cls: ok ? 'ok' : 'warn', text: parts.join(' · ') };
   }
   async function runSwitch(target) {
     if (state.switching) return state.switching;
@@ -433,8 +446,9 @@
       return;
     }
     const ok = await runSwitch(target);
-    if (!ok) highlightPicker();
-    flash(ok ? 'ok' : 'warn', ok ? '✓ ' + S.switched : S.switchFailed);
+    if (!ok && !(lastSwitch() || {}).stopped) highlightPicker();
+    const r = switchResult(ok, S.switched);
+    flash(r.cls, r.text);
     setTimeout(schedule, 2500);
   }
 
