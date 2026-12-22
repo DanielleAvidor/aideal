@@ -28,7 +28,7 @@
       canSwitch: true,
       verified: false,
       input: ['#prompt-textarea', 'div.ProseMirror[contenteditable="true"]', 'textarea'],
-      send: ['button[data-testid="send-button"]', 'button[aria-label="Send prompt"]'],
+      send: ['button[data-testid="send-button"]', 'button[aria-label="Send prompt"]', 'button[aria-label="Send"]', 'form button[type="submit"]'],
       picker: ['[data-testid="model-switcher-dropdown-button"]', 'button[data-testid*="model" i]', 'button[aria-label*="model" i]'],
       pickerText: '(chatgpt|gpt|instant|think|thinking|pro|auto|medium|high)',
       // The picker pairs a model with a reasoning level; AIdeal works with the level. Free and Go show Instant and
@@ -77,16 +77,16 @@
       canSwitch: true,
       verified: false,
       input: ['rich-textarea [contenteditable="true"]', 'div[contenteditable="true"][role="textbox"]', 'textarea'],
-      send: ['button.send-button', 'button[aria-label="Send message"]'],
+      send: ['button.send-button', '.send-button button', 'button[aria-label="Send message"]', 'button[aria-label="שליחת הודעה"]'],
       picker: ['[data-test-id="bard-mode-menu-button"]', 'button[data-test-id*="mode" i]', 'button[aria-label*="mode" i]'],
-      pickerText: '(auto|helium|neon|carbon|fast|thinking|pro|flash)',
+      pickerText: '(auto|helium|neon|carbon|fast|thinking|pro|flash|אוטומטי|הליום|נאון|קרבון)',
       // Without a Google AI plan the app picks the model (Auto); AI Plus adds Helium, AI Pro adds Neon, AI Ultra adds
       // Carbon. A model picked without a thinking level runs at Low, so Auto and Helium share one measurement.
       options: [
-        opt('gemini', 'carbon', 'carbon', 'deep', { cost: 4 }),
-        opt('gemini', 'neon', 'neon', 'deep', { cost: 3 }),
-        opt('gemini', 'helium', 'helium', 'advanced', { cost: 2 }),
-        opt('gemini', 'auto', '\\bauto\\b', 'light', { cost: 1 }),
+        opt('gemini', 'carbon', 'carbon|קרבון', 'deep', { cost: 4 }),
+        opt('gemini', 'neon', 'neon|נאון', 'deep', { cost: 3 }),
+        opt('gemini', 'helium', 'helium|הליום', 'advanced', { cost: 2 }),
+        opt('gemini', 'auto', '\\bauto\\b|אוטומטי', 'light', { cost: 1 }),
       ],
       plans: { free: ['auto'], plus: ['auto', 'helium'], paid: ['auto', 'helium', 'neon'], pro: ['auto', 'helium', 'neon', 'carbon'] },
       planNames: { free: 'No Google AI plan', plus: 'Google AI Plus', paid: 'Google AI Pro', pro: 'Google AI Ultra' },
