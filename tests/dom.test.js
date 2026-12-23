@@ -14,7 +14,7 @@ const FILES = require('../manifest.json').content_scripts[0].js.map((f) => f.rep
   .map((f) => fs.readFileSync(path.join(SRC, f), 'utf8'));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function page(url, html, settings, setup) {
+async function page(url, html, settings, setup, stored) {
   const dom = new JSDOM(html, { url, runScripts: 'outside-only', pretendToBeVisual: true });
   const w = dom.window;
   Object.defineProperty(w.navigator, 'language', { value: 'en-US', configurable: true });
@@ -22,7 +22,7 @@ async function page(url, html, settings, setup) {
   w.Element.prototype.getClientRects = function () { return this.isConnected && !this.closest('[hidden]') ? [{}] : []; };
   w.Element.prototype.scrollIntoView = function () {};
   Object.defineProperty(w.HTMLElement.prototype, 'innerText', { get() { return this.textContent; }, set(v) { this.textContent = v; }, configurable: true });
-  const data = { settings };
+  const data = Object.assign({ settings }, stored || {});
   const sent = [];
   const network = [];
   w.chrome = {
@@ -609,4 +609,100 @@ test('a listbox that is not the model menu never locks anything', { skip }, asyn
   });
   await wait(500);
   assert.ok(!(p.data.locked && p.data.locked.chatgpt && p.data.locked.chatgpt.high));
+});
+
+
+// ---------- Bug sweep, 23 Dec ----------
+
+test('a box the editor clears itself (no input event) hides the badge; a hand-picked type ends with its draft (issue #2)', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, ON, gptSetup);
+  const box = p.d.getElementById('prompt-textarea');
+  await p.type('#prompt-textarea', ANALYSIS);
+  p.badge().querySelector('button').click();
+  [...p.shadow().getElementById('menu').querySelectorAll('button')].find((b) => b.textContent === 'Code').click();
+  await wait(50);
+  // ProseMirror clears a selection on Backspace itself: the DOM changes, no input event fires.
+  box.innerHTML = '<p><br></p>';
+  box.dispatchEvent(new p.w.KeyboardEvent('keyup', { key: 'Backspace', bubbles: true }));
+  await wait(450);
+  assert.equal(p.badge().hidden, true, 'badge stayed on an empty box');
+  // Same without the key: the box changing under the observer is enough.
+  await p.type('#prompt-textarea', ANALYSIS);
+  assert.match(p.badge().textContent, /^Analysis/, 'the hand-picked type followed the user to a new draft');
+  box.innerHTML = '<p><br></p>';
+  await wait(450);
+  assert.equal(p.badge().hidden, true, 'badge stayed after the box changed without events');
+  // Another chat in the same page.
+  await p.type('#prompt-textarea', ANALYSIS);
+  p.w.history.pushState({}, '', '/c/2');
+  box.innerHTML = '<p><br></p>';
+  await wait(450);
+  assert.equal(p.badge().hidden, true, 'badge stayed in the next chat');
+});
+
+test('after a message with no badge, the next draft still switches by itself', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, Object.assign({}, ON, { autoSwitch: true }), gptSetup);
+  await p.type('#prompt-textarea', 'thanks, that was great!');
+  assert.equal(p.badge().hidden, true);
+  p.d.querySelector('[data-testid=send-button]').click();
+  await wait(800);
+  await p.type('#prompt-textarea', ANALYSIS);
+  await wait(2500);
+  assert.equal(p.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'High');
+});
+
+test('no plan chosen: "Thinking" on the picker is read as the free plan, never as a paid one', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT.replace('>Instant</button>', '>Thinking</button>'), Object.assign({}, ON, { plans: {} }));
+  await p.type('#prompt-textarea', ANALYSIS);
+  assert.doesNotMatch(p.badge().textContent, /6\.2 Sol/, p.badge().textContent);
+});
+
+test('a correction on a generic verb is learned with the word after it, not for every "write"', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, ON, gptSetup);
+  const pick = async (label) => {
+    p.badge().querySelector('button').click();
+    [...p.shadow().getElementById('menu').querySelectorAll('button')].find((b) => b.textContent === label).click();
+    await wait(50);
+  };
+  const clear = async () => { const b = p.d.getElementById('prompt-textarea'); b.textContent = ''; b.dispatchEvent(new p.w.Event('input', { bubbles: true })); await wait(400); };
+  const REPORT = 'Write a report on why our Q3 sales dropped in the northern region compared with last year';
+  for (let i = 0; i < 2; i++) { await p.type('#prompt-textarea', REPORT); await pick('Analysis'); await clear(); }
+  await p.type('#prompt-textarea', REPORT);
+  assert.match(p.badge().querySelector('button').textContent, /Analysis/);
+  await clear();
+  await p.type('#prompt-textarea', 'Write a birthday poem for my grandmother who loves gardening and old movies');
+  assert.match(p.badge().querySelector('button').textContent, /Writing/);
+});
+
+test('"My quota is back" clears the used-up model on Gemini in Hebrew too', { skip }, async () => {
+  const GEM = '<body><form><rich-textarea><div contenteditable="true"></div></rich-textarea><button class="send-button">s</button></form><button data-test-id="bard-mode-menu-button" aria-haspopup="menu">הליום</button></body>';
+  const p = await page('https://gemini.google.com/app/abc', GEM, ON, null, { quota: { gemini: { neon: { manualOutUntil: Date.now() + 5 * 3600e3 } } } });
+  await p.type('rich-textarea [contenteditable]', ANALYSIS);
+  assert.match(p.badge().textContent, /נאון/);
+  [...p.badge().querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === 'More options').click();
+  const back = [...p.shadow().getElementById('menu').querySelectorAll('button')].find((b) => /quota is back/i.test(b.textContent));
+  back.click();
+  await wait(200);
+  assert.equal(p.data.quota.gemini.neon, undefined, JSON.stringify(p.data.quota));
+});
+
+test('Claude: an older model is named as itself, never as the current one', { skip }, async () => {
+  const html = (label) => `<body><div class="ProseMirror" contenteditable="true"></div><button aria-label="Send message">s</button><button data-testid="model-selector-dropdown" aria-haspopup="menu">${label}</button></body>`;
+  for (const label of ['Sonnet 4.5', 'Opus 3']) {
+    const p = await page('https://claude.ai/chat/1', html(label), ON);
+    await p.type('.ProseMirror', ANALYSIS);
+    const t = p.badge().textContent;
+    assert.doesNotMatch(t, /fits|instead of (Sonnet|Opus) 5\.6/, `${label}: ${t}`);
+  }
+});
+
+test('ChatGPT label extras: "·", "New", "(Latest)" keep the current model current', { skip }, async () => {
+  for (const label of ['6.2 Sol · Instant', '6.2 Sol Instant New', 'GPT-6.2 Sol Instant (Latest)']) {
+    const html = WORK_GPT.replace(/<button aria-label="Select ChatGPT model"[\s\S]*<\/button><\/body>/, `<button aria-label="Select ChatGPT model" aria-haspopup="menu">${label}</button></body>`);
+    const p = await page('https://chatgpt.com/c/1', html, ON);
+    await p.type('#prompt-textarea', ANALYSIS);
+    const t = p.badge().textContent;
+    assert.doesNotMatch(t, /older|replaces/i, `${label}: ${t}`);
+    assert.ok(p.button('Switch'), `${label}: no Switch`);
+  }
 });

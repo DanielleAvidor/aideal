@@ -205,6 +205,9 @@ async function render() {
   const now = Date.now();
   const items = [];
   let qn = 0;
+  // Models by the names the badge uses, not internal ids ("think", "xhigh"); bug sweep, 23 Dec.
+  const SITE_OPTS = (globalThis.AIdeal && globalThis.AIdeal.SITES) || {};
+  const optName = (site, id) => { const o = SITE_OPTS[site] && SITE_OPTS[site].options.find((x) => x.id === id); return (o && o.name) || id; };
   for (const [site, opts] of Object.entries(quota)) {
     for (const [opt, rec] of Object.entries(opts || {})) {
       const delOne = async () => {
@@ -213,10 +216,11 @@ async function render() {
       };
       if (rec && rec.manualOutUntil && rec.manualOutUntil > now) {
         qn++;
-        items.push(li(T.outItem(SITE_NAME[site] || site, opt, new Date(rec.manualOutUntil).toLocaleString(HE ? 'he-IL' : undefined)), delOne));
-      } else if (rec && rec.notice && (!rec.notice.until || rec.notice.until > now)) {
+        items.push(li(T.outItem(SITE_NAME[site] || site, optName(site, opt), new Date(rec.manualOutUntil).toLocaleString(HE ? 'he-IL' : undefined)), delOne));
+      } else if (rec && rec.notice && (rec.notice.state === 'out' ? rec.notice.until > now : now - (rec.notice.at || 0) < 3 * 3600 * 1000)) {
+        // The same rule as the badge: a "low" notice counts for 3 hours (it stayed listed forever before).
         qn++;
-        items.push(li(T.noticeItem(SITE_NAME[site] || site, opt, rec.notice.state), delOne));
+        items.push(li(T.noticeItem(SITE_NAME[site] || site, optName(site, opt), rec.notice.state), delOne));
       }
     }
   }
@@ -227,6 +231,7 @@ async function render() {
     items.push(li(T.corrItem(word, T.types[type] || type, n), async () => {
       const cur = (await store.get('corrections')).corrections || {};
       delete cur[key];
+      ownWriteAt = Date.now();
       await store.set({ corrections: cur });
     }));
   }

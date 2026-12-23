@@ -24,7 +24,17 @@ Live check: not yet run on this build; run `docs/LIVE-CHECK.md` before uploading
 - From manual tests (issues #3 to #6): the level ChatGPT shows only in an `aria-hidden` span ("Light") is read again;
   Claude's "Auto" is compared with the suggestion instead of being called an unknown model; Switch works when ChatGPT's
   model list names versions only ("GPT-6.2" for 6.2 Sol); correcting a task type AIdeal had learned undoes it at once.
-- Removed dead code (message counting in `src/quota.js`). Tests: 63 (54 before), including the service worker, switching while
+- Bug sweep (23 Dec), all on fake pages: the badge goes when the editor clears the box itself (select all +
+  Backspace, cut, undo) or the site moves to another chat (issue #2), and a hand-picked type ends with its draft;
+  the next draft after a message with no badge still switches by itself; with no plan chosen, "Thinking" no longer
+  reads as a paid plan; labels with "·", "New", "Beta" or "(Latest)" and odd hyphens ("Extra‑High") read right, so
+  the current model isn't called older and a working switch isn't reported as failed; Claude's older models are
+  named as themselves; image, file, video and research limits no longer mark the model used up; "almost out" is low,
+  not used up; reset dates in Hebrew and in numbers, "noon", "5 p.m." and "in 2h" are read, and UTC times are right
+  in every time zone; a correction on "write" is learned with the word after it; "My quota is back" works on Gemini
+  in Hebrew; the settings page names models and drops "low" marks after 3 hours; the "why" hint survives a greeting;
+  ChatGPT's level names are also read in Hebrew (not yet seen live).
+- Removed dead code (message counting in `src/quota.js`). Tests: 73 (54 before), including the service worker, switching while
   the user types, and the distress false positives.
 
 ## 1.0.10 (22 Dec 2026)

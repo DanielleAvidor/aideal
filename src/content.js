@@ -46,6 +46,9 @@
     if (!label || (state.settings && state.settings.plans[siteKey]) || pickerPlan) return;
     // The option the label names, and the smallest plan that has it, when the free plan doesn't (Helium means AI Plus
     // on Gemini, not the paid plan with Neon).
+    // A label the free plan's own options can read says nothing about the plan: "Thinking" is Think on Free, and
+    // looking it up in the top plan's list made a Free user a paid one (bug sweep, 23 Dec).
+    if (A.optionForLabel(siteKey, label, 'free') && A.optionsFor(siteKey, 'free').some((x) => new RegExp(x.match, 'i').test(A.cleanLabel(label)))) return;
     const o = A.optionForLabel(siteKey, label, 'pro');
     if (!o || A.optionsFor(siteKey, 'free').some((x) => x.id === o.id)) return;
     const order = Object.keys(SITE.plans).filter((p) => p !== 'free');
@@ -143,6 +146,11 @@
     const o = otherCurrent();
     if (o) return { id: 'other', name: o.name, level: o.level };
     const cur = currentOption();
+    // Claude on a model newer than AIdeal knows ("Opus 6"): named as the picker shows it, not as Opus 5.6.
+    if (cur && siteKey === 'claude') {
+      const label = A.cleanLabel(labelOf(findPicker())).replace(/^claude\s*/i, '');
+      return /\d/.test(A.modelInLabel(siteKey, label)) && A.differentModel(siteKey, label, cur) ? Object.assign({}, cur, { name: label }) : cur;
+    }
     if (!cur || siteKey !== 'chatgpt') return cur;
     const label = labelOf(findPicker()).replace(/^chatgpt\s*/i, '').replace(/^gpt-/i, '').trim();
     return A.modelInLabel(siteKey, label) ? Object.assign({}, cur, { name: label }) : cur;
@@ -161,6 +169,8 @@
     if (keys.length > 20) delete state.ignored[keys[0]];
     lastPath = now;
     state.expanded = false;
+    // A draft's own choices stay with it: a type picked by hand in one chat doesn't follow the user to the next.
+    state.manualType = null; state.correctedThisDraft = false; state.autoDone = false;
     // Another chat: a pending automatic switch belonged to the one the user left (round 22), and so did the last one.
     clearTimeout(autoTimer);
     state.autoTo = null;
@@ -206,13 +216,25 @@
     return m;
   }
 
+  // The word a correction is learned on. A generic verb ("write", "make") alone would carry one correction to every
+  // message that starts with it, a birthday poem included (bug sweep, 23 Dec): it is learned with the word after it.
+  const GENERIC = /^(write|make|create|give|do|help|draft|generate|produce|prepare|כתוב|תכתוב|תכתבי|כתבי|צור|תיצור|תני|תן)$/i;
+  function corrKey(c, text) {
+    const key = c && c.keys && c.keys[0];
+    if (!key) return null;
+    const word = key.slice(key.indexOf(':') + 1);
+    if (!GENERIC.test(word)) return key;
+    const esc = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const m = String(text || '').toLowerCase().match(new RegExp(`(?:^|[^\\p{L}])${esc}(?:\\s+(?:a|an|the|me|us|my|our|some|up|out|לי|לנו|את))*\\s+([\\p{L}\\d-]+)`, 'u'));
+    return m ? `${key} ${m[1]}` : null;
+  }
   // Learns only from a matched list word, and only once the user has corrected it twice.
   function classifyWithCorrections(text) {
     let c = A.detect(text);
     // Chrome's built-in model, when it already answered for this exact text.
     const known = c.source === 'none' && nano.answers.get(text);
     if (known && known.type) c = { ...c, type: known.type, confidence: 1, source: 'nano' };
-    const key = c.keys && c.keys[0];
+    const key = corrKey(c, text);
     const learned = key && state.corrections[key];
     if (learned) {
       const [t, n] = Object.entries(learned).sort((a, b) => b[1] - a[1])[0];
@@ -319,7 +341,8 @@
     const notHebrew = !/[\u0590-\u05FF]/.test(text);
     if (notHebrew && (auto.source === 'none' || mayRaise)) scheduleNano(text);
     state.difficulty = difficulty;
-    state.difficultyWhy = difficulty === 'hard' && diff.why.length ? diff.why[0] : null;
+    // The first reason the badge has words for: "padding ignored" has none, and lost the hint (bug sweep, 23 Dec).
+    state.difficultyWhy = difficulty === 'hard' ? (diff.why.find((w) => S.why && S.why[w]) || null) : null;
     const cur = currentOption();
     // The picker shows something AIdeal can't read (ChatGPT's "Auto"): no advice it can't act on, except for a hard
     // or high-stakes task (round 22: a nag on every message with a button that did nothing).
@@ -352,7 +375,7 @@
   async function correct(type) {
     state.manualType = type;
     const c = state.classified;
-    const key = c && c.keys && c.keys[0];
+    const key = corrKey(c, textOf(getInput()).trim());
     // One correction per draft at most, and only when it changes the type.
     if (key && type !== c.type && !state.correctedThisDraft && alive()) {
       state.correctedThisDraft = true;
@@ -519,7 +542,9 @@
   async function quotaBack() {
     // The model the badge says is used up, if there is one; else the one in use (round 23 review).
     const d = state.lastDecision;
-    const named = d && d.reason === 'quota_fallback' && d.usedUp && A.optionsFor(siteKey, planOf()).find((o) => o.name === d.usedUp);
+    // By id: the name can be the menu's own (Hebrew on Gemini), and a lookup by name then cleared nothing (bug sweep, 23 Dec).
+    const named = d && d.reason === 'quota_fallback' && (d.usedUpId || d.usedUp)
+      && SITE.options.find((o) => (d.usedUpId ? o.id === d.usedUpId : o.name === d.usedUp));
     const cur = named || currentOption();
     if (!cur) return;
     // Claude's limits are one shared pool: when it is back, it is back for every model (round 23).
@@ -543,8 +568,18 @@
     clearTimeout(autoTimer);
     state.autoDone = true;
     const d = state.lastDecision;
-    if (!d) return;
     state.lastSendAt = now;
+    // A message with no badge (thanks, a follow-up) still ends its draft: the next one starts fresh, or its automatic
+    // switch is skipped (bug sweep, 23 Dec).
+    if (!d) {
+      setTimeout(() => {
+        if (textOf(getInput()).trim()) return;
+        followPath();
+        state.manualType = null; state.correctedThisDraft = false; state.autoDone = false;
+        schedule();
+      }, 300);
+      return;
+    }
     const counts = d.state === 'switch' && !!currentOption() && d.target;
     setTimeout(() => {
       if (textOf(getInput()).trim()) return; // not sent (blocked, or a newline in a long message)
@@ -560,11 +595,17 @@
       } else delete state.ignored[chatKey()];
       state.manualType = null;
       state.correctedThisDraft = false;
+      state.autoDone = false;
       schedule();
     }, 300);
   }
 
   const onInput = (e) => { if (e.target instanceof Element && isEditable(e.target)) { state.lastKeyAt = Date.now(); schedule(); } };
+  // ProseMirror (ChatGPT, Claude) handles Backspace or Delete over a selection, cut, drop and undo itself and fires no
+  // input event, so a cleared box kept its badge (issue #2). These edits, and the box changing under the observer
+  // below, run the check too.
+  const EDIT_KEYS = /^(Backspace|Delete)$/;
+  const onEditKey = (e) => { if (EDIT_KEYS.test(e.key) || ((e.ctrlKey || e.metaKey) && /^[xyz]$/i.test(e.key))) onInput(e); };
   const onKey = (e) => {
     if (e.key !== 'Enter' || e.shiftKey || e.isComposing || !state.settings || !state.settings.consent || !active()) return;
     const input = getInput();
@@ -578,6 +619,8 @@
     if (t) onSend();
   };
   document.addEventListener('input', onInput, true);
+  for (const t of ['cut', 'drop', 'paste']) document.addEventListener(t, onInput, true);
+  document.addEventListener('keyup', onEditKey, true);
   document.addEventListener('keydown', onKey, true);
   document.addEventListener('click', onClick, true);
 
@@ -653,6 +696,12 @@
   const observer = new MutationObserver((muts) => {
     if (!badge.hidden) place(); // a site dialog may have opened or closed; a hidden badge has nothing to move
     if (!state.settings || !state.settings.consent) return;
+    // The box changed without an input event, or the site moved to another chat without reloading (issue #2).
+    if (location.pathname !== lastPath) schedule();
+    else {
+      const box = getInput();
+      if (box && muts.some((m) => m.target === box || box.contains(m.target))) schedule();
+    }
     for (const m of muts) for (const n of m.addedNodes) if (n instanceof Element) pending.push(n);
     if (pending.length > 500) pending = pending.slice(-500);
     if (!scanTimer && pending.length) scanTimer = setTimeout(scan, 250);
@@ -665,6 +714,8 @@
     clearTimeout(state.timer);
     clearTimeout(autoTimer);
     document.removeEventListener('input', onInput, true);
+    for (const t of ['cut', 'drop', 'paste']) document.removeEventListener(t, onInput, true);
+    document.removeEventListener('keyup', onEditKey, true);
     document.removeEventListener('keydown', onKey, true);
     document.removeEventListener('click', onClick, true);
     window.removeEventListener('resize', place);

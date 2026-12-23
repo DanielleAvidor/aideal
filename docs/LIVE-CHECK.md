@@ -30,6 +30,39 @@ settings to the account you are testing with.
 
 - [ ] The button says where to switch and outlines the picker; it never opens the menu.
 
+## Bugs fixed in 1.0.11 (check each once; it was found on a fake page, not on the site)
+
+Use a message that gets a badge, such as the proof above. "Expect" is what a pass looks like.
+
+- [ ] **#2, every site.** Type, select all, press Backspace. Expect: the badge goes within a second. Repeat with
+      Ctrl/Cmd+X instead of Backspace, and with Ctrl/Cmd+Z after typing one word.
+- [ ] **#2, chat change, ChatGPT and Claude.** Type, then click another chat in the sidebar. Expect: no badge there
+      until you type.
+- [ ] **Hand-picked type, every site.** Type, set the type to Code in the badge's menu, clear the box, type a
+      writing task. Expect: the badge says Writing, not Code.
+- [ ] **After "thanks", ChatGPT or Gemini.** Turn on automatic switching, send "thanks!", then type the proof and
+      pause. Expect: the picker moves once.
+- [ ] **#3, ChatGPT Work tab** (if the account has it). Picker on a model with a level. Expect: the badge names
+      the level ("… Light") and offers Switch.
+- [ ] **#4, Claude.** Picker on Auto. Expect: "… instead of Auto", with no "a guess".
+- [ ] **#5, ChatGPT.** Picker on an older model (Older models), press Switch to a current one. Expect: Switched.
+- [ ] **ChatGPT label extras.** If the picker label ever shows "·", "New", "Beta" or "(Latest)": the badge must not
+      call the current model older, and Switch must report Switched when the picker moved.
+- [ ] **Claude older model** (if the menu lists one). Pick it. Expect: the badge names it as the picker does and
+      never says ✓ for it.
+- [ ] **Plan not chosen.** In the settings set ChatGPT's plan to "not chosen", picker on Thinking (Free account) or
+      any model. Expect: no suggestion of a model the account doesn't have.
+- [ ] **#6, every site.** Type "Write an email to my professor asking for a two day extension", set the type to
+      Analysis twice (two drafts), then once back to Writing. Expect: the next draft says Writing. Then type
+      "Write a birthday poem for my grandmother". Expect: Writing.
+- [ ] **Quota notices.** Only if a site shows one: an image, file or video limit must not mark the model used up;
+      "almost out" must show as low, not used up; a reset date in Hebrew must show the right day in the settings.
+- [ ] **"My quota is back", Gemini in Hebrew.** Mark the current model used up (⋯ > My quota ran out), then ⋯ > My
+      quota is back. Expect: the mark is gone from the settings page.
+- [ ] **ChatGPT in Hebrew.** If ChatGPT shows Hebrew level names, the badge must read them (not disappear).
+- [ ] **Settings page.** The data list names models as the badge does (no "xhigh" or "think"), and deleting a
+      learned correction with the keyboard keeps focus in the list.
+
 ## Record
 
 Write the date, the Chrome version, the accounts' plans and any failure in the release's CHANGELOG entry.

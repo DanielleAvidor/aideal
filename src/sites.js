@@ -53,11 +53,12 @@
       options: [
         opt('chatgpt', 'pro', '\\bpro\\b', 'deep', { premium: true, cost: 5 }),
         // Work plans add None and Minimal below Light, and Max, Ultra and Persistent above Extra High.
-        opt('chatgpt', 'xhigh', 'extra[ -]?high|x-?high|\\bmax\\b|\\bultra\\b|\\bpersistent\\b', 'deep', { cost: 4 }),
-        opt('chatgpt', 'high', '\\bhigh\\b|thinking', 'deep', { cost: 3 }),
-        opt('chatgpt', 'medium', 'medium|standard', 'advanced', { cost: 2 }),
+        // Hebrew level names as ChatGPT may show them in Hebrew (not yet seen live: docs/LIVE-CHECK.md).
+        opt('chatgpt', 'xhigh', 'extra[ -]?high|x-?high|\\bmax\\b|\\bultra\\b|\\bpersistent\\b|גבוה (במיוחד|מאוד)', 'deep', { cost: 4 }),
+        opt('chatgpt', 'high', '\\bhigh\\b|thinking|גבוה', 'deep', { cost: 3 }),
+        opt('chatgpt', 'medium', 'medium|standard|בינוני', 'advanced', { cost: 2 }),
         opt('chatgpt', 'think', '\\bthink(ing)?\\b|luna medium', 'advanced', { cost: 2 }),
-        opt('chatgpt', 'instant', 'instant|\\blight\\b|\\bminimal\\b|\\bnone\\b', 'light', { cost: 1 }),
+        opt('chatgpt', 'instant', 'instant|\\blight\\b|\\bminimal\\b|\\bnone\\b|מיידי|קל(?![\\u0590-\\u05FF])', 'light', { cost: 1 }),
       ],
       plans: { free: ['instant', 'think'], paid: ['instant', 'medium', 'high', 'xhigh'], pro: ['instant', 'medium', 'high', 'xhigh', 'pro'] },
       // Models the picker offers today, by the short name in its label. Any other model is an older one ("Older
@@ -69,8 +70,8 @@
       // On Plus, Extra High uses the allowance fastest: recommended only under "best fit", like Pro (see decision.js).
       planPremium: { paid: ['xhigh'] },
       // A limit reached, never a mention of limits (round 22: bare "usage limit" matched upgrade banners).
-      quotaLow: "(?:^|\\s)([1-9]|10)\\s+(messages?|responses?)\\s+(left|remaining)|almost at your limit|נותרו\\s+([1-9]|10)\\s+(הודעות|תגובות)",
-      quotaOut: "you've (reached|hit) (the |your )?([\\w-]+ ){0,3}(limit|cap)\\b(?! of (what|my|this))|\\blimit reached|\\bout of [\\w -]{0,25}messages|הגעת (למגבלה|למגבלת|למכסה)|נגמרה (לך )?המכסה",
+      quotaLow: "(?:^|\\s)([1-9]|10)\\s+(messages?|responses?)\\s+(left|remaining)|almost at your limit|(almost|nearly|running) out of|running low|נותרו\\s+([1-9]|10)\\s+(הודעות|תגובות)",
+      quotaOut: "you've (reached|hit) (the |your )?([\\w.-]+ ){0,3}(limit|cap)\\b(?! of (what|my|this))|\\blimit reached|(?<!(almost|nearly|running) )\\bout of [\\w -]{0,25}messages|הגעת (למגבלה|למגבלת|למכסה)|נגמרה (לך )?המכסה",
     },
     claude: {
       name: 'Claude',
@@ -91,8 +92,8 @@
       ],
       plans: { free: ['haiku', 'sonnet'], paid: ['haiku', 'sonnet', 'opus'], pro: ['haiku', 'sonnet', 'opus', 'fable'] },
       planNames: { free: 'Free', paid: 'Pro', pro: 'Max / Team / Enterprise' },
-      quotaLow: "(?:^|\\s)([1-9]|10)\\s+messages?\\s+(left|remaining)|almost at your limit|נותרו\\s+([1-9]|10)\\s+הודעות",
-      quotaOut: "\\bout of (free |extra )?(messages|usage)\\b|\\blimit reached|\\blimits? will reset\\b|you('ve| have) (reached|hit) (your|the) ([\\w-]+ ){0,2}limit|הגעת (למגבלה|למגבלת|למכסה)|נגמרה (לך )?המכסה",
+      quotaLow: "(?:^|\\s)([1-9]|10)\\s+messages?\\s+(left|remaining)|almost at your limit|(almost|nearly|running) out of|running low|נותרו\\s+([1-9]|10)\\s+הודעות",
+      quotaOut: "(?<!(almost|nearly|running) )\\bout of (free |extra )?(messages|usage)\\b|\\blimit reached|\\blimits? will reset\\b|you('ve| have) (reached|hit) (your|the) ([\\w-]+ ){0,2}limit|הגעת (למגבלה|למגבלת|למכסה)|נגמרה (לך )?המכסה",
     },
     gemini: {
       name: 'Gemini',
@@ -114,7 +115,7 @@
       plans: { free: ['auto'], plus: ['auto', 'helium'], paid: ['auto', 'helium', 'neon'], pro: ['auto', 'helium', 'neon', 'carbon'] },
       planNames: { free: 'No Google AI plan', plus: 'Google AI Plus', paid: 'Google AI Pro', pro: 'Google AI Ultra' },
       quotaLow: "almost at your limit|you're close to your limit|נותרו\\s+([1-9]|10)\\s+(הודעות|תגובות)",
-      quotaOut: "you've (reached|hit) your ([\\w-]+ ){0,3}limit|\\blimit reached|\\blimit (will )?resets? (at|on|tomorrow)|הגעת (למגבלה|למגבלת|למכסה|למכסה היומית)",
+      quotaOut: "you've (reached|hit) your ([\\w-]+ ){0,3}limit|\\blimit reached|\\blimit( for [\\w .-]{1,20})? (will )?resets? (at|on|tomorrow|in)|הגעת (למגבלה|למגבלת|למכסה|למכסה היומית)",
     },
   };
 
@@ -127,10 +128,18 @@
 
   // Maps the picker's visible label to one of the site's options: the plan's own options first, since one label can
   // mean different options on different plans ("Thinking" is Think on Free and High on Plus).
+  // A label as AIdeal compares it: any hyphen as a plain one ("Extra‑High" with U+2011 read as High, bug sweep 23 Dec),
+  // separators as spaces ("6.2 Sol · High"), and badge words dropped ("New", "Beta", "(Latest)"), which made the
+  // current model read as an older one and a working switch read as failed.
+  const BADGE_WORDS = /\b(new|latest|default|beta|preview|legacy|recommended|experimental|updated)\b/gi;
+  function cleanLabel(label) {
+    return String(label || '').replace(/[\u2010-\u2015]/g, '-').replace(/\u00ad/g, '')
+      .replace(/[·•|,()[\]–—:]/g, ' ').replace(BADGE_WORDS, ' ').replace(/\s+/g, ' ').trim();
+  }
   function optionForLabel(siteKey, label, plan) {
     const s = SITES[siteKey];
     if (!s || !label) return null;
-    const l = label.toLowerCase();
+    const l = cleanLabel(label).toLowerCase();
     // Options are listed most specific first ("pro" before "thinking").
     const lists = plan ? [optionsFor(siteKey, plan), s.options] : [s.options];
     for (const list of lists) for (const o of list) if (new RegExp(o.match, 'i').test(l)) return o;
@@ -150,11 +159,15 @@
 
   // ChatGPT's picker names a model and a level ("5.6 High", "6.2 Sol Medium", "5.6 Luna Medium"). The model part,
   // in lower case without "GPT-": '' when the label names a level only ("Instant").
-  const LEVEL_WORDS = /\b(extra[ -]?high|x-?high|high|medium|light|instant|think(ing)?|standard|pro|auto|none|minimal|max|ultra|persistent)\b/gi;
+  const LEVEL_WORDS = /\b(extra[ -]?high|x-?high|high|medium|light|instant|think(ing)?|standard|pro|auto|none|minimal|max|ultra|persistent)\b|גבוה (במיוחד|מאוד)|גבוה|בינוני|מיידי|חשיבה|קל(?![\u0590-\u05FF])/gi;
   function modelInLabel(siteKey, label) {
-    if (siteKey !== 'chatgpt' || !label) return '';
-    // Non-breaking and other hyphens read as plain ones ("GPT‑6.2 Sol").
-    return label.replace(/[\u2010-\u2015\u00ad]/g, '-').replace(/chatgpt/gi, ' ').replace(LEVEL_WORDS, ' ').replace(/\bgpt-?/gi, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+    if (!label) return '';
+    const l = cleanLabel(label);
+    // Claude names the model and its version ("Opus 5.6", "Sonnet 4.5"): read it too, so an older Claude model isn't
+    // taken for the current one (bug sweep, 23 Dec). "Extended thinking" is a mode, not a model.
+    if (siteKey === 'claude') return l.replace(/\bclaude\b/gi, ' ').replace(/\bextended( thinking)?\b|\bauto\b/gi, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+    if (siteKey !== 'chatgpt') return '';
+    return l.replace(/chatgpt/gi, ' ').replace(LEVEL_WORDS, ' ').replace(/\bgpt-?/gi, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
   }
   const shortModel = (model) => (model || '').replace(/^(GPT-|Claude )/i, '').trim().toLowerCase();
   // The same model, named in full or by its version alone: ChatGPT's model list says "GPT-6.2" where the picker says
@@ -166,6 +179,13 @@
     const m = modelInLabel(siteKey, label);
     const current = (SITES[siteKey] && SITES[siteKey].currentModels) || [];
     if (!m || !option || !option.model || sameModel(m, shortModel(option.model)) || current.includes(m)) return false;
+    // Claude: older when the label's version is below the option's own ("Sonnet 4.5" against Sonnet 5.6); no version
+    // in the label ("Haiku") or a higher one ("Opus 6") is not an older model.
+    if (siteKey === 'claude') {
+      const lv = parseFloat((m.match(/\d+(\.\d+)?/) || [])[0]);
+      const ov = parseFloat((shortModel(option.model).match(/\d+(\.\d+)?/) || [])[0]);
+      return !!(lv && ov && lv < ov);
+    }
     // Older only when its version is below the newest AIdeal knows: "GPT-7 High" is newer, not an old model kept in
     // "Older models" (round 23). A newer one is read as its level until AIdeal learns it.
     const v = parseFloat((m.match(/^\d+(\.\d+)?/) || [])[0]);
@@ -188,7 +208,7 @@
     if (/\b(instant|light|lite|mini|nano|flash|fast|haiku|auto|minimal|none|quick)\b|אוטומטי|מהיר/.test(l)) return 'light';
     return null;
   }
-  const api = { SITES, siteForHost, optionForLabel, optionsFor, estimateLevel, modelInLabel, shortModel, sameModel, otherModel, differentModel, LEVELS: ['light', 'advanced', 'deep'] };
+  const api = { SITES, cleanLabel, siteForHost, optionForLabel, optionsFor, estimateLevel, modelInLabel, shortModel, sameModel, otherModel, differentModel, LEVELS: ['light', 'advanced', 'deep'] };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AIdeal = Object.assign(root.AIdeal || {}, api);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

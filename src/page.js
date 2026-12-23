@@ -117,7 +117,7 @@
     // Conversation turns on each site: never read for notices.
     const TURNS = '[data-message-author-role],[data-testid^="conversation-turn"],.font-user-message,.font-claude-message,user-query,model-response,message-content';
     const ITEM_SEL = '[role="menuitem"],[role="menuitemradio"],[role="option"]';
-    const SKIP_ITEM = /upgrade|get plus|get pro|try |learn more|שדרג|לשדרג|מידע נוסף/i;
+    const SKIP_ITEM = /upgrade|get plus|get pro|\btry\b|learn more|שדרג|לשדרג|מידע נוסף/i;
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
     async function press(el) {
@@ -313,7 +313,8 @@
         const pickModel = async () => {
           const row = menu.querySelector('[role="menuitem"]');
           if (row) { row.click(); await sleep(400); }
-          const norm = (x) => x.toLowerCase().replace(/[\u2010-\u2015\u00ad]/g, '-').replace(/^gpt-?\s*/, '').trim();
+          // Separators and badge words ("GPT-6.3 Astra · New") are dropped as in the picker label (bug sweep, 23 Dec).
+          const norm = (x) => A.cleanLabel(x).toLowerCase().replace(/^gpt-?\s*/, '').trim();
           const want = norm(target.model);
           const radios = [...document.querySelectorAll('[role="menuitemradio"]')].filter(visible);
           // The full name first; then the version alone ("GPT-6.2" for 6.2 Sol, issue #5).
