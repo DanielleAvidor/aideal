@@ -1,6 +1,6 @@
 {
   "name": "aideal",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "private": true,
   "license": "MIT",
   "description": "AIdeal Chrome extension",
@@ -9,9 +9,11 @@
     "eval": "node eval/run-eval.js",
     "eval:difficulty": "node eval/difficulty-eval.js heldout7",
     "build": "sh tools/build.sh",
-    "check:models": "node tools/train.js && node tools/train-difficulty.js && node tools/ranking.js --check && git diff --exit-code -- src"
+    "check:models": "node tools/train.js && node tools/train-difficulty.js && node tools/ranking.js --check && git diff --exit-code -- src",
+    "smoke": "node tools/smoke.mjs"
   },
   "devDependencies": {
-    "jsdom": "^24.0.0"
+    "jsdom": "^24.0.0",
+    "puppeteer": "^24.43.1"
   }
 }

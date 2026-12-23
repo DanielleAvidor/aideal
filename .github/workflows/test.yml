@@ -25,3 +25,5 @@ jobs:
         run: npm run check:models
       - name: Package
         run: npm run build
+      - name: Load the package in Chrome and fail on any error
+        run: npm run smoke

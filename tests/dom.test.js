@@ -747,3 +747,27 @@ test('no plan chosen: Claude and Gemini read the plan from the options their men
     assert.equal(p.data.seen && p.data.seen[url.includes('claude') ? 'claude' : 'gemini'].plan, plan, url);
   }
 });
+
+test('the settings page loads without errors and lists what the site menu showed', async () => {
+  const { JSDOM } = require('jsdom');
+  const fs = require('fs'), path = require('path');
+  const root = path.join(__dirname, '..');
+  const html = fs.readFileSync(path.join(root, 'options.html'), 'utf8').replace(/<script[^>]*src="[^"]*"[^>]*><\/script>/g, '');
+  const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'https://example.test/' });
+  const w = dom.window, errs = [];
+  w.addEventListener('error', (e) => errs.push(e.message));
+  const store = { settings: { consent: true, plans: {}, preference: 'balance' }, seen: { chatgpt: { plan: 'paid', planAt: Date.now() } }, locked: { gemini: { neon: Date.now() + 1e8 } } };
+  w.chrome = {
+    storage: { local: { get: async (k) => { const o = {}; [].concat(k || Object.keys(store)).forEach((x) => { if (x in store) o[x] = store[x]; }); return o; }, set: async (o) => Object.assign(store, o), remove: async () => {}, clear: async () => {} }, onChanged: { addListener() {} } },
+    runtime: { getManifest: () => require('../manifest.json'), getURL: (x) => x, sendMessage: async () => ({}) }, i18n: { getUILanguage: () => 'en' },
+  };
+  for (const m of fs.readFileSync(path.join(root, 'options.html'), 'utf8').matchAll(/<script[^>]*src="([^"]+)"/g)) {
+    try { w.eval(fs.readFileSync(path.join(root, m[1]), 'utf8')); } catch (e) { errs.push(m[1] + ': ' + e.message); }
+  }
+  await new Promise((r) => setTimeout(r, 300));
+  assert.deepEqual(errs, []);
+  const items = [...w.document.querySelectorAll('#dataList li')].map((l) => l.firstChild.textContent);
+  assert.ok(items.some((t) => /ChatGPT/.test(t) && /Plus/.test(t)), JSON.stringify(items));
+  assert.ok(items.some((t) => /Neon/.test(t)), JSON.stringify(items));
+  assert.match(w.document.querySelector('#tools select').options[0].textContent, /Plus/);
+});
