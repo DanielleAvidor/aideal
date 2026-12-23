@@ -101,7 +101,7 @@
     const spec = SPEC[pref][type];
     let min = MIN_LEVEL[type];
     // Savings: a one-line script or a regex is fine on the light model (round 22: "print hello world" -> Sonnet).
-    if (pref === 'savings' && type === 'code' && difficulty === 'simple' && !stakes) min = 'light';
+    if (pref !== 'best' && type === 'code' && difficulty === 'simple' && !stakes) min = 'light';
     if (stakes && idx(min) < idx('advanced')) min = 'advanced';
     // Best fit: among options that tie on rank, the stronger one (a user who asked for the best fit on Google AI Plus
     // gets Helium for client copy, not Auto; 10-agent re-test).

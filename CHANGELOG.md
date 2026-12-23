@@ -37,6 +37,15 @@ A 10-agent review of this build (23 Dec) found about 40 issues. Fixed:
 - While the reply streams, the badge waits for typing to pause instead of being reset by every change; a correction
   made just after moving to another chat is kept for the right chat; cut, undo and redo update the badge; a
   correction key keeps only a fixed kind of output ("cover letter"), never other words of the message.
+- A larger test (23 Dec): 50 agents wrote 600 messages and 50 other agents labeled each one three times
+  (eval/sets/agents600.json; full agreement 96% on type, 89% on difficulty). Tuned on the 300 messages of odd-numbered
+  writers only; the other 300 are a held-out test. On the held-out half: task type 64% -> 67%; balance exact level
+  54% -> 56%, too weak 3% -> 3%, one level or more above the need 40% -> 39%. On heldout9: balance exact 64% -> 71%,
+  too expensive 26% -> 21%, too weak 10% -> 9%. A simple code task may now use the light model (balance and savings),
+  the type model also learns from the tuning half, a long paste no longer makes a request a summary when the typed
+  request asks for something else, and distress in everyday words is caught in 40 of 40 new cases (was 18), with no
+  false alarm on 40 look-alikes. Retraining the difficulty model on the new data was tried and left out: it lowered
+  "too expensive" to 34% but sent more hard tasks to a weaker model.
 - Settings: the data list shows the plan read from each site and the options it showed as locked, each with its own
   delete button; the privacy texts say that the menu is read for the plan. The "AIdeal is on" line is announced and
   focus moves to the pause switch.

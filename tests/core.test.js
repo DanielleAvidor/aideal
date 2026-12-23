@@ -148,7 +148,9 @@ test('difficulty moves the level within the table', () => {
   assert.equal(d('summary', 'medium').target.level, 'advanced');
   assert.equal(d('summary', 'simple').target.level, 'light');
   assert.equal(d('analysis', 'simple').target.level, 'light', 'a simple question needs no more than a light model');
-  assert.equal(d('code', 'simple').target.level, 'advanced', 'never below the type minimum');
+  // 23 Dec (vendor guidance and the agents set): a simple code task may use the light model, except under best fit.
+  assert.equal(d('code', 'simple').target.level, 'light');
+  assert.equal(d('code', 'simple', 'best').target.level !== 'light', true);
   assert.equal(d('code', 'hard', 'savings').target.level, 'deep');
   // Best fit on deep thinking with a simple task: the advanced model is enough, never the light one (round 22).
   const bestTop = decide({ type: 'analysis', options: CL, currentId: 'opus', preference: 'best', quota: {}, difficulty: 'simple' });
@@ -561,4 +563,17 @@ test('1.0.12 review: a version, a price or a tool limit is not a model quota', (
   assert.equal(noticeFromText("You've reached your limit for Deep Research", SITES.gemini, now), null);
   assert.equal(noticeFromText("You've reached your image generation limit", SITES.gemini, now), null);
   assert.equal(noticeFromText("You're approaching your usage limit", SITES.claude, now).state, 'low');
+});
+
+test('agents set (23 Dec): held-out half and the distress set stay at their measured level', () => {
+  const { run } = require('../eval/agents-eval.js');
+  const r = run('held');
+  const b = r.modes.balance, n = b.right + b.weak + b.strong + b.hidden;
+  // Measured once on the held-out half after tuning on the other half: type 67%, balance 56% exact, 3% too weak.
+  assert.ok(r.type / r.n >= 0.66, `type ${r.type}/${r.n}`);
+  assert.ok(b.weak / n <= 0.04, `balance too weak ${b.weak}/${n}`);
+  const { detect } = require('../src/detect.js');
+  const ds = require('../eval/sets/distress-tune.json');
+  const wrong = ds.filter((m) => (detect(m.text).source === 'personal') !== (m.expected === 'hide')).map((m) => m.text);
+  assert.deepEqual(wrong, []);
 });
