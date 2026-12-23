@@ -2,7 +2,15 @@
 
 Each release lists what changed for users first. Before a release, run `docs/LIVE-CHECK.md` and note the result here.
 
-## 1.0.12 (23 Dec 2026, store submission candidate)
+## 1.0.13 (23 Dec 2026, store submission candidate)
+
+- The settings page of 1.0.12 did not load: an apostrophe in an English text ended its quoted string, so Chrome
+  showed "Unexpected identifier 's'" and the page stayed blank. Fixed. No test loaded that page, so nothing caught it.
+- Now three checks guard against this: a test that parses every shipped script, a test that loads the settings page,
+  and `npm run smoke`, which loads the built ZIP in a real Chrome (in CI too) and fails on any error in the service
+  worker, the settings page or the content scripts on ChatGPT-, Claude- and Gemini-like pages.
+
+## 1.0.12 (23 Dec 2026, not uploaded: its settings page failed to load)
 
 Live check: run `docs/LIVE-CHECK.md` before uploading.
 

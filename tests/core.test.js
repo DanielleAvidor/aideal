@@ -577,3 +577,20 @@ test('agents set (23 Dec): held-out half and the distress set stay at their meas
   const wrong = ds.filter((m) => (detect(m.text).source === 'personal') !== (m.expected === 'hide')).map((m) => m.text);
   assert.deepEqual(wrong, []);
 });
+
+test('every shipped script parses (1.0.12: an apostrophe in a quoted string broke the settings page)', () => {
+  const fs = require('fs'), path = require('path'), vm = require('vm');
+  const root = path.join(__dirname, '..');
+  const manifest = require('../manifest.json');
+  const files = new Set(fs.readdirSync(path.join(root, 'src')).filter((f) => f.endsWith('.js')).map((f) => 'src/' + f));
+  for (const cs of manifest.content_scripts || []) for (const f of cs.js || []) files.add(f);
+  if (manifest.background && manifest.background.service_worker) files.add(manifest.background.service_worker);
+  for (const html of ['options.html', 'privacy.html']) {
+    const src = fs.readFileSync(path.join(root, html), 'utf8');
+    for (const m of src.matchAll(/<script[^>]*src="([^"]+)"/g)) files.add(m[1].replace(/^\.\//, ''));
+  }
+  for (const f of files) {
+    assert.ok(fs.existsSync(path.join(root, f)), `${f} is missing`);
+    assert.doesNotThrow(() => new vm.Script(fs.readFileSync(path.join(root, f), 'utf8'), { filename: f }), f);
+  }
+});
