@@ -2,7 +2,16 @@
 
 Each release lists what changed for users first. Before a release, run `docs/LIVE-CHECK.md` and note the result here.
 
-## 1.0.11 (22 Dec 2026, store submission candidate)
+## 1.0.12 (23 Dec 2026, store submission candidate)
+
+Live check: run `docs/LIVE-CHECK.md` before uploading.
+
+- With no plan chosen, AIdeal reads the plan from the site's own model menu the first time it opens: the options it
+  lets the account pick (Claude, Gemini, ChatGPT's older picker) or ChatGPT's level slider (Free has two levels).
+  Before, a Plus account left on "not chosen" was read as Free, so the badge suggested Think, which Plus doesn't
+  offer, and the switch failed (live check, 23 Dec).
+
+## 1.0.11 (22 Dec 2026)
 
 Live check: not yet run on this build; run `docs/LIVE-CHECK.md` before uploading.
 

@@ -706,3 +706,44 @@ test('ChatGPT label extras: "·", "New", "(Latest)" keep the current model curre
     assert.ok(p.button('Switch'), `${label}: no Switch`);
   }
 });
+
+test('no plan chosen: a ChatGPT level slider with more than two levels reads as a paid plan (live check, 23 Dec)', { skip }, async () => {
+  const html = `<body><form><div id="prompt-textarea" contenteditable="true"></div><button type="button" data-testid="send-button">send</button></form>
+    <button aria-label="Select ChatGPT model" aria-haspopup="menu">6.2 Sol Instant</button></body>`;
+  const p = await page('https://chatgpt.com/', html, Object.assign({}, ON, { plans: {} }));
+  await p.type('#prompt-textarea', ANALYSIS);
+  assert.match(p.badge().textContent, /Luna/, 'with nothing else to go on, the free plan');
+  // The user opens the picker: its menu has a five-step level slider.
+  const pk = p.d.querySelector('button[aria-label="Select ChatGPT model"]');
+  pk.setAttribute('aria-expanded', 'true');
+  const m = p.d.createElement('div');
+  m.setAttribute('role', 'menu');
+  m.innerHTML = '<div role="menuitem">6.2 Sol\nInstant</div><div role="slider" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"></div>';
+  p.d.body.append(m);
+  await wait(900);
+  m.remove(); pk.setAttribute('aria-expanded', 'false');
+  await wait(450);
+  assert.doesNotMatch(p.badge().textContent, /Luna/, p.badge().textContent);
+  assert.equal(p.data.seen.chatgpt.plan, 'paid');
+});
+
+test('no plan chosen: Claude and Gemini read the plan from the options their menus offer', { skip }, async () => {
+  const cases = [
+    ['https://claude.ai/chat/1', '<body><div class="ProseMirror" contenteditable="true"></div><button aria-label="Send message">s</button><button data-testid="model-selector-dropdown" aria-haspopup="menu" aria-controls="mm">Sonnet 5.6</button></body>',
+      '[data-testid=model-selector-dropdown]', '.ProseMirror', ['Opus 5.6', 'Sonnet 5.6', 'Haiku 5.5'], 'paid'],
+    ['https://gemini.google.com/app/abc', '<body><form><rich-textarea><div contenteditable="true"></div></rich-textarea><button class="send-button">s</button></form><button data-test-id="bard-mode-menu-button" aria-haspopup="menu" aria-controls="mm">Auto</button></body>',
+      '[data-test-id=bard-mode-menu-button]', 'rich-textarea [contenteditable]', ['Auto', 'Helium'], 'plus'],
+  ];
+  for (const [url, html, pkSel, box, items, plan] of cases) {
+    const p = await page(url, html, Object.assign({}, ON, { plans: {} }));
+    await p.type(box, ANALYSIS);
+    const pk = p.d.querySelector(pkSel);
+    pk.setAttribute('aria-expanded', 'true');
+    const m = p.d.createElement('div');
+    m.id = 'mm'; m.setAttribute('role', 'menu');
+    m.innerHTML = items.map((x) => `<div role="menuitemradio">${x}</div>`).join('');
+    p.d.body.append(m);
+    await wait(900);
+    assert.equal(p.data.seen && p.data.seen[url.includes('claude') ? 'claude' : 'gemini'].plan, plan, url);
+  }
+});

@@ -41,7 +41,10 @@
   // No plan chosen counts as free, unless the site's own picker shows an option that only paid plans have: then the
   // account is paid, whatever the settings say (round 23: a paid user who never opened settings got free advice).
   let pickerPlan = null;
-  const planOf = () => (state.settings && state.settings.plans[siteKey]) || pickerPlan || 'free';
+  // With no plan chosen: what the picker showed, then what the site's own model menu showed (kept with the menu's
+  // record), then the free plan. A Plus account left on "not chosen" was read as Free, so the badge suggested Think,
+  // which the Plus menu doesn't offer, and the switch failed (live check, 23 Dec).
+  const planOf = () => (state.settings && state.settings.plans[siteKey]) || pickerPlan || (state.seen && state.seen.plan) || 'free';
   function inferPlan(label) {
     if (!label || (state.settings && state.settings.plans[siteKey]) || pickerPlan) return;
     // The option the label names, and the smallest plan that has it, when the free plan doesn't (Helium means AI Plus
@@ -58,6 +61,33 @@
     visible, first, cached, getInput, getKnownPicker, labelOf, textOf, EDITABLE, TURNS, isEditable, findPicker, switchTo, highlightPicker, lastSwitch,
     menuAvailability, MENU_SELECTOR, setAvailabilityListener,
   } = A.makePage({ SITE, siteKey, S, planOf });
+  // The plan, read from the site's own model menu when the user chose none (user request, 23 Dec: "not chosen" made a
+  // Plus account read as Free, so the badge suggested an option the menu doesn't have and the switch failed).
+  // The smallest plan that offers every option the menu lets this account pick; on ChatGPT's newer picker, whose
+  // menu names one level at a time, the level slider: Free has two levels, paid plans more (Plus showed five).
+  // Only the menu's own labels and controls are read, never message text.
+  async function notePlanFromMenu(m, av) {
+    if (!alive() || (state.settings && state.settings.plans[siteKey])) return;
+    const free = A.optionsFor(siteKey, 'free').map((o) => o.id);
+    const extra = ((av && av.open) || []).filter((id) => !free.includes(id));
+    let plan = null;
+    if (extra.length) {
+      const order = Object.keys(SITE.plans).filter((p) => p !== 'free');
+      plan = order.find((p) => extra.every((id) => (SITE.plans[p] || []).includes(id))) || 'paid';
+    } else if (siteKey === 'chatgpt') {
+      const sl = m.querySelector('[role="slider"]');
+      if (sl && Number(sl.getAttribute('aria-valuemax')) >= 2) plan = 'paid';
+    }
+    // A menu that offers only free options and shows a paid one locked is a free plan.
+    if (!plan && av && av.open.length && av.locked.some((id) => !free.includes(id))) plan = 'free';
+    if (!plan || (state.seen && state.seen.plan === plan)) return;
+    state.seen = Object.assign({ ids: [], at: Date.now() }, state.seen, { plan });
+    const d0 = await store.get('seen');
+    const all0 = d0.seen || {};
+    all0[siteKey] = state.seen;
+    await store.set({ seen: all0 });
+    schedule();
+  }
   // Locked options seen in the site's own menu: kept for 3 days, cleared as soon as the menu shows them open.
   const LOCK_DAYS = 3;
   async function noteAvailability({ locked, open }) {
@@ -68,7 +98,7 @@
     // days, instead of the plan's fixed list alone (a plan setting can be out of date).
     if (open.length >= 2) {
       const prev = state.seen && state.seen.ids ? state.seen.ids.join() : '';
-      state.seen = { ids: open.slice().sort(), at: now };
+      state.seen = Object.assign({}, state.seen, { ids: open.slice().sort(), at: now });
       if (prev !== state.seen.ids.join()) { changed = true; const d0 = await store.get('seen'); const all0 = d0.seen || {}; all0[siteKey] = state.seen; await store.set({ seen: all0 }); }
     }
     for (const id of locked) { if (!(state.locked[id] > now)) changed = true; state.locked[id] = now + LOCK_DAYS * 864e5; }
@@ -657,7 +687,7 @@
       const ctl = pk.getAttribute('aria-controls');
       const menus = (n.matches(MENU_SELECTOR) ? [n] : [...n.querySelectorAll(MENU_SELECTOR)].slice(0, 3))
         .filter((m) => !ctl || m.id === ctl || m.closest('#' + CSS.escape(ctl)));
-      for (const m of menus) noteAvailability(menuAvailability(m));
+      for (const m of menus) { const av = menuAvailability(m); noteAvailability(av).then(() => notePlanFromMenu(m, av)); }
     }
     const candidates = [];
     for (const n of nodes) {
