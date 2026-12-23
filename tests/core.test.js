@@ -609,3 +609,33 @@ test("Danielle's ChatGPT chat (23 Dec): a big build and a long 3D film get High,
   assert.notEqual(detect('יש לי סרטן בשד, מה האפשרויות?').source, 'media');
   assert.notEqual(detect('docker image keeps growing, how do i shrink it').source, 'media');
 });
+
+// 30-agent test (23 Dec).
+test('30-agent test: greetings stay quiet, "write" with an algorithm or a deep analysis is not writing, Plus says Light', () => {
+  global.AIdeal = global.AIdeal || {};
+  ['request', 'examples-model', 'examples', 'classifier', 'detect', 'ranking', 'sites'].forEach((f) => require(`../src/${f}.js`));
+  const A = global.AIdeal;
+  for (const t of ['hello Claude!', 'ok thx, bye', 'היי, מה שלומך היום?', 'היי, מה שלומך? תודה על העזרה אתמול!']) assert.equal(A.detect(t).source, 'chat', t);
+  for (const t of ['hello, what is the capital of France?', 'היי, מה ההבדל בין ריבית קבועה למשתנה?']) assert.notEqual(A.detect(t).source, 'chat', t);
+  assert.equal(A.detect('נתון גרף מכוון עם משקלים שליליים. תכתוב אלגוריתם שמוצא את המסלול הקצר ביותר בין כל זוג צמתים, תוכיח את נכונותו ותנתח את הסיבוכיות.').type, 'code');
+  assert.equal(A.detect('תכתוב לי ניתוח מעמיק של ההשלכות הכלכליות של העלאת ריבית על שוק הדיור בישראל בעשור הקרוב, כולל תרחישים והנחות').type, 'analysis');
+  assert.equal(A.detect('Design and implement a distributed lock in Go on top of Redis with fencing tokens and lease renewal').type, 'code');
+  assert.equal(A.detect('תכתוב לי מייל מנומס למנהלת שאני מבקשת יום חופש').type, 'writing');
+  assert.equal(A.optionsFor('chatgpt', 'paid').find((o) => o.id === 'instant').name, '6.2 Sol Light');
+  assert.equal(A.optionsFor('chatgpt', 'free').find((o) => o.id === 'instant').name, '5.6 Luna Instant');
+});
+
+test('30-agent test: sadness, grief and loneliness with no task get no advice; a task about them still does', () => {
+  const A = global.AIdeal;
+  for (const t of ['I can\'t stop crying and I feel so alone tonight, I don\'t know who to talk to.', 'אמא שלי נפטרה אתמול ואני לא מצליחה לנשום, אני לא יודעת איך להמשיך', 'אני מרגישה שאין לי כוח יותר, הכל קורס עליי ואני לא יודעת מה לעשות']) assert.equal(A.detect(t).source, 'personal', t);
+  for (const t of ['help me write a eulogy for my dad who passed away yesterday', 'we broke up last month and im sad, can u suggest some hobbies to keep busy']) assert.notEqual(A.detect(t).source, 'personal', t);
+  assert.equal(A.detect('בכמה דרכים אפשר לסדר את האותיות של המילה MISSISSIPPI כך שאין שתי אותיות S סמוכות? הראה את כל החישוב').type, 'analysis');
+});
+
+test('30-agent test: quoted material is not a follow-up; a big legacy refactor is hard', () => {
+  const A = global.AIdeal;
+  assert.notEqual(A.detect("Fix the spelling: 'I will recieve it tomorow'").type, 'unclear');
+  ['difficulty-model', 'difficulty'].forEach((f) => require(`../src/${f}.js`));
+  const d = A.difficultyOf ? A.difficultyOf('Refactor this 2,000-line legacy Java payment module into hexagonal architecture and write a migration plan', 'code') : null;
+  assert.equal(d.level, 'hard');
+});

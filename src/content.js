@@ -515,8 +515,8 @@
   const AUTO_WAIT = 1500;
   let autoTimer = null;
   // Round 22 (15-agent test): never in another chat than the one it was armed in, never after the text changed or
-  // was sent, never while AIdeal's own menu or the site's is open, never two at once, never down a level (a step down
-  // stays a suggestion), and not in a chat where the user undid an automatic switch or keeps ignoring the suggestion.
+  // was sent, never while AIdeal's own menu or the site's is open, never two at once, never down a level unless the
+  // preference is savings (otherwise a step down stays a suggestion), and not in a chat where the user undid an automatic switch or keeps ignoring the suggestion.
   function maybeAutoSwitch(decision) {
     clearTimeout(autoTimer);
     if (!state.settings.autoSwitch || !SITE.canSwitch || newerModel() || !decision || decision.state !== 'switch' || !decision.target) return;
@@ -527,7 +527,10 @@
     if (ig && ig.id === decision.target.id && ig.n >= 3) return;
     const cur = currentOption();
     const LV = ['light', 'advanced', 'deep'];
-    if (!cur || LV.indexOf(decision.target.level) < LV.indexOf(cur.level) || decision.reason === 'step_down') return;
+    // Savings is the exception: the person asked for the lowest level that is enough, so a step down is what they
+    // switched it on for (30-agent test, 23 Dec: Extra High stayed on for "what's the capital of Australia?").
+    const down = LV.indexOf(decision.target.level) < LV.indexOf(cur ? cur.level : '') || decision.reason === 'step_down';
+    if (!cur || (down && state.settings.preference !== 'savings')) return;
     const id = decision.target.id;
     const draft = textOf(getInput()).trim();
     autoTimer = setTimeout(async () => {

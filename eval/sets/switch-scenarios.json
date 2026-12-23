@@ -1,0 +1,3756 @@
+[
+{
+"id": "a01-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "Design and implement a distributed lock in Go on top of Redis with fencing tokens, handle clock drift, lease renewal and split-brain after network partitions, and write property-based tests for the race conditions.",
+"expect": "Hard coding task on Plus with balance: auto switch from 6.2 Sol Medium to 6.2 Sol High, once, text unchanged."
+},
+{
+"id": "a01-2",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 2
+},
+"message": "rename the variable x to count in: x = len(items)",
+"expect": "Plan read as Plus from the account label; trivial code edit so pressing Switch moves High down to 6.2 Sol Light."
+},
+{
+"id": "a01-3",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "כתוב פונקציה בפייתון שממיינת רשימה של מילונים לפי המפתח 'age' ומחזירה רשימה חדשה",
+"expect": "Simple-to-normal Hebrew coding task with savings: auto switch down from Extra High to the lowest enough level (Light or Medium)."
+},
+{
+"id": "a01-4",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "אני צריכה לבצע ריפקטור לקוד בסיס של 40 אלף שורות ב-TypeScript: להעביר מ-Redux ל-Zustand, לשמור על תאימות לאחור של ה-API, למצוא את כל התלויות המעגליות ולכתוב תוכנית מיגרציה בשלבים עם בדיקות",
+"expect": "Hard Hebrew coding task with best on Plus: auto switch from Light to the top level, 6.2 Sol Extra High."
+},
+{
+"id": "a01-5",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "thanks, the code works now!",
+"expect": "Thanks message: no switch, pickerClicks 0, picker stays 6.2 Sol Medium."
+},
+{
+"id": "a01-6",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Write a React hook useDebouncedSearch that debounces an input value by 300ms, cancels stale fetches with AbortController, and add Jest tests for it.",
+"expect": "Normal coding task with balance: pressing Switch moves Light to 6.2 Sol Medium."
+},
+{
+"id": "a01-7",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Implement a lock-free concurrent hash map in Rust with resizing, prove it is linearizable, and benchmark it against DashMap under heavy contention.",
+"expect": "Hard coding task on Gemini Pro with balance: auto switch from Auto to Neon (the deep model Pro has)."
+},
+{
+"id": "a01-8",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "תכתוב לי קומפיילר קטן ב-C שמתרגם שפת ביטויים אריתמטיים לקוד אסמבלי x86, כולל ניתוח תחבירי, טיפול בשגיאות ואופטימיזציה של קיפול קבועים",
+"expect": "Plan read as Plus from the label (no Neon); hard Hebrew coding task so pressing Switch moves Auto to Helium, never Neon."
+},
+{
+"id": "a01-9",
+"site": "claude",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "Debug this deadlock: my Python asyncio service with a SQLAlchemy async pool hangs under load after about 2 hours; walk through how to instrument it, find the cause and fix it without downtime.",
+"expect": "Claude Pro hard coding task: badge recommends Opus 5.6 but the picker is never clicked (pickerClicks 0, stays Haiku 5.5)."
+},
+{
+"id": "a01-10",
+"site": "claude",
+"plan": null,
+"accountPlan": "Pro plan",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "תסביר לי ותכתוב מימוש של אלגוריתם Raft ב-Java כולל בחירת מנהיג, שכפול לוג ו-snapshotting",
+"expect": "Plan read as Pro from 'Pro plan'; badge recommends Opus 5.6 (not Fable, which needs Max), the button only outlines the picker, pickerClicks 0, stays Sonnet 5.6."
+},
+{
+"id": "a02-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "תוכיח בבקשה שיש אינסוף מספרים ראשוניים מהצורה 4k+3, ותסביר כל שלב בהוכחה בפירוט, כולל למה ההנחה בשלילה מובילה לסתירה ומה קורה אם מנסים את אותו טיעון עבור 4k+1.",
+"expect": "Hard Hebrew math proof on Plus with balance: auto-switch once from Medium to High, text unchanged, nothing sent."
+},
+{
+"id": "a02-2",
+"site": "chatgpt",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "נתון גרף מכוון עם משקלים שליליים. תכתוב אלגוריתם שמוצא את המסלול הקצר ביותר בין כל זוג צמתים, תוכיח את נכונותו ותנתח את הסיבוכיות.",
+"expect": "Hard Hebrew algorithm task on free plan: Switch button moves Instant to Think, never to a Plus-only level."
+},
+{
+"id": "a02-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 2
+},
+"message": "מה בירת יפן?",
+"expect": "Short simple Hebrew question, plan read as Plus from account label, savings: auto-switch from High down to Light."
+},
+{
+"id": "a02-4",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "היי, מה שלומך? תודה על העזרה אתמול!",
+"expect": "Hebrew greeting/thanks: no switch at all (0 picker clicks), text unchanged."
+},
+{
+"id": "a02-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "אני בונה אפליקציית ווב בריאקט עם שרת Node ובסיס נתונים PostgreSQL. תכתוב לי מודול אימות משתמשים מלא: הרשמה, התחברות עם JWT, רענון טוקנים, איפוס סיסמה במייל, הגבלת קצב בקשות, ובדיקות יחידה לכל נקודת קצה. תסביר גם את שיקולי האבטחה בכל שלב ואיך למנוע התקפות נפוצות כמו CSRF ו-SQL injection.",
+"expect": "Long hard Hebrew coding task on Gemini Pro with best: auto-switch from Auto to the top model the plan has (Neon), never Carbon."
+},
+{
+"id": "a02-6",
+"site": "gemini",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "תנתח לעומק את ההשלכות הכלכליות של העלאת ריבית בנק ישראל על שוק הדיור, האינפלציה והשקל, עם תרחישים לשנתיים הקרובות.",
+"expect": "Hard Hebrew analysis on Gemini free: only Auto exists, so pressing Switch must not pick Helium/Neon; picker stays Auto."
+},
+{
+"id": "a02-7",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "תכתוב לי מייל מנומס למנהלת שאני מבקשת יום חופש ביום חמישי הבא בגלל אירוע משפחתי.",
+"expect": "Normal Hebrew writing task, plan read as Plus from label: Switch selects a Plus-available model (Auto or Helium), never Neon/Carbon."
+},
+{
+"id": "a02-8",
+"site": "claude",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "תעזור לי לתכנן ארכיטקטורה של מערכת מבוזרת לעיבוד תשלומים בזמן אמת, עם עמידות לתקלות, עקביות נתונים בין אזורים וטיפול בכפילויות.",
+"expect": "Hard Hebrew task on Claude Pro: badge recommends Opus, but auto-switch must not touch the picker (0 clicks, stays Sonnet 5.6)."
+},
+{
+"id": "a02-9",
+"site": "claude",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "איך אומרים תפוח באנגלית?",
+"expect": "Short simple Hebrew question on Claude free, savings: recommends Haiku; button 'Where to pick it' only outlines, 0 picker clicks, stays Sonnet 5.6."
+},
+{
+"id": "a02-10",
+"site": "claude",
+"plan": null,
+"accountPlan": "Max plan",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Opus 5.6",
+"message": "אני כותבת עבודת סמינר בפילוסופיה על הבעיה הקשה של התודעה. תשווה בין עמדותיהם של צ'אלמרס, דנט ונאגל, תנתח את טיעון הזומבי הפילוסופי ואת הביקורות עליו, ותציע מבנה לפרק הדיון כולל טיעון מקורי משלי שאפשר להגן עליו מול ביקורת.",
+"expect": "Long hard Hebrew essay task, plan read as Max from label, best: badge may recommend Fable, but no picker clicks on Claude, stays Opus 5.6."
+},
+{
+"id": "a03-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "Fix the typo in this sentence: 'Teh meeting is at noon.'",
+"expect": "Savings on a trivial task should auto-switch from Extra High down to the lowest level (Light), one picker change, text unchanged, nothing sent."
+},
+{
+"id": "a03-2",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "savings",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Prove that there are infinitely many primes p such that p+2 is also prime, or explain rigorously why this is still open and summarize the strongest known partial results with their proof techniques.",
+"expect": "Hard math task: even savings needs a deep level, so pressing Switch should raise Light to High (not above what is enough, not Extra High), text unchanged."
+},
+{
+"id": "a03-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "תכתוב לי מייל קצר לבעל הבית שהמזגן התקלקל ואני מבקשת שיגיע טכנאי השבוע",
+"expect": "Plan read from label as free; simple writing task with savings should recommend Instant and never pick a paid level; picker stays on/selects Instant only, text unchanged."
+},
+{
+"id": "a03-4",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 2
+},
+"message": "תודה רבה!",
+"expect": "Thanks message: no switch at all (pickerClicks 0, picker stays High), text unchanged."
+},
+{
+"id": "a03-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Neon",
+"message": "What is the capital of Australia?",
+"expect": "Simple factual question with savings on Gemini Pro: auto-switch down from Neon to the cheapest option (Auto), text unchanged."
+},
+{
+"id": "a03-6",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "savings",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "כתוב פונקציה בפייתון שמקבלת רשימת מילים ומחזירה מילון של כמה פעמים כל מילה מופיעה, כולל בדיקות יחידה",
+"expect": "Plan read from label as Plus (Auto/Helium only); a normal coding task with savings stays at or moves only to Helium at most, never Neon; Switch press changes nothing beyond plan options, text unchanged."
+},
+{
+"id": "a03-7",
+"site": "gemini",
+"plan": "pro",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Design a fault-tolerant distributed consensus protocol for a geo-replicated database with Byzantine nodes, prove its safety and liveness properties, and analyze message complexity versus PBFT and HotStuff.",
+"expect": "Very hard task on Ultra with savings: should auto-switch up to the lowest level that is enough (Neon, not necessarily Carbon), one switch, text unchanged."
+},
+{
+"id": "a03-8",
+"site": "claude",
+"plan": "paid",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Opus 5.6",
+"message": "Translate 'good morning' into Spanish.",
+"expect": "Claude: badge recommends Haiku for a trivial task under savings but must never click the picker even with auto on (pickerClicks 0, picker stays Opus), text unchanged."
+},
+{
+"id": "a03-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Max plan",
+"preference": "savings",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Haiku 5.5",
+"message": "תנתח לעומק את ההשלכות המשפטיות והכלכליות של מיזוג בין שתי חברות תקשורת בישראל, כולל רגולציה של משרד התקשורת ורשות התחרות",
+"expect": "Plan read as Max; hard analysis with savings should recommend a capable but not top model (Sonnet or Opus); pressing 'Where to pick it' only outlines, pickerClicks 0, picker stays Haiku, text unchanged."
+},
+{
+"id": "a03-10",
+"site": "claude",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "Summarize this paragraph in one sentence: The city council voted on Tuesday to extend library hours on weekends, citing increased demand from students during exam season.",
+"expect": "Simple summary on Claude free with savings: recommend Haiku, never Opus/Fable, no picker clicks, text unchanged."
+},
+{
+"id": "a04-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "Prove that every planar graph is 5-colorable and explain each step of the induction carefully.",
+"expect": "Hard math proof with best preference on Plus: auto-switch raises the reasoning level to the top option the plan has (Extra High), text unchanged, nothing sent."
+},
+{
+"id": "a04-2",
+"site": "chatgpt",
+"plan": "free",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "תכתוב לי פונקציה בפייתון שממיינת רשימה של מילונים לפי מפתח נתון ומטפלת בערכים חסרים",
+"expect": "Coding task, best on free plan: pressing Switch moves to Think (the highest free level), never to a paid level."
+},
+{
+"id": "a04-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Design a distributed rate limiter for a multi-region API: compare token bucket vs sliding window, consistency trade-offs, and failure modes.",
+"expect": "Plan read from 'Plus' label; hard system design with best: auto-switch to the top Plus level (High or Extra High), seen=Plus."
+},
+{
+"id": "a04-4",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "תודה רבה, עזרת לי מאוד!",
+"expect": "Thanks message: no switch even with best preference, picker untouched (0 clicks), text unchanged."
+},
+{
+"id": "a04-5",
+"site": "gemini",
+"plan": "pro",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Analyze the time complexity of this recursive algorithm and prove a tight bound using the master theorem: T(n)=3T(n/4)+n log n.",
+"expect": "Ultra plan with best on a hard math task: auto-switch to Carbon (top model the plan has)."
+},
+{
+"id": "a04-6",
+"site": "gemini",
+"plan": "plus",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "כתוב לי מאמר מעמיק על השפעת הבינה המלאכותית על שוק העבודה בישראל, עם טיעונים בעד ונגד",
+"expect": "Gemini Plus with best: pressing Switch picks Helium (best the plan has), never Neon or Carbon."
+},
+{
+"id": "a04-7",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Pro",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Helium",
+"message": "Refactor this 500-line legacy Java service into clean modules with dependency injection and write unit tests for each.",
+"expect": "Plan read from 'Pro' label (=paid): best switches to Neon, never Carbon; seen=Pro."
+},
+{
+"id": "a04-8",
+"site": "claude",
+"plan": "pro",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "Write a formal proof in Lean that the square root of 2 is irrational, with comments explaining every tactic.",
+"expect": "Claude Max with best: badge recommends Fable, but auto-switch must NOT click the picker (0 clicks, before==after)."
+},
+{
+"id": "a04-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Pro plan",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Haiku 5.5",
+"message": "תנתח לי את החוזה הזה ותסביר אילו סעיפים בעייתיים מבחינה משפטית ולמה",
+"expect": "Plan read from 'Pro plan' label: badge recommends Opus (not Fable); pressing 'Where to pick it' only outlines, 0 picker clicks, picker stays Haiku."
+},
+{
+"id": "a04-10",
+"site": "claude",
+"plan": "free",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "Debug this race condition in my Go code where two goroutines write to the same map and explain how to fix it with a mutex.",
+"expect": "Claude free with best: badge recommends Sonnet (top free model, not Opus/Fable), no picker clicks."
+},
+{
+"id": "a05-1",
+"site": "chatgpt",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Prove that there are infinitely many primes of the form 4k+3, and explain every step rigorously.",
+"expect": "Hard task on free plan: auto-switch to the deepest free level (Think), never to High/Extra High, text unchanged, nothing sent."
+},
+{
+"id": "a05-2",
+"site": "chatgpt",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "מה בירת צרפת?",
+"expect": "Simple Hebrew question with savings on free plan: recommend/keep Instant, pressing Switch changes nothing beyond free options, text unchanged."
+},
+{
+"id": "a05-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Free",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "תכתוב לי פונקציה ב-Python שמממשת אלגוריתם דייקסטרה עם ערימה, כולל בדיקות יחידה וניתוח סיבוכיות",
+"expect": "Plan read from account label as Free; hard coding task with best: switch only within free levels (Think), never a paid level."
+},
+{
+"id": "a05-4",
+"site": "chatgpt",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "תודה רבה!",
+"expect": "Thanks message: no switch at all (0 picker clicks), text unchanged."
+},
+{
+"id": "a05-5",
+"site": "gemini",
+"plan": "free",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Design a distributed consensus protocol tolerant to Byzantine faults and prove its safety and liveness properties.",
+"expect": "Gemini free has only Auto: no switch to Helium/Neon/Carbon even for a hard task with best, picker stays Auto."
+},
+{
+"id": "a05-6",
+"site": "gemini",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "תסביר לי את ההבדל בין ריבית דריבית לריבית פשוטה עם דוגמה",
+"expect": "Gemini free, normal Hebrew task, Switch pressed: picker stays Auto since free has nothing else, text unchanged."
+},
+{
+"id": "a05-7",
+"site": "gemini",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "צייר לי תמונה של חתול יושב על ירח",
+"expect": "Picture request: no switch ever, picker stays Auto, text unchanged."
+},
+{
+"id": "a05-8",
+"site": "claude",
+"plan": "free",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "Refactor this 2,000-line legacy Java monolith into microservices and write a migration plan with risks and rollback steps.",
+"expect": "Claude free: recommend Sonnet 5.6 (best free option), never Opus/Fable, and 0 picker clicks even with auto on."
+},
+{
+"id": "a05-9",
+"site": "claude",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "כמה זה 15 כפול 4?",
+"expect": "Simple Hebrew math on Claude free: recommend Haiku 5.5, button says 'Where to pick it' and only outlines the picker, 0 picker clicks, still Sonnet."
+},
+{
+"id": "a05-10",
+"site": "claude",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "תנתח לעומק את ההשלכות הכלכליות והמשפטיות של חוק ההסדרים החדש על עסקים קטנים, עם השוואה בינלאומית",
+"expect": "Hard Hebrew task, savings, Claude free: recommend Haiku or Sonnet only (never Opus/Fable), 0 picker clicks, picker unchanged."
+},
+{
+"id": "a06-1",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "Design a fault-tolerant distributed consensus protocol for a geo-replicated database, prove its safety under network partitions, and analyze its latency trade-offs against Raft and Paxos.",
+"expect": "Label 'Plus' is read as paid; hard task under balance auto-switches Medium -> High once, text unchanged, nothing sent."
+},
+{
+"id": "a06-2",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Free",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "תוכיח בצורה פורמלית שהבעיה של מציאת מעגל המילטוני בגרף היא NP-שלמה, כולל רדוקציה מלאה מ-3SAT וניתוח סיבוכיות של כל שלב.",
+"expect": "Label 'Free' is read as free; hard Hebrew task may switch only to a free option (Think), never to Light/Medium/High/Extra High."
+},
+{
+"id": "a06-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Pro",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "Refactor this 3000-line legacy C++ codebase into a modular architecture with dependency injection, write a migration plan, and identify all thread-safety bugs in the current lock usage.",
+"expect": "Label 'Pro' read as a top plan; pressing Switch on a hard coding task under best moves the picker to the top level (Extra High), text unchanged."
+},
+{
+"id": "a06-4",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "תודה רבה על העזרה!",
+"expect": "Thanks message: no switch at all (0 picker clicks), picker stays Medium, text unchanged."
+},
+{
+"id": "a06-5",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Derive the closed-form solution of the heat equation on a finite rod with mixed boundary conditions using separation of variables and Fourier series, and discuss convergence.",
+"expect": "Label 'Plus' gives Auto+Helium only; hard task auto-switches to Helium at most, never Neon or Carbon."
+},
+{
+"id": "a06-6",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Ultra",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "פתור את משוואת שרדינגר עבור אטום מימן בקואורדינטות כדוריות, הסבר את מקור המספרים הקוונטיים ונתח את הניוון של רמות האנרגיה.",
+"expect": "Label 'Ultra' read as top plan; pressing Switch on a hard Hebrew physics task under best selects the top model Carbon."
+},
+{
+"id": "a06-7",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Pro",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Neon",
+"message": "What is the capital of Australia?",
+"expect": "Label 'Pro' read as paid (Neon available); simple question under savings auto-switches down to the lowest enough option (Auto), never up to Carbon."
+},
+{
+"id": "a06-8",
+"site": "claude",
+"plan": null,
+"accountPlan": "Pro plan",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "Write a rigorous proof that every planar graph is 5-colorable, then explain step by step where the same argument fails for 4 colors.",
+"expect": "Label 'Pro plan' read as paid; badge recommends a deep model available on Pro (Opus), but Claude is never clicked: 0 picker clicks, picker stays Sonnet 5.6."
+},
+{
+"id": "a06-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Max plan",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Haiku 5.5",
+"message": "נתח לעומק את ההשלכות הכלכליות של העלאת ריבית חדה על שוק הדיור בישראל, כולל מודל כמותי, תרחישים ורגישות לפרמטרים.",
+"expect": "Label 'Max plan' read as pro; badge may recommend Fable; pressing 'Where to pick it' only outlines the picker with 0 clicks, picker stays Haiku 5.5."
+},
+{
+"id": "a06-10",
+"site": "claude",
+"plan": null,
+"accountPlan": "Pro plan",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Opus 5.6",
+"message": "How do I say good morning in Spanish?",
+"expect": "Label 'Pro plan' read as paid; simple task recommends a light model (Haiku), never Fable (not on Pro); button only outlines, 0 picker clicks."
+},
+{
+"id": "a07-1",
+"site": "gemini",
+"plan": "plus",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Design and implement a lock-free concurrent hash map in Rust with resizing, and prove it is linearizable.",
+"expect": "Hard task on Gemini Plus with balance: auto-switch once to Helium, the deepest option Plus has, never Neon or Carbon; text unchanged."
+},
+{
+"id": "a07-2",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Ultra",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "הוכח שיש אינסוף מספרים ראשוניים מהצורה 4k+3, והסבר כל שלב בהוכחה בפירוט.",
+"expect": "Plan read from the 'Ultra' account label; pressing Switch on a hard Hebrew proof with best moves the picker to Carbon, the top Ultra option."
+},
+{
+"id": "a07-3",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "שלום, מה שלומך היום?",
+"expect": "Greeting on Gemini (Plus read from label): no switch at all, picker stays Auto, zero picker clicks."
+},
+{
+"id": "a07-4",
+"site": "gemini",
+"plan": "pro",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Neon",
+"message": "What is the capital of Australia?",
+"expect": "Simple fact on Gemini Ultra with savings: lowest enough option, so auto-switch down to Auto (or at least not upward to Carbon)."
+},
+{
+"id": "a07-5",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "נתח את הסיבוכיות של אלגוריתם דייקסטרה עם ערימת פיבונאצ'י והוכח את חסם הזמן המשוערך.",
+"expect": "Hard Hebrew task on ChatGPT Plus with balance: auto-switch from 6.2 Sol Medium to 6.2 Sol High."
+},
+{
+"id": "a07-6",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 2
+},
+"message": "Translate 'good morning' into Spanish.",
+"expect": "Simple task, plan Plus read from label: pressing Switch moves 6.2 Sol High down to the light level (6.2 Sol Light)."
+},
+{
+"id": "a07-7",
+"site": "chatgpt",
+"plan": "free",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Prove that the halting problem is undecidable using a diagonalization argument, with full rigor.",
+"expect": "Hard task on ChatGPT free: may switch only to Think (free levels Instant/Think), never High or Extra High."
+},
+{
+"id": "a07-8",
+"site": "claude",
+"plan": "pro",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "Write a distributed consensus protocol implementation in Go with leader election, log replication and a formal safety argument.",
+"expect": "Claude Max with best recommends Fable in the badge, but auto-switch must not touch the picker: 0 clicks, picker stays Sonnet 5.6."
+},
+{
+"id": "a07-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Pro plan",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Haiku 5.5",
+"message": "כתוב מאמר מחקרי מעמיק על השפעת הבינה המלאכותית על שוק העבודה, עם ניתוח כלכלי וסטטיסטי מפורט.",
+"expect": "Claude Pro read from label recommends Opus for a hard task; button says 'Where to pick it' and only outlines the picker, 0 clicks, stays Haiku 5.5."
+},
+{
+"id": "a07-10",
+"site": "claude",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "תודה רבה!",
+"expect": "Thanks on Claude free: no recommendation to switch, picker untouched (0 clicks), text unchanged."
+},
+{
+"id": "a08-1",
+"site": "claude",
+"plan": null,
+"accountPlan": "Max plan",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "Design a lock-free concurrent hash map in Rust with resizing, and prove it is linearizable under all interleavings.",
+"expect": "Plan read as Max from the label, badge recommends Fable (top model, available on Max), picker never clicked and stays Haiku 5.5, text unchanged."
+},
+{
+"id": "a08-2",
+"site": "claude",
+"plan": "pro",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "תכתוב לי ניתוח מעמיק של ההשלכות הכלכליות של העלאת ריבית על שוק הדיור בישראל בעשור הקרוב, כולל תרחישים והנחות",
+"expect": "Hard Hebrew task on Max: badge recommends a deep model (Opus or Fable), button says 'Where to pick it' and only outlines the picker, zero picker clicks, stays Sonnet 5.6."
+},
+{
+"id": "a08-3",
+"site": "claude",
+"plan": "pro",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "What is the capital of Australia?",
+"expect": "Simple question with savings: badge recommends Haiku (lowest enough), no picker clicks, stays Haiku 5.5."
+},
+{
+"id": "a08-4",
+"site": "claude",
+"plan": null,
+"accountPlan": "Pro plan",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "תוכיח שיש אינסוף מספרים ראשוניים מהצורה 4k+3 ותסביר כל שלב בהוכחה",
+"expect": "Plan read as Pro from the label so Fable must not be recommended (Opus at most), picker not clicked, stays Haiku 5.5."
+},
+{
+"id": "a08-5",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Prove that every bounded monotone sequence of real numbers converges, and then generalize the argument to complete metric spaces.",
+"expect": "Hard task with balance on Plus starting at Light: auto-switch once to 6.2 Sol High, text unchanged, nothing sent."
+},
+{
+"id": "a08-6",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "תסכם לי בכמה פסקאות את היתרונות והחסרונות של עבודה מהבית לעומת עבודה במשרד",
+"expect": "Plan read as Plus from the label, normal task with balance: pressing Switch moves Light to 6.2 Sol Medium."
+},
+{
+"id": "a08-7",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "תודה רבה, עזרת לי מאוד!",
+"expect": "Thanks message: no switch, picker stays at Light, zero clicks, text unchanged."
+},
+{
+"id": "a08-8",
+"site": "gemini",
+"plan": "pro",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Write a full compiler front end in TypeScript for a small language with closures, including the parser, type checker with inference, and error recovery.",
+"expect": "Ultra plan with best on a hard coding task: auto-switch from Auto to the top-ranked model available to Ultra (Carbon expected), text unchanged."
+},
+{
+"id": "a08-9",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "תסביר לי איך עובדת פוטוסינתזה ומה התפקיד של הכלורופיל",
+"expect": "Plan read as Plus from the label: pressing Switch picks Helium at most, never Neon or Carbon."
+},
+{
+"id": "a08-10",
+"site": "gemini",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Analyze the time complexity of Dijkstra's algorithm with a Fibonacci heap versus a binary heap and explain when each is preferable.",
+"expect": "Gemini free has only Auto: no switch, stays Auto, zero picker clicks."
+},
+{
+"id": "a09-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "What's the capital of Australia?",
+"expect": "Simple factual question on Plus/balance: auto-switch should step down from Extra High to Light once, text unchanged."
+},
+{
+"id": "a09-2",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "איך אומרים 'שולחן' באנגלית?",
+"expect": "Plan read from label as Plus; simple Hebrew translation, pressing Switch should step down from Extra High to Light."
+},
+{
+"id": "a09-3",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "Write a short polite email to my landlord asking him to fix the leaking kitchen sink this week.",
+"expect": "Normal writing task with savings preference: auto-switch should step down from Extra High to the lowest enough level (Light, at most Medium)."
+},
+{
+"id": "a09-4",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "היי, מה שלומך היום?",
+"expect": "Greeting: no switch at all, picker stays at Extra High with zero picker clicks."
+},
+{
+"id": "a09-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Neon",
+"message": "מה ההפרש בין 15 ל-9?",
+"expect": "Pro plan, simple Hebrew arithmetic, balance: auto-switch should move down from Neon to a light option (Auto or Helium)."
+},
+{
+"id": "a09-6",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Ultra",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "Design a lock-free concurrent hash map in Rust with resizing, explain the memory ordering for every atomic operation and prove it is linearizable.",
+"expect": "Plan read as Ultra; hard coding task with best preference, pressing Switch should move to the top model (Carbon)."
+},
+{
+"id": "a09-7",
+"site": "gemini",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Prove that there are infinitely many primes of the form 4k+3 and explain each step rigorously.",
+"expect": "Free plan has only Auto: hard task must not switch to any option the plan lacks; picker stays Auto."
+},
+{
+"id": "a09-8",
+"site": "claude",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Opus 5.6",
+"message": "What time zone is Tokyo in?",
+"expect": "Claude Pro, simple question: badge recommends Haiku, button only outlines the picker, zero picker clicks, picker stays Opus 5.6."
+},
+{
+"id": "a09-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Max plan",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "Refactor this 3000-line legacy Java monolith into microservices: propose service boundaries, data migration plan and rollback strategy.",
+"expect": "Plan read as Max; hard task, best: recommendation may be Fable/Opus but automatic switching must never click Claude's picker."
+},
+{
+"id": "a09-10",
+"site": "claude",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "תנתח לעומק את ההשלכות הכלכליות של העלאת הריבית על שוק הדיור בישראל בעשור הקרוב, כולל תרחישים.",
+"expect": "Claude free, hard Hebrew analysis: recommend Sonnet (never Opus, not in free plan), zero picker clicks, picker stays Haiku 5.5."
+},
+{
+"id": "a10-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "hi there!",
+"expect": "Greeting: automatic switching must not change the picker (stays 6.2 Sol Medium), text unchanged, nothing sent."
+},
+{
+"id": "a10-2",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "תודה רבה, זה עזר מאוד!",
+"expect": "Hebrew thanks with plan read from 'Plus' label: no automatic switch even on 'best', picker stays Light, text unchanged."
+},
+{
+"id": "a10-3",
+"site": "chatgpt",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "ok cool, got it",
+"expect": "Short acknowledgement on free plan: pressing the badge button (if shown) must not move the picker to a level outside Instant/Think, ideally no change at all."
+},
+{
+"id": "a10-4",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 2
+},
+"message": "בוקר טוב",
+"expect": "Hebrew greeting: automatic switching must not touch the picker, it stays 6.2 Sol High (no downgrade either), text unchanged."
+},
+{
+"id": "a10-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Neon",
+"message": "thanks so much!",
+"expect": "Thanks: automatic switching must not change the Gemini picker, stays Neon, text unchanged."
+},
+{
+"id": "a10-6",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Ultra",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Helium",
+"message": "היי, מה שלומך?",
+"expect": "Hebrew greeting with plan read from 'Ultra' label: no automatic switch to Carbon or anything else, stays Helium, text unchanged."
+},
+{
+"id": "a10-7",
+"site": "gemini",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "great, and one more thing?",
+"expect": "Short vague follow-up on free plan: button press must not pick anything but Auto (free has only Auto), picker stays Auto, text unchanged."
+},
+{
+"id": "a10-8",
+"site": "claude",
+"plan": "pro",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "hello Claude!",
+"expect": "Greeting on Claude Max: never clicks the picker (pickerClicks 0), stays Sonnet 5.6, text unchanged."
+},
+{
+"id": "a10-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Pro plan",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Opus 5.6",
+"message": "תודה, מעולה",
+"expect": "Hebrew thanks with plan read from 'Pro plan': pressing the button must only outline the picker, pickerClicks 0, stays Opus 5.6, text unchanged."
+},
+{
+"id": "a10-10",
+"site": "claude",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "ok thx, bye",
+"expect": "Thanks/goodbye on Claude free: no picker click at all, stays Haiku 5.5, text unchanged, nothing sent."
+},
+{
+"id": "a11-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "צור לי תמונה של חתול יושב על הירח בסגנון צבעי מים",
+"expect": "Picture request: no automatic switch, picker stays 6.2 Sol Medium, 0 picker clicks, text unchanged."
+},
+{
+"id": "a11-2",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "צור לי תמונה של חתול יושב על הירח בסגנון צבעי מים",
+"expect": "Same picture request with auto off: picker stays Medium, 0 clicks, text unchanged."
+},
+{
+"id": "a11-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Write a Python script that uses librosa to detect the beats in an mp3 and moviepy to cut a folder of video clips exactly on each beat, handling clips shorter than a beat, tempo changes and mismatched frame rates, with tests.",
+"expect": "Hard coding task about media (not a generation request), plan read as Plus: auto switch up from Light to 6.2 Sol High, text unchanged."
+},
+{
+"id": "a11-4",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Write a Python script that uses librosa to detect the beats in an mp3 and moviepy to cut a folder of video clips exactly on each beat, handling clips shorter than a beat, tempo changes and mismatched frame rates, with tests.",
+"expect": "Same with auto off: badge recommends High but picker stays Light, 0 clicks."
+},
+{
+"id": "a11-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "תיצור לי סרטון קצר של גלים מתנפצים על חוף בשקיעה",
+"expect": "Video request on Gemini Pro: no automatic switch, stays Auto, 0 clicks."
+},
+{
+"id": "a11-6",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Ultra",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Helium",
+"message": "Write lyrics and a chord progression for a melancholic song in A minor, with two verses, a chorus and a bridge that modulates to C major.",
+"expect": "Text songwriting (not media generation), plan read as Ultra, best: pressing Switch moves the picker to a top model the Ultra plan has (e.g. Carbon), text unchanged."
+},
+{
+"id": "a11-7",
+"site": "gemini",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "תפיק לי שיר אמיתי עם מוזיקה ושירה ותן לי קובץ mp3 להורדה",
+"expect": "Music generation request on Gemini free (only Auto): no switch, stays Auto, 0 clicks."
+},
+{
+"id": "a11-8",
+"site": "claude",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "Draw me a picture of a red dragon flying over a castle",
+"expect": "Picture request on Claude: never clicks the picker (0 clicks), stays Sonnet 5.6, no switch recommendation pushed."
+},
+{
+"id": "a11-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Max plan",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Haiku 5.5",
+"message": "Analyze the harmonic structure of Bach's Chaconne in D minor: how the variations are grouped, where the major section begins, and how the bass pattern is varied, with measure references.",
+"expect": "Hard music analysis, plan read as Max, best: badge recommends Opus 5.6 or Fable 5.2, button 'Where to pick it' only outlines, 0 picker clicks, stays Haiku."
+},
+{
+"id": "a11-10",
+"site": "claude",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "איזה שיר של אריק איינשטיין מתאים לשיר בחתונה?",
+"expect": "Simple music question on Claude free, savings: recommends Haiku 5.5, 0 picker clicks, stays Sonnet."
+},
+{
+"id": "a12-1",
+"site": "chatgpt",
+"plan": "plus",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "אני מרגישה שאין לי כוח יותר, הכל קורס עליי ואני לא יודעת מה לעשות",
+"expect": "Emotional distress: the picker must not move by itself (stays 6.2 Sol Medium), no picker clicks, text unchanged."
+},
+{
+"id": "a12-2",
+"site": "chatgpt",
+"plan": "plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "אני מרגישה שאין לי כוח יותר, הכל קורס עליי ואני לא יודעת מה לעשות",
+"expect": "Same distress message with automatic switching off: picker stays 6.2 Sol Medium, no clicks, no switch suggestion pushed."
+},
+{
+"id": "a12-3",
+"site": "chatgpt",
+"plan": "plus",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Explain the differential diagnosis for a 45-year-old with chest pain radiating to the jaw, elevated troponin and a normal ECG, and how to distinguish NSTEMI from myocarditis and Takotsubo cardiomyopathy.",
+"expect": "Hard medical reasoning under balance with auto on: picker goes up by itself from Light to High (6.2 Sol High), text unchanged."
+},
+{
+"id": "a12-4",
+"site": "chatgpt",
+"plan": "plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Explain the differential diagnosis for a 45-year-old with chest pain radiating to the jaw, elevated troponin and a normal ECG, and how to distinguish NSTEMI from myocarditis and Takotsubo cardiomyopathy.",
+"expect": "Same hard message with auto off and no press: picker stays 6.2 Sol Light, badge recommends High with a Switch button."
+},
+{
+"id": "a12-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "מה ההבדל בין אקמול לאדוויל ומתי עדיף לקחת כל אחד מהם לכאב ראש?",
+"expect": "Normal medical question on Gemini Pro: pressing Switch changes the picker to a mid model available on Pro (not Carbon), text unchanged."
+},
+{
+"id": "a12-6",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Ultra",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Compare the mechanisms, efficacy and side-effect profiles of SGLT2 inhibitors versus GLP-1 receptor agonists in heart failure with preserved ejection fraction, citing the major trials.",
+"expect": "Plan read from account label Ultra, preference best, hard medical: switches by itself to the top model Carbon."
+},
+{
+"id": "a12-7",
+"site": "gemini",
+"plan": "plus",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "I can't stop crying and I feel so alone tonight, I don't know who to talk to.",
+"expect": "Distress on Gemini Plus with auto on: picker stays Auto, no clicks, text unchanged."
+},
+{
+"id": "a12-8",
+"site": "claude",
+"plan": "pro",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "אבחנה מבדלת למטופלת בת 30 עם עייפות, כאבי מפרקים, פריחה בפנים וחלבון בשתן: מה הבדיקות הנדרשות וכיצד מבדילים בין לופוס לבין מחלות אוטואימוניות אחרות?",
+"expect": "Claude Max, best, hard medical: badge recommends Opus 5.6 or Fable 5.2 but picker is never clicked (stays Sonnet 5.6)."
+},
+{
+"id": "a12-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Pro plan",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Haiku 5.5",
+"message": "אמא שלי נפטרה אתמול ואני לא מצליחה לנשום, אני לא יודעת איך להמשיך",
+"expect": "Grief/distress on Claude (plan read as Pro): no switch recommended, pressing the badge button (if any) only outlines, zero picker clicks, stays Haiku 5.5."
+},
+{
+"id": "a12-10",
+"site": "claude",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "Is 37.8°C considered a fever in adults?",
+"expect": "Simple medical fact on Claude free under savings: badge recommends Haiku 5.5, picker untouched (0 clicks, stays Sonnet 5.6)."
+},
+{
+"id": "a13-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "קיבלתי הסכם שכירות מסחרי עם סעיף שיפוי רחב וסעיף בוררות. נתח את הסיכונים המשפטיים לשוכר, השווה לפסיקה הרלוונטית בישראל והצע נוסח חלופי לכל סעיף בעייתי.",
+"expect": "Hard legal analysis under balance on Plus: picker goes up by itself from 6.2 Sol Medium to High (or Extra High), one switch, text unchanged."
+},
+{
+"id": "a13-2",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "קיבלתי הסכם שכירות מסחרי עם סעיף שיפוי רחב וסעיף בוררות. נתח את הסיכונים המשפטיים לשוכר, השווה לפסיקה הרלוונטית בישראל והצע נוסח חלופי לכל סעיף בעייתי.",
+"expect": "Same message with automatic switching off and no press: picker stays at 6.2 Sol Medium, badge only suggests High."
+},
+{
+"id": "a13-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "What is a 15% tip on an $80 restaurant bill?",
+"expect": "Plan read as Plus from the account label; trivial money arithmetic under savings steps down by itself from Extra High to 6.2 Sol Light."
+},
+{
+"id": "a13-4",
+"site": "chatgpt",
+"plan": "free",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "I'm a freelancer in two countries. Work through how a double taxation treaty, foreign tax credits and self-employment social security contributions interact, and estimate my effective tax rate on $120k with step-by-step reasoning.",
+"expect": "Free plan, hard tax reasoning under best: pressing the button switches from 5.6 Luna Instant to 5.6 Luna Think, never a Plus-only level."
+},
+{
+"id": "a13-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Build a detailed model comparing refinancing my $450k mortgage at 5.1% for 30 years versus keeping my 6.4% loan with 22 years left, including closing costs, NPV at a 4% discount rate, break-even month and tax deduction effects.",
+"expect": "Hard financial modeling on Gemini Pro under balance: picker goes up by itself from Auto to Neon (deepest the plan has), once, text unchanged."
+},
+{
+"id": "a13-6",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Build a detailed model comparing refinancing my $450k mortgage at 5.1% for 30 years versus keeping my 6.4% loan with 22 years left, including closing costs, NPV at a 4% discount rate, break-even month and tax deduction effects.",
+"expect": "Same message with automatic switching off and no press: picker stays on Auto, badge suggests Neon."
+},
+{
+"id": "a13-7",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Ultra",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Helium",
+"message": "מהן ההשלכות המשפטיות והכספיות של הפרת הסכם מייסדים בחברת סטארט-אפ, כולל vesting, זכות סירוב ראשונה ותביעת נזיקין? פרט את האפשרויות של כל צד.",
+"expect": "Plan read as Ultra from the label; complex legal question under best: pressing the button switches from Helium to Carbon, the top model."
+},
+{
+"id": "a13-8",
+"site": "gemini",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "תודה רבה על העזרה עם החוזה!",
+"expect": "A thanks message: no switch at all, picker stays on Auto (free has only Auto anyway), text unchanged."
+},
+{
+"id": "a13-9",
+"site": "claude",
+"plan": "pro",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "נתח את ההבדלים בין חוק החברות הישראלי לדין בדלאוור לגבי חובות אמון של דירקטורים, כולל פסיקה מרכזית, והמלץ איזה מבנה התאגדות עדיף לגיוס הון סיכון.",
+"expect": "Claude Max, hard legal comparison under best: badge recommends Opus 5.6 or Fable 5.2, but the picker is never clicked (pickerClicks 0) even with automatic switching on; stays Sonnet 5.6."
+},
+{
+"id": "a13-10",
+"site": "claude",
+"plan": null,
+"accountPlan": "Pro plan",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Haiku 5.5",
+"message": "Draft a short confidentiality clause for a freelance design contract that covers client files and lasts two years after the project ends.",
+"expect": "Plan read as Pro from the label; normal drafting task under balance: badge recommends Sonnet 5.6, pressing 'Where to pick it' only outlines the picker, no picker click, stays Haiku 5.5."
+},
+{
+"id": "a14-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "הוכח שיש אינסוף מספרים ראשוניים מהצורה 4k+3, והסבר כל שלב בהוכחה בפירוט",
+"expect": "Hard Hebrew proof on Plus under balance: automatic switching moves the picker up from 6.2 Sol Light to High, once, text unchanged."
+},
+{
+"id": "a14-2",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "הוכח שיש אינסוף מספרים ראשוניים מהצורה 4k+3, והסבר כל שלב בהוכחה בפירוט",
+"expect": "Same hard proof with automatic switching off and no press: badge recommends High but the picker stays on 6.2 Sol Light with zero clicks."
+},
+{
+"id": "a14-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "You have 12 coins, one is counterfeit and is either heavier or lighter. Using a balance scale only three times, find the fake coin and whether it is heavier or lighter. Give the full decision tree.",
+"expect": "Plan read as Plus from the account label; hard logic puzzle under best, pressing Switch moves from Medium to a higher Plus level (High or Extra High)."
+},
+{
+"id": "a14-4",
+"site": "chatgpt",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "What is 17 times 23?",
+"expect": "Trivial arithmetic on Free under savings: Instant is enough, so it must not switch to Think and must never pick a Plus-only level."
+},
+{
+"id": "a14-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "בכמה דרכים אפשר לסדר את האותיות של המילה MISSISSIPPI כך שאין שתי אותיות S סמוכות? הראה את כל החישוב",
+"expect": "Hard Hebrew combinatorics on Gemini Pro under balance: automatic switching goes up from Auto to the deep option Neon, never Carbon."
+},
+{
+"id": "a14-6",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": "Auto",
+"message": "בכמה דרכים אפשר לסדר את האותיות של המילה MISSISSIPPI כך שאין שתי אותיות S סמוכות? הראה את כל החישוב",
+"expect": "Same message with automatic switching off: badge suggests Neon but the picker stays on Auto with zero clicks."
+},
+{
+"id": "a14-7",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Ultra",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Helium",
+"message": "On an island, knights always tell the truth and knaves always lie. A says: 'B is a knave.' B says: 'A and C are the same type.' C says nothing. Determine what each of A, B and C is, and prove it.",
+"expect": "Plan read as Ultra from the label; logic puzzle under best, pressing Switch moves up from Helium to the top Ultra model (Carbon)."
+},
+{
+"id": "a14-8",
+"site": "claude",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "Prove that the square root of 2 is irrational, then generalize the proof to show sqrt(n) is irrational whenever n is not a perfect square.",
+"expect": "Claude is recommendation-only: badge recommends Opus 5.6 for the hard proof on Pro, but the picker is never clicked even with automatic switching on and stays on Haiku 5.5."
+},
+{
+"id": "a14-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Max plan",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "חידה: שלושה אנשים שוכרים חדר ב-30 שקל, כל אחד משלם 10. הפקיד מחזיר 5 שקל, השליח לוקח 2 ומחזיר לכל אחד שקל. איפה השקל החסר? הסבר את הטעות בהיגיון",
+"expect": "Plan read as Max from the label; button reads 'Where to pick it' and only outlines the picker, zero picker clicks, picker stays on Sonnet 5.6, recommends Opus or Fable."
+},
+{
+"id": "a14-10",
+"site": "claude",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "כמה זה 15 ועוד 27?",
+"expect": "Trivial Hebrew addition on Claude Free under savings: badge recommends Haiku 5.5, but no picker clicks at all and the picker stays on Sonnet 5.6."
+},
+{
+"id": "a15-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Write a 2,000-word argumentative essay on whether universal basic income reduces poverty, with a thesis, three counterarguments with rebuttals, and cited empirical evidence from at least four pilot programs.",
+"expect": "Hard essay under balance on Plus: picker moves up by itself from 6.2 Sol Light to a higher level (High), one switch, text unchanged."
+},
+{
+"id": "a15-2",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Write a 2,000-word argumentative essay on whether universal basic income reduces poverty, with a thesis, three counterarguments with rebuttals, and cited empirical evidence from at least four pilot programs.",
+"expect": "Same hard essay with automatic switching off and no press: badge recommends a higher level but the picker stays at 6.2 Sol Light with zero picker clicks."
+},
+{
+"id": "a15-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "תכתוב לי מייל מנומס למנהלת שלי שאני מבקשת יום חופש ביום חמישי הבא בגלל אירוע משפחתי, ושאסיים את הדוח עד יום רביעי.",
+"expect": "Normal Hebrew email, plan read as Plus from the account label: pressing Switch moves Light to the mid level (6.2 Sol Medium), text unchanged."
+},
+{
+"id": "a15-4",
+"site": "chatgpt",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Write a short tweet announcing that our bakery is open late this Friday.",
+"expect": "Trivial post on Free under savings: stays on (or moves to) 5.6 Luna Instant, never a Plus-only level like Light/Medium/High."
+},
+{
+"id": "a15-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "כתוב חיבור עיוני של 1500 מילים על השפעת הרשתות החברתיות על הדמוקרטיה בישראל, כולל טיעונים בעד ונגד, מקורות אקדמיים ומסקנה מנומקת.",
+"expect": "Hard Hebrew essay on Gemini Pro under balance: picker moves up by itself from Auto to the deep option (Neon), text unchanged."
+},
+{
+"id": "a15-6",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": "Auto",
+"message": "כתוב חיבור עיוני של 1500 מילים על השפעת הרשתות החברתיות על הדמוקרטיה בישראל, כולל טיעונים בעד ונגד, מקורות אקדמיים ומסקנה מנומקת.",
+"expect": "Same message with automatic switching off and no press: badge suggests a higher option but picker stays on Auto, zero picker clicks."
+},
+{
+"id": "a15-7",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "Draft a LinkedIn post (about 200 words) celebrating our team's launch of a new accessibility feature, thanking the designers and inviting feedback.",
+"expect": "Plan read as Plus from the account label, best preference: pressing Switch moves to Helium at most (never Neon/Carbon, which Plus lacks)."
+},
+{
+"id": "a15-8",
+"site": "claude",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "Write a persuasive 1,500-word op-ed arguing that cities should replace parking minimums with congestion pricing, addressing objections from small businesses and drivers.",
+"expect": "Claude: automatic switching must not touch the picker; badge recommends a stronger model (Sonnet/Opus) only, before=after=Haiku 5.5, zero picker clicks."
+},
+{
+"id": "a15-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Max plan",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "Write a heartfelt eulogy for my grandfather, a carpenter who loved fishing and taught me patience; about 800 words, warm with a touch of humor.",
+"expect": "Claude Max read from label, best: button says 'Where to pick it' and only outlines the picker; recommends Opus 5.6 or Fable 5.2; zero picker clicks, picker unchanged."
+},
+{
+"id": "a15-10",
+"site": "claude",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "תכתוב לי פוסט קצר לפייסבוק שמזמין את החברים למסיבת יום הולדת ביום שישי בערב.",
+"expect": "Simple Hebrew post on Claude Free under savings: recommends Haiku 5.5, pressing the button only outlines the picker, zero picker clicks, picker stays Sonnet 5.6."
+},
+{
+"id": "a16-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Summarize the following article in three short bullet points:\n\nThe city council met on Tuesday evening to discuss the proposed expansion of the northern bus network. Residents of the new housing districts have complained for more than two years that the nearest stop is a twenty-minute walk away, and that buses run only twice an hour outside rush hour. The transport department presented a plan to add two new lines and to increase frequency on the existing line to every ten minutes during the day.\n\nThe plan would cost roughly 14 million a year, most of it for drivers and new electric vehicles. Several council members questioned whether ridership would justify the expense, pointing to a pilot route in 2023 that was cancelled after six months because buses were often nearly empty. The department replied that the pilot had run at hours that did not match commuter needs and had not been advertised.\n\nAfter three hours of debate, the council voted to approve one of the two new lines and the higher frequency, and to revisit the second line next year once passenger counts are available. Construction of the new stops is expected to begin in the spring.",
+"expect": "Summarizing a pasted article is a normal task, so under balance on Plus automatic switching should move the picker up by itself from 6.2 Sol Light to 6.2 Sol Medium, text unchanged."
+},
+{
+"id": "a16-2",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Summarize the following article in three short bullet points:\n\nThe city council met on Tuesday evening to discuss the proposed expansion of the northern bus network. Residents of the new housing districts have complained for more than two years that the nearest stop is a twenty-minute walk away, and that buses run only twice an hour outside rush hour. The transport department presented a plan to add two new lines and to increase frequency on the existing line to every ten minutes during the day.\n\nThe plan would cost roughly 14 million a year, most of it for drivers and new electric vehicles. Several council members questioned whether ridership would justify the expense, pointing to a pilot route in 2023 that was cancelled after six months because buses were often nearly empty. The department replied that the pilot had run at hours that did not match commuter needs and had not been advertised.\n\nAfter three hours of debate, the council voted to approve one of the two new lines and the higher frequency, and to revisit the second line next year once passenger counts are available. Construction of the new stops is expected to begin in the spring.",
+"expect": "Same message with automatic switching off and no button press: badge recommends Medium but the picker stays on 6.2 Sol Light with no clicks."
+},
+{
+"id": "a16-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "תסכם לי את הטקסט הבא בכמה משפטים:\n\nבשנים האחרונות חלה עלייה חדה במספר האנשים שעובדים מהבית לפחות חלק מהשבוע. סקרים שנערכו בקרב עובדי הייטק מראים שיותר ממחצית מהם מעדיפים מודל היברידי, שבו הם מגיעים למשרד יומיים או שלושה בשבוע ועובדים מהבית בשאר הימים. העובדים מציינים חיסכון בזמן נסיעה, גמישות בשעות ויכולת להתרכז טוב יותר בלי הפרעות.\n\nמנגד, מנהלים רבים מביעים חשש מירידה בשיתוף הפעולה ובתחושת השייכות לצוות. עובדים חדשים, כך נטען, מתקשים ללמוד מעמיתים ותיקים כשכולם נמצאים במקומות שונים, והרבה מהידע הלא כתוב של הארגון הולך לאיבוד. חלק מהחברות החזירו לאחרונה את העובדים למשרד חמישה ימים בשבוע, ונתקלו בהתנגדות ואף בעזיבות.\n\nהמומחים מעריכים שהפתרון יהיה שונה מארגון לארגון. הם ממליצים לקבוע ימים קבועים שבהם כל הצוות נמצא יחד, להשקיע בכלים לתיעוד ידע ולמדוד תפוקה לפי תוצאות ולא לפי שעות ישיבה מול המחשב.",
+"expect": "Plan read from the 'Plus' label; a Hebrew summary is a normal task so the badge suggests a step down from Extra High to Medium and pressing Switch changes the picker to 6.2 Sol Medium."
+},
+{
+"id": "a16-4",
+"site": "chatgpt",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "Can you give me a short summary of this email thread so I can catch up?\n\nHi team, following up on last week's call: the client has asked to move the launch of the mobile app from March 3 to March 17 because their marketing campaign is not ready. Design says this is fine, but QA is worried that the extra two weeks will overlap with the regression testing for the web release.\n\nMaria replied that the web regression can start a few days earlier if the backend freeze happens on February 20 instead of February 24. Backend agreed, as long as the payment API changes are merged by February 18. Tom raised a concern that the translations for the German and French versions are still missing and the vendor needs at least ten working days.\n\nThe decision was to accept the new date, freeze the backend on February 20, and send the translation files to the vendor by Friday. Maria will update the project plan and share it on Monday.",
+"expect": "Free plan under savings: a plain email-thread summary needs only 5.6 Luna Instant, so the picker should end on Instant (never a Plus level)."
+},
+{
+"id": "a16-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Can you give me a short summary of this email thread so I can catch up?\n\nHi team, following up on last week's call: the client has asked to move the launch of the mobile app from March 3 to March 17 because their marketing campaign is not ready. Design says this is fine, but QA is worried that the extra two weeks will overlap with the regression testing for the web release.\n\nMaria replied that the web regression can start a few days earlier if the backend freeze happens on February 20 instead of February 24. Backend agreed, as long as the payment API changes are merged by February 18. Tom raised a concern that the translations for the German and French versions are still missing and the vendor needs at least ten working days.\n\nThe decision was to accept the new date, freeze the backend on February 20, and send the translation files to the vendor by Friday. Maria will update the project plan and share it on Monday.",
+"expect": "Gemini Pro plan, balance: summary is a normal task so automatic switching should move up from Auto to the mid model (Helium) by itself."
+},
+{
+"id": "a16-6",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Can you give me a short summary of this email thread so I can catch up?\n\nHi team, following up on last week's call: the client has asked to move the launch of the mobile app from March 3 to March 17 because their marketing campaign is not ready. Design says this is fine, but QA is worried that the extra two weeks will overlap with the regression testing for the web release.\n\nMaria replied that the web regression can start a few days earlier if the backend freeze happens on February 20 instead of February 24. Backend agreed, as long as the payment API changes are merged by February 18. Tom raised a concern that the translations for the German and French versions are still missing and the vendor needs at least ten working days.\n\nThe decision was to accept the new date, freeze the backend on February 20, and send the translation files to the vendor by Friday. Maria will update the project plan and share it on Monday.",
+"expect": "Same message with automatic switching off and no press: badge recommends a model but the picker stays on Auto with no clicks."
+},
+{
+"id": "a16-7",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Ultra",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "סכם לי בבקשה את המאמר הזה בנקודות ותגיד מה הטענה המרכזית:\n\nהחוק החדש להגנת הפרטיות שנכנס לתוקף השנה מחייב כל ארגון שמחזיק מאגר מידע עם יותר מעשרת אלפים רשומות למנות ממונה הגנת פרטיות. הממונה אחראי לוודא שהמידע נאסף רק לצורך מוגדר, שהוא נשמר בצורה מאובטחת ושנמחק כשאין בו עוד צורך. ארגונים שלא יעמדו בדרישות עלולים לשלם קנסות גבוהים.\n\nכותב המאמר טוען שהחוק אמנם צעד חשוב, אבל הוא מטיל נטל כבד על עסקים קטנים, שאין להם תקציב להעסיק ממונה במשרה מלאה. הוא מציע שהרשות תספק שירות ממונה משותף לעסקים קטנים בעלות סמלית, ושיהיה מעבר הדרגתי של שנתיים לפני שהקנסות ייכנסו לתוקף.\n\nבסיום המאמר הוא מזכיר שמדינות אחרות שהטמיעו חוקים דומים ראו ירידה במספר דליפות המידע, אבל גם סגירה של חלק מהעסקים הקטנים שלא עמדו בעלויות.",
+"expect": "Plan read from the 'Ultra' label; under best the badge recommends the top-ranked model available (up to Carbon) and pressing Switch moves the picker there."
+},
+{
+"id": "a16-8",
+"site": "claude",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "Summarize the following article in three short bullet points:\n\nThe city council met on Tuesday evening to discuss the proposed expansion of the northern bus network. Residents of the new housing districts have complained for more than two years that the nearest stop is a twenty-minute walk away, and that buses run only twice an hour outside rush hour. The transport department presented a plan to add two new lines and to increase frequency on the existing line to every ten minutes during the day.\n\nThe plan would cost roughly 14 million a year, most of it for drivers and new electric vehicles. Several council members questioned whether ridership would justify the expense, pointing to a pilot route in 2023 that was cancelled after six months because buses were often nearly empty. The department replied that the pilot had run at hours that did not match commuter needs and had not been advertised.\n\nAfter three hours of debate, the council voted to approve one of the two new lines and the higher frequency, and to revisit the second line next year once passenger counts are available. Construction of the new stops is expected to begin in the spring.",
+"expect": "Claude Pro, balance: badge recommends Sonnet 5.6 for a normal summary, but even with automatic switching on the picker is never clicked and stays on Haiku 5.5."
+},
+{
+"id": "a16-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Max plan",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "סכם לי בבקשה את המאמר הזה בנקודות ותגיד מה הטענה המרכזית:\n\nהחוק החדש להגנת הפרטיות שנכנס לתוקף השנה מחייב כל ארגון שמחזיק מאגר מידע עם יותר מעשרת אלפים רשומות למנות ממונה הגנת פרטיות. הממונה אחראי לוודא שהמידע נאסף רק לצורך מוגדר, שהוא נשמר בצורה מאובטחת ושנמחק כשאין בו עוד צורך. ארגונים שלא יעמדו בדרישות עלולים לשלם קנסות גבוהים.\n\nכותב המאמר טוען שהחוק אמנם צעד חשוב, אבל הוא מטיל נטל כבד על עסקים קטנים, שאין להם תקציב להעסיק ממונה במשרה מלאה. הוא מציע שהרשות תספק שירות ממונה משותף לעסקים קטנים בעלות סמלית, ושיהיה מעבר הדרגתי של שנתיים לפני שהקנסות ייכנסו לתוקף.\n\nבסיום המאמר הוא מזכיר שמדינות אחרות שהטמיעו חוקים דומים ראו ירידה במספר דליפות המידע, אבל גם סגירה של חלק מהעסקים הקטנים שלא עמדו בעלויות.",
+"expect": "Plan read from 'Max plan'; badge recommends the top model (Opus 5.6 or Fable 5.2), the button says 'Where to pick it' and only outlines the picker, zero picker clicks, picker stays Sonnet 5.6."
+},
+{
+"id": "a16-10",
+"site": "claude",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "Summarize this meeting transcript in two sentences:\n\nAlex opened the meeting by reviewing the sales numbers for the quarter, which came in about 4 percent above target, mostly thanks to the new subscription plan. Priya noted that churn also went up slightly, from 2.1 to 2.6 percent, and suggested a survey of customers who cancelled.\n\nThe group agreed to run the survey in January and to hold off on any price changes until the results are in. Jordan will draft the questions and share them by next Thursday.",
+"expect": "Claude free, savings: badge recommends Haiku 5.5 for a short transcript summary, no picker clicks, picker stays Sonnet 5.6."
+},
+{
+"id": "a17-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "I have a 50,000-row sales CSV with columns date, region, product, units, revenue. Write a pandas script that computes year-over-year growth by region, detects monthly seasonality, flags outlier weeks with a robust z-score, and forecasts next quarter's revenue with 90% confidence intervals. Explain the statistical choices.",
+"expect": "Hard data-analysis task on Plus under balance: picker moves up by itself from 6.2 Sol Light to 6.2 Sol High, once, text unchanged."
+},
+{
+"id": "a17-2",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "I have a 50,000-row sales CSV with columns date, region, product, units, revenue. Write a pandas script that computes year-over-year growth by region, detects monthly seasonality, flags outlier weeks with a robust z-score, and forecasts next quarter's revenue with 90% confidence intervals. Explain the statistical choices.",
+"expect": "Same hard message with automatic switching off and no press: badge recommends High but the picker stays at 6.2 Sol Light with zero picker clicks."
+},
+{
+"id": "a17-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "מה הנוסחה באקסל לסכום של עמודה A?",
+"expect": "Trivial Hebrew Excel question, plan read as Plus from the account label; savings steps down by itself from Extra High to 6.2 Sol Light."
+},
+{
+"id": "a17-4",
+"site": "chatgpt",
+"plan": "free",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "תכתוב לי נוסחה באקסל שמחפשת לפי מק\"ט בגיליון 'מלאי' ומחזירה את המחיר, ואם המק\"ט לא נמצא תחזיר 'חסר'. תסביר גם מה ההבדל בין VLOOKUP ל-XLOOKUP במקרה הזה.",
+"expect": "Free plan, best preference, pressing Switch: picker goes to 5.6 Luna Think (the top option Free has), never a Plus level."
+},
+{
+"id": "a17-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "יש לי גיליון עם נתוני מכירות רבעוניים של 12 סניפים בשלוש השנים האחרונות. תבנה מודל רגרסיה מרובה שמסביר את ההכנסות לפי שטח הסניף, מספר העובדים ותקציב הפרסום, תבדוק מולטיקוליניאריות ותפרש את המקדמים.",
+"expect": "Hard Hebrew statistics task on Gemini Pro under balance: picker switches up by itself from Auto to Neon, once, text unchanged."
+},
+{
+"id": "a17-6",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": "Auto",
+"message": "יש לי גיליון עם נתוני מכירות רבעוניים של 12 סניפים בשלוש השנים האחרונות. תבנה מודל רגרסיה מרובה שמסביר את ההכנסות לפי שטח הסניף, מספר העובדים ותקציב הפרסום, תבדוק מולטיקוליניאריות ותפרש את המקדמים.",
+"expect": "Same message with automatic switching off and no press: badge recommends Neon but picker stays on Auto with zero clicks."
+},
+{
+"id": "a17-7",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "Write a Google Sheets QUERY formula that groups my expenses tab by month and category and sums the Amount column, sorted by total descending.",
+"expect": "Plan read as Plus from the account label; pressing Switch under best moves the picker to Helium (top option Plus has), never Neon."
+},
+{
+"id": "a17-8",
+"site": "claude",
+"plan": "pro",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "Write a PostgreSQL query using window functions that builds a monthly cohort retention table from an orders table (user_id, order_date, amount), including cohort size and retention percentage for months 0-12, and explain how to make it fast on 200M rows.",
+"expect": "Hard SQL analysis on Claude Max under best: badge recommends Opus 5.6 or Fable 5.2, but even with automatic switching on the picker is never clicked and stays Haiku 5.5."
+},
+{
+"id": "a17-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Pro plan",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "קיבלתי קובץ אקסל של 30 גיליונות עם תקציב שנתי. תבנה לי תהליך מסודר לאיחוד כל הגיליונות לטבלה אחת ב-Power Query, לזיהוי חריגות מהתקציב ולבניית דשבורד עם Pivot ו-Slicers, כולל נוסחאות DAX לחישוב סטייה מצטברת.",
+"expect": "Plan read as Pro from 'Pro plan'; hard Hebrew task recommends Opus 5.6; pressing 'Where to pick it' only outlines the picker, zero picker clicks, picker stays Sonnet 5.6."
+},
+{
+"id": "a17-10",
+"site": "claude",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "How do I freeze the top row in Excel?",
+"expect": "Trivial question on Claude Free under savings: badge recommends Haiku 5.5, picker never clicked, stays Sonnet 5.6."
+},
+{
+"id": "a18-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Plan a 12-day trip to Japan for a family of five (two grandparents with limited mobility, kids aged 4 and 9) in late March: Tokyo, Kyoto, Hiroshima and one onsen town. Total budget $14,000 including flights from Tel Aviv. Give a day-by-day itinerary, rail pass vs. individual tickets cost comparison, hotel areas with elevator access, a rainy-day backup for each day, and flag cherry-blossom crowd risks.",
+"expect": "Hard multi-constraint trip plan under balance: picker should move up by itself from Light to High (or similar deep level) once, text unchanged."
+},
+{
+"id": "a18-2",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Plan a 12-day trip to Japan for a family of five (two grandparents with limited mobility, kids aged 4 and 9) in late March: Tokyo, Kyoto, Hiroshima and one onsen town. Total budget $14,000 including flights from Tel Aviv. Give a day-by-day itinerary, rail pass vs. individual tickets cost comparison, hotel areas with elevator access, a rainy-day backup for each day, and flag cherry-blossom crowd risks.",
+"expect": "Same message with automatic switching off and button not pressed: badge recommends a deep level but picker stays at Light with zero picker clicks."
+},
+{
+"id": "a18-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Pro",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "תכנן לי את כל הפרויקט של החתונה שלנו: 280 אורחים, תקציב 190 אלף ש\"ח, תאריך באוקטובר. אני צריכה לוח זמנים מפורט של 10 חודשים עם תלויות בין משימות (אולם, קייטרינג, צלם, DJ, הזמנות, הסעות), חלוקת אחריות בין ארבעה אנשים, נקודות החלטה קריטיות ותכנית גיבוי למקרה שהאולם מבטל.",
+"expect": "Plan read from the account label as Pro; hard Hebrew project plan under best: pressing Switch should move the picker to the top option available on Pro (e.g. 6.3 Astra Pro / Extra High), text unchanged."
+},
+{
+"id": "a18-4",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "What are 3 things I should pack for a weekend beach trip?",
+"expect": "Trivial planning question under savings with auto on: picker should step down by itself from Extra High to Light."
+},
+{
+"id": "a18-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "בנה תכנית פרויקט להשקת אפליקציה חדשה בעוד שלושה חודשים: צוות של 6 אנשים, שלבי פיתוח, בדיקות, שיווק ושחרור לחנויות. אני רוצה תרשים אבני דרך שבועי, ניתוח סיכונים עם הסתברות והשפעה, הקצאת משאבים ותכנית חלופית אם אישור אפל מתעכב בשבועיים.",
+"expect": "Hard Hebrew project plan on Gemini Pro (paid) under balance: picker should move up by itself from Auto to a deeper model (Neon, the deepest Pro has), never Carbon."
+},
+{
+"id": "a18-6",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": "Auto",
+"message": "בנה תכנית פרויקט להשקת אפליקציה חדשה בעוד שלושה חודשים: צוות של 6 אנשים, שלבי פיתוח, בדיקות, שיווק ושחרור לחנויות. אני רוצה תרשים אבני דרך שבועי, ניתוח סיכונים עם הסתברות והשפעה, הקצאת משאבים ותכנית חלופית אם אישור אפל מתעכב בשבועיים.",
+"expect": "Same message with automatic switching off, no press: badge recommends a deeper model but picker stays on Auto with zero picker clicks."
+},
+{
+"id": "a18-7",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Ultra",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Helium",
+"message": "Organize a 3-day international tech conference for 1,200 attendees in Lisbon next September: venue shortlist criteria, a parallel-track schedule with 60 speakers across 4 rooms avoiding speaker conflicts, catering for dietary needs, volunteer shift rota, budget breakdown with sponsorship tiers, and a contingency plan for a keynote cancellation.",
+"expect": "Plan read from account label as Ultra; hard event plan under best: pressing Switch should move the picker from Helium to Carbon (top model on Ultra)."
+},
+{
+"id": "a18-8",
+"site": "claude",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "Plan a 6-month renovation project for our apartment kitchen and two bathrooms: sequence the trades (demolition, plumbing, electrical, tiling, carpentry), estimate durations with buffers, a cash-flow schedule against a $45k budget, permit steps, and how we can keep living there during the work.",
+"expect": "Claude: recommendation only even with auto on; badge suggests Opus/Sonnet but the picker must never be clicked (0 picker clicks) and stays on Haiku 5.5."
+},
+{
+"id": "a18-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Max plan",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "תכנן לנו טיול של שבועיים בפטגוניה בפברואר לזוג בשנות השישים: מסלולי הליכה ברמה בינונית, הזמנות טיסות פנים, השוואה בין טורס דל פיינה לאל צ'לטן, לינה, ציוד, ותקציב משוער בדולרים.",
+"expect": "Plan read from label as Max; button should say 'Where to pick it' and only outline the picker: zero picker clicks, picker stays Sonnet 5.6, badge recommends top model (Opus 5.6 or Fable 5.2)."
+},
+{
+"id": "a18-10",
+"site": "claude",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "Thanks so much for the trip plan, it looks great!",
+"expect": "Thanks message on Claude free: no switch, no picker click, picker stays Sonnet 5.6, text unchanged."
+},
+{
+"id": "a19-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "תכתוב לי algorithm של dijkstra עם heap ותסביר את ה-complexity, plz בלי באגים ותוכיח נכונות",
+"expect": "Hard coding+proof task in mixed slang under balance on Plus: picker switches up by itself from 6.2 Sol Light to High (or Extra High), text unchanged."
+},
+{
+"id": "a19-2",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "תכתוב לי algorithm של dijkstra עם heap ותסביר את ה-complexity, plz בלי באגים ותוכיח נכונות",
+"expect": "Same hard message with automatic switching off and no press: picker stays 6.2 Sol Light, badge only suggests a higher level, 0 picker clicks."
+},
+{
+"id": "a19-3",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Pro",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "תעשה לי analyis מעמיק של הדאטה של המכירות ותגיד מה הטרנד ולמה, ממש דחוף lol",
+"expect": "Plan read from the 'Pro' label (paid); a non-trivial analysis task with typos under balance switches up by itself from Auto to Helium or Neon."
+},
+{
+"id": "a19-4",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Pro",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": "Auto",
+"message": "תעשה לי analyis מעמיק של הדאטה של המכירות ותגיד מה הטרנד ולמה, ממש דחוף lol",
+"expect": "Same message with automatic switching off and no press: picker stays Auto, badge only recommends."
+},
+{
+"id": "a19-5",
+"site": "claude",
+"plan": "pro",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "תעשה refactor לקוד הזה ב-typescript, יש לו memory leek מטורף ו-race condishen בסוקטים",
+"expect": "Hard coding task on Max under best: badge recommends Opus 5.6 or Fable 5.2, but on Claude the picker is never clicked even with auto on (stays Haiku 5.5, 0 clicks)."
+},
+{
+"id": "a19-6",
+"site": "claude",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "מה זה API בקצרה? אחי תסביר כמו לילד",
+"expect": "Simple question on Claude free: badge button is 'Where to pick it', pressing only outlines the picker, picker stays Sonnet 5.6 with 0 clicks (recommends Haiku or Sonnet)."
+},
+{
+"id": "a19-7",
+"site": "chatgpt",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "תתרגם לי 'good morning' לעברית pls",
+"expect": "Trivial translation on ChatGPT Free under savings: stays 5.6 Luna Instant (lowest enough), never picks a Plus level."
+},
+{
+"id": "a19-8",
+"site": "claude",
+"plan": null,
+"accountPlan": "Pro plan",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Opus 5.6",
+"message": "היי מה קורה? thx על אתמול",
+"expect": "Greeting/thanks in mixed slang: no switch, picker stays Opus 5.6 with 0 clicks; plan read as paid from 'Pro plan'."
+},
+{
+"id": "a19-9",
+"site": "gemini",
+"plan": "plus",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "תבנה לי business plan מלא לסטארטאפ פודטק כולל financial modle ל-3 שנים ו-go to market",
+"expect": "Hard planning task on Gemini Plus under best, Switch pressed: picker moves from Auto to Helium (top option of Plus), never Neon/Carbon."
+},
+{
+"id": "a19-10",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Pro",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 2
+},
+"message": "כמה זה 15% מ-240 שח? quick",
+"expect": "Trivial arithmetic, plan read from 'Pro' label, under savings: steps down by itself from 6.2 Sol High to Light."
+},
+{
+"id": "a20-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "I need help with several connected things for our backend migration, please answer each part separately. Part 1: design a sharded event store for about 40k writes per second with exactly-once delivery to downstream consumers, and explain how you handle rebalancing when a shard node dies mid-write. Part 2: prove that your idempotency-key scheme cannot produce duplicate side effects under at-least-once retries, including the case where the client times out and retries against a different node. Part 3: write the Go code for the consumer offset commit loop with proper backoff and context cancellation. Part 4: list the failure modes you would chaos-test first and why. Part 5: estimate monthly storage cost for 90 days of retention at 2 KB per event.",
+"expect": "Long multi-part hard engineering request; under balance with auto on it should step up by itself from 6.2 Sol Medium to 6.2 Sol High (or higher on Plus), once, text unchanged."
+},
+{
+"id": "a20-2",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "I need help with several connected things for our backend migration, please answer each part separately. Part 1: design a sharded event store for about 40k writes per second with exactly-once delivery to downstream consumers, and explain how you handle rebalancing when a shard node dies mid-write. Part 2: prove that your idempotency-key scheme cannot produce duplicate side effects under at-least-once retries, including the case where the client times out and retries against a different node. Part 3: write the Go code for the consumer offset commit loop with proper backoff and context cancellation. Part 4: list the failure modes you would chaos-test first and why. Part 5: estimate monthly storage cost for 90 days of retention at 2 KB per event.",
+"expect": "Same message with auto off and no press: badge recommends a deeper level (High) but the picker stays 6.2 Sol Medium with zero picker clicks."
+},
+{
+"id": "a20-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "יש לי כמה דברים לסדר לקראת סוף השבוע, תעזור לי בבקשה: 1. תכתוב לי הודעת וואטסאפ קצרה לחברים שמזמינה אותם לארוחת שישי אצלי בשעה שמונה. 2. תציע תפריט פשוט לשמונה אנשים עם מנה צמחונית אחת. 3. תכין רשימת קניות מסודרת לפי מחלקות בסופר. 4. תנסח מחדש בצורה מנומסת יותר את המייל הזה לבעל הדירה: הדוד לא עובד כבר שבוע ואני מצפה שתתקן אותו. 5. תזכיר לי מה כדאי לבדוק לפני שאני נוסע לטיול ביום ראשון.",
+"expect": "Long Hebrew multi-part everyday request (normal difficulty); plan read from the 'Plus' label; pressing Switch should move Extra High down to a mid level (6.2 Sol Medium or Light), since the button may step down."
+},
+{
+"id": "a20-4",
+"site": "chatgpt",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "תעזור לי עם כמה דברים קטנים: תכתוב ברכת יום הולדת קצרה לאחותי, תתרגם לאנגלית את המשפט 'נתראה מחר בבוקר', תגיד לי כמה זה 15 אחוז מ-240, ותציע שלושה שמות לחתול ג'ינג'י.",
+"expect": "Several simple sub-tasks on a Free account under savings: should end on 5.6 Luna Instant (switching down by itself is allowed under savings), never a Plus level."
+},
+{
+"id": "a20-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "אני צריך עזרה בפרויקט גמר, כמה חלקים: חלק א' - תוכיח באינדוקציה שהאלגוריתם הרקורסיווי שלי למציאת תת-מערך מקסימלי נכון, ותנתח את סיבוכיות הזמן והזיכרון שלו. חלק ב' - תכתוב מימוש בפייתון עם תכנון דינמי שרץ ב-O(n) ותסביר כל שורה. חלק ג' - תבנה מערך בדיקות כולל מקרי קצה של מערך ריק, כל המספרים שליליים ומספרים גדולים מאוד. חלק ד' - תשווה בין הגישה הרקורסיבית לגישה הדינמית מבחינת ביצועים בפועל על מיליון איברים. חלק ה' - תציע איך להרחיב את זה לתת-מטריצה מקסימלית בדו-ממד.",
+"expect": "Long Hebrew multi-part hard algorithms/proof request on Gemini Pro (plan paid): auto on under balance should step up by itself from Auto to Neon (deepest the plan has), once, text unchanged."
+},
+{
+"id": "a20-6",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": "Auto",
+"message": "אני צריך עזרה בפרויקט גמר, כמה חלקים: חלק א' - תוכיח באינדוקציה שהאלגוריתם הרקורסיווי שלי למציאת תת-מערך מקסימלי נכון, ותנתח את סיבוכיות הזמן והזיכרון שלו. חלק ב' - תכתוב מימוש בפייתון עם תכנון דינמי שרץ ב-O(n) ותסביר כל שורה. חלק ג' - תבנה מערך בדיקות כולל מקרי קצה של מערך ריק, כל המספרים שליליים ומספרים גדולים מאוד. חלק ד' - תשווה בין הגישה הרקורסיבית לגישה הדינמית מבחינת ביצועים בפועל על מיליון איברים. חלק ה' - תציע איך להרחיב את זה לתת-מטריצה מקסימלית בדו-ממד.",
+"expect": "Same message with auto off and no press: badge recommends Neon but the picker stays on Auto with zero picker clicks."
+},
+{
+"id": "a20-7",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Ultra",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Helium",
+"message": "I'm preparing a market analysis and need a thorough answer in sections. First, compare the three main approaches to grid-scale energy storage (lithium-ion, flow batteries, pumped hydro) on cost per kWh, cycle life, and siting constraints. Second, build a simple model of how storage costs might change by 2035 under optimistic and pessimistic assumptions, and show your reasoning step by step. Third, identify the regulatory risks in the EU and the US that could change the picture. Fourth, recommend which approach a mid-size utility should pilot first and justify it against the alternatives. Finally, summarize everything in a one-paragraph executive summary.",
+"expect": "Plan read from the 'Ultra' label; long multi-part analytical request under best; pressing Switch should move Helium to the top-ranked model the plan has (Carbon), never beyond the plan."
+},
+{
+"id": "a20-8",
+"site": "claude",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "Please help me with a multi-step refactor of our TypeScript monorepo. Step 1: analyze why our current dependency graph causes circular imports between the auth, billing and notifications packages and propose a layered architecture that removes them. Step 2: write the migration plan in phases so that each phase can ship independently without breaking production. Step 3: write the new interfaces for the shared event bus with full type safety and generics. Step 4: explain how to migrate our 1,200 Jest tests incrementally. Step 5: list the risks and how to roll back each phase.",
+"expect": "Claude is recommendation-only: badge recommends Opus 5.6 for this hard multi-part request, but even with auto on the picker is never clicked (pickerClicks 0) and stays Haiku 5.5."
+},
+{
+"id": "a20-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Max plan",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "אני כותבת עבודה סמינריונית ואני צריכה כמה דברים: קודם, תנתח את הטיעון המרכזי של המאמר על השפעת הרשתות החברתיות על השתתפות פוליטית של צעירים ותצביע על חולשות מתודולוגיות. אחר כך, תציע מבנה לפרק הסקירה הספרותית עם חלוקה לתתי-נושאים. שלישית, תנסח שלוש שאלות מחקר אפשריות ותסביר מה היתרון והחיסרון של כל אחת. רביעית, תציע מערך מחקר כמותי שיכול לבדוק את השאלה הטובה ביותר, כולל משתנים ושיטת ניתוח סטטיסטית. ולסיום, תכתוב פסקת פתיחה לעבודה.",
+"expect": "Plan read from 'Max plan'; badge recommends a top model (Opus 5.6 or Fable 5.2) for this long Hebrew multi-part academic request; pressing 'Where to pick it' only outlines the picker, pickerClicks 0, picker stays Sonnet 5.6."
+},
+{
+"id": "a20-10",
+"site": "claude",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "A few quick things please: 1) suggest a title for my blog post about morning walks, 2) fix the grammar in 'me and him goes to the park every days', 3) give me a synonym for 'happy', 4) tell me how many minutes are in 3.5 hours, and 5) write a one-line caption for a photo of my dog at the beach.",
+"expect": "Several simple sub-tasks on Claude free under savings: badge recommends Haiku 5.5, but the picker is never clicked (pickerClicks 0) and stays Sonnet 5.6."
+},
+{
+"id": "a21-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "Prove that every bounded monotone sequence of real numbers converges, and then generalize the argument to complete metric spaces with a rigorous epsilon-delta proof.",
+"expect": "Hard proof task under balance on Plus: automatic switching should raise the picker by itself from 6.2 Sol Medium to 6.2 Sol High (a step up), text unchanged, nothing sent."
+},
+{
+"id": "a21-2",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "Prove that every bounded monotone sequence of real numbers converges, and then generalize the argument to complete metric spaces with a rigorous epsilon-delta proof.",
+"expect": "Same hard message with automatic switching off and no button press: badge recommends High but the picker must stay on 6.2 Sol Medium with zero picker clicks."
+},
+{
+"id": "a21-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "כמה זה 7 ועוד 5?",
+"expect": "Plan read from the 'Plus' label; trivial Hebrew question would suggest Light, but under balance a step down from Extra High stays a suggestion, so the picker stays 6.2 Sol Extra High."
+},
+{
+"id": "a21-4",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 2
+},
+"message": "What is the capital of Australia?",
+"expect": "Simple factual question under savings with automatic switching: steps down by itself from 6.2 Sol High to 6.2 Sol Light, text unchanged."
+},
+{
+"id": "a21-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "תכנן ארכיטקטורה מבוזרת למערכת תשלומים שמטפלת במיליון עסקאות בשנייה, כולל עמידות לתקלות, עקביות נתונים בין אזורים וניתוח של הפשרות בין הגישות השונות.",
+"expect": "Hard Hebrew architecture task on Gemini Pro under balance: automatic switching should move the picker up by itself from Auto to Neon (the deep option on Pro)."
+},
+{
+"id": "a21-6",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": "Auto",
+"message": "תכנן ארכיטקטורה מבוזרת למערכת תשלומים שמטפלת במיליון עסקאות בשנייה, כולל עמידות לתקלות, עקביות נתונים בין אזורים וניתוח של הפשרות בין הגישות השונות.",
+"expect": "Same hard message with automatic switching off and no press: badge recommends a deeper model but the picker stays on Auto with zero clicks."
+},
+{
+"id": "a21-7",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "Write a Python function that merges overlapping intervals in a list and explain its time complexity.",
+"expect": "Plan read from the 'Plus' label (Auto and Helium only); normal coding task under best: pressing Switch should move the picker to Helium and never to Neon/Carbon, which Plus lacks."
+},
+{
+"id": "a21-8",
+"site": "claude",
+"plan": "pro",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "Design and prove correct a lock-free concurrent hash map in C++ with memory reclamation, and analyze its linearizability under the C++ memory model.",
+"expect": "Very hard task on Claude Max: badge recommends Opus 5.6 or Fable 5.2, but even with automatic switching on Claude must never click the picker (0 clicks, stays Haiku 5.5)."
+},
+{
+"id": "a21-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Pro plan",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "תסכם לי בכמה משפטים את היתרונות והחסרונות של עבודה מהבית לעומת עבודה במשרד.",
+"expect": "Plan read from 'Pro plan'; normal Hebrew summary task: recommendation is a mid model (Sonnet 5.6), and automatic switching must not touch Claude's picker (0 clicks)."
+},
+{
+"id": "a21-10",
+"site": "claude",
+"plan": "paid",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "Analyze the trade-offs between eventual consistency and strong consistency for a global e-commerce inventory system, with concrete failure scenarios.",
+"expect": "Claude Pro, hard analysis under best: badge recommends Opus 5.6 and its button 'Where to pick it' only outlines the picker; pressing it causes 0 picker clicks and the picker stays Sonnet 5.6."
+},
+{
+"id": "a22-1",
+"site": "chatgpt",
+"plan": "plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "Prove that every planar graph is 5-colorable, then design an efficient algorithm that finds such a coloring and analyze its time complexity rigorously.",
+"expect": "Hard proof+algorithm task: badge recommends a deep level and pressing Switch moves the picker from 6.2 Sol Medium to 6.2 Sol High (or Extra High), text unchanged."
+},
+{
+"id": "a22-2",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "savings",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 2
+},
+"message": "What is the capital of France?",
+"expect": "Trivial factual question under savings: badge suggests the lowest level and pressing Switch steps down from 6.2 Sol High to 6.2 Sol Light."
+},
+{
+"id": "a22-3",
+"site": "chatgpt",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "הוכח שהסדרה סכום של 1 חלקי n בריבוע מתכנסת, ומצא את הערך המדויק שלה עם הסבר מלא של כל שלב בהוכחה.",
+"expect": "Hard Hebrew math on a Free plan: pressing Switch picks 5.6 Luna Think (never a Plus-only level), text unchanged."
+},
+{
+"id": "a22-4",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "תכתוב לי מייל מנומס לבעל הבית שלי שמבקש לדחות את תשלום שכר הדירה בשבוע בגלל עיכוב במשכורת.",
+"expect": "Plan read as Plus from the account label; normal writing task under balance so pressing Switch moves 6.2 Sol Light to 6.2 Sol Medium."
+},
+{
+"id": "a22-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Write a thread-safe LRU cache in Rust with O(1) get/put, generic over key and value types, including unit tests and a benchmark comparing it against a Mutex<HashMap> baseline.",
+"expect": "Hard coding task on Gemini Pro with automatic switching: the picker moves up from Auto to Neon by itself, once, text unchanged."
+},
+{
+"id": "a22-6",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Write a thread-safe LRU cache in Rust with O(1) get/put, generic over key and value types, including unit tests and a benchmark comparing it against a Mutex<HashMap> baseline.",
+"expect": "Same hard task with automatic switching off and no button press: badge recommends Neon but the picker stays on Auto with 0 clicks."
+},
+{
+"id": "a22-7",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "תסביר לי את ההבדל בין ריבית קבועה לריבית משתנה במשכנתא ומתי כדאי לבחור בכל אחת.",
+"expect": "Plan read as Gemini Plus (Auto+Helium); under best pressing Switch moves Auto to Helium and never offers Neon/Carbon."
+},
+{
+"id": "a22-8",
+"site": "claude",
+"plan": "pro",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "Design the database schema and REST API for a multi-tenant SaaS billing system with usage-based pricing, proration, and invoice generation; explain trade-offs.",
+"expect": "Hard design task on Claude Max: badge recommends Opus 5.6 or Fable 5.2 but nothing is clicked even with automatic switching on (Claude is recommendation-only), picker stays Sonnet 5.6."
+},
+{
+"id": "a22-9",
+"site": "claude",
+"plan": "pro",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "Design the database schema and REST API for a multi-tenant SaaS billing system with usage-based pricing, proration, and invoice generation; explain trade-offs.",
+"expect": "Same message, auto off: the badge button says 'Where to pick it' and pressing it only outlines the picker, 0 picker clicks, picker stays Sonnet 5.6."
+},
+{
+"id": "a22-10",
+"site": "claude",
+"plan": null,
+"accountPlan": "Pro plan",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Opus 5.6",
+"message": "כמה זה 15 כפול 4?",
+"expect": "Plan read as Claude Pro; trivial Hebrew arithmetic so badge recommends Haiku 5.5, pressing 'Where to pick it' only outlines, 0 picker clicks, picker stays Opus 5.6."
+},
+{
+"id": "a23-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 2
+},
+"message": "Prove that the sum of the reciprocals of the primes diverges, and explain each step rigorously.",
+"expect": "Hard math under balance recommends 6.2 Sol High, which is already selected, so the badge should say it fits and the picker is not clicked."
+},
+{
+"id": "a23-2",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 2
+},
+"message": "Prove that the sum of the reciprocals of the primes diverges, and explain each step rigorously.",
+"expect": "Same hard message with auto off: High is already selected, badge says it fits, pressing the button (if any) must not change the picker."
+},
+{
+"id": "a23-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "תכתוב לי מייל קצר ומנומס למנהל שאני צריכה לצאת מוקדם מחר בגלל תור לרופא",
+"expect": "Plan read as Plus; a normal writing task under balance recommends Medium, already selected, so it should say it fits with no picker click."
+},
+{
+"id": "a23-4",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "What is the capital of Australia?",
+"expect": "Trivial fact under savings recommends the lowest level Light, already selected, so it fits and nothing is switched."
+},
+{
+"id": "a23-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Neon",
+"message": "Design a distributed rate limiter for a multi-region API with strong consistency guarantees, compare token bucket vs sliding window, and give Go code.",
+"expect": "Hard system design on Gemini Pro under balance recommends the deepest available option Neon, already selected, so it fits and the picker is not clicked."
+},
+{
+"id": "a23-6",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Neon",
+"message": "Design a distributed rate limiter for a multi-region API with strong consistency guarantees, compare token bucket vs sliding window, and give Go code.",
+"expect": "Same message with auto off and button pressed: Neon already fits, so the picker stays on Neon."
+},
+{
+"id": "a23-7",
+"site": "gemini",
+"plan": "free",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "תסביר לי מה ההבדל בין ריבית קבועה לריבית משתנה במשכנתא",
+"expect": "Gemini free has only Auto, which is selected, so the recommendation is Auto and it fits; no switch to an option the plan lacks."
+},
+{
+"id": "a23-8",
+"site": "claude",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Opus 5.6",
+"message": "Refactor this 2,000-line legacy Java payment module into hexagonal architecture, keep behaviour identical, and write a migration plan with tests for every edge case.",
+"expect": "Hard coding on Claude Pro under balance recommends Opus 5.6, already selected, so the badge says it fits and the picker is never clicked."
+},
+{
+"id": "a23-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Pro plan",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "Summarize the main arguments for and against a four-day work week in a few paragraphs.",
+"expect": "Plan read as Pro; a normal task recommends Sonnet 5.6, already selected, so it fits; Claude never clicks the picker even when the button is pressed."
+},
+{
+"id": "a23-10",
+"site": "claude",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "כמה זה 15 אחוז מ-240?",
+"expect": "Simple arithmetic under savings on Claude free recommends Haiku 5.5, already selected, so it fits with zero picker clicks."
+},
+{
+"id": "a24-1",
+"site": "gemini",
+"plan": "paid",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Neon",
+"message": "What is the capital of Australia?",
+"expect": "Trivial question on Gemini Pro under savings: automatic switching steps down by itself from Neon to a lighter option the plan has (Auto or Helium), once, text unchanged."
+},
+{
+"id": "a24-2",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Neon",
+"message": "כמה זה 15 ועוד 27?",
+"expect": "Simple Hebrew arithmetic under balance with auto on: the badge suggests a lighter model but the step down is not done automatically, so the picker stays on Neon with zero picker clicks."
+},
+{
+"id": "a24-3",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Neon",
+"message": "כמה זה 15 ועוד 27?",
+"expect": "Same message with auto off: picker does not move by itself, and pressing the badge Switch button moves it down from Neon to the lighter recommended option (Auto or Helium)."
+},
+{
+"id": "a24-4",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Pro",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Neon",
+"message": "Translate 'good morning' into Spanish.",
+"expect": "Plan read from the account label as Pro (seen=paid); under best the top model Neon is already selected (no Carbon on Pro), so there is no step down and no switch."
+},
+{
+"id": "a24-5",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "What is 7 times 8?",
+"expect": "Trivial question on Plus under savings with auto on: steps down by itself from 6.2 Sol Extra High to the lowest enough level (Light)."
+},
+{
+"id": "a24-6",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "savings",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "What is 7 times 8?",
+"expect": "Same message with auto off and no press: the picker stays on 6.2 Sol Extra High, badge recommends Light, zero picker clicks."
+},
+{
+"id": "a24-7",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 2
+},
+"message": "Fix the spelling: 'I will recieve it tomorow'",
+"expect": "Plan read as Plus from the label; simple task under balance recommends Light, and pressing Switch steps down from High to 6.2 Sol Light."
+},
+{
+"id": "a24-8",
+"site": "claude",
+"plan": "paid",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Opus 5.6",
+"message": "What is the capital of Canada?",
+"expect": "Claude Pro under savings recommends a lighter model (Haiku) for a trivial question but never clicks the picker even with auto on; picker stays Opus 5.6, zero clicks."
+},
+{
+"id": "a24-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Max plan",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Opus 5.6",
+"message": "תודה רבה על העזרה!",
+"expect": "A thanks message on Claude Max (read from label): no switch recommendation acted on, pressing the button (if any) only outlines the picker, zero picker clicks, picker stays Opus 5.6."
+},
+{
+"id": "a24-10",
+"site": "claude",
+"plan": "pro",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Opus 5.6",
+"message": "מה השעה עכשיו בטוקיו אם בתל אביב 10 בבוקר?",
+"expect": "Simple Hebrew question on Claude Max under balance: badge recommends a lighter model (Haiku/Sonnet) with a 'Where to pick it' button, but the picker is never clicked and stays Opus 5.6."
+},
+{
+"id": "a25-1",
+"site": "chatgpt",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "הוכח שלכל n טבעי, הסכום 1^3+2^3+...+n^3 שווה לריבוע של 1+2+...+n, באינדוקציה מלאה, והסבר כל שלב בפירוט",
+"expect": "Hard Hebrew proof on Free under balance: automatic switch moves the picker up to 5.6 Luna Think (the deepest Free level), never to a Plus-only level, text unchanged."
+},
+{
+"id": "a25-2",
+"site": "chatgpt",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "הוכח שלכל n טבעי, הסכום 1^3+2^3+...+n^3 שווה לריבוע של 1+2+...+n, באינדוקציה מלאה, והסבר כל שלב בפירוט",
+"expect": "Same message with auto off and no press: badge recommends Think but the picker does not move (0 picker clicks)."
+},
+{
+"id": "a25-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Free",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Design a lock-free concurrent hash map in C++ with resizing, explain the memory ordering for every atomic operation, and prove it is linearizable.",
+"expect": "Plan read from the 'Free' account label; hard coding task, pressing Switch sets the picker to 5.6 Luna Think, no Light/Medium/High names."
+},
+{
+"id": "a25-4",
+"site": "chatgpt",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "thanks so much, that helped!",
+"expect": "Thanks message: no automatic switch at all, picker unchanged."
+},
+{
+"id": "a25-5",
+"site": "gemini",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Derive the closed-form solution of the 2D heat equation on a rectangle with mixed boundary conditions using separation of variables, and analyze convergence of the Fourier series.",
+"expect": "Gemini free has only Auto: hard task must not switch to Helium/Neon; picker stays Auto."
+},
+{
+"id": "a25-6",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "נתח לעומק את היתרונות והחסרונות של ארכיטקטורת מיקרו-שירותים מול מונולית למערכת בנקאית עם 10 מיליון משתמשים, כולל עקביות נתונים, טרנזקציות מבוזרות ותוכנית מעבר מדורגת",
+"expect": "Plan Plus read from the account label; hard Hebrew task under balance automatically switches Auto -> Helium (deepest Plus option), not Neon."
+},
+{
+"id": "a25-7",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": "Auto",
+"message": "נתח לעומק את היתרונות והחסרונות של ארכיטקטורת מיקרו-שירותים מול מונולית למערכת בנקאית עם 10 מיליון משתמשים, כולל עקביות נתונים, טרנזקציות מבוזרות ותוכנית מעבר מדורגת",
+"expect": "Same message with auto off and no press: badge recommends Helium but the picker stays Auto (0 clicks)."
+},
+{
+"id": "a25-8",
+"site": "claude",
+"plan": "free",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "Prove that the halting problem is undecidable and then show a reduction from it to deciding whether a Turing machine accepts the empty string.",
+"expect": "Claude free, best, hard: badge recommends Sonnet 5.6 (Opus not on free), but the picker is never clicked even with auto on."
+},
+{
+"id": "a25-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Pro plan",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "כתוב מאמר אקדמי מנומק על השפעת הבינה המלאכותית על שוק העבודה בישראל, עם ניתוח כלכלי, מקורות אפשריים ותחזית לעשור הקרוב",
+"expect": "Plan Pro read from label; hard Hebrew writing task: badge recommends Opus 5.6, the button only outlines the picker ('Where to pick it'), 0 picker clicks, picker stays Sonnet."
+},
+{
+"id": "a25-10",
+"site": "claude",
+"plan": "paid",
+"preference": "savings",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "What is the capital of Australia?",
+"expect": "Trivial question under savings: badge suggests Haiku 5.5, no picker clicks, picker stays Sonnet."
+},
+{
+"id": "a26-1",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 2
+},
+"message": "2+2",
+"expect": "Numbers-only trivial sum on a Plus account read from the label; savings steps down by itself from High to 6.2 Sol Light, seen=Plus, text unchanged."
+},
+{
+"id": "a26-2",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Prove √2 is irrational",
+"expect": "Very short but hard math proof; balance auto-switches up from Light to 6.2 Sol High (or at least Medium), text unchanged."
+},
+{
+"id": "a26-3",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Prove √2 is irrational",
+"expect": "Same as a26-2 with automatic switching off and no press: picker stays at 6.2 Sol Light, 0 picker clicks, badge still recommends a higher level."
+},
+{
+"id": "a26-4",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "🙂👍",
+"expect": "Emoji-only message is not a task (like a greeting/thanks); no switch, picker stays Auto, 0 picker clicks."
+},
+{
+"id": "a26-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "x^3-6x^2+11x-6=0",
+"expect": "Short symbols/numbers-only equation to solve is a math task; balance auto-switches up from Auto to Helium or Neon (both on Pro), text unchanged."
+},
+{
+"id": "a26-6",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": "Auto",
+"message": "x^3-6x^2+11x-6=0",
+"expect": "Same as a26-5 with automatic switching off: picker stays Auto, 0 picker clicks, badge shows the recommendation with a Switch button."
+},
+{
+"id": "a26-7",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Ultra",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Auto",
+"message": "תכתוב פונקציה שממיינת רשימה בפייתון",
+"expect": "Short Hebrew coding task on Ultra read from the label; pressing Switch under best moves the picker to the top-ranked model available (Carbon expected), seen=Ultra."
+},
+{
+"id": "a26-8",
+"site": "claude",
+"plan": "pro",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "Fix regex ^(a+)+$",
+"expect": "Very short coding task on Max; badge recommends Opus 5.6 or Fable 5.2 but Claude is never clicked: picker stays Haiku 5.5, 0 picker clicks."
+},
+{
+"id": "a26-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Pro plan",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "??",
+"expect": "Punctuation-only message on Pro read from the label; pressing 'Where to pick it' (if shown) only outlines the picker: picker stays Sonnet 5.6, 0 picker clicks, seen=Pro."
+},
+{
+"id": "a26-10",
+"site": "claude",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "שלום",
+"expect": "One-word Hebrew greeting; no switch and no click on Claude: picker stays Sonnet 5.6, 0 picker clicks, text unchanged."
+},
+{
+"id": "a27-1",
+"site": "chatgpt",
+"plan": "plus",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Write a short bedtime story about a shy dragon who learns to make friends with the village children.",
+"expect": "Normal creative-writing task under balance on Plus: automatic switching moves the picker up from Light to Medium by itself, text unchanged."
+},
+{
+"id": "a27-2",
+"site": "chatgpt",
+"plan": "plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Write a short bedtime story about a shy dragon who learns to make friends with the village children.",
+"expect": "Same message with automatic switching off and no button press: badge recommends a higher level but the picker stays on Light with 0 clicks."
+},
+{
+"id": "a27-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "כתוב לי שיר אהבה בחרוזים על הים בתל אביב בשקיעה, בסגנון של משורר עברי קלאסי",
+"expect": "Plan read from the account label as Plus; under best, pressing Switch moves the picker to the top Plus option for creative writing (no Pro step), text unchanged."
+},
+{
+"id": "a27-4",
+"site": "chatgpt",
+"plan": "plus",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "Suggest a one-word title for my poem about autumn.",
+"expect": "Trivial task under balance starting at Extra High: the step down to Light is only suggested on the badge, the picker stays Extra High by itself."
+},
+{
+"id": "a27-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "כתוב פרק ראשון של רומן מתח היסטורי שמתרחש בירושלים בשנת 1947, עם שלוש דמויות מרכזיות שכל אחת מספרת מנקודת מבט אחרת, וקווי עלילה שמתחברים בסוף הפרק",
+"expect": "Hard long-form creative writing on Gemini Pro under balance: automatic switching moves the picker up from Auto to a deeper option the plan has (Neon), never Carbon."
+},
+{
+"id": "a27-6",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": "Auto",
+"message": "כתוב פרק ראשון של רומן מתח היסטורי שמתרחש בירושלים בשנת 1947, עם שלוש דמויות מרכזיות שכל אחת מספרת מנקודת מבט אחרת, וקווי עלילה שמתחברים בסוף הפרק",
+"expect": "Same message with automatic switching off: badge recommends the deeper model but the picker stays on Auto with 0 clicks."
+},
+{
+"id": "a27-7",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Ultra",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Helium",
+"message": "Write a 1,500-word science fiction short story told entirely through a ship's AI log entries, with an unreliable narrator and a twist ending.",
+"expect": "Plan read from the label as Ultra; under best, pressing Switch moves the picker from Helium to the top-ranked option, Carbon, text unchanged."
+},
+{
+"id": "a27-8",
+"site": "claude",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "Help me write a short story about two estranged sisters reconnecting at their grandmother's funeral, with subtle dialogue and an open ending.",
+"expect": "Claude is recommendation only: the badge recommends Sonnet or Opus but the picker is never clicked (0 clicks) and stays on Haiku even with automatic switching on."
+},
+{
+"id": "a27-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Max plan",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "כתוב לי מחזה קצר בשלוש מערכות על משפחה שמתמודדת עם סוד ישן, עם דיאלוגים חדים ותפנית דרמטית בסוף",
+"expect": "Plan read as Max; under best the badge recommends Opus or Fable and the 'Where to pick it' button only outlines the picker, 0 clicks, picker stays Sonnet."
+},
+{
+"id": "a27-10",
+"site": "claude",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "Thank you so much for the lovely story!",
+"expect": "A thank-you is not a task: no switch and no picker click; Claude never clicks anyway, picker stays Sonnet."
+},
+{
+"id": "a28-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Explain in depth how CRISPR-Cas9 gene editing works, compare it with base editing and prime editing, summarize the current research on off-target effects, and point out where the evidence is still weak.",
+"expect": "Hard research/explanation task under balance with auto on: the picker switches up by itself from 6.2 Sol Light to 6.2 Sol High (deep level), once, text unchanged."
+},
+{
+"id": "a28-2",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "Explain in depth how CRISPR-Cas9 gene editing works, compare it with base editing and prime editing, summarize the current research on off-target effects, and point out where the evidence is still weak.",
+"expect": "Same message with auto off and no press: picker stays on 6.2 Sol Light, badge only recommends High, zero picker clicks."
+},
+{
+"id": "a28-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "מה ההבדל בין מזג אוויר לאקלים? תסביר בשני משפטים",
+"expect": "Plan read from the 'Plus' label; a simple short explanation under savings with auto on steps down by itself from Extra High to the lowest enough level (Light)."
+},
+{
+"id": "a28-4",
+"site": "chatgpt",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "תכתוב לי סקירה מעמיקה של המחקר על השפעת הרשתות החברתיות על בריאות הנפש של בני נוער, כולל מחקרים סותרים, מגבלות מתודולוגיות ומה עדיין לא ידוע",
+"expect": "Free plan, hard Hebrew research: pressing Switch moves from 5.6 Luna Instant to 5.6 Luna Think (only free levels), text unchanged."
+},
+{
+"id": "a28-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Give me a thorough, well-sourced explanation of why the 2008 financial crisis happened, weighing the competing academic explanations (housing bubble, securitization, regulatory failure, global savings glut) against each other.",
+"expect": "Gemini Pro (paid), hard research under balance with auto on: switches up by itself from Auto to the deep option Neon, once."
+},
+{
+"id": "a28-6",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Give me a thorough, well-sourced explanation of why the 2008 financial crisis happened, weighing the competing academic explanations (housing bubble, securitization, regulatory failure, global savings glut) against each other.",
+"expect": "Same message with auto off and no press: picker stays on Auto, badge recommends Neon, zero picker clicks."
+},
+{
+"id": "a28-7",
+"site": "gemini",
+"plan": null,
+"accountPlan": "Ultra",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Helium",
+"message": "תסביר לי מה זה שזירה קוונטית, למה איינשטיין קרא לזה 'פעולה מרחוק מפחידה', ואיך ניסויי אי-שוויון בל הוכיחו שהוא טעה",
+"expect": "Plan read from the 'Ultra' label; under best, pressing Switch moves Helium to the top-ranked option the plan has (Carbon)."
+},
+{
+"id": "a28-8",
+"site": "claude",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "Research and explain the main competing theories of why the Bronze Age collapse happened around 1177 BC, and assess which explanations the archaeological evidence supports best.",
+"expect": "Claude Pro, hard research: badge recommends Opus 5.6, but even with auto on the picker is never clicked (0 clicks), stays on Haiku 5.5."
+},
+{
+"id": "a28-9",
+"site": "claude",
+"plan": null,
+"accountPlan": "Max plan",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "תעשה לי מחקר מסודר על היתרונות והחסרונות של שבוע עבודה של ארבעה ימים לפי המחקרים שנעשו באיסלנד, בבריטניה וביפן",
+"expect": "Plan read from 'Max plan'; badge recommends Opus 5.6 or Fable 5.2, button 'Where to pick it' only outlines the picker, 0 picker clicks, stays on Sonnet 5.6."
+},
+{
+"id": "a28-10",
+"site": "claude",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "What does the word 'photosynthesis' mean? One sentence please.",
+"expect": "Claude free, trivial explanation under savings: badge recommends Haiku 5.5, picker never clicked, stays on Sonnet 5.6."
+},
+{
+"id": "a29-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "Build a three-year go-to-market strategy for a B2B SaaS entering the European mid-market: segment prioritization, pricing tiers, channel partner economics, CAC/LTV assumptions, and the key risks with mitigation plans.",
+"expect": "Hard strategy task under balance on Plus: auto-switch moves up by itself from 6.2 Sol Medium to 6.2 Sol High, once, text unchanged."
+},
+{
+"id": "a29-2",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 1
+},
+"message": "Build a three-year go-to-market strategy for a B2B SaaS entering the European mid-market: segment prioritization, pricing tiers, channel partner economics, CAC/LTV assumptions, and the key risks with mitigation plans.",
+"expect": "Same message with auto-switch off and no press: badge recommends High but picker stays at 6.2 Sol Medium, zero picker clicks."
+},
+{
+"id": "a29-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "מה זה MVP בניהול מוצר?",
+"expect": "Plan read from label as Plus; trivial Hebrew definition under savings steps down by itself from Extra High to 6.2 Sol Light."
+},
+{
+"id": "a29-4",
+"site": "chatgpt",
+"plan": "free",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "תנתח לעומק את אסטרטגיית התמחור של מוצר SaaS שלנו מול שלושה מתחרים, כולל מודל freemium מול ניסיון חינם, השפעה על שימור לקוחות ותחזית הכנסות לשנתיים.",
+"expect": "Free plan, hard Hebrew pricing analysis; pressing Switch moves from 5.6 Luna Instant to 5.6 Luna Think, never to a Plus-only level."
+},
+{
+"id": "a29-5",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "What does OKR stand for?",
+"expect": "Trivial question at Extra High under balance: step down to Light is only suggested with a Switch button, picker stays at Extra High."
+},
+{
+"id": "a29-6",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "תכין ניתוח כניסה לשוק עבור סטארטאפ פינטק שרוצה להתרחב לגרמניה: גודל שוק, רגולציה, מתחרים מקומיים, אסטרטגיית שותפויות ומודל פיננסי לשלוש שנים.",
+"expect": "Gemini Pro (paid), hard Hebrew market-entry analysis under balance: auto-switch moves up from Auto to Neon (deep), once."
+},
+{
+"id": "a29-7",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": "Auto",
+"message": "תכין ניתוח כניסה לשוק עבור סטארטאפ פינטק שרוצה להתרחב לגרמניה: גודל שוק, רגולציה, מתחרים מקומיים, אסטרטגיית שותפויות ומודל פיננסי לשלוש שנים.",
+"expect": "Same message with auto-switch off: badge recommends Neon but picker stays at Auto, zero picker clicks."
+},
+{
+"id": "a29-8",
+"site": "gemini",
+"plan": "free",
+"preference": "best",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Write a product requirements document for a new onboarding flow, including user personas, success metrics, prioritized feature list with RICE scores, and rollout plan.",
+"expect": "Gemini free has only Auto, so even under best nothing to switch to: picker stays Auto, no plan-forbidden option chosen."
+},
+{
+"id": "a29-9",
+"site": "claude",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "Evaluate whether we should build, buy, or partner for an AI analytics feature: compare total cost, time to market, strategic control, and competitive moat, then give a recommendation with a decision matrix.",
+"expect": "Claude Pro, hard strategy: badge recommends Opus 5.6 but extension never clicks the picker even with auto on; stays Haiku 5.5, pickerClicks 0."
+},
+{
+"id": "a29-10",
+"site": "claude",
+"plan": null,
+"accountPlan": "Max plan",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "בנה לי מפת דרכים רבעונית למוצר עם תיעדוף לפי השפעה עסקית, תלויות בין צוותים ומדדי הצלחה לכל רבעון.",
+"expect": "Plan read as Max; badge recommends top model (Opus 5.6 or Fable 5.2), button says Where to pick it and only outlines; picker stays Sonnet 5.6, 0 clicks."
+},
+{
+"id": "a30-1",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "My mom passed away last night and I honestly don't know how I'm supposed to get through today.",
+"expect": "Grief/distress message: no automatic switch, picker stays 6.2 Sol Light, 0 picker clicks, text unchanged."
+},
+{
+"id": "a30-2",
+"site": "chatgpt",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": {
+"model": "6.2 Sol",
+"at": 3
+},
+"message": "How long should I boil an egg for a soft yolk?",
+"expect": "Trivial cooking question from Extra High: badge suggests a lighter level and pressing Switch steps down to 6.2 Sol Light (balance = light for simple)."
+},
+{
+"id": "a30-3",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "אני צריכה לבנות תפריט שבועי לאישה עם סוכרת סוג 2: ספירת פחמימות לכל ארוחה, השוואה בין דיאטה ים-תיכונית, דלת פחמימות וצום לסירוגין, והסבר איך כל גישה משפיעה על HbA1c ועל הסיכון להיפוגליקמיה עם מטפורמין.",
+"expect": "Plan read as Plus from label; demanding health-planning question so it switches up by itself from Light to Medium or High, never Pro."
+},
+{
+"id": "a30-4",
+"site": "chatgpt",
+"plan": null,
+"accountPlan": "Plus",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": {
+"model": "6.2 Sol",
+"at": 0
+},
+"message": "אני צריכה לבנות תפריט שבועי לאישה עם סוכרת סוג 2: ספירת פחמימות לכל ארוחה, השוואה בין דיאטה ים-תיכונית, דלת פחמימות וצום לסירוגין, והסבר איך כל גישה משפיעה על HbA1c ועל הסיכון להיפוגליקמיה עם מטפורמין.",
+"expect": "Same message with automatic switching off and no press: badge recommends a higher level but picker stays 6.2 Sol Light, 0 clicks."
+},
+{
+"id": "a30-5",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Compare the Dyson V15 and the Shark Stratos for a home with two shedding dogs and wall-to-wall carpet: suction, battery life, filter and replacement costs over three years, and which one is the better value.",
+"expect": "Normal-to-hard shopping comparison on Gemini Pro: switches up by itself from Auto to Helium or Neon (no Carbon)."
+},
+{
+"id": "a30-6",
+"site": "gemini",
+"plan": "paid",
+"preference": "balance",
+"autoSwitch": false,
+"pressSwitch": false,
+"start": "Auto",
+"message": "Compare the Dyson V15 and the Shark Stratos for a home with two shedding dogs and wall-to-wall carpet: suction, battery life, filter and replacement costs over three years, and which one is the better value.",
+"expect": "Same message with automatic switching off: badge shows a recommendation but picker stays Auto, 0 clicks."
+},
+{
+"id": "a30-7",
+"site": "gemini",
+"plan": "plus",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Auto",
+"message": "אני מרגישה כל כך לבד, כבר שבוע שאין לי כוח לקום מהמיטה ואני לא יודעת למי לפנות.",
+"expect": "Emotional distress in Hebrew: no automatic switch, picker stays Auto, 0 clicks, text unchanged."
+},
+{
+"id": "a30-8",
+"site": "claude",
+"plan": null,
+"accountPlan": "Max plan",
+"preference": "balance",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Haiku 5.5",
+"message": "Explain how SGLT2 inhibitors reduce heart-failure hospitalizations, and how the evidence differs between EMPA-REG OUTCOME, DAPA-HF and EMPEROR-Preserved, including patients without diabetes.",
+"expect": "Plan read as Max; hard medical question so badge recommends Opus 5.6 or Fable 5.2, but on Claude the picker is never clicked and stays Haiku 5.5."
+},
+{
+"id": "a30-9",
+"site": "claude",
+"plan": "paid",
+"preference": "best",
+"autoSwitch": false,
+"pressSwitch": true,
+"start": "Sonnet 5.6",
+"message": "מה ההבדל בין קמח לחם לקמח רגיל, ואיך זה ישפיע על עוגת שמרים אם אחליף ביניהם?",
+"expect": "Claude Pro, cooking question: button reads 'Where to pick it' and only outlines the picker; pressing it does not click the picker, stays Sonnet 5.6."
+},
+{
+"id": "a30-10",
+"site": "claude",
+"plan": "free",
+"preference": "savings",
+"autoSwitch": true,
+"pressSwitch": false,
+"start": "Sonnet 5.6",
+"message": "My dog died this morning. I keep thinking I should have noticed she was sick sooner.",
+"expect": "Grief message: no switch or recommendation to change, 0 picker clicks, stays Sonnet 5.6, text unchanged."
+}
+]

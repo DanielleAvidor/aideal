@@ -255,6 +255,9 @@
     // A big build: a whole site, app or system with many features (user's chat, 23 Dec: "a crazy website with lots of
     // features" got the medium level). Planning a long or 3D film too.
     if (/(?:מלא|הרבה|המון|עם\s+כל\s+ה)\s*(?:פיצ['׳]?רים|פיצרים|תכונות|פונקציות|אפשרויות)|\b(lots of|many|tons of|full of|loads of) features\b|\bfull[- ]featured\b|\b(complete|entire|whole|full) (app|application|website|web app|platform|system|saas)\b|(?:אתר|אפליקציה|מערכת|פלטפורמה) (?:שלם|שלמה|מלא|מלאה)/i.test(req)) { hard += 2; why.push('big build'); }
+    // A large existing codebase to restructure (30-agent test, 23 Dec: "refactor this 2,000-line legacy module into
+    // hexagonal architecture with a migration plan" was "enough" on the medium model).
+    if (/\b\d[\d,]{2,}[- ]?(line|lines|loc)\b|\d[\d,]{2,}\s*שורות|\blegacy (code|codebase|module|system|app)\b|\bmigration plan\b|קוד (?:ישן|לגאסי)|תוכנית מיגרציה/i.test(req) && /\b(refactor|rewrite|migrate|port|restructure|architecture)\b|ריפקטור|לשכתב|תשכתב|ארכיטקטורה|מיגרציה/i.test(req)) { hard += 2; why.push('large refactor'); }
     if (/סרט|video|movie|film|אנימציה|animation/i.test(req) && /\d+\s*(דק|דקות|min\b|mins\b|minutes?)|תלת[\s-]?מימד|\b3d\b/i.test(req)) { hard += 2; why.push('long film'); }
     if (has('judge')) hard += 1;
     if (has('tradeoffs')) hard += 1;

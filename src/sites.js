@@ -70,6 +70,9 @@
       accountPlan: { sel: '[aria-label="Open profile menu"]', up: 1, map: { plus: 'paid', pro: 'pro', business: 'pro', team: 'pro', enterprise: 'pro', edu: 'pro', free: 'free', go: 'free' } },
       // On Free and Go, "Instant" is a different model (GPT-5.6 Luna), ranked separately.
       planRank: { free: { instant: 'free_instant' } },
+      // Plus and Pro name the light step "Light" in the newer picker (live check, 22 Dec); "Instant" is Free's model
+      // (30-agent test, 23 Dec: the badge offered "6.2 Sol Instant", a step the Plus menu doesn't show by that name).
+      planLevelName: { paid: { instant: 'Light' }, pro: { instant: 'Light' } },
       // On Plus, Extra High uses the allowance fastest: recommended only under "best fit", like Pro (see decision.js).
       planPremium: { paid: ['xhigh'] },
       // A limit reached, never a mention of limits (round 22: bare "usage limit" matched upgrade banners).
@@ -159,9 +162,12 @@
     const ids = s.plans[plan] || s.plans.paid;
     const over = (s.planRank && s.planRank[plan]) || {};
     const prem = (s.planPremium && s.planPremium[plan]) || [];
+    // A plan name another site uses ("plus" is Gemini's) counts as the paid plan here, as it does for the options.
+    const lvName = (s.planLevelName && s.planLevelName[s.plans[plan] ? plan : 'paid']) || {};
     return s.options.filter((o) => ids.includes(o.id))
       .map((o) => (prem.includes(o.id) ? Object.assign({}, o, { premium: true }) : o))
-      .map((o) => (over[o.id] ? Object.assign({}, o, { rank: rankOf(siteKey, over[o.id], o.level), model: modelOf(siteKey, over[o.id]), name: nameOf(siteKey, over[o.id]).replace(/ Free_instant$/, ' Instant') }) : o));
+      .map((o) => (over[o.id] ? Object.assign({}, o, { rank: rankOf(siteKey, over[o.id], o.level), model: modelOf(siteKey, over[o.id]), name: nameOf(siteKey, over[o.id]).replace(/ Free_instant$/, ' Instant') }) : o))
+      .map((o) => (lvName[o.id] ? Object.assign({}, o, { name: o.name.replace(/\S+$/, lvName[o.id]) }) : o));
   }
 
   // ChatGPT's picker names a model and a level ("5.6 High", "6.2 Sol Medium", "5.6 Luna Medium"). The model part,

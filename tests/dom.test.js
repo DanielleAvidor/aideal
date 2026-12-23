@@ -790,3 +790,18 @@ test('the settings page loads without errors and lists what the site menu showed
   assert.ok(items.some((t) => /Neon/.test(t)), JSON.stringify(items));
   assert.match(w.document.querySelector('#tools select').options[0].textContent, /Plus/);
 });
+
+// 30-agent test (23 Dec): with "Switch automatically" on and savings chosen, a step down is switched too; under
+// balance a step down stays a suggestion.
+test('automatic switching steps down under savings only', { skip }, async () => {
+  const SHORT = 'what is the capital of Australia?';
+  const sav = await page('https://chatgpt.com/', NEW_GPT, { ...ON, preference: 'savings', autoSwitch: true }, (w) => newPicker(w, { model: '6.2 Sol', at: 3 }));
+  await sav.type('#prompt-textarea', SHORT);
+  await wait(2600);
+  assert.equal(sav.d.querySelector('button[aria-label="Select ChatGPT model"]').textContent, '6.2 Sol Light');
+  const bal = await page('https://chatgpt.com/', NEW_GPT, { ...ON, autoSwitch: true }, (w) => newPicker(w, { model: '6.2 Sol', at: 3 }));
+  await bal.type('#prompt-textarea', SHORT);
+  await wait(2600);
+  assert.equal(bal.d.querySelector('button[aria-label="Select ChatGPT model"]').textContent, '6.2 Sol Extra High');
+  assert.match(bal.badge().textContent, /6\.2 Sol Light/);
+});

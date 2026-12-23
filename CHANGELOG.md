@@ -2,7 +2,24 @@
 
 Each release lists what changed for users first. Before a release, run `docs/LIVE-CHECK.md` and note the result here.
 
-## 1.0.14 (23 Dec 2026, store submission candidate)
+## 1.0.15 (23 Dec 2026, store submission candidate)
+
+- Tested by 30 AI agents (not real people): 300 scenarios on the built package in a real Chrome, on pages that copy
+  each site's picker, with "Switch automatically" ticked or left off on the real settings page
+  (`tools/switch-harness.mjs`, scenarios in `eval/sets/switch-scenarios.json`). With it on, AIdeal switched by itself
+  every time a switch up was due (ChatGPT 42 of 42, model and level; Gemini 27 of 27); with it off the picker never
+  moved (46 of 46); the Switch button worked 47 of 47; Claude's picker was never clicked (88 of 88).
+- Savings: automatic switching now also steps down by itself (Extra High to Light for "what's the capital of
+  Australia?"). Under balance and best a step down stays a suggestion.
+- ChatGPT Plus and Pro: the light level is named "6.2 Sol Light", as the menu shows it, not "Instant".
+- Sadness, grief, loneliness or being overwhelmed, with no task in the message, get no advice and no switch ("I can't
+  stop crying and I feel so alone" switched Gemini to Helium).
+- Greetings with a name or a day ("hello Claude!", "היי, מה שלומך היום?") show no badge.
+- "Write an algorithm", "תכתוב לי ניתוח מעמיק", a distributed lock in Go: code or analysis, not writing. Hebrew
+  counting questions ("בכמה דרכים...") are analysis. "Fix the spelling: '...'" is no longer taken for a follow-up.
+- Restructuring a large legacy codebase ("2,000-line", "migration plan") counts as a hard task.
+
+## 1.0.14 (23 Dec 2026)
 
 - With no plan chosen, the plan is read from the label the site prints next to the account name ("Plus" in ChatGPT's
   sidebar, "Pro" by Gemini's avatar, "Max plan" in Claude's account button), on every page load. Before, it was read
