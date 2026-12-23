@@ -21,7 +21,10 @@ Live check: not yet run on this build; run `docs/LIVE-CHECK.md` before uploading
   shows it. New: `docs/LIVE-CHECK.md`, the reviewer's test instructions in `store/SUBMIT.md`, this changelog.
 - Measurement: `eval/sets/heldout9.js`, a 100-message set committed before its first run, is the clean number
   (type 89/100, difficulty 66/92). README numbers brought up to date.
-- Removed dead code (message counting in `src/quota.js`). Tests: 61 (54 before), including the service worker, switching while
+- From manual tests (issues #3 to #6): the level ChatGPT shows only in an `aria-hidden` span ("Light") is read again;
+  Claude's "Auto" is compared with the suggestion instead of being called an unknown model; Switch works when ChatGPT's
+  model list names versions only ("GPT-6.2" for 6.2 Sol); correcting a task type AIdeal had learned undoes it at once.
+- Removed dead code (message counting in `src/quota.js`). Tests: 63 (54 before), including the service worker, switching while
   the user types, and the distress false positives.
 
 ## 1.0.10 (22 Dec 2026)
