@@ -24,7 +24,7 @@
     switching: null,    // a switch in progress (one at a time)
     snoozed: false,     // "Not now" on the first-run badge: hidden in this tab until it reloads
     locked: {},         // optionId -> until: the site's menu showed it locked or unavailable for this account
-    seen: null,         // { plan, planAt }: the plan read from the site's own model menu, when none is chosen
+    seen: null,         // { plan, planAt, from }: the plan read from the account label or the model menu, when none is chosen
     lastDecision: null,
     lastSummary: '',
     lastSendAt: 0,
@@ -49,8 +49,46 @@
   const PLAN_DAYS = 30;
   const seenPlan = () => (state.seen && state.seen.plan && Date.now() - (state.seen.planAt || 0) < PLAN_DAYS * 864e5 ? state.seen.plan : null);
   const planRank = (p) => Object.keys(SITE.plans).indexOf(p);
+  // The plan word the site prints by the account name is the site's own statement, so it wins over both guesses
+  // (user report, 23 Dec: with no plan chosen and the menu never opened, every site read as free).
+  const accountSeen = () => !!(state.seen && state.seen.from === 'account' && seenPlan());
   const planOf = () => (state.settings && state.settings.plans[siteKey])
+    || (accountSeen() ? state.seen.plan : null)
     || [pickerPlan, seenPlan()].filter(Boolean).sort((a, b) => planRank(b) - planRank(a))[0] || 'free';
+  // Reads the plan word next to the account name (sites.js accountPlan). Nothing else on the page is read for it.
+  function planFromPage() {
+    const ap = SITE.accountPlan;
+    if (!ap) return null;
+    for (const el of document.querySelectorAll(ap.sel)) {
+      let n = el;
+      for (let i = 0; i < (ap.up || 0) && n.parentElement; i++) n = n.parentElement;
+      const text = (n.innerText || n.textContent || '').trim();
+      if (!text || text.length > 200) continue;
+      let word = null;
+      if (ap.re) { const m = text.match(new RegExp(ap.re, 'i')); word = m && m[1]; }
+      else {
+        // A label of its own (Gemini's tier label) is the word; a block with the name above it (ChatGPT) ends with it.
+        const lines = text.split(/\n+/).map((x) => x.trim()).filter(Boolean);
+        word = !ap.up ? lines[0] : lines.length > 1 ? lines[lines.length - 1] : null;
+      }
+      const plan = word && ap.map[word.toLowerCase()];
+      if (plan && SITE.plans[plan]) return plan;
+    }
+    return null;
+  }
+  let accountCheckedAt = 0;
+  async function notePlanFromPage() {
+    if (!alive() || (state.settings && state.settings.plans[siteKey]) || Date.now() - accountCheckedAt < 5000) return;
+    accountCheckedAt = Date.now();
+    const plan = planFromPage();
+    if (!plan || (accountSeen() && state.seen.plan === plan && Date.now() - state.seen.planAt < 864e5)) return;
+    state.seen = { plan, planAt: Date.now(), from: 'account' };
+    const d0 = await store.get('seen');
+    const all0 = d0.seen || {};
+    all0[siteKey] = state.seen;
+    await store.set({ seen: all0 });
+    schedule();
+  }
   function inferPlan(label) {
     if (!label || (state.settings && state.settings.plans[siteKey]) || pickerPlan) return;
     // The option the label names, and the smallest plan that has it, when the free plan doesn't (Helium means AI Plus
@@ -73,7 +111,7 @@
   // menu names one level at a time, the level slider: Free has two levels, paid plans more (Plus showed five).
   // Only the menu's own labels and controls are read, never message text.
   async function notePlanFromMenu(m, av) {
-    if (!alive() || (state.settings && state.settings.plans[siteKey])) return;
+    if (!alive() || (state.settings && state.settings.plans[siteKey]) || accountSeen()) return;
     const free = A.optionsFor(siteKey, 'free').map((o) => o.id);
     // The open rows read as the free plan names them ("Thinking" is Think there), so an earlier guess can't hold
     // itself up by reading the menu its own way.
@@ -354,6 +392,7 @@
     if (!alive()) return teardown();
     if (!state.settings) return;
     followPath();
+    notePlanFromPage();
     // Settings, billing and pricing pages have no chat: nothing to show there. Checked on each run, since these sites
     // move between pages without reloading (round 23: the manifest's exclude list never applied after the first page).
     if (/^\/(settings|upgrade|admin|pricing|billing|account)\b/.test(location.pathname) || /#pricing\b/.test(location.hash)) return hide();

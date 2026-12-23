@@ -748,6 +748,25 @@ test('no plan chosen: Claude and Gemini read the plan from the options their men
   }
 });
 
+test('no plan chosen: the plan word by the account name is read without opening any menu (user report, 23 Dec)', { skip }, async () => {
+  const cases = [
+    ['https://chatgpt.com/', `<body><nav><div><div>Dani</div>\n<div>Plus</div><button aria-label="Open profile menu" aria-haspopup="menu"></button></div></nav>
+      <form><div id="prompt-textarea" contenteditable="true"></div><button type="button" data-testid="send-button">send</button></form>
+      <button aria-label="Select ChatGPT model" aria-haspopup="menu">6.2 Sol Instant</button></body>`, '#prompt-textarea', 'chatgpt', 'paid'],
+    ['https://claude.ai/new', `<body><nav><button data-testid="user-menu-button" aria-haspopup="menu"><span>Dani</span> <span>Max plan</span></button></nav>
+      <div class="ProseMirror" contenteditable="true"></div><button aria-label="Send message">s</button><button data-testid="model-selector-dropdown" aria-haspopup="menu">Sonnet 5.6</button></body>`, '.ProseMirror', 'claude', 'pro'],
+    ['https://gemini.google.com/app/abc', `<body><div class="mavatar-user-info"><span>Danielle</span><span class="mavatar-tier-label">Pro</span></div>
+      <form><rich-textarea><div contenteditable="true"></div></rich-textarea><button class="send-button">s</button></form><button data-test-id="bard-mode-menu-button" aria-haspopup="menu">Auto</button></body>`, 'rich-textarea [contenteditable]', 'gemini', 'paid'],
+  ];
+  for (const [url, html, box, site, plan] of cases) {
+    const p = await page(url, html, Object.assign({}, ON, { plans: {} }));
+    await p.type(box, ANALYSIS);
+    await wait(500);
+    assert.equal(p.data.seen && p.data.seen[site] && p.data.seen[site].plan, plan, url);
+    assert.equal(p.data.seen[site].from, 'account', url);
+  }
+});
+
 test('the settings page loads without errors and lists what the site menu showed', async () => {
   const { JSDOM } = require('jsdom');
   const fs = require('fs'), path = require('path');

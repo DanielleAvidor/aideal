@@ -252,6 +252,10 @@
     if ((type === 'analysis' || RULES.designVerb.test(req) || /\bhow (would|should|do) (you|i|we) (design|architect|structure|build)\b|\b(design|architect)(ing)? (a|an|the|our|my|this)\b/i.test(req)) && has('design')) hard += 2;
     // A fault that comes and goes or can't be reproduced is hard to find, whether or not the user calls it a bug.
     if ((type === 'code' || /\bbug\b|באג|\b(can'?t|cannot|unable to) reproduce\b|לא מצליח(?:ה)? לשחזר/i.test(req)) && has('elusive')) hard += 2;
+    // A big build: a whole site, app or system with many features (user's chat, 23 Dec: "a crazy website with lots of
+    // features" got the medium level). Planning a long or 3D film too.
+    if (/(?:מלא|הרבה|המון|עם\s+כל\s+ה)\s*(?:פיצ['׳]?רים|פיצרים|תכונות|פונקציות|אפשרויות)|\b(lots of|many|tons of|full of|loads of) features\b|\bfull[- ]featured\b|\b(complete|entire|whole|full) (app|application|website|web app|platform|system|saas)\b|(?:אתר|אפליקציה|מערכת|פלטפורמה) (?:שלם|שלמה|מלא|מלאה)/i.test(req)) { hard += 2; why.push('big build'); }
+    if (/סרט|video|movie|film|אנימציה|animation/i.test(req) && /\d+\s*(דק|דקות|min\b|mins\b|minutes?)|תלת[\s-]?מימד|\b3d\b/i.test(req)) { hard += 2; why.push('long film'); }
     if (has('judge')) hard += 1;
     if (has('tradeoffs')) hard += 1;
     if (type === 'analysis') {

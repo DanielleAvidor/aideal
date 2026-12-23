@@ -594,3 +594,18 @@ test('every shipped script parses (1.0.12: an apostrophe in a quoted string brok
     assert.doesNotThrow(() => new vm.Script(fs.readFileSync(path.join(root, f), 'utf8'), { filename: f }), f);
   }
 });
+
+test("Danielle's ChatGPT chat (23 Dec): a big build and a long 3D film get High, a picture gets the media note", () => {
+  require('../src/examples.js'); require('../src/examples-model.js'); require('../src/difficulty-model.js');
+  const { detect } = require('../src/detect.js');
+  const { difficultyOf } = require('../src/difficulty.js');
+  const opts = A.optionsFor('chatgpt', 'paid');
+  const rec = (t) => { const d = detect(t); const df = difficultyOf(t, d.type); return { d, out: A.decide({ type: d.type, options: opts, currentId: 'medium', preference: 'balance', quota: {}, difficulty: df.level, clearlyHard: df.level === 'hard' && df.clear !== false, soft: df.level === 'medium' && A.softMedium(df, d.type), stakes: df.stakes || null }) }; };
+  for (const t of ['אני רוצה לבנות אתר ממש מטורף עם מלא פיצ׳רים', 'build a crazy website with lots of features', 'אני רוצה שתכין סרט תלת מימד 2 דק׳ איזה מודל היית מציע?']) {
+    assert.equal(rec(t).out.target.id, 'high', t);
+  }
+  assert.equal(detect('אני רוצה שתיצור תמונה משוגעת מלאה בפרטים איזה מודל היית ממליץ?').source, 'media');
+  assert.equal(detect('היי מהשלומך ?').source, 'chat');
+  assert.notEqual(detect('יש לי סרטן בשד, מה האפשרויות?').source, 'media');
+  assert.notEqual(detect('docker image keeps growing, how do i shrink it').source, 'media');
+});

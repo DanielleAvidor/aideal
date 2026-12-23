@@ -65,6 +65,9 @@
       // models"); round 22: 6.3 Astra on the Default slider was taken for an older model.
       currentModels: ['6.2 sol', '6.3 astra', '6.1 terra', '5.6 luna', '6 luna'],
       planNames: { free: 'Free / Go', paid: 'Plus', pro: 'Pro / Business / Enterprise' },
+      // The plan the site prints under the account name in the sidebar ("Dani / Plus", live 23 Dec): read on every page
+      // load, so the plan is known without opening the model menu. Only the plan word is used.
+      accountPlan: { sel: '[aria-label="Open profile menu"]', up: 1, map: { plus: 'paid', pro: 'pro', business: 'pro', team: 'pro', enterprise: 'pro', edu: 'pro', free: 'free', go: 'free' } },
       // On Free and Go, "Instant" is a different model (GPT-5.6 Luna), ranked separately.
       planRank: { free: { instant: 'free_instant' } },
       // On Plus, Extra High uses the allowance fastest: recommended only under "best fit", like Pro (see decision.js).
@@ -92,6 +95,8 @@
       ],
       plans: { free: ['haiku', 'sonnet'], paid: ['haiku', 'sonnet', 'opus'], pro: ['haiku', 'sonnet', 'opus', 'fable'] },
       planNames: { free: 'Free', paid: 'Pro', pro: 'Max / Team / Enterprise' },
+      // The sidebar's account button names the plan ("Max plan"). Not yet seen live by AIdeal: docs/LIVE-CHECK.md.
+      accountPlan: { sel: '[data-testid="user-menu-button"], nav button[aria-haspopup="menu"], button[aria-haspopup="menu"][data-testid*="user"]', up: 0, re: '\\b(free|pro|max|team|enterprise) plan\\b', map: { free: 'free', pro: 'paid', max: 'pro', team: 'pro', enterprise: 'pro' } },
       quotaLow: "(?:^|\\s)([1-9]|10)\\s+messages?\\s+(left|remaining)|almost at your limit|approaching (your |the )?(usage )?limit|(almost|nearly|running) out of|running low|נותרו\\s+([1-9]|10)\\s+הודעות",
       quotaOut: "(?<!(almost|nearly|running) )\\bout of (free |extra )?(messages|usage)\\b|\\blimit reached|\\bno more (messages|responses)\\b|\\blimits? will reset\\b|you('ve| have) (reached|hit) (your|the) ([\\w.-]+ ){0,3}limit|הגעת (למגבלה|למגבלת|למכסה)|נגמרה (לך )?המכסה",
     },
@@ -114,6 +119,8 @@
       ],
       plans: { free: ['auto'], plus: ['auto', 'helium'], paid: ['auto', 'helium', 'neon'], pro: ['auto', 'helium', 'neon', 'carbon'] },
       planNames: { free: 'No Google AI plan', plus: 'Google AI Plus', paid: 'Google AI Pro', pro: 'Google AI Ultra' },
+      // The tier label next to the account avatar ("Pro", live 23 Dec). No label says nothing: no free guess from it.
+      accountPlan: { sel: '.mavatar-tier-label', up: 0, map: { plus: 'plus', pro: 'paid', ultra: 'pro' } },
       quotaLow: "almost at your limit|you're close to your limit|approaching (your |the )?limit|(almost|nearly|running) out of|נותרו\\s+([1-9]|10)\\s+(הודעות|תגובות)",
       quotaOut: "you('ve| have) (reached|hit) (your|the) ([\\w.-]+ ){0,3}limit|\\blimit reached|\\bno more (messages|responses)\\b|\\blimit( for [\\w .-]{1,20})? (will )?resets? (at|on|tomorrow|in)|הגעת (למגבלה|למגבלת|למכסה|למכסה היומית)|נגמרה (לך )?המכסה",
     },

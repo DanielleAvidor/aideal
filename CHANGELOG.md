@@ -2,7 +2,17 @@
 
 Each release lists what changed for users first. Before a release, run `docs/LIVE-CHECK.md` and note the result here.
 
-## 1.0.13 (23 Dec 2026, store submission candidate)
+## 1.0.14 (23 Dec 2026, store submission candidate)
+
+- With no plan chosen, the plan is read from the label the site prints next to the account name ("Plus" in ChatGPT's
+  sidebar, "Pro" by Gemini's avatar, "Max plan" in Claude's account button), on every page load. Before, it was read
+  only when the model menu was opened, so a paid user who never opened it saw "not chosen (counts as free)" on every
+  site (user report, 23 Dec). The settings page shows the plan found ("Not chosen (detected: Plus)").
+- From a real ChatGPT chat on 6.2 Sol Medium (user report, 23 Dec): "a crazy website with lots of features" and "a
+  2-minute 3D movie" now get High (a big build, planning a long film); "create a detailed picture, which model would
+  you recommend?" gets the picture note instead of "Instant is enough"; "היי מהשלומך" shows no badge.
+
+## 1.0.13 (23 Dec 2026)
 
 - The settings page of 1.0.12 did not load: an apostrophe in an English text ended its quoted string, so Chrome
   showed "Unexpected identifier 's'" and the page stayed blank. Fixed. No test loaded that page, so nothing caught it.

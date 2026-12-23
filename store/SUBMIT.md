@@ -1,11 +1,11 @@
-# AIdeal 1.0.13 – Chrome Web Store submission package
+# AIdeal 1.0.14 – Chrome Web Store submission package
 
 Everything below is ready to paste into the Chrome Web Store developer console. Nothing has been
 submitted. Opening the developer account, paying the one-time fee, accepting the developer
 agreement and pressing Submit are the owner's steps.
 
 ## Package
-- Upload: `dist/aideal-v1.zip`, built with `npm run build` (manifest at the root, version 1.0.13).
+- Upload: `dist/aideal-v1.zip`, built with `npm run build` (manifest at the root, version 1.0.14).
 - The store takes the name ("AIdeal"), the summary and the icon from `manifest.json`.
 
 ## Store listing tab
