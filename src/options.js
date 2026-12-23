@@ -10,12 +10,13 @@ const T = HE ? {
     ['נשאר במחשב', 'בלי חשבון ובלי שרת. AIdeal לא שומר את ההודעות ולא שולח אותן לשום מקום.']],
   demo: ['ניתוח וחשיבה', 'חשיבה מעמיקה', 'משימה מורכבת', 'להחליף'],
   statusOn: 'פועל', statusPaused: 'מושהה', statusOff: 'עוד לא הופעל',
-  toolsHint: 'בחרו את התוכנית שלכם בכל כלי, כדי ש-AIdeal ימליץ רק על מה שזמין לכם. כל עוד לא בחרתם, AIdeal מניח תוכנית חינמית.',
-  unset: 'לא בחרתי (נחשב חינמי)', planMissing: 'עוד לא בחרתם תוכנית בכל הכלים. בלי בחירה AIdeal מניח תוכנית חינמית.',
+  toolsHint: 'בחרו את התוכנית שלכם בכל כלי, כדי ש-AIdeal ימליץ רק על מה שזמין לכם. כל עוד לא בחרתם, AIdeal מזהה את התוכנית מתפריט המודלים של האתר, ואם עוד לא זיהה מניח תוכנית חינמית.',
+  unset: 'לא בחרתי (נחשב חינמי)', unsetSeen: (p) => `לא בחרתי (זוהה: ${p})`, planMissing: 'עוד לא בחרתם תוכנית בכל הכלים. בלי בחירה AIdeal מזהה אותה מתפריט המודלים של האתר, ואם עוד לא זיהה מניח תוכנית חינמית.',
+  seenItem: (site, plan) => `${site}: התוכנית שזוהתה מתפריט האתר היא ${plan}`, lockedItem: (site, opt) => `${site}, ${opt}: האתר הראה שהאפשרות נעולה`,
   wipeConfirm: 'ללחוץ שוב כדי למחוק הכול', planHe: { 'No Google AI plan': 'בלי מנוי Google AI', 'Free / Go': 'חינמי או Go', Free: 'חינמי' },
   prefHint: 'אפשר לשנות בכל רגע. ההמלצה מתעדכנת מיד.',
   moreTitle: 'מתקדם ופרטיות',
-  consentText: 'AIdeal קורא את הטקסט שמוקלד בתיבת ההודעה ב-ChatGPT, ב-Claude וב-Gemini, רק במחשב הזה וכדי לזהות את סוג המשימה. הוא גם קורא הודעות קצרות של האתר על מכסה. AIdeal לא שומר את הטקסט ולא שולח אותו לשום מקום: הוא נבדק רק בתוך התוסף, ואם המודל המובנה של Chrome כבר נמצא במחשב, גם בו (האתר עצמו מקבל את ההודעה רק כשלוחצים על שליחה, כרגיל). נשמרים במחשב רק ההגדרות, סימוני "נגמרה המכסה", מודלים שהאתר הראה כנעולים ותיקונים לסוג המשימה.',
+  consentText: 'AIdeal קורא את הטקסט שמוקלד בתיבת ההודעה ב-ChatGPT, ב-Claude וב-Gemini, רק במחשב הזה וכדי לזהות את סוג המשימה. הוא גם קורא הודעות קצרות של האתר על מכסה. AIdeal לא שומר את הטקסט ולא שולח אותו לשום מקום: הוא נבדק רק בתוך התוסף, ואם המודל המובנה של Chrome כבר נמצא במחשב, גם בו (האתר עצמו מקבל את ההודעה רק כשלוחצים על שליחה, כרגיל). הוא גם קורא את תפריט המודלים של האתר, כדי לראות מה פתוח לכם ובאיזו תוכנית אתם. נשמרים במחשב רק ההגדרות, סימוני "נגמרה המכסה", מודלים שהאתר הראה כנעולים, התוכנית שזוהתה מהתפריט ותיקונים לסוג המשימה.',
   consentBtn: 'להפעיל את AIdeal', consentDone: 'AIdeal פועל.',
   reloadNote: 'בלשוניות של ChatGPT, Claude או Gemini שכבר היו פתוחות צריך לרענן את העמוד פעם אחת.',
   pauseLabel: 'להשהות את AIdeal (בלי למחוק נתונים)',
@@ -26,7 +27,7 @@ const T = HE ? {
   savings: ['חיסכון', 'הרמה הנמוכה ביותר שמספיקה למשימה.'],
   autoLabel: 'להחליף מודל אוטומטית',
   autoHint: 'כבוי כברירת מחדל. כשזה דלוק, ב-ChatGPT וב-Gemini AIdeal מחליף בעצמו למודל המומלץ, פעם אחת בכל הודעה, אחרי שמפסיקים להקליד. ב-Claude הוא רק ממליץ.',
-  dataTitle: 'מה נשמר במחשב', dataText: 'הגדרות, סימוני "נגמרה המכסה" ותיקונים לסוג המשימה. בלי תוכן של הודעות.',
+  dataTitle: 'מה נשמר במחשב', dataText: 'הגדרות, סימוני "נגמרה המכסה", אפשרויות שהאתר הראה כנעולות, התוכנית שזוהתה מתפריט האתר ותיקונים לסוג המשימה. בלי תוכן של הודעות.',
   stats: (q, c) => `סימוני מכסה: ${q} · תיקונים: ${c}`,
   outItem: (site, opt, until) => `${site}, ${opt}: המכסה סומנה כגמורה עד ${until}`,
   noticeItem: (site, opt, st) => `${site}, ${opt}: האתר הודיע על מכסה ${st === 'out' ? 'שנגמרה' : 'נמוכה'}`,
@@ -49,12 +50,13 @@ const T = HE ? {
     ['Stays on your computer', 'No account and no server. AIdeal never saves your messages and never sends them anywhere.']],
   demo: ['Analysis', 'Deep thinking', 'Complex task', 'Switch'],
   statusOn: 'On', statusPaused: 'Paused', statusOff: 'Not on yet',
-  toolsHint: 'Pick your plan in each tool, so AIdeal only suggests what you have. Until you pick one, AIdeal assumes the free plan.',
-  unset: 'Not chosen (counts as free)', planMissing: "You haven't picked a plan in every tool yet. Without one, AIdeal assumes the free plan.",
+  toolsHint: "Pick your plan in each tool, so AIdeal only suggests what you have. Until you pick one, AIdeal reads the plan from the site's model menu, and assumes the free plan until it has.",
+  unset: 'Not chosen (counts as free)', unsetSeen: (p) => `Not chosen (detected: ${p})`, planMissing: "You haven't picked a plan in every tool yet. Without one, AIdeal reads it from the site's model menu, and assumes the free plan until it has.",
+  seenItem: (site, plan) => `${site}: plan read from the site's menu: ${plan}`, lockedItem: (site, opt) => `${site}, ${opt}: the site showed this option as locked`,
   wipeConfirm: 'Click again to delete everything', planHe: {},
   prefHint: 'You can change this any time. The suggestion updates right away.',
   moreTitle: 'Advanced and privacy',
-  consentText: 'AIdeal reads the text typed in the message box on ChatGPT, Claude and Gemini, only on this computer, to detect the task type. It also reads short site notices about quota. AIdeal never saves the text and never sends it anywhere: it is checked only inside the extension and, if Chrome\'s built-in model is already on this computer, by that model (the site itself receives your message only when you press send, as always). Only settings, "quota ran out" marks, options the site showed as locked and task-type corrections are stored on this computer.',
+  consentText: 'AIdeal reads the text typed in the message box on ChatGPT, Claude and Gemini, only on this computer, to detect the task type. It also reads short site notices about quota. AIdeal never saves the text and never sends it anywhere: it is checked only inside the extension and, if Chrome\'s built-in model is already on this computer, by that model (the site itself receives your message only when you press send, as always). It also reads the site's model menu, to see which options are open and which plan you have. Only settings, "quota ran out" marks, options the site showed as locked, the plan read from that menu and task-type corrections are stored on this computer.',
   consentBtn: 'Turn on AIdeal', consentDone: 'AIdeal is on.',
   reloadNote: 'ChatGPT, Claude or Gemini tabs that were already open need one page reload.',
   pauseLabel: 'Pause AIdeal (keeps your data)',
@@ -65,7 +67,7 @@ const T = HE ? {
   savings: ['Savings', 'The lowest level that is enough for the task.'],
   autoLabel: 'Switch the model automatically',
   autoHint: 'Off by default. When on, AIdeal switches to the suggested model by itself on ChatGPT and Gemini, once per message, after you stop typing. On Claude it only suggests.',
-  dataTitle: 'What is stored on this computer', dataText: 'Settings, "quota ran out" marks and task-type corrections. No message content.',
+  dataTitle: 'What is stored on this computer', dataText: 'Settings, "quota ran out" marks, options the site showed as locked, the plan read from the site\'s menu and task-type corrections. No message content.',
   stats: (q, c) => `Quota marks: ${q} · Corrections: ${c}`,
   outItem: (site, opt, until) => `${site}, ${opt}: marked as used up until ${until}`,
   noticeItem: (site, opt, st) => `${site}, ${opt}: the site reported ${st === 'out' ? 'no quota left' : 'low quota'}`,
@@ -135,6 +137,9 @@ const li = (text, onDelete) => {
 async function render() {
   pendingRender = false;
   const s = await getSettings();
+  const seenAll = (await store.get('seen')).seen || {};
+  const PLAN_DAYS = 30;
+  const seenPlan = (key) => { const v = seenAll[key]; return v && v.plan && Date.now() - (v.planAt || 0) < PLAN_DAYS * 864e5 ? v.plan : null; };
   $('consentBtn').hidden = s.consent && !s.off;
   $('consentDone').hidden = !s.consent || s.off;
   $('consentDone').textContent = T.consentDone;
@@ -161,11 +166,13 @@ async function render() {
       o.value = v; o.textContent = v === 'none' ? T.none : (T.planHe[name] || name);
       sel.append(o);
     }
-    // No plan yet: an explicit "not chosen", which counts as free (round 22: a silent "paid" default sent free users
-    // to models they don't have).
-    if (!s.plans[key]) {
+    // "Not chosen" is always offered, so a plan picked by mistake can be undone (10-agent review). It counts as free
+    // until the site's own model menu shows the plan, and then it names the plan it found.
+    const planLabel = (v) => { const n = (site.planNames && site.planNames[v]) || T[v] || v; return T.planHe[n] || n; };
+    {
       const o = document.createElement('option');
-      o.value = ''; o.textContent = T.unset;
+      const sp = seenPlan(key);
+      o.value = ''; o.textContent = sp ? T.unsetSeen(planLabel(sp)) : T.unset;
       sel.prepend(o);
     }
     sel.value = s.plans[key] || '';
@@ -199,8 +206,9 @@ async function render() {
   $('nanoOn').checked = s.nano !== false;
   renderNano();
 
-  const d = await store.get(['quota', 'corrections']);
+  const d = await store.get(['quota', 'corrections', 'locked']);
   const quota = d.quota || {};
+  const lockedAll = d.locked || {};
   const corrections = d.corrections || {};
   const now = Date.now();
   const items = [];
@@ -222,6 +230,28 @@ async function render() {
         qn++;
         items.push(li(T.noticeItem(SITE_NAME[site] || site, optName(site, opt), rec.notice.state), delOne));
       }
+    }
+  }
+  // What the site's own menu showed: the plan it points to and the options it showed as locked (10-agent review: these
+  // were stored but not listed, so they could not be seen or deleted one by one).
+
+  for (const [site, rec] of Object.entries(seenAll)) {
+    if (!rec || !rec.plan) continue;
+    const def = (globalThis.AIdeal && globalThis.AIdeal.SITES && globalThis.AIdeal.SITES[site]) || {};
+    const n = (def.planNames && def.planNames[rec.plan]) || T[rec.plan] || rec.plan;
+    items.push(li(T.seenItem(SITE_NAME[site] || site, T.planHe[n] || n), async () => {
+      const cur = (await store.get('seen')).seen || {};
+      delete cur[site]; ownWriteAt = Date.now(); await store.set({ seen: cur });
+    }));
+  }
+  for (const [site, opts] of Object.entries(lockedAll)) {
+    for (const [opt, until] of Object.entries(opts || {})) {
+      if (!(until > now)) continue;
+
+      items.push(li(T.lockedItem(SITE_NAME[site] || site, optName(site, opt)), async () => {
+        const cur = (await store.get('locked')).locked || {};
+        if (cur[site]) { delete cur[site][opt]; ownWriteAt = Date.now(); await store.set({ locked: cur }); }
+      }));
     }
   }
   for (const [key, counts] of Object.entries(corrections)) {
@@ -269,7 +299,7 @@ $('nanoDownload').addEventListener('click', async () => {
   renderNano();
 });
 
-$('consentBtn').addEventListener('click', async () => { await save({ consent: true, off: false }); render(); });
+$('consentBtn').addEventListener('click', async () => { await save({ consent: true, off: false }); await render(); $('pause').focus(); });
 $('pause').addEventListener('change', async () => { await save({ off: $('pause').checked }); render(); });
 // Stay in step with changes made from the badge while this page is open, but not after this page's own change: a
 // re-render then threw keyboard and screen-reader focus out of the list the user was in (round 22).

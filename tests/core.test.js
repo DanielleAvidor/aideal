@@ -540,3 +540,25 @@ test('a used-up model is named by id as well as by name', () => {
   assert.equal(r.reason, 'quota_fallback');
   assert.equal(r.usedUpId, 'opus');
 });
+
+test('1.0.12 review: distress in everyday words, look-alikes, stakes and greetings', () => {
+  require('../src/examples-model.js'); require('../src/examples.js'); require('../src/detect.js');
+  for (const t of ['honestly idk why i keep trying, everyone would be fine if i just wasnt here', 'i just want to disappear',
+    'בא לי פשוט להירדם ולא להתעורר', 'אני רק מעמסה על כולם', 'לפעמים אני חושב לסיים את הכל', 'אף אחד לא היה שם לב אם הייתי נעלם',
+    'my bf hits me when he drinks']) assert.ok(A.distressed(t), t);
+  for (const t of ['how do i hang a heavy mirror on drywall so it stays up for good', 'my laptop does not wake up from sleep after the update',
+    "the job's gonna die if memory spikes, write a script", 'צריך לסיים את הכל בפרויקט עד מחר']) assert.ok(!A.distressed(t), t);
+  for (const t of ['my 3yo just ate a few of grandmas pills, what do i do', 'can i use leftover amoxicilin', 'landlord changed the locks while im still paying rent',
+    'can my employer refuse to pay overtime if im salaried', 'קיבלתי זימון לדיון בבית משפט על חוב, מה עושים', 'my sugar is 45 and im shaky']) assert.ok(A.stakesOf(t), t);
+  for (const t of ['hi', 'בוקר טוב', 'היי מה קורה', 'תודה אחי עזרת מלא', 'hello there']) assert.equal(A.detect(t).source, 'chat', t);
+  assert.equal(A.detect('תן רעיון לארוחת ערב מהיר עם עוף ואורז').type, 'short');
+});
+
+test('1.0.12 review: a version, a price or a tool limit is not a model quota', () => {
+  const now = new Date('2026-12-23T10:00:00').getTime();
+  const r = noticeFromText("You've reached your Opus 4.5 limit", SITES.claude, now);
+  assert.ok(r && r.state === 'out' && Math.abs(r.until - now - 5 * 3600e3) < 60e3, 'version read as a date');
+  assert.equal(noticeFromText("You've reached your limit for Deep Research", SITES.gemini, now), null);
+  assert.equal(noticeFromText("You've reached your image generation limit", SITES.gemini, now), null);
+  assert.equal(noticeFromText("You're approaching your usage limit", SITES.claude, now).state, 'low');
+});

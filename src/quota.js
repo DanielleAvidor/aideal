@@ -34,17 +34,21 @@
     const t = text.toLowerCase().replace(/\b([ap])\.m\.?/g, '$1m');
     const base = new Date(now);
     let at = null;
-    const m12 = t.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/);
+    // "7.30pm" as well as "7:30 pm" (10-agent review, 23 Dec: it read as 18:00).
+    const m12 = t.match(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)\b/);
+    // Hebrew afternoon and evening: "2 בצהריים", "8 בערב".
+    const mhe = text.match(/(?:^|\s)(\d{1,2})(?::(\d{2}))?\s*(בצהריים|אחה"צ|אחר הצהריים|בערב|בלילה)/);
     const m24 = t.match(/(?:^|[^\d])(\d{1,2}):(\d{2})(?![\d:])/);
     if (m12) { let h = +m12[1] % 12; if (m12[3] === 'pm') h += 12; at = [h, +(m12[2] || 0)]; }
     else if (m24 && +m24[1] < 24) at = [+m24[1], +m24[2]];
-    else if (/\bnoon\b|\bמידנייט\b|בצהריים/.test(t)) at = [12, 0];
-    else if (/\bmidnight\b|חצות/.test(t)) at = [0, 0];
+    else if (mhe) { let h = +mhe[1]; if (h < 12 && !(mhe[3] === 'בלילה' && h < 5)) h += 12; at = [h % 24, +(mhe[2] || 0)]; }
+    else if (/\bnoon\b|(^|\s)(ב)?צהריים/.test(t)) at = [12, 0];
+    else if (/\bmidnight\b|חצות|מידנייט/.test(t)) at = [0, 0];
     // A time in UTC ("3:00 PM UTC", "15:00 GMT") is converted to the user's clock.
     const utc = /\b(utc|gmt|z)\b/.test(t);
     // A duration: "in 3 hours", "in 45 minutes", "בעוד שעתיים".
     // "in 2h" and "in 1 hour 30 minutes" too (bug sweep, 23 Dec).
-    const dur = t.match(/\bin (\d+(?:\.\d+)?|an?|one) ?(hours?|hrs?|h|minutes?|mins?|m|days?|d)\b(?:,? (?:and )?(\d+) ?(minutes?|mins?|m)\b)?/) || text.match(/בעוד (\d+|שעה|שעתיים|יומיים|יום) ?(שעות|דקות|ימים)?/);
+    const dur = t.match(/\bin (\d+(?:\.\d+)?|an?|one) ?(hours?|hrs?|h|minutes?|mins?|m|days?|d)\b(?:,? (?:and )?(\d+) ?(minutes?|mins?|m)\b)?/) || text.match(/בעוד (\d+|שעה|שעתיים|יומיים|יום) ?(שעות|דקות|ימים)?(?:\s*ו-?\s*(\d+) ?(דקות))?/);
     if (dur && !at) {
       const n = /^(an?|one|שעה|יום)$/.test(dur[1]) ? 1 : /^(שעתיים|יומיים)$/.test(dur[1]) ? 2 : +dur[1];
       const unit = dur[2] || dur[1];
@@ -61,7 +65,9 @@
     // Hebrew: "עד 24 בדצמבר"; numbers: "24.12" (day first) or "12/24" (month first in English) after a word that
     // introduces a date (bug sweep, 23 Dec: these were ignored, so the mark ended a day early).
     const hm = text.match(new RegExp(`(\\d{1,2}) ?(?:ב|ל)?-?(${HE_MONTHS.join('|')})`));
-    const nd = t.match(/(?:until|till|on|by|resets?|after|עד|ב-?|בתאריך|מ-?)\s*(\d{1,2})([./])(\d{1,2})(?:\2(\d{2,4}))?(?![\d.:/])/);
+    // Whole words only, and never a version or a price: "limit on 6.2 Sol", "ב-6.2 Sol", "version 6.2", "ב-9.12 $" made
+    // an 8-day mark (10-agent review, 23 Dec).
+    const nd = t.match(/(?:\b(?:until|till|on|by|resets?|after)|(?:^|\s)(?:עד|ב-?|בתאריך|מ-?))\s*(\d{1,2})([./])(\d{1,2})(?:\2(\d{2,4}))?(?![\d.:/])(?!\s*(?:[a-z\u0590-\u05FF$₪€£]|\(|-\w))/);
     let mon = -1, dd = 0;
     if (md) { mon = MONTHS.indexOf((md[1] || md[4]).slice(0, 3)); dd = +(md[2] || md[3]); }
     else if (hm) { mon = HE_MONTHS.indexOf(hm[2]); dd = +hm[1]; }
@@ -99,7 +105,8 @@
       else if (d.getTime() <= now) d.setDate(d.getDate() + 1);
       return Math.min(d.getTime(), now + 8 * DAY);
     }
-    if (dateAt) return Math.min(dateAt.getTime(), now + 8 * DAY);
+    // A date with no time that is already today or past: the site's day hasn't ended, so the default applies (null).
+    if (dateAt) return dateAt.getTime() > now ? Math.min(dateAt.getTime(), now + 8 * DAY) : null;
     if (dayShift != null) { const d = new Date(base); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + (dayShift || 7)); return d.getTime(); }
     if (/\bweekly\b|\bthis week\b|שבועי|השבוע/.test(t)) return now + 7 * DAY;
     return null;
@@ -111,13 +118,22 @@
     // Sentences that only offer more drop out; a notice next to an offer still counts.
     const all = String(raw).replace(/[\u2018\u2019\u02bc]/g, "'").replace(/[\u00a0\u202f]/g, ' ');
     // A dash also ends a clause: "You've reached your limit — upgrade for higher limits" (bug sweep, 23 Dec).
-    const text = all.split(/(?<=[.!?·∙])\s+|\s+[—–]\s+/).filter((x) => !UPSELL.test(x)).join(' ');
+    // A clause that says the limit was reached is never dropped as an offer ("You've reached your limit, upgrade for
+    // higher limits"; "no more messages left until your limit resets").
+    const OUT = site.quotaOut ? new RegExp(site.quotaOut, 'i') : null;
+    const text = all.split(/(?<=[.!?·∙])\s+|\s+[—–]\s+/).filter((x) => !UPSELL.test(x) || (OUT && OUT.test(x))).join(' ');
     if (!text.trim()) return null;
-    // A limit on a tool (pictures, files, video, deep research, voice) is not the chat model's quota, unless the
-    // notice names a model (bug sweep, 23 Dec: image limits marked the current model used up).
-    const FEATURE = /\b(images?|image generations?|pictures?|photos?|files?|uploads?|attachments?|videos?|video generations?|deep research|voice|agent mode|canvas)\b|תמונ|קבצ|קובץ|העלא|וידאו|סרטונ/i;
-    if (FEATURE.test(text) && !(site.options || []).some((o) => new RegExp(o.match, 'i').test(text.replace(FEATURE, ' ')))) return null;
-    if (site.quotaOut && new RegExp(site.quotaOut, 'i').test(text)) {
+    // A limit on a tool (pictures, files, video, deep research, voice) is not the chat model's quota: only when the
+    // tool word sits next to "limit" and the notice names no model (10-agent review, 23 Dec: "Uploads are paused"
+    // next to a model limit dropped the whole notice).
+    const TOOL = '(?:images?|image generations?|pictures?|photos?|files?|file uploads?|uploads?|attachments?|videos?|video generations?|deep research|voice|agent mode|canvas)';
+    const FEATURE_LIMIT = new RegExp(`\\b${TOOL}( requests?)?\\s+(?:\\w+\\s+){0,2}(limit|cap)s?\\b|\\blimits? (?:for|on) (?:\\w+\\s+){0,2}${TOOL}\\b|(?:מגבלת|מכסת)\\s+(?:ה)?(?:תמונות|קבצים|העלאות|וידאו|סרטונים)`, 'i');
+    const MODEL_NAMED = (site.options || []).some((o) => new RegExp(o.match, 'i').test(text.replace(new RegExp(TOOL, 'gi'), ' ')))
+      || (site.currentModels || []).some((m) => text.toLowerCase().includes(m));
+    if (FEATURE_LIMIT.test(text) && !MODEL_NAMED) return null;
+    // "Almost out of usage. Your limits will reset at 6 PM" is a low quota, not a used-up one.
+    if (site.quotaLow && /\b(almost|nearly|running|approaching)\b/i.test(text) && new RegExp(site.quotaLow, 'i').test(text) && !/\b(you've|you have) (reached|hit)\b|limit reached|הגעת|נגמרה/i.test(text)) return { state: 'low', at: now };
+    if (OUT && OUT.test(text)) {
       // The reset time is read from the whole notice: it often sits in the sentence that also offers an upgrade
       // ("Upgrade to Plus, or try again after 6:41 PM"), which the match above leaves out (round 23).
       return { state: 'out', at: now, until: untilFrom(text, now) || untilFrom(all, now) || now + DEFAULT_OUT_HOURS * HOUR };

@@ -11,6 +11,36 @@ Live check: run `docs/LIVE-CHECK.md` before uploading.
   Before, a Plus account left on "not chosen" was read as Free, so the badge suggested Think, which Plus doesn't
   offer, and the switch failed (live check, 23 Dec).
 
+A 10-agent review of this build (23 Dec) found about 40 issues. Fixed:
+
+- Plan guess: a guess older than 30 days is dropped; upgrade pills, "Upgrade to Pro" rows and usage-limit locks no
+  longer make a paid account look free; the higher of the picker's plan and the menu's plan wins; Gemini with no
+  locked rows counts as free only when every open option is free. "Not chosen" in the settings says which plan was
+  read ("Not chosen (detected: Plus)") and can always be picked again.
+- ChatGPT: the menu's top line is read only when it names a model or level, a model row isn't clicked again when its
+  levels are already showing, and GPT-6.1 Terra counts as a current model.
+- Claude: a quota notice that names no model covers every model even on Auto; "Claude 5.10" counts as newer than 5.6;
+  the badge says "step down" when the advice is a lighter model.
+- Gemini: the current model shows by its Hebrew name in a Hebrew menu.
+- Quota notices: a version or a price is no longer read as a date ("Opus 4.5", "$20.00"), a date already past falls
+  back to the 5-hour default, "7.30pm" and Hebrew times ("2 בצהריים", "8 בערב") are read, limits on a tool (Deep
+  Research, images) no longer mark a model as used up, an upgrade ad that also says the limit was reached still
+  counts, and "approaching / almost out" is read as low, not out.
+- Distress: everyday words now hide the badge ("everyone would be fine if I just wasn't here", "want to disappear",
+  "בא לי פשוט להירדם ולא להתעורר", "אני מעמסה", "לסיים את הכל"), while "hang a mirror for good", "the laptop doesn't
+  wake up from sleep" and "the job will die if memory spikes" still get a badge.
+- High-stakes questions now caught: a child who swallowed pills or a battery, sudden speech or face changes, blood
+  sugar with a number, misspelled antibiotics, a landlord who changed the locks, an employer who won't pay overtime,
+  a court summons, a deposit that isn't returned.
+- Greetings and thanks ("hi", "בוקר טוב", "היי מה קורה", "תודה אחי עזרת מלא") show no badge; "give me an idea for
+  dinner" is a quick question.
+- While the reply streams, the badge waits for typing to pause instead of being reset by every change; a correction
+  made just after moving to another chat is kept for the right chat; cut, undo and redo update the badge; a
+  correction key keeps only a fixed kind of output ("cover letter"), never other words of the message.
+- Settings: the data list shows the plan read from each site and the options it showed as locked, each with its own
+  delete button; the privacy texts say that the menu is read for the plan. The "AIdeal is on" line is announced and
+  focus moves to the pause switch.
+
 ## 1.0.11 (22 Dec 2026)
 
 Live check: not yet run on this build; run `docs/LIVE-CHECK.md` before uploading.

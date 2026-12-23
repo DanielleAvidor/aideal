@@ -35,7 +35,7 @@
   const CHAT = /^\s*(תודה( רבה)?|תודה!+|תודות|סבבה|אחלה|מעולה|מושלם|יופי|אוקיי?|אוקי|בסדר|כן|לא|נהדר|וואו|thanks?( a lot| so much)?|thank you|thx|ty|ok(ay)?|cool|great|perfect|nice|got it|yes|no|👍|🙏|❤️|😊)[\s!.,🙏❤️😊👍]*$/i;
   // Emoji, punctuation and invisible characters are stripped first, and up to three chat words count: "great, thanks!",
   // "ok thanks 🙌" and "מעולה תודה" still got a switch prompt (round 22). Emoji only, laughter and a bare number too.
-  const CHAT_WORD = /^(תודה|רבה|תודות|סבבה|אחלה|מעולה|מושלם|יופי|אוקיי?|אוקי|בסדר|כן|לא|נהדר|וואו|מדהים|אש|פצצה|אחי|אחותי|גבר|עבד|עובד|עבדה|הסתדר|סגור|חמוד|תותח|אלוף|אלופה|thanks?|thank|you|thx|ty|tysm|ok(ay)?|k|cool|great|perfect|nice|got|it|yes|yep|no|nope|awesome|amazing|lol|lmao|haha+|ח{2,}|so|much|a|lot|super|wow|sure|alright|fine|good)$/i;
+  const CHAT_WORD = /^(תודה|רבה|תודות|סבבה|אחלה|מעולה|מושלם|יופי|אוקיי?|אוקי|בסדר|כן|לא|נהדר|וואו|מדהים|אש|פצצה|אחי|אחותי|גבר|עבד|עובד|עבדה|הסתדר|סגור|חמוד|תותח|אלוף|אלופה|thanks?|thank|you|thx|ty|tysm|ok(ay)?|k|cool|great|perfect|nice|got|it|yes|yep|no|nope|awesome|amazing|lol|lmao|haha+|ח{2,}|so|much|a|lot|super|wow|sure|alright|fine|good|hi|hello|hey|hiya|yo|there|everyone|all|morning|evening|night|helped|שלום|היי|הי|בוקר|ערב|לילה|טוב|מה|קורה|נשמע|העניינים|עזרת|עזרתם|הצלת|מלא|ממש|לי)$/i;
   function chatOnly(text) {
     const t = (text || '').replace(/[\p{Extended_Pictographic}\u200b-\u200f\u202a-\u202e\u2060\ufe0f\u{1F3FB}-\u{1F3FF}]/gu, ' ').replace(/[!?.,;:'"()\-–—]+/g, ' ').trim();
     if (!t) return true;
@@ -50,6 +50,7 @@
   const TEXT_BRIEF = /תסריט|קונספט|קמפיין|סלוגן|פוסטים|קופי|\b(script|concept|campaign|brief|slogan|copy|storyboard)\b/i;
   // The example model called legal and privacy questions code ("software that logs keystrokes"). Code needs a sign of code.
   const CODE_HINT = /[{};=<>`]|\(\)|\b(code|function|script|bug|error|python|javascript|typescript|java|sql|query|regex|excel|formula|api|json|html|css|git|docker|bash|terminal|postgres|mysql|pandas|react|node|npm|class|method|variable|compile|deploy|server|database|repo|button|screen|layout|scroll|website|web ?page|navbar|font|mobile)\b|קוד|באג|פונקציה|סקריפט|שאילתה|אקסל|נוסחה|גיט|שרת|פייתון/i;
+  const IDEA_ASK = /^\s*(?:ו?(?:תן|תני|תנו|תציע|תציעי|הצע|הציעי)(?: לי| לנו)?\s+(?:\S+\s+)?(?:רעיון|רעיונות|הצעה|המלצה))|^\s*(?:(?:can you |could you |pls |please )?(?:give me|suggest|recommend)\s+(?:an? |some |one |a quick |a good )?(?:idea|ideas|suggestion))/i;
   const MEDIA_KIND = [['video', /סרטון|סרטונים|וידאו|אנימציה|video|animation/i], ['audio', /לחן|מנגינה|קריינות|melody|voice/i]];
   function mediaKind(text) { for (const [k, r] of MEDIA_KIND) if (r.test(text)) return k; return 'image'; }
   function mediaRequest(text) {
@@ -86,6 +87,8 @@
     // A short how-to about a phone or an app, with no code in it, is a short question.
     if (!sure && text.length <= 140 && DEVICE.test(text) && HOW_TO.test(text) && !/[{};=<>]|```/.test(text)) return { type: 'short', confidence: 0.6, source: 'words', keys: [], signals: ['device how-to'], askModel: false };
     if (wordsAreSure(k)) return { type: k.type, confidence: k.confidence, source: 'words', keys: k.keys, signals: k.signals, askModel: false };
+    // "Give me an idea for dinner", "תן רעיון לארוחת ערב": a quick suggestion, not "?" (10-agent review, 23 Dec).
+    if (k.type === 'short' && text.length <= 90 && IDEA_ASK.test(text)) return { type: 'short', confidence: 0.6, source: 'words', keys: [], signals: k.signals.concat('asks for an idea'), askModel: false };
     const e = A.examplesClassify ? A.examplesClassify(text) : null;
     if (e && e.prob >= EXAMPLES_MIN) {
       const type = e.type === 'code' && !CODE_HINT.test(text) ? 'analysis' : e.type;

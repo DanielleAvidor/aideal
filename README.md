@@ -6,7 +6,7 @@ A Chrome extension that tells you, before you press send, which model fits the t
 
 ![The AIdeal badge above a message box, recommending deep thinking for an analysis task (illustration on a sample page)](store/screenshots/screenshot-1-en.png)
 
-**Status (1.0.11, 23 Dec 2026):** early beta. Tested on the live sites in a signed-in Chrome on 22 Dec: switching on ChatGPT's new picker passed 20 of 20 model and level combinations, Gemini switching works with its Hebrew menu, and Claude gets recommendations only. So far one outside tester and the owner have used it; the reports and the results of two simulated user tests (10 and 15 AI agents, not real people) are fixed in the commits. Without a Google AI plan Gemini offers one option, so AIdeal shows nothing there. On 23 Dec manual tests and four reviewers found 23 more bugs, all fixed in 1.0.11 with a test each on fake pages; `docs/LIVE-CHECK.md` lists a live check for each.
+**Status (1.0.12, 23 Dec 2026):** early beta. Tested on the live sites in a signed-in Chrome on 22 Dec: switching on ChatGPT's new picker passed 20 of 20 model and level combinations, Gemini switching works with its Hebrew menu, and Claude gets recommendations only. So far one outside tester and the owner have used it; the reports and the results of two simulated user tests (10 and 15 AI agents, not real people) are fixed in the commits. Without a Google AI plan Gemini offers one option, so AIdeal shows nothing there. On 23 Dec manual tests and four reviewers found 23 more bugs, all fixed in 1.0.11 with a test each on fake pages. 1.0.12 reads the plan from the site's own model menu when none is chosen, and fixes about 40 findings of a 10-agent review; `docs/LIVE-CHECK.md` lists a live check for each.
 
 **Install walkthrough:** a 25-second video in Hebrew, [docs/install-video-he.mp4](docs/install-video-he.mp4).
 
@@ -33,7 +33,7 @@ An optional setting, off by default, switches automatically on ChatGPT and Gemin
 
 ## How it works
 
-Everything runs in the browser. The only API permission is `storage` (settings and "quota ran out" marks, never message text); site access is limited to chatgpt.com, claude.ai and gemini.google.com.
+Everything runs in the browser. The only API permission is `storage` (settings, "quota ran out" marks, options the site showed as locked and the plan read from its menu, never message text); site access is limited to chatgpt.com, claude.ai and gemini.google.com.
 
 1. **What did you type?** `src/request.js` separates the request you typed from text you pasted (an email, an article, code), so pasted words don't change the verdict. It also drops greetings, courtesy and depth words ("step by step", "comprehensive") before judging how hard the task is.
 2. **Task type** (`src/detect.js`), in three layers:

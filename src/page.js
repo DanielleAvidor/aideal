@@ -174,24 +174,29 @@
     // supported in this version", with a lock). Read from the site's own menu labels whenever a model menu is open, so
     // AIdeal never recommends or switches to them (user request, 22 Dec).
     // Status words only: "requires more reasoning" or "upgrade your workflow" in a description is not a lock (round 23).
+    // An upgrade pill or line in the row ("Upgrade", "Upgrade to Google AI Pro", "שדרוג ל-…") is a lock too: such rows
+    // counted as open, so a free account read as paid (10-agent review, 23 Dec).
+    const UPSELL_ROW = /^(upgrade|get (plus|pro|max|ultra)|(plus|pro|max|ultra|team)( plan)?|שדרוג|שדרגו|שדרג)$|\bupgrade to (google )?(ai )?(plus|pro|max|ultra|team|a paid plan)\b|שדרו?ג(ו|י)? ל-?/i;
     const LOCKED = /\bnot (supported|available)\b|\bunavailable\b|\blocked\b|\b(upgrade|subscribe) to (use|unlock|access)\b|\b(available|included) (with|on|in) (plus|pro|max|team|ultra|a paid plan)\b|\bget (plus|pro|max)\b|לא זמין|לא נתמך|נעול|זמין במנוי|למנויים בלבד|שדרג כדי/i;
     // A lock icon: exact class tokens and icon names, never a substring ("block" and "blockquote" contain "lock").
     const LOCK_ICON = '[data-icon="lock" i],[data-icon="lock-closed" i],[data-testid="lock-icon" i],[data-testid="lock" i],svg[aria-label="lock" i],[aria-label="locked" i],.lock,.lock-icon,.icon-lock';
     function menuAvailability(menu) {
-      const locked = [], open = [];
+      const locked = [], open = [], upsold = [], openNames = [];
       for (const i of [...menu.querySelectorAll(ITEM_SEL)].filter(visible)) {
         const name = nameLines(i).find((l) => A.optionForLabel(siteKey, l, planOf())) || '';
         const o = name && A.optionForLabel(siteKey, name, planOf());
         // Older models live in their own rows ("GPT-5.6 · legacy"): their lock says nothing about the current one.
         if (!o || (A.otherModel && A.otherModel(siteKey, name, o))) continue;
-        const off = i.getAttribute('aria-disabled') === 'true' || i.hasAttribute('data-disabled') || i.matches(':disabled')
-          || LOCKED.test(i.textContent || '') || !!i.querySelector(LOCK_ICON);
+        const upsell = LOCKED.test(i.textContent || '') || itemLines(i).some((l) => UPSELL_ROW.test(l)) || !!i.querySelector(LOCK_ICON);
+        const off = upsell || i.getAttribute('aria-disabled') === 'true' || i.hasAttribute('data-disabled') || i.matches(':disabled');
         (off ? locked : open).push(o.id);
+        if (upsell) upsold.push(o.id);
+        if (!off) openNames.push(name);
       }
       const L = [...new Set(locked)], O = [...new Set(open.filter((id) => !locked.includes(id)))];
       // A menu where nothing is open was misread, not a menu of locks: never lock every option (round 23).
-      if (!O.length) return { locked: [], open: [] };
-      return { locked: L, open: O };
+      if (!O.length) return { locked: [], open: [], upsold: [], openNames: [] };
+      return { locked: L, open: O, upsold: [...new Set(upsold)], openNames };
     }
     const MENU_SELECTOR = MENU_SEL;
     let onAvailability = null;
@@ -306,13 +311,21 @@
       if (slider) {
         opened.push(menu);
         // The first row names the model and the level, on one line ("6.2 Sol High") or two ("5.6 Luna" / "Medium").
-        const head = () => { const r = menu.querySelector('[role="menuitem"]'); return r ? itemLines(r).join(' ') : ''; };
+        // Only the lines that name a model or a level: state text in the same row ("Usage limit reached") made every
+        // step read as another model (10-agent review, 23 Dec).
+        const head = () => {
+          const r = menu.querySelector('[role="menuitem"]');
+          if (!r) return '';
+          const keep = itemLines(r).filter((l) => /^(gpt-?)?\d/i.test(A.cleanLabel(l)) || A.optionForLabel(siteKey, l, 'pro'));
+          return (keep.length ? keep : itemLines(r)).join(' ');
+        };
         // A different model first (newer picker, 22 Dec): the first row opens the model list in the same menu, and
         // picking "GPT-6.2 Sol" there keeps the menu open on its slider. The "Default" slider mixes two models
         // (6.2 Sol Instant to High, then 6.3 Astra), so a step that lands on another model also picks the model.
         const pickModel = async () => {
+          // The row opens the model list; when the list is already showing, a click would close it.
           const row = menu.querySelector('[role="menuitem"]');
-          if (row) { row.click(); await sleep(400); }
+          if (row && ![...document.querySelectorAll('[role="menuitemradio"]')].some(visible)) { row.click(); await sleep(400); }
           // Separators and badge words ("GPT-6.3 Astra · New") are dropped as in the picker label (bug sweep, 23 Dec).
           const norm = (x) => A.cleanLabel(x).toLowerCase().replace(/^gpt-?\s*/, '').trim();
           const want = norm(target.model);

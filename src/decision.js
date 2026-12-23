@@ -186,7 +186,9 @@
         const same = pickAtLevel(cands, other.level, type, other.level, currentId);
         if (same) target = same;
       }
-      return { state: 'switch', target, reason: 'newer_model', lowQuota };
+      // "The newer model that replaces the older one" only for the same level or above: Haiku doesn't replace an older
+      // Sonnet, so a step down reads as one (10-agent review, 23 Dec).
+      return { state: 'switch', target, reason: idx(target.level) < idx(other.level) ? 'step_down' : 'newer_model', lowQuota };
     }
 
     if (current && q(current.id) !== 'out') {

@@ -63,7 +63,7 @@
       plans: { free: ['instant', 'think'], paid: ['instant', 'medium', 'high', 'xhigh'], pro: ['instant', 'medium', 'high', 'xhigh', 'pro'] },
       // Models the picker offers today, by the short name in its label. Any other model is an older one ("Older
       // models"); round 22: 6.3 Astra on the Default slider was taken for an older model.
-      currentModels: ['6.2 sol', '6.3 astra', '5.6 luna', '6 luna'],
+      currentModels: ['6.2 sol', '6.3 astra', '6.1 terra', '5.6 luna', '6 luna'],
       planNames: { free: 'Free / Go', paid: 'Plus', pro: 'Pro / Business / Enterprise' },
       // On Free and Go, "Instant" is a different model (GPT-5.6 Luna), ranked separately.
       planRank: { free: { instant: 'free_instant' } },
@@ -71,7 +71,7 @@
       planPremium: { paid: ['xhigh'] },
       // A limit reached, never a mention of limits (round 22: bare "usage limit" matched upgrade banners).
       quotaLow: "(?:^|\\s)([1-9]|10)\\s+(messages?|responses?)\\s+(left|remaining)|almost at your limit|(almost|nearly|running) out of|running low|נותרו\\s+([1-9]|10)\\s+(הודעות|תגובות)",
-      quotaOut: "you've (reached|hit) (the |your )?([\\w.-]+ ){0,3}(limit|cap)\\b(?! of (what|my|this))|\\blimit reached|(?<!(almost|nearly|running) )\\bout of [\\w -]{0,25}messages|הגעת (למגבלה|למגבלת|למכסה)|נגמרה (לך )?המכסה",
+      quotaOut: "you've (reached|hit) (the |your )?([\\w.-]+ ){0,3}(limit|cap)\\b(?! of (what|my|this))|\\blimit reached|\\bno more (messages|responses)\\b|(?<!(almost|nearly|running) )\\bout of [\\w -]{0,25}messages|הגעת (למגבלה|למגבלת|למכסה)|נגמרה (לך )?המכסה",
     },
     claude: {
       name: 'Claude',
@@ -92,8 +92,8 @@
       ],
       plans: { free: ['haiku', 'sonnet'], paid: ['haiku', 'sonnet', 'opus'], pro: ['haiku', 'sonnet', 'opus', 'fable'] },
       planNames: { free: 'Free', paid: 'Pro', pro: 'Max / Team / Enterprise' },
-      quotaLow: "(?:^|\\s)([1-9]|10)\\s+messages?\\s+(left|remaining)|almost at your limit|(almost|nearly|running) out of|running low|נותרו\\s+([1-9]|10)\\s+הודעות",
-      quotaOut: "(?<!(almost|nearly|running) )\\bout of (free |extra )?(messages|usage)\\b|\\blimit reached|\\blimits? will reset\\b|you('ve| have) (reached|hit) (your|the) ([\\w-]+ ){0,2}limit|הגעת (למגבלה|למגבלת|למכסה)|נגמרה (לך )?המכסה",
+      quotaLow: "(?:^|\\s)([1-9]|10)\\s+messages?\\s+(left|remaining)|almost at your limit|approaching (your |the )?(usage )?limit|(almost|nearly|running) out of|running low|נותרו\\s+([1-9]|10)\\s+הודעות",
+      quotaOut: "(?<!(almost|nearly|running) )\\bout of (free |extra )?(messages|usage)\\b|\\blimit reached|\\bno more (messages|responses)\\b|\\blimits? will reset\\b|you('ve| have) (reached|hit) (your|the) ([\\w.-]+ ){0,3}limit|הגעת (למגבלה|למגבלת|למכסה)|נגמרה (לך )?המכסה",
     },
     gemini: {
       name: 'Gemini',
@@ -114,8 +114,8 @@
       ],
       plans: { free: ['auto'], plus: ['auto', 'helium'], paid: ['auto', 'helium', 'neon'], pro: ['auto', 'helium', 'neon', 'carbon'] },
       planNames: { free: 'No Google AI plan', plus: 'Google AI Plus', paid: 'Google AI Pro', pro: 'Google AI Ultra' },
-      quotaLow: "almost at your limit|you're close to your limit|נותרו\\s+([1-9]|10)\\s+(הודעות|תגובות)",
-      quotaOut: "you've (reached|hit) your ([\\w-]+ ){0,3}limit|\\blimit reached|\\blimit( for [\\w .-]{1,20})? (will )?resets? (at|on|tomorrow|in)|הגעת (למגבלה|למגבלת|למכסה|למכסה היומית)",
+      quotaLow: "almost at your limit|you're close to your limit|approaching (your |the )?limit|(almost|nearly|running) out of|נותרו\\s+([1-9]|10)\\s+(הודעות|תגובות)",
+      quotaOut: "you('ve| have) (reached|hit) (your|the) ([\\w.-]+ ){0,3}limit|\\blimit reached|\\bno more (messages|responses)\\b|\\blimit( for [\\w .-]{1,20})? (will )?resets? (at|on|tomorrow|in)|הגעת (למגבלה|למגבלת|למכסה|למכסה היומית)|נגמרה (לך )?המכסה",
     },
   };
 
@@ -182,9 +182,10 @@
     // Claude: older when the label's version is below the option's own ("Sonnet 4.5" against Sonnet 5.6); no version
     // in the label ("Haiku") or a higher one ("Opus 6") is not an older model.
     if (siteKey === 'claude') {
-      const lv = parseFloat((m.match(/\d+(\.\d+)?/) || [])[0]);
-      const ov = parseFloat((shortModel(option.model).match(/\d+(\.\d+)?/) || [])[0]);
-      return !!(lv && ov && lv < ov);
+      // Major and minor apart: "5.10" is newer than "5.6", which parseFloat reads the other way round.
+      const ver = (x) => { const v = (x.match(/(\d+)(?:\.(\d+))?/) || []); return v[1] ? [+v[1], +(v[2] || 0)] : null; };
+      const lv = ver(m), ov = ver(shortModel(option.model));
+      return !!(lv && ov && (lv[0] < ov[0] || (lv[0] === ov[0] && lv[1] < ov[1])));
     }
     // Older only when its version is below the newest AIdeal knows: "GPT-7 High" is newer, not an old model kept in
     // "Older models" (round 23). A newer one is read as its level until AIdeal learns it.
