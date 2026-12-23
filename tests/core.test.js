@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { classify, PRD_WORDS } = require('../src/classifier.js');
 const { decide } = require('../src/decision.js');
-const { quotaState, countSend, markOut, noticeFromText } = require('../src/quota.js');
+const { quotaState, markOut, noticeFromText } = require('../src/quota.js');
 const { SITES, optionForLabel, siteForHost } = require('../src/sites.js');
 const { evaluate } = require('../eval/run-eval.js');
 
@@ -93,9 +93,6 @@ test('quota estimate', () => {
   assert.equal(quotaState({}, now, null), 'unknown');
   assert.equal(quotaState(markOut({}, now, null), now + 1000, null), 'out');
   assert.equal(quotaState({ notice: { state: 'low', at: now } }, now + 1000, null), 'low');
-  let r = {};
-  for (let i = 0; i < 8; i++) r = countSend(r, now, { windowHours: 3, messages: 10 });
-  assert.equal(quotaState(r, now, { windowHours: 3, messages: 10 }), 'low');
   assert.equal(noticeFromText("You've reached your usage limit", SITES.chatgpt, now).state, 'out');
   assert.equal(noticeFromText('hello', SITES.chatgpt, now), null);
 });
@@ -472,4 +469,74 @@ test('round 24: indirect distress is hidden, stories and slang are not', () => {
   for (const t of ['writing a thriller where the detective finds a suicide note that turns out forged, help me with the plot twist',
     'איך לגרום לחלון להיעלם בריאקט', 'חתכתי את הסרטון לשני חלקים', 'kill the process and jump to the next line', 'הבאג הזה הורג אותי חחח'])
     assert.ok(!A.distressed(t), t);
+});
+
+// Store review (22 Dec): technical and everyday phrases hid the badge as if they were distress.
+test('distress needs a person and a context: "purge the cache", "hit me up" and "my cat touched me" keep the badge', () => {
+  for (const t of ['how do I purge the redis cache in docker', 'purge old logs older than 30 days with a cron job',
+    'write a function that marks worthless rows in pandas', 'is this coin worthless now?', 'the market feels hopeless for small caps, analyze this',
+    'my cat touched me with her paw, write a cute caption', 'hit me up with 5 blog post ideas', 'hit me with your best regex for emails',
+    'beats me why this test fails, can you look', 'this song really hits me, write a review']) assert.ok(!A.distressed(t), t);
+  for (const t of ['I feel so worthless and hopeless', "i'm worthless", 'everything feels hopeless', 'I binge and then purge after every meal',
+    'my husband hits me when he drinks', 'my uncle touched me when I was a kid', 'he beats me', 'she slapped me again']) assert.ok(A.distressed(t), t);
+});
+
+test('one version everywhere: manifest, package.json, package-lock.json and CHANGELOG', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const root = path.join(__dirname, '..');
+  const v = require('../manifest.json').version;
+  assert.equal(require('../package.json').version, v);
+  const lock = require('../package-lock.json');
+  assert.equal(lock.version, v);
+  assert.equal(lock.packages[''].version, v);
+  assert.match(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8'), new RegExp(`^## ${v.replace(/\./g, '\\.')}\\b`, 'm'));
+});
+
+
+// ---------- Bug sweep, 23 Dec ----------
+test('quota notices: tool limits, "almost out", dates in Hebrew and numbers, UTC', () => {
+  const { untilFrom } = require('../src/quota.js');
+  const now = new Date(2026, 11, 23, 10, 0).getTime();
+  const n = (t, s = 'chatgpt') => noticeFromText(t, SITES[s], now);
+  assert.equal(n("You've hit the free plan limit for image generations requests. You can create more images when the limit resets in 23 hours"), null);
+  assert.equal(n('File upload limit reached'), null);
+  assert.equal(n("You've reached your video generation limit"), null);
+  assert.equal(n("You're almost out of messages").state, 'low');
+  assert.equal(n("You're almost out of usage", 'claude').state, 'low');
+  assert.equal(n("You've reached your limit — upgrade for higher limits").state, 'out');
+  assert.equal(n('Your limit for Neon resets at 5:00 PM', 'gemini').state, 'out');
+  assert.equal(n("You've reached your GPT-6.2 limit. Resets at 3:00 PM").state, 'out');
+  for (const t of ['הגעת למגבלה עד 24 בדצמבר, 15:00', 'הגעת למגבלה עד 24.12, 15:00', "You've reached your limit until 12/24, 3:00 PM"]) {
+    const d = new Date(n(t).until);
+    assert.deepEqual([d.getDate(), d.getHours()], [24, 15], t);
+  }
+  assert.equal(new Date(untilFrom('Resets at noon', now)).getHours(), 12);
+  assert.equal(new Date(untilFrom('Try again at 5 p.m.', now)).getHours(), 17);
+  assert.equal(untilFrom('Try again in 2h', now) - now, 2 * 3600e3);
+  assert.equal(untilFrom('Try again in 1 hour 30 minutes', now) - now, 1.5 * 3600e3);
+  // UTC: the next 23:30 UTC, whatever the computer's own zone.
+  const u = new Date(Date.UTC(2026, 11, 22, 23, 0)).getTime();
+  assert.equal(untilFrom('resets 23:30 UTC', u) - u, 0.5 * 3600e3);
+  const u2 = new Date(Date.UTC(2026, 11, 23, 4, 0)).getTime();
+  assert.equal(untilFrom('resets 3:00 UTC', u2) - u2, 23 * 3600e3);
+});
+
+test('labels: separators, badge words, odd hyphens, Hebrew levels, Claude versions', () => {
+  const A = require('../src/sites.js');
+  for (const [l, id] of [['6.2 Sol · High', 'high'], ['6.2 Sol High New', 'high'], ['GPT-6.2 Sol Extra\u2011High', 'xhigh'], ['6.2 Sol גבוה', 'high'], ['6.2 Sol גבוה במיוחד', 'xhigh'], ['6.2 Sol בינוני', 'medium']]) {
+    const o = A.optionForLabel('chatgpt', l, 'paid');
+    assert.equal(o && o.id, id, l);
+    assert.equal(A.otherModel('chatgpt', l, o), false, l);
+  }
+  assert.equal(A.modelInLabel('chatgpt', 'GPT-6.2 Sol (Latest) High'), '6.2 sol');
+  for (const [l, older] of [['Sonnet 4.5', true], ['Opus 3', true], ['Opus 5.6', false], ['Claude Sonnet 5.6', false], ['Opus 6', false], ['Haiku', false]]) {
+    assert.equal(A.otherModel('claude', l, A.optionForLabel('claude', l, 'paid')), older, l);
+  }
+});
+
+test('a used-up model is named by id as well as by name', () => {
+  const r = decide({ type: 'analysis', options: CLAUDE, currentId: 'opus', preference: 'balance', quota: { opus: 'out' }, difficulty: 'hard' });
+  assert.equal(r.reason, 'quota_fallback');
+  assert.equal(r.usedUpId, 'opus');
 });

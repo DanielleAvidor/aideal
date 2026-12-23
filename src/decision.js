@@ -65,13 +65,13 @@
     // The model in use is used up: that is the reason to move, not that the other one is "better" (round 23).
     if (quota && quota[args.currentId] === 'out' && res.state === 'switch' && res.target && res.target.id !== args.currentId) {
       const cur = (args.options || []).find((o) => o.id === args.currentId);
-      return Object.assign({}, res, { reason: 'quota_fallback', usedUp: cur ? cur.name : '' });
+      return Object.assign({}, res, { reason: 'quota_fallback', usedUp: cur ? cur.name : '', usedUpId: cur ? cur.id : '' });
     }
     if (quota && Object.values(quota).includes('out') && res.target && res.reason !== 'step_down_none') {
       const free = Object.fromEntries(Object.entries(quota).filter(([, v]) => v !== 'out'));
       const ideal = decideRaw(Object.assign({}, args, { quota: free }));
       if (ideal.target && ideal.target.id !== res.target.id && quota[ideal.target.id] === 'out') {
-        return Object.assign({}, res, { reason: 'quota_fallback', usedUp: ideal.target.name });
+        return Object.assign({}, res, { reason: 'quota_fallback', usedUp: ideal.target.name, usedUpId: ideal.target.id });
       }
     }
     return res;

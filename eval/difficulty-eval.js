@@ -12,7 +12,7 @@ const LABELS = require('./sets/difficulty-labels.js');
 
 function sets() {
   const rows = (f) => require(f).map((r) => ({ id: r[0], text: r[1], type: r[2], difficulty: r[4] || LABELS[r[0]] }));
-  return { dev: [...rows('./sets/heldout3.js'), ...rows('./sets/heldout4.js')], heldout5: rows('./sets/heldout5.js'), heldout6: rows('./sets/heldout6.js'), heldout7: rows('./sets/heldout7.js') };
+  return { dev: [...rows('./sets/heldout3.js'), ...rows('./sets/heldout4.js')], heldout5: rows('./sets/heldout5.js'), heldout6: rows('./sets/heldout6.js'), heldout7: rows('./sets/heldout7.js'), heldout9: rows('./sets/heldout9.js') };
 }
 
 const RANK = { simple: 0, medium: 1, hard: 2 };
@@ -34,7 +34,7 @@ function score(set, useTrueType) {
 module.exports = { sets, score };
 if (require.main === module) {
   const all = sets();
-  const which = process.argv.includes('heldout7') ? ['heldout7'] : process.argv.includes('heldout6') ? ['heldout6'] : process.argv.includes('heldout5') ? ['heldout5'] : ['dev'];
+  const which = process.argv.includes('heldout9') ? ['heldout9'] : process.argv.includes('heldout7') ? ['heldout7'] : process.argv.includes('heldout6') ? ['heldout6'] : process.argv.includes('heldout5') ? ['heldout5'] : ['dev'];
   for (const name of which) {
     for (const trueType of [false, true]) {
       const r = score(all[name], trueType);
@@ -71,7 +71,7 @@ function endToEnd(set, preference = 'balance', withDifficulty = true) {
 module.exports.endToEnd = endToEnd;
 if (require.main === module) {
   const all = sets();
-  const name = process.argv.includes('heldout7') ? 'heldout7' : process.argv.includes('heldout6') ? 'heldout6' : process.argv.includes('heldout5') ? 'heldout5' : 'dev';
+  const name = process.argv.includes('heldout9') ? 'heldout9' : process.argv.includes('heldout7') ? 'heldout7' : process.argv.includes('heldout6') ? 'heldout6' : process.argv.includes('heldout5') ? 'heldout5' : 'dev';
   for (const pref of ['balance', 'savings']) {
     for (const wd of [false, true]) {
       const r = endToEnd(all[name], pref, wd);

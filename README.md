@@ -6,7 +6,7 @@ A Chrome extension that tells you, before you press send, which model fits the t
 
 ![The AIdeal badge above a message box, recommending deep thinking for an analysis task (illustration on a sample page)](store/screenshots/screenshot-1-en.png)
 
-**Status (1.0.10, 22 Dec 2026):** early beta. Tested on the live sites in a signed-in Chrome on 22 Dec: switching on ChatGPT's new picker passed 20 of 20 model and level combinations, Gemini switching works with its Hebrew menu, and Claude gets recommendations only. So far one outside tester and the owner have used it; the reports and the results of two simulated user tests (10 and 15 AI agents, not real people) are fixed in the commits. Without a Google AI plan Gemini offers one option, so AIdeal shows nothing there.
+**Status (1.0.11, 22 Dec 2026):** early beta. Tested on the live sites in a signed-in Chrome on 22 Dec: switching on ChatGPT's new picker passed 20 of 20 model and level combinations, Gemini switching works with its Hebrew menu, and Claude gets recommendations only. So far one outside tester and the owner have used it; the reports and the results of two simulated user tests (10 and 15 AI agents, not real people) are fixed in the commits. Without a Google AI plan Gemini offers one option, so AIdeal shows nothing there.
 
 **Install walkthrough:** a 25-second video in Hebrew, [docs/install-video-he.mp4](docs/install-video-he.mp4).
 
@@ -29,7 +29,7 @@ Chat apps now offer several models and reasoning levels in one picker: a fast on
 
 AIdeal shows a small badge above the message box: the task type it sees, the option it recommends for your plan and preference (savings, balance or best fit), the model you are on now, and a Switch button on sites where switching is allowed. **⋯ > Why this suggestion?** shows what it detected (type, difficulty and the reason), your mode and plan, and what it knows about your quota. It can't see how much quota is left: it only knows what the site's own limit notices say and what you mark with "My quota ran out".
 
-An optional setting, off by default, switches automatically on ChatGPT and Gemini: once per message, after you stop typing, never while a site menu is open. Claude never switches automatically.
+An optional setting, off by default, switches automatically on ChatGPT and Gemini: once per message, after you stop typing, never while a site menu is open. Claude never switches automatically. While any switch runs, Enter and the send button are held back (the badge then asks you to press Enter again), typing stops the switch and your keystrokes stay in the message box, and a switch that fails after changing something is undone or the badge says where the picker ended up.
 
 ## How it works
 
@@ -53,23 +53,37 @@ Each set was written and labeled before the code scored on it was first run. The
 
 **The story in two numbers.** The first word lists scored 48/50 (96%) on the 50 sample messages they had been tuned on, and 25/40 (62.5%) the first time they met a fresh set (heldout3; today's lists score 27/40 there). Every fresh set landed around 60 to 65%. The fix was a small model trained on separate data, a leakage guard that drops training items too similar to the test sets, and keeping each new set out of training.
 
-**Task type today** (word lists + example model, on sets the model was never trained on):
+**The clean number: heldout9** (`eval/sets/heldout9.js`, 100 Hebrew and English messages, committed before its first run on 22 Dec, frozen: no rule or model may change because of it). First run:
+
+| Measure | Result |
+|---|---|
+| Task type (word lists + example model) | 89/100 (89%); word lists alone 81/100 and ask the user about 13 |
+| Type mistakes that point to a lighter model than needed | 6/100 |
+| Difficulty (simple / medium / hard) | 66/92 (72%) |
+| Hard tasks found | 8/11; none called simple; no simple task called hard |
+| End to end on Claude, balance: recommendation too weak | 8/92 (2 of the 11 hard tasks) |
+| End to end on Claude, balance: simple task sent to deep thinking | 0/92; 15 medium tasks get deep thinking |
+| End to end on Claude, savings: too weak | 10/92 (4 of the 11 hard tasks) |
+
+Limits of this number: an AI model wrote and labeled heldout9 (the session that reviewed the code for the store submission), so it is synthetic like every set here, and labels were not checked by a second labeler. The next heldout set has to be real, opt-in user messages. Rerun with `npm run eval` and `node eval/difficulty-eval.js heldout9`.
+
+**Task type on the earlier sets** (word lists + example model, sets the model was never trained on; these now work as validation sets, see below):
 
 | Set | Written by | Correct |
 |---|---|---|
 | heldout5 | independent labeler | 37/48 (77%) |
 | heldout6 | independent labeler, adversarial | 35/50 (70%) |
 | heldout7 | independent labeler | 55/60 (92%) |
-| heldout8 | independent writer who saw no data or code | 81/90 (90%) |
-| **All four** | | **208/248 (84%)** |
+| heldout8 | independent writer who saw no data or code | 82/90 (91%) |
+| **All four** | | **209/248 (84%)** |
 
 heldout8 was the cleanest number: it was written, labeled, checked by a second labeler and committed (f8645d7) before any model ran on it, and its first run scored 79/90. Since then the release checks have required these sets not to get worse, so all four now work as validation sets rather than untouched test sets; a fresh human-written set is needed for a clean number. The two labelers agreed on all 90 messages there, so it may be easier than the earlier sets. heldout5 to heldout7 had been measured in earlier rounds, so they are not untouched. In round 18 the model got 600 more training messages from two independent writers and longer training (1200 epochs); both choices were made by cross-validation on the training data, without looking at any test set.
 
-**Labels checked twice.** A blind second labeler relabeled heldout5 to heldout8 and agreed on 232 of 248 (Cohen's kappa 0.83 to 1.00 per set); a third labeler settled the 16 disagreements (`eval/sets/adjudicated.js`). With the settled labels the four sets score 204/248 (82%). The guide all labelers used is `eval/sets/LABELING.md`.
+**Labels checked twice.** A blind second labeler relabeled heldout5 to heldout8 and agreed on 232 of 248 (Cohen's kappa 0.83 to 1.00 per set); a third labeler settled the 16 disagreements (`eval/sets/adjudicated.js`). With the settled labels the four sets score 208/248 (84%). The guide all labelers used is `eval/sets/LABELING.md`.
 
-heldout3 and heldout4 (33/40 and 42/48) are not in the headline: they guided earlier rounds. With realistic pasted text inside the messages (`--real`) the scores are the same, except heldout3 at 34/40, heldout4 at 40/48 and heldout8 at 78/90.
+heldout3 and heldout4 (33/40 and 42/48) are not in the headline: they guided earlier rounds. With realistic pasted text inside the messages (`--real`) the scores are the same, except heldout3 at 34/40, heldout4 at 40/48, heldout5 at 36/48, heldout6 at 34/50 and heldout8 at 81/90.
 
-The leakage guard drops any training message too similar to a message in heldout3 to heldout8 (an outside audit found that heldout5 and heldout6 had once been left out of it). How heldout7 was used: it was never trained on, but it was measured in several rounds, and after a reviewer found near-copies of its messages in new training data the difficulty model's guard was tightened (0.2 instead of 0.3).
+The leakage guard drops any training message too similar to a message in heldout3 to heldout8 (an outside audit found that heldout5 and heldout6 had once been left out of it). heldout9 needs no guard: every training file predates it, so none can copy it; any training file added later must be guarded against it. How heldout7 was used: it was never trained on, but it was measured in several rounds, and after a reviewer found near-copies of its messages in new training data the difficulty model's guard was tightened (0.2 instead of 0.3).
 
 **Difficulty** (heldout7, 56 labeled messages): 46/56 right; 15 of 18 hard tasks found; no hard task called simple. End to end, for the 18 hard tasks:
 
@@ -93,7 +107,7 @@ Compared with the word lists alone, most of the gain is coverage: on the four se
 ## Honest limits
 
 - **Synthetic data.** The training and test messages were written by AI models and labeled by separate AI labelers, not collected from real users. Real messages are messier; real-user numbers are the measure that matters.
-- **Site pages change.** Selectors and picker labels in `src/sites.js` were checked on the live sites on 22 Dec 2026, but ChatGPT changed its picker twice that day and work plans look different. A site change can break switching until a new version; the badge then points to the picker instead.
+- **Site pages change.** Selectors and picker labels in `src/sites.js` were checked on the live sites on 22 Dec 2026, but ChatGPT changed its picker twice that day and work plans look different. A site change can break switching until a new version; the badge then points to the picker instead. `docs/LIVE-CHECK.md` is the hand check to run before each release, and each site's `liveChecked` date in `src/sites.js` says when it last passed.
 - **Benchmarks are a proxy.** No public benchmark measures chat summaries on their own, so summaries share the writing score. Some picker options stand for an assumed reasoning level (each assumption is labeled in `tools/ranking.js`). Scores within 3 points are treated as a tie.
 - **Health, law and money.** Messages about medicines, symptoms, legal rights or big money decisions never get the light model and never a "less is enough" step down, but AIdeal only picks a model: it gives no advice of its own. Messages that sound like distress (thoughts of suicide, self-harm, questions about lethal amounts, abuse, goodbye letters) get no badge at all. This is pattern matching on the words, not understanding: it will miss some phrasings and hide some messages it shouldn't. It is a courtesy, not a safety system.
 - **Chrome's built-in model is unmeasured** in this setup; it is only asked when the example model isn't sure.
@@ -125,6 +139,7 @@ npm run build             # dist/aideal-v1.zip, manifest at the root
 ```
 
 - `node tools/train.js --cv` and `node tools/train-difficulty.js --cv` retrain the two models with cross-validation.
+- Before a release, run the hand check in `docs/LIVE-CHECK.md` on the live sites and update `liveChecked` in `src/sites.js`.
 - `npm run check:models` retrains both models and rebuilds the ranking, and fails if the result differs from the committed files (CI runs it, so the shipped weights are reproducible from the data).
 - `node tools/ranking.js --table` rebuilds `src/ranking.js` and prints the table; `--check` (run by the tests) only verifies that the committed file is current.
 - To try it, see [Try it](#try-it-5-minutes-no-coding) above, or run `npm run build` and load the extracted `dist/aideal-v1.zip`.

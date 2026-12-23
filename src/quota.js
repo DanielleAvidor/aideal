@@ -1,30 +1,16 @@
-// AIdeal quota estimate (PRD section 7): site notices first, then the manual button, then the message count.
-// Limits per plan are rarely published, so a missing limit means "unknown", never a guess.
+// AIdeal quota estimate (PRD section 7): the site's own limit notices first, then the user's "my quota ran out" mark.
+// Messages are not counted: limits per plan are rarely published, so anything else is "unknown", never a guess.
 (function (root) {
   const HOUR = 3600 * 1000;
   const DEFAULT_OUT_HOURS = 5; // initial value when the site shows no reset time
-  const LOW_SHARE = 0.8;       // "low" = under 20% left by count (initial value)
   const NOTICE_LOW_TTL = 3 * HOUR;
 
-  function quotaState(record, now, limit) {
+  function quotaState(record, now) {
     const r = record || {};
     if (r.manualOutUntil && r.manualOutUntil > now) return 'out';
     if (r.notice && r.notice.state === 'out' && r.notice.until > now) return 'out';
     if (r.notice && r.notice.state === 'low' && now - r.notice.at < NOTICE_LOW_TTL) return 'low';
-    if (limit && limit.messages && limit.windowHours) {
-      const inWindow = r.windowStart && now - r.windowStart < limit.windowHours * HOUR;
-      const used = inWindow ? r.count || 0 : 0;
-      return used / limit.messages >= LOW_SHARE ? 'low' : 'ok';
-    }
     return 'unknown';
-  }
-
-  function countSend(record, now, limit) {
-    const r = Object.assign({ count: 0, windowStart: now }, record);
-    const windowMs = ((limit && limit.windowHours) || DEFAULT_OUT_HOURS) * HOUR;
-    if (!r.windowStart || now - r.windowStart >= windowMs) { r.windowStart = now; r.count = 0; }
-    r.count += 1;
-    return r;
   }
 
   function markOut(record, now, limit, untilFromSite) {
@@ -39,26 +25,32 @@
   // Whole names or the usual short forms with a word end: "mon" inside "monthly" is no Monday (round 23).
   const WEEKDAYS = ['sun(day)?', 'mon(day)?', 'tue(s|sday)?', 'wed(nesday)?', 'thu(rs?|rsday)?', 'fri(day)?', 'sat(urday)?'];
   const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  const HE_MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
   const HE_DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
   // When the site says the limit resets: "at 3:00 PM", "until 6:41 PM", "resets Mon 9:00 AM", "עד 15:00", "tomorrow",
   // a weekly limit. Read in the user's own time zone; a time already past today means tomorrow. Null when it says none.
   function untilFrom(text, now) {
-    const t = text.toLowerCase();
+    // "5 p.m." reads as "5 pm" (bug sweep, 23 Dec).
+    const t = text.toLowerCase().replace(/\b([ap])\.m\.?/g, '$1m');
     const base = new Date(now);
     let at = null;
     const m12 = t.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/);
     const m24 = t.match(/(?:^|[^\d])(\d{1,2}):(\d{2})(?![\d:])/);
     if (m12) { let h = +m12[1] % 12; if (m12[3] === 'pm') h += 12; at = [h, +(m12[2] || 0)]; }
     else if (m24 && +m24[1] < 24) at = [+m24[1], +m24[2]];
+    else if (/\bnoon\b|\bמידנייט\b|בצהריים/.test(t)) at = [12, 0];
+    else if (/\bmidnight\b|חצות/.test(t)) at = [0, 0];
     // A time in UTC ("3:00 PM UTC", "15:00 GMT") is converted to the user's clock.
     const utc = /\b(utc|gmt|z)\b/.test(t);
     // A duration: "in 3 hours", "in 45 minutes", "בעוד שעתיים".
-    const dur = t.match(/\bin (\d+(?:\.\d+)?|an?|one) (hours?|hrs?|minutes?|mins?|days?)\b/) || text.match(/בעוד (\d+|שעה|שעתיים|יומיים|יום) ?(שעות|דקות|ימים)?/);
+    // "in 2h" and "in 1 hour 30 minutes" too (bug sweep, 23 Dec).
+    const dur = t.match(/\bin (\d+(?:\.\d+)?|an?|one) ?(hours?|hrs?|h|minutes?|mins?|m|days?|d)\b(?:,? (?:and )?(\d+) ?(minutes?|mins?|m)\b)?/) || text.match(/בעוד (\d+|שעה|שעתיים|יומיים|יום) ?(שעות|דקות|ימים)?/);
     if (dur && !at) {
       const n = /^(an?|one|שעה|יום)$/.test(dur[1]) ? 1 : /^(שעתיים|יומיים)$/.test(dur[1]) ? 2 : +dur[1];
       const unit = dur[2] || dur[1];
-      const ms = /^(min|דק)/.test(unit) ? 60000 : /^(day|ימ|יום|יומ)/.test(unit) ? DAY : HOUR;
-      return Math.min(now + n * ms, now + 8 * DAY);
+      const ms = /^(min|m$|דק)/.test(unit) ? 60000 : /^(day|d$|ימ|יום|יומ)/.test(unit) ? DAY : HOUR;
+      const extra = dur[3] ? +dur[3] * 60000 : 0;
+      return Math.min(now + n * ms + extra, now + 8 * DAY);
     }
     let dayShift = null;
     let dateAt = null;
@@ -66,10 +58,20 @@
     // Month names whole or as the usual short forms ("10 decisions left" is no December 10th).
     const MON = '(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
     const md = t.match(new RegExp(`\\b${MON}\\.? (\\d{1,2})\\b(?!:)|\\b(\\d{1,2}) ${MON}\\b`));
-    if (md) {
-      const mon = MONTHS.indexOf((md[1] || md[4]).slice(0, 3));
-      md.utcY = base.getFullYear();
-      const dd = +(md[2] || md[3]);
+    // Hebrew: "עד 24 בדצמבר"; numbers: "24.12" (day first) or "12/24" (month first in English) after a word that
+    // introduces a date (bug sweep, 23 Dec: these were ignored, so the mark ended a day early).
+    const hm = text.match(new RegExp(`(\\d{1,2}) ?(?:ב|ל)?-?(${HE_MONTHS.join('|')})`));
+    const nd = t.match(/(?:until|till|on|by|resets?|after|עד|ב-?|בתאריך|מ-?)\s*(\d{1,2})([./])(\d{1,2})(?:\2(\d{2,4}))?(?![\d.:/])/);
+    let mon = -1, dd = 0;
+    if (md) { mon = MONTHS.indexOf((md[1] || md[4]).slice(0, 3)); dd = +(md[2] || md[3]); }
+    else if (hm) { mon = HE_MONTHS.indexOf(hm[2]); dd = +hm[1]; }
+    else if (nd) {
+      let a = +nd[1], b = +nd[3];
+      const dayFirst = nd[2] === '.' || /[\u0590-\u05FF]/.test(text) || a > 12;
+      if (!dayFirst) [a, b] = [b, a];
+      if (b >= 1 && b <= 12 && a >= 1 && a <= 31) { mon = b - 1; dd = a; }
+    }
+    if (mon >= 0 && dd >= 1 && dd <= 31) {
       const d = new Date(base); d.setHours(0, 0, 0, 0); d.setMonth(mon, dd);
       if (d.getTime() < now - DAY) d.setFullYear(d.getFullYear() + 1);
       dateAt = d;
@@ -83,9 +85,15 @@
     else if (/\btomorrow\b|מחר/.test(t)) dayShift = 1;
     if (at) {
       let d = dateAt ? new Date(dateAt) : new Date(base);
-      // UTC: build the instant from the calendar day in UTC terms, so a UTC+ zone doesn't land a day early.
-      if (utc) d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), at[0], at[1]));
-      else d.setHours(at[0], at[1], 0, 0);
+      if (utc) {
+        // UTC: the calendar day is the UTC one, and a time already past rolls on in whole UTC days (bug sweep, 23 Dec:
+        // the local day was used, so the mark could land a day late or already expired).
+        const y = dateAt ? [d.getFullYear(), d.getMonth(), d.getDate()] : [base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate()];
+        let ms = Date.UTC(y[0], y[1], y[2], at[0], at[1]);
+        if (!dateAt) { if (dayShift != null) { ms += ((dayShift - (base.getUTCDay() - base.getDay() + 7) % 7 + 7) % 7) * DAY; } while (ms <= now) ms += dayShift != null ? 7 * DAY : DAY; }
+        return Math.min(ms, now + 8 * DAY);
+      }
+      d.setHours(at[0], at[1], 0, 0);
       if (dateAt) { /* the date says the day */ }
       else if (dayShift != null) { d.setDate(d.getDate() + dayShift); if (d.getTime() <= now) d.setDate(d.getDate() + 7); }
       else if (d.getTime() <= now) d.setDate(d.getDate() + 1);
@@ -102,8 +110,13 @@
     // Curly apostrophes and odd spaces read as plain ones ("You’ve reached your limit").
     // Sentences that only offer more drop out; a notice next to an offer still counts.
     const all = String(raw).replace(/[\u2018\u2019\u02bc]/g, "'").replace(/[\u00a0\u202f]/g, ' ');
-    const text = all.split(/(?<=[.!?·∙])\s+/).filter((x) => !UPSELL.test(x)).join(' ');
+    // A dash also ends a clause: "You've reached your limit — upgrade for higher limits" (bug sweep, 23 Dec).
+    const text = all.split(/(?<=[.!?·∙])\s+|\s+[—–]\s+/).filter((x) => !UPSELL.test(x)).join(' ');
     if (!text.trim()) return null;
+    // A limit on a tool (pictures, files, video, deep research, voice) is not the chat model's quota, unless the
+    // notice names a model (bug sweep, 23 Dec: image limits marked the current model used up).
+    const FEATURE = /\b(images?|image generations?|pictures?|photos?|files?|uploads?|attachments?|videos?|video generations?|deep research|voice|agent mode|canvas)\b|תמונ|קבצ|קובץ|העלא|וידאו|סרטונ/i;
+    if (FEATURE.test(text) && !(site.options || []).some((o) => new RegExp(o.match, 'i').test(text.replace(FEATURE, ' ')))) return null;
     if (site.quotaOut && new RegExp(site.quotaOut, 'i').test(text)) {
       // The reset time is read from the whole notice: it often sits in the sentence that also offers an upgrade
       // ("Upgrade to Plus, or try again after 6:41 PM"), which the match above leaves out (round 23).
@@ -113,7 +126,7 @@
     return null;
   }
 
-  const api = { quotaState, countSend, markOut, noticeFromText, untilFrom, DEFAULT_OUT_HOURS };
+  const api = { quotaState, markOut, noticeFromText, untilFrom, DEFAULT_OUT_HOURS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AIdeal = Object.assign(root.AIdeal || {}, api);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

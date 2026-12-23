@@ -46,6 +46,9 @@
     if (!label || (state.settings && state.settings.plans[siteKey]) || pickerPlan) return;
     // The option the label names, and the smallest plan that has it, when the free plan doesn't (Helium means AI Plus
     // on Gemini, not the paid plan with Neon).
+    // A label the free plan's own options can read says nothing about the plan: "Thinking" is Think on Free, and
+    // looking it up in the top plan's list made a Free user a paid one (bug sweep, 23 Dec).
+    if (A.optionForLabel(siteKey, label, 'free') && A.optionsFor(siteKey, 'free').some((x) => new RegExp(x.match, 'i').test(A.cleanLabel(label)))) return;
     const o = A.optionForLabel(siteKey, label, 'pro');
     if (!o || A.optionsFor(siteKey, 'free').some((x) => x.id === o.id)) return;
     const order = Object.keys(SITE.plans).filter((p) => p !== 'free');
@@ -84,7 +87,7 @@
   const store = chrome.storage.local;
   async function load() {
     if (!alive()) return teardown();
-    const d = await store.get(['settings', 'quota', 'corrections', 'locked', 'seen']);
+    const d = await store.get(KEYS);
     state.locked = (d.locked && d.locked[siteKey]) || {};
     state.seen = (d.seen && d.seen[siteKey]) || null;
     state.settings = Object.assign({ consent: false, off: false, preference: 'balance', plans: {}, nano: true }, d.settings);
@@ -100,7 +103,10 @@
     all[siteKey] = state.quota;
     await store.set({ quota: all });
   }
-  chrome.storage.onChanged.addListener(() => load().then(schedule));
+  // Only the keys this script reads; the listener goes with teardown (store review).
+  const KEYS = ['settings', 'quota', 'corrections', 'locked', 'seen'];
+  const onStorage = (changes, area) => { if (area === 'local' && KEYS.some((k) => k in changes)) load().then(schedule); };
+  chrome.storage.onChanged.addListener(onStorage);
 
   // ---------- badge (badge.js) ----------
   const { host, badge, place, closeMenu, hide, render, flash } = A.makeBadge({
@@ -140,6 +146,11 @@
     const o = otherCurrent();
     if (o) return { id: 'other', name: o.name, level: o.level };
     const cur = currentOption();
+    // Claude on a model newer than AIdeal knows ("Opus 6"): named as the picker shows it, not as Opus 5.6.
+    if (cur && siteKey === 'claude') {
+      const label = A.cleanLabel(labelOf(findPicker())).replace(/^claude\s*/i, '');
+      return /\d/.test(A.modelInLabel(siteKey, label)) && A.differentModel(siteKey, label, cur) ? Object.assign({}, cur, { name: label }) : cur;
+    }
     if (!cur || siteKey !== 'chatgpt') return cur;
     const label = labelOf(findPicker()).replace(/^chatgpt\s*/i, '').replace(/^gpt-/i, '').trim();
     return A.modelInLabel(siteKey, label) ? Object.assign({}, cur, { name: label }) : cur;
@@ -158,6 +169,8 @@
     if (keys.length > 20) delete state.ignored[keys[0]];
     lastPath = now;
     state.expanded = false;
+    // A draft's own choices stay with it: a type picked by hand in one chat doesn't follow the user to the next.
+    state.manualType = null; state.correctedThisDraft = false; state.autoDone = false;
     // Another chat: a pending automatic switch belonged to the one the user left (round 22), and so did the last one.
     clearTimeout(autoTimer);
     state.autoTo = null;
@@ -171,7 +184,8 @@
     if (!level) return null;
     const same = A.optionsFor(siteKey, planOf()).filter((o) => o.level === level);
     const rank = same.length ? Object.assign({}, same.sort((a, b) => (b.rank.analysis || 0) - (a.rank.analysis || 0))[0].rank) : {};
-    return { id: 'estimated', name: label.slice(0, 40), level, rank, cost: 0, estimated: true };
+    // Claude's "Auto" picks a model per message (issue #4): its own id, so a stronger pick says Auto may choose a faster one.
+    return { id: /^auto$/i.test(label) ? 'auto' : 'estimated', name: label.slice(0, 40), level, rank, cost: 0, estimated: true };
   }
   function availableOptions() {
     let list = A.optionsFor(siteKey, planOf());
@@ -198,17 +212,29 @@
   function quotaMap() {
     const now = Date.now();
     const m = {};
-    for (const o of SITE.options) m[o.id] = A.quotaState(state.quota[o.id], now, null);
+    for (const o of SITE.options) m[o.id] = A.quotaState(state.quota[o.id], now);
     return m;
   }
 
+  // The word a correction is learned on. A generic verb ("write", "make") alone would carry one correction to every
+  // message that starts with it, a birthday poem included (bug sweep, 23 Dec): it is learned with the word after it.
+  const GENERIC = /^(write|make|create|give|do|help|draft|generate|produce|prepare|כתוב|תכתוב|תכתבי|כתבי|צור|תיצור|תני|תן)$/i;
+  function corrKey(c, text) {
+    const key = c && c.keys && c.keys[0];
+    if (!key) return null;
+    const word = key.slice(key.indexOf(':') + 1);
+    if (!GENERIC.test(word)) return key;
+    const esc = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const m = String(text || '').toLowerCase().match(new RegExp(`(?:^|[^\\p{L}])${esc}(?:\\s+(?:a|an|the|me|us|my|our|some|up|out|לי|לנו|את))*\\s+([\\p{L}\\d-]+)`, 'u'));
+    return m ? `${key} ${m[1]}` : null;
+  }
   // Learns only from a matched list word, and only once the user has corrected it twice.
   function classifyWithCorrections(text) {
     let c = A.detect(text);
     // Chrome's built-in model, when it already answered for this exact text.
     const known = c.source === 'none' && nano.answers.get(text);
     if (known && known.type) c = { ...c, type: known.type, confidence: 1, source: 'nano' };
-    const key = c.keys && c.keys[0];
+    const key = corrKey(c, text);
     const learned = key && state.corrections[key];
     if (learned) {
       const [t, n] = Object.entries(learned).sort((a, b) => b[1] - a[1])[0];
@@ -315,7 +341,8 @@
     const notHebrew = !/[\u0590-\u05FF]/.test(text);
     if (notHebrew && (auto.source === 'none' || mayRaise)) scheduleNano(text);
     state.difficulty = difficulty;
-    state.difficultyWhy = difficulty === 'hard' && diff.why.length ? diff.why[0] : null;
+    // The first reason the badge has words for: "padding ignored" has none, and lost the hint (bug sweep, 23 Dec).
+    state.difficultyWhy = difficulty === 'hard' ? (diff.why.find((w) => S.why && S.why[w]) || null) : null;
     const cur = currentOption();
     // The picker shows something AIdeal can't read (ChatGPT's "Auto"): no advice it can't act on, except for a hard
     // or high-stakes task (round 22: a nag on every message with a button that did nothing).
@@ -334,7 +361,7 @@
       soft: difficulty === 'medium' && A.softMedium(diff, type),
       stakes: diff.stakes || null,
     });
-    if (est) decision.estimated = est.name;
+    if (est) { decision.estimated = est.name; decision.estimatedAuto = est.id === 'auto'; }
     state.lastDecision = decision;
     render(type, decision);
     maybeAutoSwitch(decision);
@@ -348,13 +375,14 @@
   async function correct(type) {
     state.manualType = type;
     const c = state.classified;
-    const key = c && c.keys && c.keys[0];
+    const key = corrKey(c, textOf(getInput()).trim());
     // One correction per draft at most, and only when it changes the type.
-    if (key && type !== c.type && !c.learned && !state.correctedThisDraft && alive()) {
+    if (key && type !== c.type && !state.correctedThisDraft && alive()) {
       state.correctedThisDraft = true;
       const d = await store.get('corrections');
       const all = d.corrections || {};
-      all[key] = all[key] || {};
+      // Correcting a type AIdeal learned undoes it: the word starts over from this one correction (issue #6).
+      all[key] = c.learned ? {} : all[key] || {};
       all[key][type] = (all[key][type] || 0) + 1;
       await store.set({ corrections: all });
       state.corrections = all;
@@ -411,9 +439,22 @@
       state.autoDone = true;
       const ok = await runSwitch(d.target);
       if (ok) state.autoTo = { chat, id: d.target.id };
-      flash(ok ? 'ok' : 'warn', ok ? '✓ ' + S.autoSwitched(d.target.name) : S.switchFailed);
+      const r = switchResult(ok, S.autoSwitched(d.target.name));
+      flash(r.cls, r.text);
       setTimeout(schedule, 2500);
     }, AUTO_WAIT);
+  }
+  // What the badge says after a switch: done, stopped because the user typed, or failed, plus where the picker ended up
+  // when a failed switch changed it, and a reminder to press Enter again when a send was held back (store review).
+  function switchResult(ok, okText) {
+    const sw = lastSwitch() || {};
+    const parts = [];
+    if (ok) parts.push('✓ ' + okText);
+    else if (sw.stopped) parts.push(S.switchStopped);
+    else parts.push(S.switchFailed);
+    if (!ok && sw.endLabel && sw.endLabel !== sw.label && !sw.undone) parts.push(S.leftOn(sw.endLabel.replace(/^chatgpt\s*/i, '')));
+    if (sw.blockedSend) parts.push(S.sendAgain);
+    return { cls: ok ? 'ok' : 'warn', text: parts.join(' · ') };
   }
   async function runSwitch(target) {
     if (state.switching) return state.switching;
@@ -433,8 +474,9 @@
       return;
     }
     const ok = await runSwitch(target);
-    if (!ok) highlightPicker();
-    flash(ok ? 'ok' : 'warn', ok ? '✓ ' + S.switched : S.switchFailed);
+    if (!ok && !(lastSwitch() || {}).stopped) highlightPicker();
+    const r = switchResult(ok, S.switched);
+    flash(r.cls, r.text);
     setTimeout(schedule, 2500);
   }
 
@@ -469,7 +511,7 @@
     const d = state.lastDecision;
     const v = (globalThis.chrome && chrome.runtime && chrome.runtime.getManifest) ? chrome.runtime.getManifest().version : '?';
     const lines = [
-      `AIdeal ${v} page check, ${siteKey}, ${location.pathname.split('/')[1] || '/'}`,
+      `AIdeal ${v} page check, ${siteKey}, ${location.pathname.split('/')[1] || '/'}, selectors last checked live ${SITE.liveChecked || 'never'}`,
       `plan ${planOf()}, preference ${(state.settings && state.settings.preference) || '?'}`,
       `input: ${which(SITE.input) || 'NOT FOUND'}`,
       `send: ${which(SITE.send) || 'NOT FOUND'}`,
@@ -500,7 +542,9 @@
   async function quotaBack() {
     // The model the badge says is used up, if there is one; else the one in use (round 23 review).
     const d = state.lastDecision;
-    const named = d && d.reason === 'quota_fallback' && d.usedUp && A.optionsFor(siteKey, planOf()).find((o) => o.name === d.usedUp);
+    // By id: the name can be the menu's own (Hebrew on Gemini), and a lookup by name then cleared nothing (bug sweep, 23 Dec).
+    const named = d && d.reason === 'quota_fallback' && (d.usedUpId || d.usedUp)
+      && SITE.options.find((o) => (d.usedUpId ? o.id === d.usedUpId : o.name === d.usedUp));
     const cur = named || currentOption();
     if (!cur) return;
     // Claude's limits are one shared pool: when it is back, it is back for every model (round 23).
@@ -524,8 +568,18 @@
     clearTimeout(autoTimer);
     state.autoDone = true;
     const d = state.lastDecision;
-    if (!d) return;
     state.lastSendAt = now;
+    // A message with no badge (thanks, a follow-up) still ends its draft: the next one starts fresh, or its automatic
+    // switch is skipped (bug sweep, 23 Dec).
+    if (!d) {
+      setTimeout(() => {
+        if (textOf(getInput()).trim()) return;
+        followPath();
+        state.manualType = null; state.correctedThisDraft = false; state.autoDone = false;
+        schedule();
+      }, 300);
+      return;
+    }
     const counts = d.state === 'switch' && !!currentOption() && d.target;
     setTimeout(() => {
       if (textOf(getInput()).trim()) return; // not sent (blocked, or a newline in a long message)
@@ -541,11 +595,17 @@
       } else delete state.ignored[chatKey()];
       state.manualType = null;
       state.correctedThisDraft = false;
+      state.autoDone = false;
       schedule();
     }, 300);
   }
 
   const onInput = (e) => { if (e.target instanceof Element && isEditable(e.target)) { state.lastKeyAt = Date.now(); schedule(); } };
+  // ProseMirror (ChatGPT, Claude) handles Backspace or Delete over a selection, cut, drop and undo itself and fires no
+  // input event, so a cleared box kept its badge (issue #2). These edits, and the box changing under the observer
+  // below, run the check too.
+  const EDIT_KEYS = /^(Backspace|Delete)$/;
+  const onEditKey = (e) => { if (EDIT_KEYS.test(e.key) || ((e.ctrlKey || e.metaKey) && /^[xyz]$/i.test(e.key))) onInput(e); };
   const onKey = (e) => {
     if (e.key !== 'Enter' || e.shiftKey || e.isComposing || !state.settings || !state.settings.consent || !active()) return;
     const input = getInput();
@@ -559,6 +619,8 @@
     if (t) onSend();
   };
   document.addEventListener('input', onInput, true);
+  for (const t of ['cut', 'drop', 'paste']) document.addEventListener(t, onInput, true);
+  document.addEventListener('keyup', onEditKey, true);
   document.addEventListener('keydown', onKey, true);
   document.addEventListener('click', onClick, true);
 
@@ -632,8 +694,14 @@
     }
   }
   const observer = new MutationObserver((muts) => {
-    place(); // a site dialog may have opened or closed
+    if (!badge.hidden) place(); // a site dialog may have opened or closed; a hidden badge has nothing to move
     if (!state.settings || !state.settings.consent) return;
+    // The box changed without an input event, or the site moved to another chat without reloading (issue #2).
+    if (location.pathname !== lastPath) schedule();
+    else {
+      const box = getInput();
+      if (box && muts.some((m) => m.target === box || box.contains(m.target))) schedule();
+    }
     for (const m of muts) for (const n of m.addedNodes) if (n instanceof Element) pending.push(n);
     if (pending.length > 500) pending = pending.slice(-500);
     if (!scanTimer && pending.length) scanTimer = setTimeout(scan, 250);
@@ -646,10 +714,13 @@
     clearTimeout(state.timer);
     clearTimeout(autoTimer);
     document.removeEventListener('input', onInput, true);
+    for (const t of ['cut', 'drop', 'paste']) document.removeEventListener(t, onInput, true);
+    document.removeEventListener('keyup', onEditKey, true);
     document.removeEventListener('keydown', onKey, true);
     document.removeEventListener('click', onClick, true);
     window.removeEventListener('resize', place);
     window.removeEventListener('scroll', place, true);
+    try { chrome.storage.onChanged.removeListener(onStorage); } catch (e) { /* the API is gone after an update */ }
     host.remove();
   }
 
