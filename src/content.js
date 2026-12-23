@@ -24,7 +24,7 @@
     switching: null,    // a switch in progress (one at a time)
     snoozed: false,     // "Not now" on the first-run badge: hidden in this tab until it reloads
     locked: {},         // optionId -> until: the site's menu showed it locked or unavailable for this account
-    seen: null,         // { ids, at }: the options the site's menu last offered this account
+    seen: null,         // { plan, planAt }: the plan read from the site's own model menu, when none is chosen
     lastDecision: null,
     lastSummary: '',
     lastSendAt: 0,
@@ -41,7 +41,16 @@
   // No plan chosen counts as free, unless the site's own picker shows an option that only paid plans have: then the
   // account is paid, whatever the settings say (round 23: a paid user who never opened settings got free advice).
   let pickerPlan = null;
-  const planOf = () => (state.settings && state.settings.plans[siteKey]) || pickerPlan || 'free';
+  // With no plan chosen: what the picker showed, then what the site's own model menu showed (kept with the menu's
+  // record), then the free plan. A Plus account left on "not chosen" was read as Free, so the badge suggested Think,
+  // which the Plus menu doesn't offer, and the switch failed (live check, 23 Dec).
+  // The higher of the two guesses (a Max account whose picker shows Opus and whose menu offers Fable is Max), and a
+  // menu guess lasts 30 days, so a changed plan is read again (10-agent review, 23 Dec).
+  const PLAN_DAYS = 30;
+  const seenPlan = () => (state.seen && state.seen.plan && Date.now() - (state.seen.planAt || 0) < PLAN_DAYS * 864e5 ? state.seen.plan : null);
+  const planRank = (p) => Object.keys(SITE.plans).indexOf(p);
+  const planOf = () => (state.settings && state.settings.plans[siteKey])
+    || [pickerPlan, seenPlan()].filter(Boolean).sort((a, b) => planRank(b) - planRank(a))[0] || 'free';
   function inferPlan(label) {
     if (!label || (state.settings && state.settings.plans[siteKey]) || pickerPlan) return;
     // The option the label names, and the smallest plan that has it, when the free plan doesn't (Helium means AI Plus
@@ -58,19 +67,44 @@
     visible, first, cached, getInput, getKnownPicker, labelOf, textOf, EDITABLE, TURNS, isEditable, findPicker, switchTo, highlightPicker, lastSwitch,
     menuAvailability, MENU_SELECTOR, setAvailabilityListener,
   } = A.makePage({ SITE, siteKey, S, planOf });
+  // The plan, read from the site's own model menu when the user chose none (user request, 23 Dec: "not chosen" made a
+  // Plus account read as Free, so the badge suggested an option the menu doesn't have and the switch failed).
+  // The smallest plan that offers every option the menu lets this account pick; on ChatGPT's newer picker, whose
+  // menu names one level at a time, the level slider: Free has two levels, paid plans more (Plus showed five).
+  // Only the menu's own labels and controls are read, never message text.
+  async function notePlanFromMenu(m, av) {
+    if (!alive() || (state.settings && state.settings.plans[siteKey])) return;
+    const free = A.optionsFor(siteKey, 'free').map((o) => o.id);
+    // The open rows read as the free plan names them ("Thinking" is Think there), so an earlier guess can't hold
+    // itself up by reading the menu its own way.
+    const openFree = [...new Set(((av && av.openNames) || []).map((n) => { const o = A.optionForLabel(siteKey, n, 'free'); return o && o.id; }).filter(Boolean))];
+    const extra = openFree.filter((id) => !free.includes(id));
+    let plan = null;
+    if (extra.length) {
+      const order = Object.keys(SITE.plans).filter((p) => p !== 'free');
+      plan = order.find((p) => extra.every((id) => (SITE.plans[p] || []).includes(id))) || 'paid';
+    } else if (siteKey === 'chatgpt') {
+      const sl = m.querySelector('[role="slider"]');
+      if (sl && Number(sl.getAttribute('aria-valuemax')) - Number(sl.getAttribute('aria-valuemin') || 0) >= 2) plan = 'paid';
+    }
+    // A free plan only when the menu says so: paid rows behind an upgrade offer, or (Gemini) nothing but the free
+    // options. Rows greyed out by a usage limit say nothing about the plan.
+    if (!plan && av && openFree.length && openFree.every((id) => free.includes(id))
+      && ((av.upsold || []).some((id) => !free.includes(id)) || (siteKey === 'gemini' && !av.locked.length))) plan = 'free';
+    if (!plan || (seenPlan() === plan)) return;
+    state.seen = { plan, planAt: Date.now() };
+    const d0 = await store.get('seen');
+    const all0 = d0.seen || {};
+    all0[siteKey] = state.seen;
+    await store.set({ seen: all0 });
+    schedule();
+  }
   // Locked options seen in the site's own menu: kept for 3 days, cleared as soon as the menu shows them open.
   const LOCK_DAYS = 3;
   async function noteAvailability({ locked, open }) {
     if (!alive() || (!locked.length && !open.length)) return;
     const now = Date.now();
     let changed = false;
-    // A menu that lists two or more options it lets this account pick: those are what AIdeal recommends from, for 3
-    // days, instead of the plan's fixed list alone (a plan setting can be out of date).
-    if (open.length >= 2) {
-      const prev = state.seen && state.seen.ids ? state.seen.ids.join() : '';
-      state.seen = { ids: open.slice().sort(), at: now };
-      if (prev !== state.seen.ids.join()) { changed = true; const d0 = await store.get('seen'); const all0 = d0.seen || {}; all0[siteKey] = state.seen; await store.set({ seen: all0 }); }
-    }
     for (const id of locked) { if (!(state.locked[id] > now)) changed = true; state.locked[id] = now + LOCK_DAYS * 864e5; }
     for (const id of open) if (state.locked[id]) { delete state.locked[id]; changed = true; }
     if (!changed) return;
@@ -137,7 +171,7 @@
   const otherCurrent = () => {
     const label = labelOf(findPicker());
     const cur = A.optionForLabel(siteKey, label, planOf());
-    return cur && A.otherModel(siteKey, label, cur) ? { level: cur.level, name: label.replace(/^chatgpt\s*/i, '').trim() } : null;
+    return cur && A.otherModel(siteKey, label, cur) ? { level: cur.level, name: label.replace(/^(chatgpt|claude)\s*/i, '').trim() } : null;
   };
   // What the badge names as the model in use.
   // On ChatGPT the badge names it as the picker does ("6.2 Sol Light"), since the lowest level is called Instant on
@@ -151,6 +185,8 @@
       const label = A.cleanLabel(labelOf(findPicker())).replace(/^claude\s*/i, '');
       return /\d/.test(A.modelInLabel(siteKey, label)) && A.differentModel(siteKey, label, cur) ? Object.assign({}, cur, { name: label }) : cur;
     }
+    // Gemini in Hebrew: the model in use by the menu's own Hebrew name, as the suggestion is (10-agent review, 23 Dec).
+    if (cur && siteKey === 'gemini') { const he = availableOptions().find((o) => o.id === cur.id); return he ? Object.assign({}, cur, { name: he.name }) : cur; }
     if (!cur || siteKey !== 'chatgpt') return cur;
     const label = labelOf(findPicker()).replace(/^chatgpt\s*/i, '').replace(/^gpt-/i, '').trim();
     return A.modelInLabel(siteKey, label) ? Object.assign({}, cur, { name: label }) : cur;
@@ -219,14 +255,31 @@
   // The word a correction is learned on. A generic verb ("write", "make") alone would carry one correction to every
   // message that starts with it, a birthday poem included (bug sweep, 23 Dec): it is learned with the word after it.
   const GENERIC = /^(write|make|create|give|do|help|draft|generate|produce|prepare|כתוב|תכתוב|תכתבי|כתבי|צור|תיצור|תני|תן)$/i;
+  // The word after it only from a fixed list of kinds of output ("email", "poem", "query"), so nothing else the user
+  // typed is ever stored (10-agent review, 23 Dec: "write my divorce letter" stored "divorce").
+  const KINDS = new Set(('email mail letter report essay poem story post tweet caption summary plan list script code function query sql '
+    + 'class test program app website page proposal cv resume speech toast message text note article blog review analysis comparison '
+    + 'table chart formula regex song joke description bio title headline outline presentation slides recipe menu schedule itinerary '
+    + 'workout budget contract invoice cover '
+    + 'מייל מכתב דוח חיבור שיר סיפור פוסט סיכום תוכנית רשימה סקריפט קוד פונקציה שאילתה מצגת נאום הודעה טקסט מאמר ביקורת ניתוח '
+    + 'השוואה טבלה נוסחה תיאור כותרת מתכון תפריט חוזה הצעה').split(' '));
+  const FILLER = new Set('a an the me us my our some up out it this that please pls quick short new לי לנו את בבקשה רק'.split(' '));
   function corrKey(c, text) {
     const key = c && c.keys && c.keys[0];
     if (!key) return null;
     const word = key.slice(key.indexOf(':') + 1);
     if (!GENERIC.test(word)) return key;
-    const esc = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const m = String(text || '').toLowerCase().match(new RegExp(`(?:^|[^\\p{L}])${esc}(?:\\s+(?:a|an|the|me|us|my|our|some|up|out|לי|לנו|את))*\\s+([\\p{L}\\d-]+)`, 'u'));
-    return m ? `${key} ${m[1]}` : null;
+    // The verb with up to two Hebrew prefix letters ("ותכתוב"), then the first word that isn't filler, past any
+    // punctuation ("Write: a cover letter").
+    const words = String(text || '').toLowerCase().split(/[^\p{L}\d'"-]+/u).filter(Boolean);
+    const at = words.findIndex((w) => w === word || (w.length > word.length && w.endsWith(word) && /^[ושהלבכמ]{1,2}$/.test(w.slice(0, w.length - word.length))));
+    if (at < 0) return null;
+    for (const w of words.slice(at + 1, at + 6)) {
+      if (FILLER.has(w)) continue;
+      const k = KINDS.has(w) ? w : KINDS.has(w.replace(/^ה/, '')) ? w.replace(/^ה/, '') : null;
+      return k ? `${key} ${k}` : null;
+    }
+    return null;
   }
   // Learns only from a matched list word, and only once the user has corrected it twice.
   function classifyWithCorrections(text) {
@@ -297,6 +350,7 @@
 
   function evaluate() {
     clearTimeout(state.timer);
+    state.timer = null;
     if (!alive()) return teardown();
     if (!state.settings) return;
     followPath();
@@ -367,12 +421,19 @@
     maybeAutoSwitch(decision);
   }
 
+  // At most 300 ms after the first change: a streaming answer next to the box changes the page every few ms, and
+  // restarting the wait each time kept the badge from ever updating (10-agent review, 23 Dec).
   function schedule() {
+    const now = Date.now();
+    if (state.timer && now - state.schedAt >= 600) return; // waiting too long already: let it run
     clearTimeout(state.timer);
+    if (!state.timer) state.schedAt = now;
     state.timer = setTimeout(evaluate, 300);
   }
 
   async function correct(type) {
+    // Moved to another chat since the last check: settle that first, so it doesn't wipe this correction afterwards.
+    followPath();
     state.manualType = type;
     const c = state.classified;
     const key = corrKey(c, textOf(getInput()).trim());
@@ -607,6 +668,9 @@
   const EDIT_KEYS = /^(Backspace|Delete)$/;
   const onEditKey = (e) => { if (EDIT_KEYS.test(e.key) || ((e.ctrlKey || e.metaKey) && /^[xyz]$/i.test(e.key))) onInput(e); };
   const onKey = (e) => {
+    // Cut, undo and redo by their key position: macOS sends no keyup while Cmd is held, and a Hebrew layout names
+    // the key "ז", not "z" (10-agent review, 23 Dec).
+    if ((e.ctrlKey || e.metaKey) && /^Key[XYZ]$/.test(e.code || '')) onInput(e);
     if (e.key !== 'Enter' || e.shiftKey || e.isComposing || !state.settings || !state.settings.consent || !active()) return;
     const input = getInput();
     if (input && (e.target === input || input.contains(e.target)) && textOf(input).trim()) onSend();
@@ -657,7 +721,7 @@
       const ctl = pk.getAttribute('aria-controls');
       const menus = (n.matches(MENU_SELECTOR) ? [n] : [...n.querySelectorAll(MENU_SELECTOR)].slice(0, 3))
         .filter((m) => !ctl || m.id === ctl || m.closest('#' + CSS.escape(ctl)));
-      for (const m of menus) noteAvailability(menuAvailability(m));
+      for (const m of menus) { const av = menuAvailability(m); noteAvailability(av).then(() => notePlanFromMenu(m, av)); }
     }
     const candidates = [];
     for (const n of nodes) {
@@ -678,14 +742,16 @@
       // now come from Medium") (round 23).
       const first = notice && text.match(/limit (for|on) ([^.!?,\n]{1,30})/i);
       const firstOpt = first && A.optionForLabel(siteKey, first[2], planOf());
-      const clean = notice && text.replace(/\b(upgrade to|get|try|switch to|use|using|now on|now come from|come from|responses? (will )?(now )?(come|be) from|switched (you )?to|moved (you )?to|keep chatting (with|on|using)|continue (with|on|using)|you can (still )?use)\b[^.!?\n]*|(עברנו|הועברת|ישתמשו|נעבור)\s*(ל-?|ב-?)[^.!?\n]*|\bhigh (demand|traffic|load)\b/gi, ' ');
+      const clean = notice && text.replace(/\b(upgrade to|get|try|switch to|use|using|now on|now come from|come from|responses? (will )?(now )?(come|be) from|switched (you )?to|moved (you )?to|keep chatting (with|on|using)|continue (with|on|using)|you can (still )?use|still use)\b[^.!?\n]*|\b[\w. -]{1,25}\b(is|are) still available\b[^.!?\n]*|\b[\w., -]{1,40}\bremains? available\b[^.!?\n]*|(עברנו|הועברת|ישתמשו|נעבור|להמשיך|המשך|תמשיך|תמשיכי)\s*(ל-?|ב-?|עם)[^.!?\n]*|יגיעו מ-?[^.!?\n]*|\bhigh (demand|traffic|load)\b/gi, ' ');
       const near = notice && (clean.match(/limit (for|on) ([^.!?,\n]{1,30})|([^.!?,\n\s]{2,20}) limit\b|(?:למגבלת|למכסת)\s+([^.!?,\n]{1,20})/i) || []);
       const named = notice && (firstOpt || (near[2] && A.optionForLabel(siteKey, near[2], planOf())) || (near[3] && A.optionForLabel(siteKey, near[3], planOf()))
         || (near[4] && A.optionForLabel(siteKey, near[4], planOf())) || A.optionForLabel(siteKey, clean, planOf()));
       const opt = named || (notice && currentOption());
-      if (notice && opt) {
-        // Claude's limits are one shared pool: a notice that names no model covers them all.
-        const ids = siteKey === 'claude' && !named && notice.state === 'out' ? SITE.options.map((o) => o.id) : [opt.id];
+      // Claude's limits are one shared pool: a notice that names no model covers them all, also while the picker is
+      // on Auto, which names no option (10-agent review, 23 Dec: such notices were dropped).
+      const pool = siteKey === 'claude' && notice && !named;
+      if (notice && (opt || pool)) {
+        const ids = pool ? SITE.options.map((o) => o.id) : [opt.id];
         for (const id of ids) state.quota[id] = Object.assign({}, state.quota[id], { notice });
         saveQuota();
         schedule();
@@ -697,7 +763,7 @@
     if (!badge.hidden) place(); // a site dialog may have opened or closed; a hidden badge has nothing to move
     if (!state.settings || !state.settings.consent) return;
     // The box changed without an input event, or the site moved to another chat without reloading (issue #2).
-    if (location.pathname !== lastPath) schedule();
+    if (location.pathname !== lastPath) { followPath(); schedule(); }
     else {
       const box = getInput();
       if (box && muts.some((m) => m.target === box || box.contains(m.target))) schedule();

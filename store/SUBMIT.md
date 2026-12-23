@@ -1,11 +1,11 @@
-# AIdeal 1.0.11 – Chrome Web Store submission package
+# AIdeal 1.0.12 – Chrome Web Store submission package
 
 Everything below is ready to paste into the Chrome Web Store developer console. Nothing has been
 submitted. Opening the developer account, paying the one-time fee, accepting the developer
 agreement and pressing Submit are the owner's steps.
 
 ## Package
-- Upload: `dist/aideal-v1.zip`, built with `npm run build` (manifest at the root, version 1.0.11).
+- Upload: `dist/aideal-v1.zip`, built with `npm run build` (manifest at the root, version 1.0.12).
 - The store takes the name ("AIdeal"), the summary and the icon from `manifest.json`.
 
 ## Store listing tab
@@ -28,7 +28,7 @@ AIdeal adds a small badge above the message box on ChatGPT, Claude and Gemini:
 
 Private by design
 • AIdeal reads the message box on your computer only and never sends your text anywhere. (The chat site itself receives your message when you press send, as always.)
-• No account, no analytics, no servers. Stored on your computer: your settings, quota marks (yours and from the site's own limit notices), options the site shows as locked for you, and task-type corrections. Never message text.
+• No account, no analytics, no servers. Stored on your computer: your settings, quota marks (yours and from the site's own limit notices), options the site shows as locked for you, the plan the site's menu shows when you haven't picked one, and task-type corrections. Never message text.
 • Works in English and Hebrew.
 
 AIdeal can't see how much quota you have left. It knows only what the site's own limit notices say and what you mark yourself.
@@ -80,7 +80,7 @@ AIdeal הוא פרויקט עצמאי, ואין לו קשר ל-OpenAI, ל-Anthro
 Recommend, before a message is sent, which model and reasoning level to use inside the AI chat the user already has open, based on the task type, the user's plan and the user's preference, and switch to it when the user asks.
 
 **Permission justification, storage:**
-Saves the user's settings (plans, preference, language, automatic switching on or off), "quota ran out" marks with their expiry time (set by the user or read from the site's own limit notice), options the site's model menu shows as locked for this account (kept 3 days), and task-type corrections. Message text is never stored.
+Saves the user's settings (plans, preference, language, automatic switching on or off), "quota ran out" marks with their expiry time (set by the user or read from the site's own limit notice), options the site's model menu shows as locked for this account (kept 3 days), the plan read from that menu when none is chosen (kept 30 days), and task-type corrections. Message text is never stored.
 
 **Permission justification, host permissions (chatgpt.com, claude.ai, gemini.google.com):**
 The content script shows the recommendation badge above the message box, reads the message box and the model picker locally to detect the task and the current model, and on ChatGPT and Gemini switches the model in the site's own picker when the user presses Switch, or by itself if the user turned on automatic switching. Nothing is sent anywhere.

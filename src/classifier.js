@@ -23,13 +23,17 @@
         'לבנות אתר', 'נבנה אתר', 'תבנה אתר', 'תבני אתר', 'בניית אתר', 'דף נחיתה', 'לבנות אפליקציה', 'נבנה אפליקציה', 'תבנה אפליקציה', 'תבני אפליקציה',
         // Developer words written in Hebrew letters (round 22: "תעשה לי קוורי" was a summary, "רג'קס" writing).
         'דיבאג', 'לדבג', 'אררור', 'ארור', 'ריפקטור', 'קוורי', 'קווארי', "רג'קס", 'רגקס', 'רג׳קס', 'פול ריקווסט', 'קומפוננטה', 'פנדס',
-        'דאטה פריים', 'ריגקס', 'רג׳קס', "רג'קס", "ג'ייסון", 'ג׳ייסון', 'דאטאבייס', 'דטאבייס', 'אנדפוינט', 'דוקר', 'קוברנטיס', 'ריאקט', 'מתקמפל', 'קומפילציה', 'טסטים', "ג'אווהסקריפט", 'ג׳אווהסקריפט', 'בפייתון', 'אס קיו אל', 'אייפיאיי', 'פרונטאנד', 'בקאנד'],
+        'דאטה פריים', 'גוגל שיטס', 'בשיטס', 'תהליכי זומבי', 'נוסחה בשיטס', 'פלקסבוקס', 'טיילווינד', 'ריגקס', 'רג׳קס', "רג'קס", "ג'ייסון", 'ג׳ייסון', 'דאטאבייס', 'דטאבייס', 'אנדפוינט', 'דוקר', 'קוברנטיס', 'ריאקט', 'מתקמפל', 'קומפילציה', 'טסטים', "ג'אווהסקריפט", 'ג׳אווהסקריפט', 'בפייתון', 'אס קיו אל', 'אייפיאיי', 'פרונטאנד', 'בקאנד'],
       en: ['function', 'def', 'import', 'debug', 'bug', 'code', 'script', 'refactor', 'regex', 'sql', 'query', 'compile',
         'python', 'javascript', 'typescript', 'java', 'reactjs', 'react component', 'react hook', 'html', 'css', 'api endpoint', 'stack trace', 'excel formula',
         // Everyday developer tools and terms.
         'npm', 'pip', 'git', 'docker', 'div', 'terminal', 'command line', 'compiler', 'database', 'localhost', 'json', 'api', 'async',
         'node.js', 'syntax', 'repo', 'deploy', 'bash', 'shell', 'one-liner', 'vlookup', 'xlookup', 'pivot table', 'spreadsheet', 'react',
-        'build a website', 'build a site', 'build me a website', 'landing page', 'web app', 'build an app', 'postgres', 'postgresql', 'mysql'],
+        'build a website', 'build a site', 'build me a website', 'landing page', 'web app', 'build an app', 'postgres', 'postgresql', 'mysql',
+        // Frameworks, runtime errors and spreadsheet functions people name without writing code (agents set, 23 Dec).
+        'tailwind', 'next.js', 'nextjs', 'express server', 'useeffect', 'usestate', 'flexbox', 'cannot read properties', 'undefined is not',
+        'memory leak', 'oom', 'segfault', 'null pointer', 'unit test', 'flaky test', 'ci pipeline', 'github actions', 'kubernetes', 'nginx', 'webpack', 'vite',
+        'google sheets', 'sumifs', 'countif', 'index match', 'arrayformula', 'lambda function', 'cron job', 'zombie process'],
       // Developer words as Israelis write them in Hebrew letters (round 22).
     },
     summary: {
@@ -232,7 +236,9 @@
     // is then the material for that task, and should not change its type).
     if (t.length > 1500 && !block) {
       const other = ['code', 'analysis', 'writing'].some((x) => hitsBy[x] && !weakOnly[x]);
-      scores.summary += v1 && other ? 0 : 3;
+      // A paste with a typed request that asks no summary ("tell me which of these we can act on", "something doesn't
+      // add up") is material for that request: a small hint only, and the examples model decides (agents set, 23 Dec).
+      scores.summary += v1 && other ? 0 : v1 && !hitsBy.summary && instructionPart(t).replace(/\{paste[^}]*\}/g, '').trim().length > 60 ? 1 : 3;
       signals.push('long pasted text');
     }
     // Several real questions (not "?" inside code or a regex) suggest reasoning.

@@ -101,7 +101,7 @@
     const spec = SPEC[pref][type];
     let min = MIN_LEVEL[type];
     // Savings: a one-line script or a regex is fine on the light model (round 22: "print hello world" -> Sonnet).
-    if (pref === 'savings' && type === 'code' && difficulty === 'simple' && !stakes) min = 'light';
+    if (pref !== 'best' && type === 'code' && difficulty === 'simple' && !stakes) min = 'light';
     if (stakes && idx(min) < idx('advanced')) min = 'advanced';
     // Best fit: among options that tie on rank, the stronger one (a user who asked for the best fit on Google AI Plus
     // gets Helium for client copy, not Auto; 10-agent re-test).
@@ -186,7 +186,9 @@
         const same = pickAtLevel(cands, other.level, type, other.level, currentId);
         if (same) target = same;
       }
-      return { state: 'switch', target, reason: 'newer_model', lowQuota };
+      // "The newer model that replaces the older one" only for the same level or above: Haiku doesn't replace an older
+      // Sonnet, so a step down reads as one (10-agent review, 23 Dec).
+      return { state: 'switch', target, reason: idx(target.level) < idx(other.level) ? 'step_down' : 'newer_model', lowQuota };
     }
 
     if (current && q(current.id) !== 'out') {
