@@ -244,6 +244,14 @@ test('corrections: learned from the matched word after two, ignored when nothing
   await wait(400);
   await p.type('#prompt-textarea', ANALYSIS);
   assert.match(p.badge().querySelector('button').textContent, /Writing/);
+  // Correcting a learned type undoes it at once (issue #6).
+  await pick('Analysis');
+  assert.deepEqual(p.data.corrections[key], { analysis: 1 });
+  p.d.getElementById('prompt-textarea').textContent = '';
+  p.d.getElementById('prompt-textarea').dispatchEvent(new p.w.Event('input', { bubbles: true }));
+  await wait(400);
+  await p.type('#prompt-textarea', ANALYSIS);
+  assert.match(p.badge().querySelector('button').textContent, /Analysis/);
 });
 
 test('menus and announcements are accessible', { skip }, async () => {
@@ -279,6 +287,15 @@ test('Claude: points at the picker, never switches', { skip }, async () => {
   assert.match(p.badge().textContent, /highlighted menu/);
   assert.equal(clicked, false, 'pressed the Claude picker');
   assert.match(p.d.querySelector('[data-testid=model-selector-dropdown]').style.outline, /solid/);
+});
+
+test('Claude "Auto": compared with the suggestion, never switched (issue #4)', { skip }, async () => {
+  const html = '<body><div class="ProseMirror" contenteditable="true"></div><button aria-label="Send message">s</button><button data-testid="model-selector-dropdown" aria-haspopup="menu">Auto</button></body>';
+  const p = await page('https://claude.ai/chat/1', html, ON);
+  await p.type('.ProseMirror', ANALYSIS);
+  assert.match(p.badge().textContent, /instead of Auto/);
+  assert.doesNotMatch(p.badge().textContent, /a guess/, 'Auto is known, not a guess');
+  assert.equal(p.button('Switch'), undefined);
 });
 
 test('nothing is sent over the network', { skip }, async () => {
@@ -378,7 +395,7 @@ function newPicker(w, start) {
       m.innerHTML = `<div role="menuitem">${mo}\n${lv}</div><div role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="${steps().length - 1}" aria-valuenow="${st.at}"></div>`;
       m.querySelector('[role=menuitem]').addEventListener('click', () => {
         const list = d.createElement('div');
-        list.innerHTML = ['Default', 'GPT-6.3 Astra', 'GPT-6.2 Sol', 'GPT-5.6'].map((x) => `<div role="menuitemradio">${x}</div>`).join('');
+        list.innerHTML = (start.list || ['Default', 'GPT-6.3 Astra', 'GPT-6.2 Sol', 'GPT-5.6']).map((x) => `<div role="menuitemradio">${x}</div>`).join('');
         list.querySelectorAll('[role=menuitemradio]').forEach((r) => r.addEventListener('click', () => {
           st.model = r.textContent === 'Default' ? 'Default' : r.textContent.replace(/^GPT-/, '');
           st.at = Math.min(st.at, steps().length - 1);
@@ -407,6 +424,8 @@ test('newer ChatGPT picker: switches from an older model and past the notice but
     [{ model: 'Default', at: 4 }, 'high', '6.2 Sol High'],
     [{ model: '6.3 Astra', at: 0 }, 'instant', '6.2 Sol Light'],
     [{ model: '6.2 Sol', at: 3 }, 'medium', '6.2 Sol Medium'],
+    // The model list names versions only (issue #5).
+    [{ model: '6', at: 0, list: ['Latest', 'GPT-6.2', 'GPT-6', 'GPT-5.6 Luna'] }, 'medium', '6.2 Medium'],
   ];
   for (const [start, id, end] of cases) {
     const p = await page('https://chatgpt.com/', NEW_GPT, ON, (w) => newPicker(w, start));
@@ -434,6 +453,17 @@ test('work-plan picker: reads only the visible label, names the current model as
   for (const [label, id] of [['6.2 Sol None', 'instant'], ['6.2 Sol Minimal', 'instant'], ['6.2 Sol Max', 'xhigh'], ['6.2 Sol Ultra', 'xhigh'], ['6.2 Sol Persistent', 'xhigh']]) {
     assert.equal(A.optionForLabel('chatgpt', label, 'paid').id, id, label);
   }
+});
+
+// The level as ChatGPT draws it on some accounts: a screen-reader-only copy and an aria-hidden visible one (issue #3).
+const SR_GPT = `<body><form><div id="prompt-textarea" contenteditable="true"></div><button type="button" data-testid="send-button">send</button></form>
+  <button aria-label="Select ChatGPT model" aria-haspopup="menu"><span>GPT-6.3 Astra</span> <span style="position:absolute;clip:rect(0 0 0 0)">Light</span><span aria-hidden="true">Light</span></button></body>`;
+
+test('work-plan picker: a level shown only in an aria-hidden span still counts (issue #3)', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', SR_GPT, ON);
+  await p.type('#prompt-textarea', ANALYSIS);
+  assert.match(p.badge().textContent, /instead of 6.3 Astra Light/);
+  assert.ok(p.button('Switch'), 'no Switch');
 });
 
 test('"why this suggestion" says what was detected and what is known about the quota', { skip }, async () => {

@@ -60,7 +60,9 @@
           const cs = getComputedStyle(p);
           if (cs.display === 'contents') continue; // a wrapper with no box of its own (ChatGPT's label)
           if (cs.opacity === '0' || /rect\(0/.test(cs.clip || '') || /inset\(50%/.test(cs.clipPath || '')) { hidden = true; break; }
-          if (p.hidden || p.getAttribute('aria-hidden') === 'true' || cs.display === 'none' || cs.visibility === 'hidden'
+          // aria-hidden hides text from screen readers, not from sight: ChatGPT shows the level ("Light") in an
+          // aria-hidden span next to a screen-reader-only copy, so skipping both lost it (issue #3).
+          if (p.hidden || cs.display === 'none' || cs.visibility === 'hidden'
             || p.getClientRects().length === 0) hidden = true;
           else {
             const r = p.getBoundingClientRect();
@@ -313,8 +315,9 @@
           if (row) { row.click(); await sleep(400); }
           const norm = (x) => x.toLowerCase().replace(/[\u2010-\u2015\u00ad]/g, '-').replace(/^gpt-?\s*/, '').trim();
           const want = norm(target.model);
-          const radio = [...document.querySelectorAll('[role="menuitemradio"]')].filter(visible)
-            .find((i) => norm(itemName(i)) === want);
+          const radios = [...document.querySelectorAll('[role="menuitemradio"]')].filter(visible);
+          // The full name first; then the version alone ("GPT-6.2" for 6.2 Sol, issue #5).
+          const radio = radios.find((i) => norm(itemName(i)) === want) || radios.find((i) => A.sameModel(norm(itemName(i)), want));
           last.items.push(['model: ' + (radio ? itemName(radio) : 'not found')]);
           if (!radio) return false;
           radio.click();

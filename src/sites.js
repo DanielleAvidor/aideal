@@ -157,11 +157,15 @@
     return label.replace(/[\u2010-\u2015\u00ad]/g, '-').replace(/chatgpt/gi, ' ').replace(LEVEL_WORDS, ' ').replace(/\bgpt-?/gi, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
   }
   const shortModel = (model) => (model || '').replace(/^(GPT-|Claude )/i, '').trim().toLowerCase();
+  // The same model, named in full or by its version alone: ChatGPT's model list says "GPT-6.2" where the picker says
+  // "6.2 Sol" (issue #5). "6" and "6.2" are different models.
+  const versionOf = (m) => ((m || '').match(/^\d+(\.\d+)?/) || [])[0] || '';
+  const sameModel = (a, b) => a === b || (!!versionOf(a) && versionOf(a) === versionOf(b) && (a === versionOf(a) || b === versionOf(b)));
   // True when the label names a model other than the option's own (an older model kept in "Older models").
   function otherModel(siteKey, label, option) {
     const m = modelInLabel(siteKey, label);
     const current = (SITES[siteKey] && SITES[siteKey].currentModels) || [];
-    if (!m || !option || !option.model || m === shortModel(option.model) || current.includes(m)) return false;
+    if (!m || !option || !option.model || sameModel(m, shortModel(option.model)) || current.includes(m)) return false;
     // Older only when its version is below the newest AIdeal knows: "GPT-7 High" is newer, not an old model kept in
     // "Older models" (round 23). A newer one is read as its level until AIdeal learns it.
     const v = parseFloat((m.match(/^\d+(\.\d+)?/) || [])[0]);
@@ -173,7 +177,7 @@
   // 6.2 Sol up to High, then 6.3 Astra).
   function differentModel(siteKey, label, option) {
     const m = modelInLabel(siteKey, label);
-    return !!(m && option && option.model && m !== shortModel(option.model));
+    return !!(m && option && option.model && !sameModel(m, shortModel(option.model)));
   }
   // A model the picker shows that AIdeal doesn't know yet: its level guessed from the words in its name, so the
   // badge never disappears when a site adds a model (user request, 22 Dec). Null when nothing in the name hints.
@@ -184,7 +188,7 @@
     if (/\b(instant|light|lite|mini|nano|flash|fast|haiku|auto|minimal|none|quick)\b|אוטומטי|מהיר/.test(l)) return 'light';
     return null;
   }
-  const api = { SITES, siteForHost, optionForLabel, optionsFor, estimateLevel, modelInLabel, shortModel, otherModel, differentModel, LEVELS: ['light', 'advanced', 'deep'] };
+  const api = { SITES, siteForHost, optionForLabel, optionsFor, estimateLevel, modelInLabel, shortModel, sameModel, otherModel, differentModel, LEVELS: ['light', 'advanced', 'deep'] };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AIdeal = Object.assign(root.AIdeal || {}, api);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

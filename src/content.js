@@ -174,7 +174,8 @@
     if (!level) return null;
     const same = A.optionsFor(siteKey, planOf()).filter((o) => o.level === level);
     const rank = same.length ? Object.assign({}, same.sort((a, b) => (b.rank.analysis || 0) - (a.rank.analysis || 0))[0].rank) : {};
-    return { id: 'estimated', name: label.slice(0, 40), level, rank, cost: 0, estimated: true };
+    // Claude's "Auto" picks a model per message (issue #4): its own id, so a stronger pick says Auto may choose a faster one.
+    return { id: /^auto$/i.test(label) ? 'auto' : 'estimated', name: label.slice(0, 40), level, rank, cost: 0, estimated: true };
   }
   function availableOptions() {
     let list = A.optionsFor(siteKey, planOf());
@@ -337,7 +338,7 @@
       soft: difficulty === 'medium' && A.softMedium(diff, type),
       stakes: diff.stakes || null,
     });
-    if (est) decision.estimated = est.name;
+    if (est) { decision.estimated = est.name; decision.estimatedAuto = est.id === 'auto'; }
     state.lastDecision = decision;
     render(type, decision);
     maybeAutoSwitch(decision);
@@ -353,11 +354,12 @@
     const c = state.classified;
     const key = c && c.keys && c.keys[0];
     // One correction per draft at most, and only when it changes the type.
-    if (key && type !== c.type && !c.learned && !state.correctedThisDraft && alive()) {
+    if (key && type !== c.type && !state.correctedThisDraft && alive()) {
       state.correctedThisDraft = true;
       const d = await store.get('corrections');
       const all = d.corrections || {};
-      all[key] = all[key] || {};
+      // Correcting a type AIdeal learned undoes it: the word starts over from this one correction (issue #6).
+      all[key] = c.learned ? {} : all[key] || {};
       all[key][type] = (all[key][type] || 0) + 1;
       await store.set({ corrections: all });
       state.corrections = all;

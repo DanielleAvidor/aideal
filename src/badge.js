@@ -253,7 +253,7 @@
         // As the picker names it ("6.2 Sol Persistent" on a work plan, not "Extra High").
         const shown = currentOption();
         const fitName = (shown && decision.target && shown.id === decision.target.id && shown.name) || (decision.target && decision.target.name);
-        const fitText = (fitName ? S.fitsName(fitName) : S.fits) + (decision.estimated ? ' ' + S.estimate : '');
+        const fitText = (fitName ? S.fitsName(fitName) : S.fits) + (decision.estimated && !decision.estimatedAuto ? ' ' + S.estimate : '');
         badge.append(el('span', 'ok', '✓ ' + fitText));
         summary += ', ' + fitText;
         if (decision.lowQuota) { badge.append(el('span', 'warn', S.lowQuota)); summary += ', ' + S.lowQuota; }
@@ -275,7 +275,7 @@
         // The model in use, so the advice reads as a change from something ("instead of Sonnet 5.6").
         const now = currentOption();
         if (name && now && now.name && now.id !== decision.target.id) badge.append(el('span', 'muted', S.instead(now.name)));
-        else if (name && decision.estimated) badge.append(el('span', 'muted', S.instead(decision.estimated) + ' ' + S.estimate));
+        else if (name && decision.estimated) badge.append(el('span', 'muted', S.instead(decision.estimated) + (decision.estimatedAuto ? '' : ' ' + S.estimate)));
         const reasonEl = el('span', 'muted', reason);
         // Why a task counts as complex, in a few words (a tooltip and part of the announcement).
         const why = decision.reason === 'hard_task' && state.difficultyWhy && S.why[state.difficultyWhy];
