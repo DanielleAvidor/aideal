@@ -28,6 +28,8 @@ settings to the account you are testing with.
 
 ## Claude (recommendations only)
 
+- [ ] **Plan from the account button (1.0.14).** With no plan chosen in the settings, open claude.ai and type a message. Expect: the settings page shows "Not chosen (detected: …)" with your plan. The account button's plan text ("Max plan") has not been seen live by AIdeal yet.
+
 - [ ] The button says where to switch and outlines the picker; it never opens the menu.
 
 ## Bugs fixed in 1.0.11 (check each once; it was found on a fake page, not on the site)

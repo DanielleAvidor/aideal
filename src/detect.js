@@ -25,7 +25,7 @@
   }
 
   // Asking for a picture, video, song or voice: a separate tool makes it, not a stronger model, so no advice.
-  const MEDIA = /(^|[^\u0590-\u05FF])[והבכלמש]{0,2}(סרטון|סרטונים|וידאו|אנימציה|לוגו|איור|איורים|לחן|מנגינה|קריינות|תמונה\s+של|תמונות\s+של|תצייר|תציירי|לצייר|צייר|ציירי)(?=$|[^\u0590-\u05FF])|\b(video|videos|animation|logo|illustration|drawing|voiceover|voice-over|melody|image of|picture of|photo of|draw)\b/i;
+  const MEDIA = /(^|[^\u0590-\u05FF])[והבכלמש]{0,2}(סרטון|סרטונים|סרט|סרטים|וידאו|אנימציה|תמונה|תמונות|לוגו|איור|איורים|לחן|מנגינה|קריינות|תמונה\s+של|תמונות\s+של|תצייר|תציירי|לצייר|צייר|ציירי)(?=$|[^\u0590-\u05FF])|\b(video|videos|movie|film|animation|image|picture|logo|illustration|drawing|voiceover|voice-over|melody|image of|picture of|photo of|draw)\b/i;
   // Hebrew verbs as whole words: "צרי" inside "צריך" and "צור" inside "בצורה" made questions into picture requests (round 22).
   const MEDIA_ASK = /(^|[^\u0590-\u05FF])ו?ש?(רוצה|רוצים|אפשר|תביא|תביאי|תן לי|תני לי|תיצור|תיצרי|ליצור|צור|צרי|נבנה|לבנות|תבנה|תבני|נעשה|תעשה|תעשי|לעשות|תכין|תכיני|להכין|הכן|תפיק|תפיקי|להפיק|תצייר|תציירי|לצייר|צייר|ציירי|תעצב|תעצבי|לעצב|עצב|עצבי)(?=$|[^\u0590-\u05FF])|\b(generate|create|make|draw|render|design|produce|animate)\b/i;
   // Asking how to make one, or about one, is a question, not a request to make it ("how do I make a logo in Figma",
@@ -35,7 +35,7 @@
   const CHAT = /^\s*(תודה( רבה)?|תודה!+|תודות|סבבה|אחלה|מעולה|מושלם|יופי|אוקיי?|אוקי|בסדר|כן|לא|נהדר|וואו|thanks?( a lot| so much)?|thank you|thx|ty|ok(ay)?|cool|great|perfect|nice|got it|yes|no|👍|🙏|❤️|😊)[\s!.,🙏❤️😊👍]*$/i;
   // Emoji, punctuation and invisible characters are stripped first, and up to three chat words count: "great, thanks!",
   // "ok thanks 🙌" and "מעולה תודה" still got a switch prompt (round 22). Emoji only, laughter and a bare number too.
-  const CHAT_WORD = /^(תודה|רבה|תודות|סבבה|אחלה|מעולה|מושלם|יופי|אוקיי?|אוקי|בסדר|כן|לא|נהדר|וואו|מדהים|אש|פצצה|אחי|אחותי|גבר|עבד|עובד|עבדה|הסתדר|סגור|חמוד|תותח|אלוף|אלופה|thanks?|thank|you|thx|ty|tysm|ok(ay)?|k|cool|great|perfect|nice|got|it|yes|yep|no|nope|awesome|amazing|lol|lmao|haha+|ח{2,}|so|much|a|lot|super|wow|sure|alright|fine|good|hi|hello|hey|hiya|yo|there|everyone|all|morning|evening|night|helped|שלום|היי|הי|בוקר|ערב|לילה|טוב|מה|קורה|נשמע|העניינים|עזרת|עזרתם|הצלת|מלא|ממש|לי)$/i;
+  const CHAT_WORD = /^(תודה|רבה|תודות|סבבה|אחלה|מעולה|מושלם|יופי|אוקיי?|אוקי|בסדר|כן|לא|נהדר|וואו|מדהים|אש|פצצה|אחי|אחותי|גבר|עבד|עובד|עבדה|הסתדר|סגור|חמוד|תותח|אלוף|אלופה|thanks?|thank|you|thx|ty|tysm|ok(ay)?|k|cool|great|perfect|nice|got|it|yes|yep|no|nope|awesome|amazing|lol|lmao|haha+|ח{2,}|so|much|a|lot|super|wow|sure|alright|fine|good|hi|hello|hey|hiya|yo|there|everyone|all|morning|evening|night|helped|שלום|היי|הי|בוקר|ערב|לילה|טוב|מה|קורה|נשמע|העניינים|עזרת|עזרתם|הצלת|מלא|ממש|לי|שלומך|מהשלומך|מהנשמע|מהקורה)$/i;
   function chatOnly(text) {
     const t = (text || '').replace(/[\p{Extended_Pictographic}\u200b-\u200f\u202a-\u202e\u2060\ufe0f\u{1F3FB}-\u{1F3FF}]/gu, ' ').replace(/[!?.,;:'"()\-–—]+/g, ' ').trim();
     if (!t) return true;
@@ -51,7 +51,8 @@
   // The example model called legal and privacy questions code ("software that logs keystrokes"). Code needs a sign of code.
   const CODE_HINT = /[{};=<>`]|\(\)|\b(code|function|script|bug|error|python|javascript|typescript|java|sql|query|regex|excel|formula|api|json|html|css|git|docker|bash|terminal|postgres|mysql|pandas|react|node|npm|class|method|variable|compile|deploy|server|database|repo|button|screen|layout|scroll|website|web ?page|navbar|font|mobile)\b|קוד|באג|פונקציה|סקריפט|שאילתה|אקסל|נוסחה|גיט|שרת|פייתון/i;
   const IDEA_ASK = /^\s*(?:ו?(?:תן|תני|תנו|תציע|תציעי|הצע|הציעי)(?: לי| לנו)?\s+(?:\S+\s+)?(?:רעיון|רעיונות|הצעה|המלצה))|^\s*(?:(?:can you |could you |pls |please )?(?:give me|suggest|recommend)\s+(?:an? |some |one |a quick |a good )?(?:idea|ideas|suggestion))/i;
-  const MEDIA_KIND = [['video', /סרטון|סרטונים|וידאו|אנימציה|video|animation/i], ['audio', /לחן|מנגינה|קריינות|melody|voice/i]];
+  const MEDIA_KIND = [['video', /סרטון|סרטונים|(^|[^\u0590-\u05FF])[והבכלמש]{0,2}סרט(ים)?(?=$|[^\u0590-\u05FF])|וידאו|אנימציה|video|movie|film|animation/i], ['audio', /לחן|מנגינה|קריינות|melody|voice/i]];
+  const LONG_VIDEO = /\d+\s*(דק|דקות|דק׳|דק'|min\b|mins\b|minutes?)|תלת[\s-]?מימד|\b3d\b|סרט (שלם|קצר|מלא)|\b(full|short|whole) (movie|film)\b/i;
   function mediaKind(text) { for (const [k, r] of MEDIA_KIND) if (r.test(text)) return k; return 'image'; }
   function mediaRequest(text) {
     const t = (text || '').slice(0, 400);
@@ -82,7 +83,12 @@
     }
     const k = A.classify(text);
     // A clear writing or code request about a video ("write a script for my video") stays what it is.
-    const sure = wordsAreSure(k) && k.type !== 'unclear' && k.type !== 'short';
+    // A question inside a picture request ("which model would you recommend?") doesn't make it an analysis task (user's
+    // chat, 23 Dec): only a sure writing or code request about media stays what it is.
+    const sure = wordsAreSure(k) && (k.type === 'writing' || k.type === 'code');
+    // A long or 3D film is no single generation: the work is planning it (script, scenes, consistency), which is where a
+    // stronger reasoning level helps. ChatGPT itself recommended High for "a 2-minute 3D movie" (user's chat, 23 Dec).
+    if (!sure && k.type !== 'code' && mediaRequest(text) && mediaKind(text) === 'video' && LONG_VIDEO.test(text)) return { type: 'analysis', confidence: 0.6, source: 'words', keys: [], signals: k.signals.concat('long video: planning'), askModel: false };
     if (!sure && k.type !== 'code' && mediaRequest(text)) return { type: 'unclear', confidence: 0, source: 'media', media: mediaKind(text), keys: [], signals: ['media request'], askModel: false };
     // A short how-to about a phone or an app, with no code in it, is a short question.
     if (!sure && text.length <= 140 && DEVICE.test(text) && HOW_TO.test(text) && !/[{};=<>]|```/.test(text)) return { type: 'short', confidence: 0.6, source: 'words', keys: [], signals: ['device how-to'], askModel: false };
