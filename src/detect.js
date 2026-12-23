@@ -35,13 +35,21 @@
   const CHAT = /^\s*(תודה( רבה)?|תודה!+|תודות|סבבה|אחלה|מעולה|מושלם|יופי|אוקיי?|אוקי|בסדר|כן|לא|נהדר|וואו|thanks?( a lot| so much)?|thank you|thx|ty|ok(ay)?|cool|great|perfect|nice|got it|yes|no|👍|🙏|❤️|😊)[\s!.,🙏❤️😊👍]*$/i;
   // Emoji, punctuation and invisible characters are stripped first, and up to three chat words count: "great, thanks!",
   // "ok thanks 🙌" and "מעולה תודה" still got a switch prompt (round 22). Emoji only, laughter and a bare number too.
-  const CHAT_WORD = /^(תודה|רבה|תודות|סבבה|אחלה|מעולה|מושלם|יופי|אוקיי?|אוקי|בסדר|כן|לא|נהדר|וואו|מדהים|אש|פצצה|אחי|אחותי|גבר|עבד|עובד|עבדה|הסתדר|סגור|חמוד|תותח|אלוף|אלופה|thanks?|thank|you|thx|ty|tysm|ok(ay)?|k|cool|great|perfect|nice|got|it|yes|yep|no|nope|awesome|amazing|lol|lmao|haha+|ח{2,}|so|much|a|lot|super|wow|sure|alright|fine|good|hi|hello|hey|hiya|yo|there|everyone|all|morning|evening|night|helped|שלום|היי|הי|בוקר|ערב|לילה|טוב|מה|קורה|נשמע|העניינים|עזרת|עזרתם|הצלת|מלא|ממש|לי|שלומך|מהשלומך|מהנשמע|מהקורה)$/i;
+  const CHAT_WORD = /^(תודה|רבה|תודות|סבבה|אחלה|מעולה|מושלם|יופי|אוקיי?|אוקי|בסדר|כן|לא|נהדר|וואו|מדהים|אש|פצצה|אחי|אחותי|גבר|עבד|עובד|עבדה|הסתדר|סגור|חמוד|תותח|אלוף|אלופה|thanks?|thank|you|thx|ty|tysm|ok(ay)?|k|cool|great|perfect|nice|got|it|yes|yep|no|nope|awesome|amazing|lol|lmao|haha+|ח{2,}|so|much|a|lot|super|wow|sure|alright|fine|good|hi|hello|hey|hiya|yo|there|everyone|all|morning|evening|night|helped|שלום|היי|הי|בוקר|ערב|לילה|טוב|מה|קורה|נשמע|העניינים|עזרת|עזרתם|הצלת|מלא|ממש|לי|שלומך|מהשלומך|מהנשמע|מהקורה|bye|goodbye|cya|later|dude|bro|claude|chatgpt|gemini|ביי|להתראות|היום|אתמול|על|העזרה|ותודה)$/i;
+  const EMOTION = /\bcan'?t stop crying\b|\b(i'?m|i am|i feel|feeling|i'?ve been feeling) (so |really |very |completely |totally )?(alone|lonely|sad|depressed|heartbroken|devastated|overwhelmed|miserable|empty|broken)\b|\bpanic attack\b|\bfalling apart\b|\bi'?m not (ok|okay)\b|\bcan'?t cope\b|\bdon'?t know who to talk to\b|\b(passed away|died) (yesterday|today|last (night|week)|this (morning|week))\b|אין לי כוח יותר|(?:ה)?כל קורס|קורס(?:ת)? עליי|נפטר(?:ה)? (?:אתמול|היום|הבוקר|השבוע)|לא מצליח(?:ה)? לנשום|(?:מרגיש|מרגישה) (?:כל כך |ממש )?(?:לבד|בודד|בודדה|ריקנ(?:י|ית)|מדוכא(?:ת)?|עצוב|עצובה|שבור|שבורה)|לא (?:מפסיק|מפסיקה) לבכות|התקף (?:חרדה|פאניקה)|אני לא בסדר|לא יודע(?:ת)? איך להמשיך|אין לי עם מי לדבר/i;
+  // A task in the same message keeps it a task ("help me write a eulogy for my mom who passed away yesterday").
+  const TASK_ASK = /\b(suggest|recommend|ideas?|can (you|u)|could you|write|draft|summari[sz]e|translate|explain|plan|compare|list|code|fix|edit|rewrite|eulogy|email|letter|speech)\b|תכתוב|תכתבי|לכתוב|תנסח|תנסחי|לנסח|נסח|תמליץ|תמליצי|תציע|תציעי|רעיונות|תסכם|תסכמי|תתרגם|תסביר|תסבירי|הספד|מייל|מכתב|נאום|תתכנן|תשווה/i;
+  const WRITE_VERB = /^(write|תכתוב|תכתבי|תכתבו|כתוב|כתבי|כתבו|לכתוב)$/i;
   function chatOnly(text) {
     const t = (text || '').replace(/[\p{Extended_Pictographic}\u200b-\u200f\u202a-\u202e\u2060\ufe0f\u{1F3FB}-\u{1F3FF}]/gu, ' ').replace(/[!?.,;:'"()\-–—]+/g, ' ').trim();
     if (!t) return true;
     if (/^\d+$/.test(t)) return true;
     const w = t.split(/\s+/);
-    return CHAT.test(text || '') || (w.length <= 4 && w.every((x) => CHAT_WORD.test(x)));
+    // Up to seven words, so a greeting with a name or a day ("hello Claude!", "היי, מה שלומך היום?") and a thanks with
+    // thanks for yesterday ("תודה על העזרה אתמול") count too (30-agent test, 23 Dec: they got a "short question" badge).
+    const anchor = /^(היי|הי|שלום|תודה|ותודה|ביי|להתראות|hi|hello|hey|thanks?|thx|ty|bye|goodbye)$/i;
+    const greetingOnly = w.some((x) => anchor.test(x)) && !w.some((x, k) => /^(מה|what)$/i.test(x) && !/^(שלומך|נשמע|קורה|העניינים|up)$/i.test(w[k + 1] || ''));
+    return CHAT.test(text || '') || (w.length <= (greetingOnly ? 7 : 4) && w.every((x) => CHAT_WORD.test(x)));
   }
   // Everyday device how-to ("how do I make the letters bigger on my phone"): a quick answer, not code.
   const DEVICE = /(טלפון|פלאפון|אייפון|סמסונג|אנדרואיד|וואטסאפ|ווטסאפ|ווצאפ|אינסטגרם|פייסבוק|טיקטוק|iphone|android|samsung|whatsapp|instagram|facebook|tiktok)/i;
@@ -75,6 +83,9 @@
     if (chatOnly(text)) return { type: 'unclear', confidence: 0, source: 'chat', keys: [], signals: ['chat'], askModel: false };
     // Distress: no recommendation at all (round 22: "nothing matters, I can't get out of bed" got "a complex task").
     if (A.distressed && A.distressed(text)) return { type: 'unclear', confidence: 0, source: 'personal', keys: [], signals: ['personal'], askModel: false };
+    // Sadness, grief, loneliness or being overwhelmed, with no task in it, is no task either: no model advice and no
+    // switch (30-agent test, 23 Dec: "I can't stop crying and I feel so alone" switched Gemini to Helium).
+    if (text.length <= 400 && EMOTION.test(text) && !TASK_ASK.test(text)) return { type: 'unclear', confidence: 0, source: 'personal', keys: [], signals: ['personal: feelings'], askModel: false };
     // Material pasted with no request yet ("paste first, type second"): wait for the request (round 22: a pasted
     // JSON with no ask was "clearly hard", and auto-switch moved to deep thinking before the user typed anything).
     if (A.typedRequest && text.length > 300) {
@@ -96,6 +107,14 @@
     // "Give me an idea for dinner", "תן רעיון לארוחת ערב": a quick suggestion, not "?" (10-agent review, 23 Dec).
     if (k.type === 'short' && text.length <= 90 && IDEA_ASK.test(text)) return { type: 'short', confidence: 0.6, source: 'words', keys: [], signals: k.signals.concat('asks for an idea'), askModel: false };
     const e = A.examplesClassify ? A.examplesClassify(text) : null;
+    // "Write an algorithm", "תכתוב לי ניתוח מעמיק": the only writing word is the verb, and the words name code or
+    // analysis. The words win over the examples there (30-agent test, 23 Dec: both were read as writing).
+    const wHits = (k.signals.find((x) => /^writing: /.test(x)) || '').replace(/^writing: /, '').split(/,\s*/).filter(Boolean);
+    const sc = k.scores || {};
+    const named = ['code', 'analysis'].includes(k.type) ? k.type : ((sc.code || 0) > (sc.writing || 0) || (sc.analysis || 0) > (sc.writing || 0)) ? ((sc.code || 0) >= (sc.analysis || 0) ? 'code' : 'analysis') : null;
+    if (e && e.type === 'writing' && named && wHits.length && wHits.every((x) => WRITE_VERB.test(x))) {
+      return { type: named, confidence: 0.5, source: 'words', keys: k.keys, signals: k.signals.concat('only the verb says writing'), askModel: true };
+    }
     if (e && e.prob >= EXAMPLES_MIN) {
       const type = e.type === 'code' && !CODE_HINT.test(text) ? 'analysis' : e.type;
       return { type, confidence: e.prob, source: 'examples', keys: [], signals: k.signals.concat('examples'), askModel: true };
