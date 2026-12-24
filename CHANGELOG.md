@@ -28,6 +28,10 @@ Each release lists what changed for users first. Before a release, run `docs/LIV
     the model it started on; typing in another field during a switch stays there; Hebrew "חשיבה" is Think.
   - Settings page: options named as your plan names them, detected plans older than 30 days left out.
   - A run of blank lines in a paste no longer freezes the tab.
+- Security and privacy review (code, permissions, storage, store texts): no network, no message text stored or sent,
+  nothing read before consent. Fixed: Switch never clicks a row the menu shows as locked or as an upgrade offer; the
+  built-in model is not asked while AIdeal is paused, and the background checks consent and pause itself; the privacy
+  policy, store texts and consent text now say the plan is also read from the label next to the account name.
 
 ## 1.0.16 (24 Dec 2026)
 

@@ -164,7 +164,7 @@
     state.seen = (d.seen && d.seen[siteKey]) || null;
     state.settings = Object.assign({ consent: false, off: false, preference: 'balance', plans: {}, nano: true }, d.settings);
     Object.assign(S, A.strings(state.settings.lang));
-    if (typeof refreshNano === 'function' && state.settings.consent) refreshNano();
+    if (typeof refreshNano === 'function' && state.settings.consent && !state.settings.off) refreshNano();
     state.quota = (d.quota && d.quota[siteKey]) || {};
     state.corrections = d.corrections || {};
   }

@@ -394,7 +394,11 @@
         // Gemini in Hebrew puts the description above the name ("ניתוח מעמיק יותר" / "Neon"), so each short line is
         // tried; a long line is a description and may mention other models.
         const isTarget = (label) => { const o = A.optionForLabel(siteKey, label, planOf()); return o && o.id === target.id; };
-        if (onAvailability) onAvailability(menuAvailability(menu));
+        const av = menuAvailability(menu);
+        if (onAvailability) onAvailability(av);
+        // A row the menu shows as locked or as an upgrade offer ("High / Upgrade to Pro") is never clicked: it could
+        // open a purchase page (security review, 24 Dec).
+        if (av.locked.includes(target.id)) break;
         const items = itemsIn(menu);
         const item = items.find((i) => !DESCRIBES.test(itemName(i)) && isTarget(itemName(i)))
           || items.find((i) => nameLines(i).some(isTarget));
