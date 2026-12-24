@@ -10,8 +10,8 @@ const T = HE ? {
     ['נשאר במחשב', 'בלי חשבון ובלי שרת. AIdeal לא שומר את ההודעות ולא שולח אותן לשום מקום.']],
   demo: ['ניתוח וחשיבה', 'חשיבה מעמיקה', 'משימה מורכבת', 'להחליף'],
   statusOn: 'פועל', statusPaused: 'מושהה', statusOff: 'עוד לא הופעל',
-  toolsHint: 'בחרו את התוכנית שלכם בכל כלי, כדי ש-AIdeal ימליץ רק על מה שזמין לכם. כל עוד לא בחרתם, AIdeal מזהה את התוכנית בעצמו כשהאתר פתוח, מהתווית ליד שם החשבון. עד אז הוא מניח תוכנית חינמית.',
-  unset: 'לא בחרתי (יזוהה כשתפתחו את האתר)', unsetSeen: (p) => `לא בחרתי (זוהה: ${p})`, planMissing: 'עוד לא בחרתם תוכנית בכל הכלים. בלי בחירה AIdeal מזהה אותה כשהאתר פתוח, מהתווית ליד שם החשבון. עד אז הוא מניח תוכנית חינמית.',
+  toolsHint: 'AIdeal מזהה לבד את התוכנית בכל אתר: מהתווית ליד שם החשבון, ומהמודלים שהבורר מציע. הוא בודק שוב בכל ביקור, כך ששדרוג או ביטול נקלטים לבד. כאן אפשר לתקן אם זוהה משהו לא נכון.',
+  unset: 'זיהוי אוטומטי (מומלץ)', unsetSeen: (p) => `זיהוי אוטומטי (זוהה: ${p})`, planMissing: 'בחלק מהאתרים התוכנית עוד לא זוהתה. היא תזוהה כשתפתחו אותם, ועד אז AIdeal מניח תוכנית חינמית.',
   seenItem: (site, plan) => `${site}: התוכנית שזוהתה באתר היא ${plan}`, lockedItem: (site, opt) => `${site}, ${opt}: האתר הראה שהאפשרות נעולה`,
   wipeConfirm: 'ללחוץ שוב כדי למחוק הכול', planHe: { 'No Google AI plan': 'בלי מנוי Google AI', 'Free / Go': 'חינמי או Go', Free: 'חינמי' },
   prefHint: 'אפשר לשנות בכל רגע. ההמלצה מתעדכנת מיד.',
@@ -20,7 +20,7 @@ const T = HE ? {
   consentBtn: 'להפעיל את AIdeal', consentDone: 'AIdeal פועל.',
   reloadNote: 'בלשוניות של ChatGPT, Claude או Gemini שכבר היו פתוחות צריך לרענן את העמוד פעם אחת.',
   pauseLabel: 'להשהות את AIdeal (בלי למחוק נתונים)',
-  toolsTitle: 'כלים ומנויים', none: 'לא בשימוש', free: 'חינמי', paid: 'בתשלום', pro: 'בתשלום, התוכנית הגבוהה',
+  toolsTitle: 'התוכנית בכל אתר (מזוהה אוטומטית)', none: 'לא בשימוש', free: 'חינמי', paid: 'בתשלום', pro: 'בתשלום, התוכנית הגבוהה',
   prefTitle: 'מה חשוב',
   best: ['הכי מתאים למשימה', 'תמיד המודל שמדורג הכי גבוה לסוג המשימה.'],
   balance: ['איזון (ברירת מחדל)', 'מודל קל למשימות פשוטות, מודל חזק כשצריך, וחיסכון כשהמכסה נמוכה.'],
@@ -50,8 +50,8 @@ const T = HE ? {
     ['Stays on your computer', 'No account and no server. AIdeal never saves your messages and never sends them anywhere.']],
   demo: ['Analysis', 'Deep thinking', 'Complex task', 'Switch'],
   statusOn: 'On', statusPaused: 'Paused', statusOff: 'Not on yet',
-  toolsHint: "Pick your plan in each tool, so AIdeal only suggests what you have. Until you pick one, AIdeal reads the plan itself when the site is open, from the label next to your account name, and assumes the free plan until then.",
-  unset: 'Not chosen (detected when you open the site)', unsetSeen: (p) => `Not chosen (detected: ${p})`, planMissing: "You haven't picked a plan in every tool yet. Without one, AIdeal reads it from the label next to your account name when the site is open, and assumes the free plan until then.",
+  toolsHint: "AIdeal finds your plan on each site by itself: from the label next to your account name and the models the picker offers. It checks again on every visit, so an upgrade or a cancellation is picked up. Correct it here if something was found wrong.",
+  unset: 'Detect automatically (recommended)', unsetSeen: (p) => `Detect automatically (found: ${p})`, planMissing: "Some sites have no plan found yet. It is found when you open them; until then AIdeal assumes the free plan.",
   seenItem: (site, plan) => `${site}: plan detected on the site: ${plan}`, lockedItem: (site, opt) => `${site}, ${opt}: the site showed this option as locked`,
   wipeConfirm: 'Click again to delete everything', planHe: {},
   prefHint: 'You can change this any time. The suggestion updates right away.',
@@ -60,7 +60,7 @@ const T = HE ? {
   consentBtn: 'Turn on AIdeal', consentDone: 'AIdeal is on.',
   reloadNote: 'ChatGPT, Claude or Gemini tabs that were already open need one page reload.',
   pauseLabel: 'Pause AIdeal (keeps your data)',
-  toolsTitle: 'Tools and plans', none: 'Not used', free: 'Free', paid: 'Paid', pro: 'Paid, top plan',
+  toolsTitle: 'Your plan on each site (found automatically)', none: 'Not used', free: 'Free', paid: 'Paid', pro: 'Paid, top plan',
   prefTitle: 'What matters',
   best: ['Best fit for the task', 'Always the model ranked highest for the task type.'],
   balance: ['Balance (default)', 'A light model for simple tasks, a strong one when needed, saving when quota is low.'],
@@ -202,14 +202,14 @@ async function renderPage() {
       const plans = Object.assign({}, cur.plans, { [key]: sel.value });
       await save({ plans });
       // The note about missing plans goes as soon as the last one is chosen (round 23: it stayed until a reload).
-      $('planMissing').hidden = SITES.every(([k]) => plans[k]);
+      $('planMissing').hidden = SITES.every(([k]) => plans[k] || seenPlan(k));
     });
     label.append(sel);
     return label;
   }));
 
   $('planMissing').textContent = T.planMissing;
-  $('planMissing').hidden = SITES.every(([k]) => s.plans[k]);
+  $('planMissing').hidden = SITES.every(([k]) => s.plans[k] || seenPlan(k));
   $('prefs').setAttribute('role', 'radiogroup');
   $('prefs').setAttribute('aria-labelledby', 'prefTitle');
   $('prefs').replaceChildren(...['best', 'balance', 'savings'].map((p) => {
@@ -237,7 +237,7 @@ async function renderPage() {
   // Models by the names the badge uses, not internal ids ("think", "xhigh"); bug sweep, 23 Dec.
   const SITE_OPTS = (globalThis.AIdeal && globalThis.AIdeal.SITES) || {};
   // Named as the user's plan names them ("6.2 Sol Light" on Plus), not by the generic list (bug hunt, 24 Dec).
-  const planFor = (site) => s.plans[site] || (seenAll[site] && seenAll[site].plan) || 'paid';
+  const planFor = (site) => (seenAll[site] && seenAll[site].from === 'account' && seenAll[site].plan) || s.plans[site] || (seenAll[site] && seenAll[site].plan) || 'paid';
   const optName = (site, id) => {
     const list = globalThis.AIdeal && globalThis.AIdeal.optionsFor ? globalThis.AIdeal.optionsFor(site, planFor(site)) : [];
     const o = list.find((x) => x.id === id) || (SITE_OPTS[site] && SITE_OPTS[site].options.find((x) => x.id === id));

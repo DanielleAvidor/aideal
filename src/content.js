@@ -52,8 +52,10 @@
   // The plan word the site prints by the account name is the site's own statement, so it wins over both guesses
   // (user report, 23 Dec: with no plan chosen and the menu never opened, every site read as free).
   const accountSeen = () => !!(state.seen && state.seen.from === 'account' && seenPlan());
-  const planOf = () => (state.settings && state.settings.plans[siteKey])
-    || (accountSeen() ? state.seen.plan : null)
+  // The account label wins over the plan chosen in settings too: a plan picked once goes out of date when the user
+  // upgrades or cancels, and the label is read again every visit (user request, 24 Dec: "it should know by itself").
+  const planOf = () => (accountSeen() ? state.seen.plan : null)
+    || (state.settings && state.settings.plans[siteKey])
     || [pickerPlan, seenPlan()].filter(Boolean).sort((a, b) => planRank(b) - planRank(a))[0] || 'free';
   // Reads the plan word next to the account name (sites.js accountPlan). Nothing else on the page is read for it.
   function planFromPage() {
@@ -78,7 +80,7 @@
   }
   let accountCheckedAt = 0;
   async function notePlanFromPage() {
-    if (!alive() || (state.settings && state.settings.plans[siteKey]) || Date.now() - accountCheckedAt < 5000) return;
+    if (!alive() || Date.now() - accountCheckedAt < 5000) return;
     accountCheckedAt = Date.now();
     const plan = planFromPage();
     if (!plan || (accountSeen() && state.seen.plan === plan && Date.now() - state.seen.planAt < 864e5)) return;

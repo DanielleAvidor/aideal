@@ -103,21 +103,23 @@
   </div>
 
   <section>
-    <h2><span class="num">1</span><span id="toolsTitle"></span></h2>
-    <p class="hint" id="toolsHint"></p>
-    <div id="tools"></div>
-    <p class="hint" id="planMissing" role="status" hidden></p>
-  </section>
-
-  <section>
-    <h2><span class="num">2</span><span id="prefTitle"></span></h2>
+    <h2><span class="num">1</span><span id="prefTitle"></span></h2>
     <p class="hint" id="prefHint"></p>
     <div id="prefs"></div>
     <label class="auto"><input type="checkbox" id="autoOn"> <strong id="autoLabel"></strong><div class="muted" id="autoHint"></div></label>
   </section>
 
   <section>
-    <h2><span class="num">3</span><span id="moreTitle"></span></h2>
+    <h2><span class="num">2</span><span id="moreTitle"></span></h2>
+    <!-- The plan on each site is found automatically (user request, 24 Dec); this card only corrects a wrong one. -->
+    <details class="card" id="toolsCard">
+      <summary id="toolsTitle"></summary>
+      <div>
+        <p class="hint" id="toolsHint"></p>
+        <div id="tools"></div>
+        <p class="hint" id="planMissing" role="status" hidden></p>
+      </div>
+    </details>
     <details class="card">
       <summary id="nanoTitle"></summary>
       <div>
