@@ -2,7 +2,13 @@
 
 Each release lists what changed for users first. Before a release, run `docs/LIVE-CHECK.md` and note the result here.
 
-## 1.0.18 (24 Dec 2026, next store update)
+## 1.0.19 (24 Dec 2026)
+
+- The plan on each site is found automatically: the plan word next to the account name wins over a plan picked by hand and is read again on every visit, so an upgrade or cancellation is picked up. Picking a plan moved from the first steps of the settings page to a card for correcting a wrong guess.
+- Difficulty, and so the model level, follows one written rubric (`eval/sets/DIFFICULTY-RUBRIC.md`). Exact level on the clean sets 51% -> 54% and 59% -> 66%; no hard task gets a weaker model than in 1.0.18 (the 1.0.18 model is kept as a safety net). Short requests for concurrent code count as harder.
+- README: model level shown as never too weak, within one level and exact, with baselines. `npm run eval:level` and the heldout11 clean set.
+
+## 1.0.18 (24 Dec 2026)
 
 - Task-type detection, measured on heldout10, a new clean set of 238 messages committed before its first run: 78% to
   84% (English 71% to 82%, Hebrew 86% to 87%); the older held-out agent half 66% to 73%.

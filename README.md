@@ -16,7 +16,9 @@ A Chrome extension that tells you, before you press send, which model fits the t
 | Task type, earlier clean set | **93/100** (89 on its first run) | `heldout9`, frozen before its first run, never tuned on |
 | Task type, 300 held-out agent messages | **73%** (66% before the 24 Dec retrain) | `node eval/agents-eval.js --split=held`; never tuned on |
 | Task type, 600 agent scenarios | **82%** (ChatGPT 80%, Claude 80%, Gemini 86%; 77% in 1.0.16) | `npm run eval:scenarios`; also used to find bugs, so not held out |
-| Recommended level | right or stronger than needed for **95%** of badges (balance, heldout10); too weak 5%. Exact level 52% on heldout10, 67% on heldout11 | `npm run eval:level` |
+| Never too weak | the suggested model is at least as strong as the task needs for **91-95%** of badges (balance) | `npm run eval:level`, heldout10 and heldout11, difficulty labels from three independent labelers |
+| Within one level | **95-96%** of badges; a light model for a hard task, or the strongest for a simple one, happens in 4-5% | same |
+| Exact level (light, advanced or deep) | **54%** and **66%** (balance; 51% and 59% in 1.0.18). Most misses (65-78%) are one step stronger than needed, which the design accepts on purpose: a weak answer to a hard task costs more than a strong answer to an easy one | same; for scale, a random guess is 33%, always giving the most common level 45-49%, and the labelers agree with each other on 90-94% |
 | Difficulty (simple / medium / hard) | **66/92** on heldout9, no hard task called simple | `node eval/difficulty-eval.js heldout9` |
 | Automatic switching | every due switch made, text never changed, Claude never clicked | 600 scenarios, `tools/switch-harness.mjs` on pages that copy each site's picker |
 | Unit and page tests | 93 pass | `npm test` (node:test, jsdom), plus `npm run smoke` loads the package in a real Chrome |
@@ -30,7 +32,7 @@ All test messages so far are synthetic (written by AI agents); there is no numbe
 1. On this page press **Code**, then **Download ZIP**, and extract it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Press **Load unpacked** and pick the folder that directly contains `manifest.json`. On Windows, extracting often makes `aideal-main\aideal-main`; pick the inner one.
-4. The welcome page opens: press **Turn on AIdeal** and choose your plan for each site (until you do, AIdeal assumes the free plan).
+4. The welcome page opens: press **Turn on AIdeal**. Your plan on each site is found automatically, from the label next to your account name and the models the picker offers (until a site is opened, AIdeal assumes the free plan); a wrong guess can be corrected on the settings page.
 5. Reload any open ChatGPT, Claude or Gemini tab and start typing. Nothing is sent until you press send yourself.
 
 Keep the extracted folder where it is: Chrome runs the extension from it. Each Chrome profile (for example a Work profile) needs its own install. To update, replace the folder's contents with the new download and press the reload arrow on AIdeal's card in `chrome://extensions`.
@@ -144,7 +146,7 @@ The leakage guard drops any training message too similar to a message in heldout
 
 Savings mode uses deep thinking on 18 of 56 messages (balance: 23).
 
-**Exact level is the open gap: heldout11** (`eval/sets/heldout11.json`, 24 Dec, 240 messages, half Hebrew and half English, written and labelled by agents that never saw the code, committed before any run). `npm run eval:level` reports, under balance, how often the suggested level is exactly the one the task needs, stronger or weaker. The two clean sets disagree on direction: on heldout10 the misses are mostly stronger than needed (43%), on heldout11 hard tasks more often get the advanced level (15 of 60). A retrain on 417 more labelled messages, with cut-offs chosen by cross-validation, gained 12 points on its own tuning data but only 2 to 3 points on the clean sets, and sent 4 of 18 hard tasks in savings mode to a weaker model. It was not shipped: when the labels themselves disagree on what "hard" means, more tuning only moves the misses around.
+**Model level on heldout11 and heldout10** (`eval/sets/heldout11.json`: 240 messages, half Hebrew and half English, written by agents that never saw the code and committed before any run). Each message's difficulty was relabelled by three independent labelers against one written rubric (`eval/sets/DIFFICULTY-RUBRIC.md`; 90-94% pairwise agreement, labels in `eval/sets/held-rubric-labels.json`). `npm run eval:level` reports, per preference, how often the suggestion is exact, stronger or weaker than the task needs. The recommendation leans strong on purpose: 91-95% of badges are at least as strong as needed and 95-96% are within one level, while exact level is 54-66%. In 1.0.19 the difficulty model was retrained on rubric labels (two independent labelers per training message), with the 1.0.18 model kept as a safety net: a task either model calls hard stays hard, so no hard task on these sets gets a weaker model than in 1.0.18, in balance or savings. Exact level went from 51% and 59% to 54% and 66%. More than that does not look reachable with a model that runs in the browser: the labelers themselves agree on 90-94%, and doubling the training data now adds about two points.
 
 **Adversarial set** (`eval/sets/adversarial.json`, 98 cases written from the 15-agent test of 22 Dec: medical and legal questions, dressed-up easy tasks, hard tasks in disguise, Hebrew, pastes): 97/98 get an acceptable level (21/98 in 1.0.9). These cases were written by the same team that tuned the rules, so they are a regression guard, not an accuracy number.
 
@@ -188,7 +190,7 @@ npm test                  # unit and page tests
 npm run eval              # task-type scores on every set
 npm run eval:scenarios    # task type on the 600 agent scenarios, per site
 npm run eval:heldout10    # task type (Hebrew, English) and recommended level on the newest clean set
-npm run eval:level        # exact model level on heldout11 and heldout10 (stronger, weaker, exact)
+npm run eval:level        # model level on heldout11 and heldout10: never too weak, within one level, exact
 npm run eval:difficulty   # difficulty scores on the clean set
 npm run build             # dist/aideal-v1.zip, manifest at the root
 ```
