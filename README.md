@@ -6,15 +6,17 @@ A Chrome extension that tells you, before you press send, which model fits the t
 
 ![The AIdeal badge above a message box, recommending deep thinking for an analysis task (illustration on a sample page)](store/screenshots/screenshot-1-en.png)
 
-**Status:** 1.0.17, early beta (24 Dec 2026). Last checked by hand on the live sites on 22 Dec; switching tested in 600 scenarios in a real Chrome; [CHANGELOG](CHANGELOG.md) for each release.
+**Status:** 1.0.17, early beta (24 Dec 2026). Last checked by hand on the live sites on 22 Dec; switching tested in 600 scenarios in a real Chrome; [CHANGELOG](CHANGELOG.md) for each release. The product requirements document (in Hebrew) is [docs/PRD.md](docs/PRD.md).
 
 ### Results at a glance
 
 | What | Result | How it was measured |
 |---|---|---|
-| Task type, clean set | **90/100** (89 on its first run) | `heldout9`, frozen before its first run, never tuned on |
-| Task type, 600 agent scenarios | **82%** (ChatGPT 79%, Claude 80%, Gemini 86%; 77% in 1.0.16) | `npm run eval:scenarios`; labels by a separate labeler; also used to find bugs, so not held out |
-| Task type, 300 held-out agent messages | **66%** | `node eval/agents-eval.js --split=held`; never tuned on |
+| Task type, newest clean set | **84%** (English 82%, Hebrew 87%); 78% before the 24 Dec retrain (English 71%) | `heldout10`, 238 messages by 4 writers who never saw the code, labelled by 3; committed before its first run, never tuned on; `npm run eval:heldout10` |
+| Task type, earlier clean set | **93/100** (89 on its first run) | `heldout9`, frozen before its first run, never tuned on |
+| Task type, 300 held-out agent messages | **73%** (66% before the 24 Dec retrain) | `node eval/agents-eval.js --split=held`; never tuned on |
+| Task type, 600 agent scenarios | **82%** (ChatGPT 80%, Claude 80%, Gemini 86%; 77% in 1.0.16) | `npm run eval:scenarios`; also used to find bugs, so not held out |
+| Recommended level | right or stronger than needed for **95%** of badges (balance, heldout10); too weak 5% | `npm run eval:heldout10` |
 | Difficulty (simple / medium / hard) | **66/92** on heldout9, no hard task called simple | `node eval/difficulty-eval.js heldout9` |
 | Automatic switching | every due switch made, text never changed, Claude never clicked | 600 scenarios, `tools/switch-harness.mjs` on pages that copy each site's picker |
 | Unit and page tests | 93 pass | `npm test` (node:test, jsdom), plus `npm run smoke` loads the package in a real Chrome |
@@ -99,11 +101,13 @@ Each set was written and labeled before the code scored on it was first run. The
 
 **The story in two numbers.** The first word lists scored 48/50 (96%) on the 50 sample messages they had been tuned on, and 25/40 (62.5%) the first time they met a fresh set (heldout3; today's lists score 29/40 there). Every fresh set landed around 60 to 65%. The fix was a small model trained on separate data, a leakage guard that drops training items too similar to the test sets, and keeping each new set out of training.
 
-**The clean number: heldout9** (`eval/sets/heldout9.js`, 100 Hebrew and English messages, committed before its first run on 22 Dec, frozen: no rule or model may change because of it). First run:
+**The newest clean number: heldout10** (`eval/sets/heldout10.json`, 24 Dec). Four Claude sessions that never saw the code or data wrote 240 messages, half Hebrew and half English, for four kinds of users; the writer and two blind labelers labelled each one (type agreed by all three on 233 of 238, two messages dropped as duplicates). It was committed (32b9a92) before any code ran on it. Before the 24 Dec changes it scored 78% (English 71%, Hebrew 86%); after them 84% (English 82%, Hebrew 87%). The changes were made from a separate training set written the same day by four other writers (`data/training6.js`) and the tuning half of the agents set, never from heldout10: English lagged because a long one-line intro typed before a paste was taken for pasted text, so the paste alone set the type (usually "summary"). The writers and labelers are all models of the same family, which may make agreement look higher than it would be with people.
+
+**The clean number before it: heldout9** (`eval/sets/heldout9.js`, 100 Hebrew and English messages, committed before its first run on 22 Dec, frozen: no rule or model may change because of it). First run:
 
 | Measure | Result |
 |---|---|
-| Task type (word lists + example model) | 89/100 (89%) on its first run, 90/100 today; word lists alone 81/100 and ask the user about 13 |
+| Task type (word lists + example model) | 89/100 (89%) on its first run, 93/100 today; word lists alone 81/100 and ask the user about 13 |
 | Type mistakes that point to a lighter model than needed | 6/100 |
 | Difficulty (simple / medium / hard) | 66/92 (72%) |
 | Hard tasks found | 8/11; none called simple; no simple task called hard |
@@ -117,17 +121,17 @@ Limits of this number: an AI model wrote and labeled heldout9 (the session that 
 
 | Set | Written by | Correct |
 |---|---|---|
-| heldout5 | independent labeler | 37/48 (77%) |
-| heldout6 | independent labeler, adversarial | 35/50 (70%) |
+| heldout5 | independent labeler | 39/48 (81%) |
+| heldout6 | independent labeler, adversarial | 38/50 (76%) |
 | heldout7 | independent labeler | 55/60 (92%) |
-| heldout8 | independent writer who saw no data or code | 78/90 (87%) |
-| **All four** | | **205/248 (83%)** |
+| heldout8 | independent writer who saw no data or code | 79/90 (88%) |
+| **All four** | | **211/248 (85%)** |
 
 heldout8 was the cleanest number: it was written, labeled, checked by a second labeler and committed (f8645d7) before any model ran on it, and its first run scored 79/90. Since then the release checks have required these sets not to get worse, so all four now work as validation sets rather than untouched test sets; a fresh human-written set is needed for a clean number. The two labelers agreed on all 90 messages there, so it may be easier than the earlier sets. heldout5 to heldout7 had been measured in earlier rounds, so they are not untouched. In round 18 the model got 600 more training messages from two independent writers and longer training (1200 epochs); both choices were made by cross-validation on the training data, without looking at any test set.
 
-**Labels checked twice.** A blind second labeler relabeled heldout5 to heldout8 and agreed on 232 of 248 (Cohen's kappa 0.83 to 1.00 per set); a third labeler settled the 16 disagreements (`eval/sets/adjudicated.js`). With the settled labels the four sets score 204/248 (82%). The guide all labelers used is `eval/sets/LABELING.md`.
+**Labels checked twice.** A blind second labeler relabeled heldout5 to heldout8 and agreed on 232 of 248 (Cohen's kappa 0.83 to 1.00 per set); a third labeler settled the 16 disagreements (`eval/sets/adjudicated.js`). With the settled labels the four sets score 210/248 (85%). The guide all labelers used is `eval/sets/LABELING.md`.
 
-heldout3 and heldout4 (33/40 and 42/48) are not in the headline: they guided earlier rounds. With realistic pasted text inside the messages (`--real`) the scores are the same, except heldout3 at 34/40, heldout4 at 40/48, heldout5 at 36/48, heldout6 at 34/50 and heldout8 at 77/90.
+heldout3 and heldout4 (33/40 and 43/48) are not in the headline: they guided earlier rounds. With realistic pasted text inside the messages (`--real`) the scores are the same, except heldout3 at 34/40, heldout4 at 41/48, heldout5 at 38/48, heldout6 at 37/50 and heldout8 at 78/90.
 
 The leakage guard drops any training message too similar to a message in heldout3 to heldout8 (an outside audit found that heldout5 and heldout6 had once been left out of it). heldout9 needs no guard: every training file predates it, so none can copy it; any training file added later must be guarded against it. How heldout7 was used: it was never trained on, but it was measured in several rounds, and after a reviewer found near-copies of its messages in new training data the difficulty model's guard was tightened (0.2 instead of 0.3).
 
@@ -181,6 +185,7 @@ npm ci
 npm test                  # unit and page tests
 npm run eval              # task-type scores on every set
 npm run eval:scenarios    # task type on the 600 agent scenarios, per site
+npm run eval:heldout10    # task type (Hebrew, English) and recommended level on the newest clean set
 npm run eval:difficulty   # difficulty scores on the clean set
 npm run build             # dist/aideal-v1.zip, manifest at the root
 ```

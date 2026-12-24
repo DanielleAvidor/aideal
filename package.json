@@ -12,7 +12,8 @@
     "check:models": "node tools/train.js && node tools/train-difficulty.js && node tools/ranking.js --check && git diff --exit-code -- src",
     "smoke": "node tools/smoke.mjs",
     "switch-check": "node tools/switch-harness.mjs eval/sets/switch-scenarios.json",
-    "eval:scenarios": "node eval/scenario-types.js"
+    "eval:scenarios": "node eval/scenario-types.js",
+    "eval:heldout10": "node eval/heldout10-eval.js"
   },
   "devDependencies": {
     "jsdom": "^24.0.0",

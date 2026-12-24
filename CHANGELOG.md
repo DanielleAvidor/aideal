@@ -28,6 +28,16 @@ Each release lists what changed for users first. Before a release, run `docs/LIV
     the model it started on; typing in another field during a switch stays there; Hebrew "חשיבה" is Think.
   - Settings page: options named as your plan names them, detected plans older than 30 days left out.
   - A run of blank lines in a paste no longer freezes the tab.
+- Task-type detection, measured on heldout10, a new clean set of 238 messages committed before its first run: 78% to
+  84% (English 71% to 82%, Hebrew 86% to 87%); the older held-out agent half 66% to 73%.
+  - A long one-line intro typed before a paste ("I wrote this essay…", "our sensors die in 3 months…") is read as the
+    request, not as pasted text; this was most of the gap in English.
+  - A paste whose typed request asks for something else (a reply, a fix, a review) gets no summary hint; "don't
+    summarize" and "אל תסכם" no longer count as asking for one.
+  - "Do it again", "same but for March", "תמשיך מאיפה שעצרת", "כמו קודם אבל…" are follow-ups that need the chat.
+  - Asking for a keyboard shortcut is a quick question.
+  - The example model is retrained with 449 new messages (data/training6.js), written by four writers who never saw
+    the code and kept only where a blind labeler agreed, guarded against heldout10.
 - Before release (24 Dec), the remaining medium and low findings:
   - After a switch started from the badge's button, focus and the caret go back to the message box; a key typed just
     after the switch landed no longer reports it as stopped; the switch clicks only rows inside the open menu.

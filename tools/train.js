@@ -31,7 +31,8 @@ const tooClose = (t) => {
   return heldGrams.some((h) => jaccard(g, h) >= 0.3) || heldWords.some((h) => w.size && jaccard(w, h) >= 0.3);
 };
 
-const LATER = [...require('../eval/sets/agents600.json').filter((m) => m.split === 'held').map((m) => m.text), ...rows('../eval/sets/heldout9.js').map((m) => m.text)];
+const LATER = [...require('../eval/sets/agents600.json').filter((m) => m.split === 'held').map((m) => m.text), ...rows('../eval/sets/heldout9.js').map((m) => m.text),
+  ...require('../eval/sets/heldout10.json').messages.map((m) => m.text)];
 const laterG = LATER.map(grams), laterW = LATER.map(words);
 const tooCloseLater = (t) => { const g = grams(t), w = words(t); return laterG.some((h) => jaccard(g, h) >= 0.3) || laterW.some((h) => w.size && jaccard(w, h) >= 0.3); };
 
@@ -47,6 +48,8 @@ function dataset() {
     ...rows('../eval/sets/heldout2.js').map((m) => ({ ...m, from: 'heldout2' })), ...rows('../eval/sets/probes.js').map((m) => ({ ...m, from: 'probes' })));
   // The agents' tuning half (23 Dec), guarded against the held-out half and heldout9, which it postdates.
   for (const [text, type] of require('../data/training5.js')) if (!tooCloseLater(text)) out.push({ text, expected: type, from: 'training5' });
+  // Training set 6 (24 Dec), guarded against heldout10 and the earlier held-out sets the same way.
+  for (const [text, type] of require('../data/training6.js')) if (!tooCloseLater(text)) out.push({ text, expected: type, from: 'training6' });
   const kept = out.filter((x) => !tooClose(x.text));
   return { kept, dropped: out.length - kept.length };
 }

@@ -20,9 +20,12 @@ test('classifier meets the PRD target on the 50 sample messages', () => {
 test('held-out sets: no regressions, and reasoning tasks are rarely called short', () => {
   const { evaluate: ev, heldout, heldout2, heldout3 } = require('../eval/run-eval.js');
   // heldout and heldout2 were used to find gaps; heldout3 scored 25/40 clean, then 27/40 after the review fixes.
+  // These are the word lists alone. Since 24 Dec a long paste whose typed request asks no summary gets no summary
+  // hint, so the lists alone ask the user about one more heldout3 message (26/40) and the example model decides; what
+  // ships is the hybrid, checked by npm run eval (hybrid heldout3 33/40 before and after).
   assert.ok(ev(undefined, heldout).correct >= 47, 'heldout');
   assert.ok(ev(undefined, heldout2).correct >= 37, 'heldout2');
-  assert.ok(ev(undefined, heldout3).correct >= 27, 'heldout3');
+  assert.ok(ev(undefined, heldout3).correct >= 26, 'heldout3');
   const { expand } = require('../eval/run-eval.js');
   const probes = require('../eval/sets/probes.js').map(([id, text, expected]) => ({ id, text, expected }));
   const all = [...heldout, ...heldout2, ...heldout3, ...probes];

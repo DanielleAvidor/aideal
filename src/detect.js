@@ -127,6 +127,9 @@
     if (!sure && k.type !== 'code' && mediaRequest(text)) return { type: 'unclear', confidence: 0, source: 'media', media: mediaKind(text), keys: [], signals: ['media request'], askModel: false };
     // A short how-to about a phone or an app, with no code in it, is a short question.
     if (!sure && text.length <= 140 && DEVICE.test(text) && HOW_TO.test(text) && !/[{};=<>]|```/.test(text)) return { type: 'short', confidence: 0.6, source: 'words', keys: [], signals: ['device how-to'], askModel: false };
+    // Asking for a keyboard shortcut is a lookup, however much setup comes with it ("in Excel what's the shortcut to
+    // bold text? I use Windows 11, Office 365…").
+    if (!sure && text.length <= 240 && /\b(keyboard )?shortcuts?\b|קיצור(י)? (מקשים|מקלדת)/i.test(text) && /\?|\b(what|how|which)\b|(^|\s)(מה|איך|איזה)(\s|$)/i.test(text) && !/[{};=<>]|```/.test(text)) return { type: 'short', confidence: 0.6, source: 'words', keys: [], signals: k.signals.concat('asks for a shortcut'), askModel: false };
     if (wordsAreSure(k)) return { type: k.type, confidence: k.confidence, source: 'words', keys: k.keys, signals: k.signals, askModel: false };
     // "Give me an idea for dinner", "תן רעיון לארוחת ערב": a quick suggestion, not "?" (10-agent review, 23 Dec).
     if (k.type === 'short' && text.length <= 90 && IDEA_ASK.test(text)) return { type: 'short', confidence: 0.6, source: 'words', keys: [], signals: k.signals.concat('asks for an idea'), askModel: false };
