@@ -1,11 +1,11 @@
-# AIdeal 1.0.18 – Chrome Web Store submission package
+# AIdeal 1.0.19 – Chrome Web Store submission package
 
 Everything below is ready to paste into the Chrome Web Store developer console. Nothing has been
 submitted. Opening the developer account, paying the one-time fee, accepting the developer
 agreement and pressing Submit are the owner's steps.
 
 ## Package
-- Upload: `dist/aideal-v1.zip`, built with `npm run build` (manifest at the root, version 1.0.18).
+- Upload: `dist/aideal-v1.zip`, built with `npm run build` (manifest at the root, version 1.0.19).
 - The store takes the name ("AIdeal"), the summary and the icon from `manifest.json`.
 
 ## Store listing tab
@@ -29,7 +29,7 @@ AIdeal adds a small badge above the message box on ChatGPT, Claude and Gemini:
 
 Private by design
 • AIdeal reads the message box on your computer only and never sends your text anywhere. (The chat site itself receives your message when you press send, as always.)
-• No account, no analytics, no servers. Stored on your computer: your settings, quota marks (yours and from the site's own limit notices), options the site shows as locked for you, the plan the site shows (its menu or the label next to your account name) when you haven't picked one, and task-type corrections. Never message text.
+• No account, no analytics, no servers. Stored on your computer: your settings, quota marks (yours and from the site's own limit notices), options the site shows as locked for you, the plan the site shows (its menu or the label next to your account name), and task-type corrections. Never message text.
 • If Chrome's built-in model (Gemini Nano) is on your computer, AIdeal can also ask it; it runs inside Chrome and the text stays on your computer.
 • Works in English and Hebrew.
 
@@ -55,7 +55,7 @@ AIdeal מוסיף תג קטן מעל תיבת ההודעה ב-ChatGPT, ב-Claude
 
 פרטיות
 • AIdeal קורא את תיבת ההודעה רק במחשב שלכם ולא שולח את הטקסט לשום מקום. (האתר עצמו מקבל את ההודעה כשלוחצים שליחה, כרגיל.)
-• בלי חשבון, בלי כלי ניתוח, בלי שרתים. נשמרים במחשב רק ההגדרות, סימוני מכסה (שלכם ומהודעות של האתר), אפשרויות שהאתר מראה כנעולות עבורכם, התוכנית שהאתר מציג (בתפריט או ליד שם החשבון) כשלא בחרתם אחת, ותיקונים לסוג המשימה. אף פעם לא טקסט של הודעות.
+• בלי חשבון, בלי כלי ניתוח, בלי שרתים. נשמרים במחשב רק ההגדרות, סימוני מכסה (שלכם ומהודעות של האתר), אפשרויות שהאתר מראה כנעולות עבורכם, התוכנית שהאתר מציג (בתפריט או ליד שם החשבון), ותיקונים לסוג המשימה. אף פעם לא טקסט של הודעות.
 • אם המודל המובנה של Chrome (Gemini Nano) נמצא במחשב, AIdeal יכול להיעזר גם בו. הוא רץ בתוך Chrome, והטקסט נשאר במחשב.
 • עובד בעברית ובאנגלית.
 
