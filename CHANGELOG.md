@@ -28,6 +28,20 @@ Each release lists what changed for users first. Before a release, run `docs/LIV
     the model it started on; typing in another field during a switch stays there; Hebrew "חשיבה" is Think.
   - Settings page: options named as your plan names them, detected plans older than 30 days left out.
   - A run of blank lines in a paste no longer freezes the tab.
+- Before release (24 Dec), the remaining medium and low findings:
+  - After a switch started from the badge's button, focus and the caret go back to the message box; a key typed just
+    after the switch landed no longer reports it as stopped; the switch clicks only rows inside the open menu.
+  - An Enter or click that the page makes up is no longer counted as a send.
+  - Two tabs saving at once no longer drop each other's detected plan, locked options or quota marks (3 of 10 runs
+    lost one before); a write that started before "Delete all data" no longer brings data back.
+  - Settings page: focus stays on the control the user was on when a chat tab changes something; after deleting an
+    item focus moves to the next one; "Everything deleted" stays and is announced.
+  - An older premium option ("5.6 Pro") is treated like the current one: a simple question goes to the regular deep
+    option, and Pro to High is a step down, which switches by itself only under savings.
+  - A long paste with no question mark no longer takes most of a second to check.
+  - The badge's "Why" line names Gemini plans in Hebrew.
+  - Store images re-rendered with the current badge and settings text; store texts and privacy policy aligned.
+  - New: `npm run eval:scenarios`, task-type accuracy on the 600 agent scenarios per site (82%).
 - Security and privacy review (code, permissions, storage, store texts): no network, no message text stored or sent,
   nothing read before consent. Fixed: Switch never clicks a row the menu shows as locked or as an upgrade offer; the
   built-in model is not asked while AIdeal is paused, and the background checks consent and pause itself; the privacy

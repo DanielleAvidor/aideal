@@ -25,10 +25,12 @@ AIdeal adds a small badge above the message box on ChatGPT, Claude and Gemini:
 • Why: open "Why this suggestion?" to see the reason, your plan and what it knows about your quota.
 • One click to switch on ChatGPT and Gemini. On Claude it shows where to switch.
 • Optional automatic switching on ChatGPT and Gemini, off by default.
+• While a switch is running, AIdeal holds Enter so the message isn't sent on the wrong model; press Enter again to send.
 
 Private by design
 • AIdeal reads the message box on your computer only and never sends your text anywhere. (The chat site itself receives your message when you press send, as always.)
 • No account, no analytics, no servers. Stored on your computer: your settings, quota marks (yours and from the site's own limit notices), options the site shows as locked for you, the plan the site shows (its menu or the label next to your account name) when you haven't picked one, and task-type corrections. Never message text.
+• If Chrome's built-in model (Gemini Nano) is on your computer, AIdeal can also ask it; it runs inside Chrome and the text stays on your computer.
 • Works in English and Hebrew.
 
 AIdeal can't see how much quota you have left. It knows only what the site's own limit notices say and what you mark yourself.
@@ -49,10 +51,12 @@ AIdeal מוסיף תג קטן מעל תיבת ההודעה ב-ChatGPT, ב-Claude
 • למה: "למה ההמלצה הזאת?" מראה את הסיבה, את המנוי ומה ידוע על המכסה.
 • החלפה בלחיצה אחת ב-ChatGPT וב-Gemini. ב-Claude הוא מראה איפה מחליפים.
 • החלפה אוטומטית ב-ChatGPT וב-Gemini, כבויה כברירת מחדל.
+• בזמן החלפה AIdeal מעכב את Enter, כדי שההודעה לא תישלח במודל הלא נכון. לוחצים Enter שוב כדי לשלוח.
 
 פרטיות
 • AIdeal קורא את תיבת ההודעה רק במחשב שלכם ולא שולח את הטקסט לשום מקום. (האתר עצמו מקבל את ההודעה כשלוחצים שליחה, כרגיל.)
 • בלי חשבון, בלי כלי ניתוח, בלי שרתים. נשמרים במחשב רק ההגדרות, סימוני מכסה (שלכם ומהודעות של האתר), אפשרויות שהאתר מראה כנעולות עבורכם, התוכנית שהאתר מציג (בתפריט או ליד שם החשבון) כשלא בחרתם אחת, ותיקונים לסוג המשימה. אף פעם לא טקסט של הודעות.
+• אם המודל המובנה של Chrome (Gemini Nano) נמצא במחשב, AIdeal יכול להיעזר גם בו. הוא רץ בתוך Chrome, והטקסט נשאר במחשב.
 • עובד בעברית ובאנגלית.
 
 AIdeal לא רואה כמה מכסה נשארה לכם. הוא יודע רק מה שהאתר עצמו מודיע ומה שאתם מסמנים.
@@ -83,11 +87,11 @@ Recommend, before a message is sent, which model and reasoning level to use insi
 Saves the user's settings (plans, preference, language, automatic switching on or off), "quota ran out" marks with their expiry time (set by the user or read from the site's own limit notice), options the site's model menu shows as locked for this account (kept 3 days), the plan read from that menu or from the plan label next to the account name when none is chosen (kept 30 days), and task-type corrections. Message text is never stored.
 
 **Permission justification, host permissions (chatgpt.com, claude.ai, gemini.google.com):**
-The content script shows the recommendation badge above the message box, reads the message box and the model picker locally to detect the task and the current model, and on ChatGPT and Gemini switches the model in the site's own picker when the user presses Switch, or by itself if the user turned on automatic switching. Nothing is sent anywhere.
+The content script shows the recommendation badge above the message box, reads the message box and the model picker locally to detect the task and the current model, and on ChatGPT and Gemini switches the model in the site's own picker when the user presses Switch, or by itself if the user turned on automatic switching. It also reads the site's own limit notices, the option names in the open model menu (to know which are locked) and the plan word next to the account name. Nothing is sent anywhere.
 
 **Remote code:** No. All code and the small detection models ship in the package.
 
-**Data usage:** tick "Personal communications" (the chat message the user is typing, which is read locally to detect the task) and "Website content" (the site's model picker and limit notices). Say in the justification that both are processed on the device only and never transmitted. Then tick all three certifications: not sold to third parties, not used or transferred for purposes unrelated to the single purpose, not used or transferred to determine creditworthiness or for lending.
+**Data usage:** tick "Personal communications" (the chat message the user is typing, which is read locally to detect the task) and "Website content" (the site's model picker and limit notices). Both are processed on the device only and never transmitted; there is no text field here, and the on-device handling is explained in the privacy policy. Then tick all three certifications: not sold to third parties, not used or transferred for purposes unrelated to the single purpose, not used or transferred to determine creditworthiness or for lending.
 
 **Privacy policy URL:** https://github.com/DanielleAvidor/aideal/blob/main/PRIVACY.md
 

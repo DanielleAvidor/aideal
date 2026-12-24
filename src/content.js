@@ -83,10 +83,7 @@
     const plan = planFromPage();
     if (!plan || (accountSeen() && state.seen.plan === plan && Date.now() - state.seen.planAt < 864e5)) return;
     state.seen = { plan, planAt: Date.now(), from: 'account' };
-    const d0 = await store.get('seen');
-    const all0 = d0.seen || {};
-    all0[siteKey] = state.seen;
-    await store.set({ seen: all0 });
+    await saveSite('seen', state.seen);
     schedule();
   }
   function inferPlan(label) {
@@ -131,10 +128,7 @@
       && ((av.upsold || []).some((id) => !free.includes(id)) || (siteKey === 'gemini' && !av.locked.length))) plan = 'free';
     if (!plan || (seenPlan() === plan)) return;
     state.seen = { plan, planAt: Date.now() };
-    const d0 = await store.get('seen');
-    const all0 = d0.seen || {};
-    all0[siteKey] = state.seen;
-    await store.set({ seen: all0 });
+    await saveSite('seen', state.seen);
     schedule();
   }
   // Locked options seen in the site's own menu: kept for 3 days, cleared as soon as the menu shows them open.
@@ -146,10 +140,7 @@
     for (const id of locked) { if (!(state.locked[id] > now)) changed = true; state.locked[id] = now + LOCK_DAYS * 864e5; }
     for (const id of open) if (state.locked[id]) { delete state.locked[id]; changed = true; }
     if (!changed) return;
-    const d = await store.get('locked');
-    const all = d.locked || {};
-    all[siteKey] = state.locked;
-    await store.set({ locked: all });
+    await saveSite('locked', state.locked);
     // During a switch the badge is showing its result; the next evaluation picks the change up.
     if (!state.switching) schedule();
   }
@@ -157,6 +148,27 @@
 
   // ---------- storage ----------
   const store = chrome.storage.local;
+  // One site's entry in a shared object (seen, locked, quota). Tabs of other sites write the same object, and Chrome
+  // has no atomic update, so the write is read back once after a short random wait and repeated if another tab's
+  // write replaced it (bug hunt, 24 Dec: two tabs opened together lost one site's plan in 3 of 10 runs). Nothing is
+  // written once the user has withdrawn consent or deleted all data, even by a write that started before.
+  async function saveSite(key, value) {
+    for (let tries = 0; tries < 3; tries++) {
+      if (!alive()) return;
+      const d = await store.get([key, 'settings']);
+      if (!d.settings || !d.settings.consent) return;
+      const all = d[key] || {};
+      all[siteKey] = value;
+      await store.set({ [key]: all });
+      await new Promise((r) => setTimeout(r, 60 + Math.floor(Math.random() * 140)));
+      if (!alive()) return;
+      const back = await store.get(key);
+      if (JSON.stringify((back[key] || {})[siteKey]) === JSON.stringify(value)) return;
+      // A newer value of this tab's own replaced it: nothing to repeat.
+      const mine = { seen: state.seen, locked: state.locked, quota: state.quota }[key];
+      if (mine !== value) return;
+    }
+  }
   async function load() {
     if (!alive()) return teardown();
     const d = await store.get(KEYS);
@@ -170,10 +182,7 @@
   }
   async function saveQuota() {
     if (!alive()) return teardown();
-    const d = await store.get('quota');
-    const all = d.quota || {};
-    all[siteKey] = state.quota;
-    await store.set({ quota: all });
+    await saveSite('quota', state.quota);
   }
   // Only the keys this script reads; the listener goes with teardown (store review).
   const KEYS = ['settings', 'quota', 'corrections', 'locked', 'seen'];
@@ -209,7 +218,7 @@
   const otherCurrent = () => {
     const label = labelOf(findPicker());
     const cur = A.optionForLabel(siteKey, label, planOf());
-    return cur && A.otherModel(siteKey, label, cur) ? { level: cur.level, name: label.replace(/^(chatgpt|claude)\s*/i, '').trim() } : null;
+    return cur && A.otherModel(siteKey, label, cur) ? { level: cur.level, premium: !!cur.premium, name: label.replace(/^(chatgpt|claude)\s*/i, '').trim() } : null;
   };
   // What the badge names as the model in use.
   // On ChatGPT the badge names it as the picker does ("6.2 Sol Light"), since the lowest level is called Instant on
@@ -508,7 +517,8 @@
       diff: S.diffNames[state.difficulty] || S.diffNames.medium,
       hint: state.difficultyWhy && S.why[state.difficultyWhy],
       pref: S.prefNames[state.settings.preference] || S.prefNames.balance,
-      plan: (SITE.planNames && SITE.planNames[planOf()]) || planOf(),
+      // Hebrew names for the plans that have one, as on the settings page (bug hunt, 24 Dec: "תוכנית: No Google AI plan").
+      plan: ((n) => (S.planHe && S.planHe[n]) || n)((SITE.planNames && SITE.planNames[planOf()]) || planOf()),
       quota: quotaNow.length ? S.quotaKnown(quotaNow.join(', ')) : S.quotaUnknown,
     }) + (d && d.target && d.state === 'switch' ? ` → ${d.target.name}` : '');
     flash('muted', text, true);
@@ -728,20 +738,24 @@
   // below, run the check too.
   const EDIT_KEYS = /^(Backspace|Delete)$/;
   const onEditKey = (e) => { if (EDIT_KEYS.test(e.key) || ((e.ctrlKey || e.metaKey) && /^[xyz]$/i.test(e.key))) onInput(e); };
+  // Only the user's own Enter or click counts as a send; one the page makes up counts for nothing (security review,
+  // 24 Dec). The page tests run in jsdom, where no event is trusted, and set __aidealTrustSynthetic instead; a page
+  // can't set it, since content scripts run in their own world.
+  const real = (e) => e.isTrusted || window.__aidealTrustSynthetic === true;
   const onKey = (e) => {
     // Cut, undo and redo by their key position: macOS sends no keyup while Cmd is held, and a Hebrew layout names
     // the key "ז", not "z" (10-agent review, 23 Dec).
     if ((e.ctrlKey || e.metaKey) && /^Key[XYZ]$/.test(e.code || '')) onInput(e);
     if (e.key !== 'Enter' || e.shiftKey || e.isComposing || !state.settings || !state.settings.consent || !active()) return;
     const input = getInput();
-    if (input && (e.target === input || input.contains(e.target)) && textOf(input).trim()) onSend();
+    if (real(e) && input && (e.target === input || input.contains(e.target)) && textOf(input).trim()) onSend();
   };
   const onClick = (e) => {
     if (e.composedPath().includes(host)) return;
     closeMenu(false);
     if (!state.settings || !state.settings.consent || !active()) return;
     const t = e.target instanceof Element && e.target.closest(SITE.send.join(','));
-    if (t) onSend();
+    if (t && real(e)) onSend();
   };
   document.addEventListener('input', onInput, true);
   for (const t of ['cut', 'drop', 'paste']) document.addEventListener(t, onInput, true);

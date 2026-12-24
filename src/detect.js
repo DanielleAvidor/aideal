@@ -101,7 +101,14 @@
     // Sadness, grief, loneliness or being overwhelmed, with no task in it, is no task either: no model advice and no
     // switch (30-agent test, 23 Dec: "I can't stop crying and I feel so alone" switched Gemini to Helium).
     // A question counts as a task unless the question itself is the feeling ("Why does everyone leave me?").
-    const asksSomething = (text.match(/[^.!?:,\n]*\?/g) || []).some((q) => !EMOTION.test(q) && !/\b(why|what'?s wrong with) (me|does everyone|do people)\b|למה (?:כולם|אף אחד|אני)/i.test(q));
+    // The question parts of the text, each from the last stop before it. A linear scan: the regex this replaced
+    // took about a second on a long paste with no question mark (bug hunt, 24 Dec).
+    const questions = [];
+    for (let i = 0, start = 0; i < text.length; i++) {
+      const c = text[i];
+      if (c === '?') { questions.push(text.slice(start, i + 1)); start = i + 1; } else if ('.!:,\n'.includes(c)) start = i + 1;
+    }
+    const asksSomething = questions.some((q) => !EMOTION.test(q) && !/\b(why|what'?s wrong with) (me|does everyone|do people)\b|למה (?:כולם|אף אחד|אני)/i.test(q));
     if (text.length <= 400 && EMOTION.test(text) && !TASK_ASK.test(text) && !asksSomething) return { type: 'unclear', confidence: 0, source: 'personal', keys: [], signals: ['personal: feelings'], askModel: false };
     // Material pasted with no request yet ("paste first, type second"): wait for the request (round 22: a pasted
     // JSON with no ask was "clearly hard", and auto-switch moved to deep thinking before the user typed anything).

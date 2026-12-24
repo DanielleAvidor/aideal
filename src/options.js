@@ -129,12 +129,32 @@ const li = (text, onDelete) => {
   const b = document.createElement('button');
   b.textContent = T.del;
   b.setAttribute('aria-label', T.del + ': ' + text);
-  b.addEventListener('click', async () => { await onDelete(); render(); });
+  b.dataset.key = 'del';
+  // Focus moves to the next item's button (or the list's end, then the delete-all button), not to the page's start
+  // (bug hunt, 24 Dec).
+  b.addEventListener('click', async () => {
+    const idx = [...$('dataList').querySelectorAll('button')].indexOf(b);
+    await onDelete();
+    await render();
+    const left = [...$('dataList').querySelectorAll('button')];
+    (left[Math.min(idx, left.length - 1)] || $('wipe')).focus();
+  });
   item.append(b);
   return item;
 };
 
+// A re-render rebuilds the lists; the control that had focus gets it back, so a keyboard or screen-reader user stays
+// where they were (bug hunt, 24 Dec: focus dropped to the page's start).
 async function render() {
+  const a = document.activeElement;
+  const key = a && a.dataset && a.dataset.key && a.dataset.key !== 'del' ? a.dataset.key : null;
+  await renderPage();
+  if (key && (!document.activeElement || document.activeElement === document.body || !document.activeElement.isConnected)) {
+    const back = document.querySelector('[data-key="' + key + '"]');
+    if (back) back.focus();
+  }
+}
+async function renderPage() {
   pendingRender = false;
   const s = await getSettings();
   const seenAll = (await store.get('seen')).seen || {};
@@ -157,6 +177,7 @@ async function render() {
     const title = document.createElement('span'); title.textContent = name;
     label.append(title);
     const sel = document.createElement('select');
+    sel.dataset.key = 'plan-' + key;
     // Plan names are the provider's own; unknown sites fall back to Free / Paid / Paid, top plan.
     const site = (globalThis.AIdeal && globalThis.AIdeal.SITES && globalThis.AIdeal.SITES[key]) || {};
     const plans = ['none'].concat(Object.keys(site.plans || { free: 1, paid: 1, pro: 1 }));
@@ -194,7 +215,7 @@ async function render() {
   $('prefs').replaceChildren(...['best', 'balance', 'savings'].map((p) => {
     const label = document.createElement('label');
     const r = document.createElement('input');
-    r.type = 'radio'; r.name = 'pref'; r.value = p; r.checked = s.preference === p;
+    r.type = 'radio'; r.name = 'pref'; r.value = p; r.checked = s.preference === p; r.dataset.key = 'pref-' + p;
     r.addEventListener('change', () => save({ preference: p }));
     const t = document.createElement('strong'); t.textContent = ' ' + T[p][0];
     const d = document.createElement('div'); d.className = 'muted'; d.textContent = T[p][1];
@@ -321,14 +342,18 @@ chrome.storage.onChanged.addListener(() => {
   render();
 });
 let wipeArmed = false;
+let wipeTimer = null;
 $('wipe').addEventListener('click', async () => {
   // Two clicks, so one slip doesn't delete everything.
-  if (!wipeArmed) { wipeArmed = true; $('wipe').textContent = T.wipeConfirm; setTimeout(() => { wipeArmed = false; $('wipe').textContent = T.wipe; }, 5000); return; }
+  if (!wipeArmed) { wipeArmed = true; $('wipe').textContent = T.wipeConfirm; wipeTimer = setTimeout(() => { wipeArmed = false; $('wipe').textContent = T.wipe; }, 5000); return; }
+  // The first click's timer would put the button's old words back over "Everything deleted" (bug hunt, 24 Dec).
+  clearTimeout(wipeTimer); wipeArmed = false;
   try { localStorage.removeItem('aidealLang'); } catch (e) { /* nothing stored */ }
   await store.clear();
   // Remember only that AIdeal is off, so the pages don't ask for approval again.
   await store.set({ settings: { consent: false, off: true } });
   $('wipe').textContent = T.wiped;
+  $('wipeStatus').textContent = T.wiped;
   render();
 });
 render();

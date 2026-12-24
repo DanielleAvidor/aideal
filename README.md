@@ -6,7 +6,20 @@ A Chrome extension that tells you, before you press send, which model fits the t
 
 ![The AIdeal badge above a message box, recommending deep thinking for an analysis task (illustration on a sample page)](store/screenshots/screenshot-1-en.png)
 
-**Status (1.0.17, 24 Dec 2026):** early beta. Tested on the live sites in a signed-in Chrome on 22 Dec: switching on ChatGPT's new picker passed 20 of 20 model and level combinations, Gemini switching works with its Hebrew menu, and Claude gets recommendations only. So far one outside tester and the owner have used it; the reports and the results of two simulated user tests (10 and 15 AI agents, not real people) are fixed in the commits. Without a Google AI plan Gemini offers one option, so AIdeal shows nothing there. On 23 Dec manual tests and four reviewers found 23 more bugs, all fixed in 1.0.11 with a test each on fake pages. 1.0.12 reads the plan from the site's own model menu when none is chosen, and fixes about 40 findings of a 10-agent review; 1.0.13 fixes its settings page, 1.0.14 reads the plan from the label next to the account name, and every package is now loaded in a real Chrome before release (`npm run smoke`); 1.0.15 fixes what a 30-agent test of automatic switching found (300 scenarios in a real Chrome on pages that copy each site's picker, `tools/switch-harness.mjs`); `docs/LIVE-CHECK.md` lists a live check for each.
+**Status:** 1.0.17, early beta (24 Dec 2026). Last checked by hand on the live sites on 22 Dec; switching tested in 600 scenarios in a real Chrome; [CHANGELOG](CHANGELOG.md) for each release.
+
+### Results at a glance
+
+| What | Result | How it was measured |
+|---|---|---|
+| Task type, clean set | **90/100** (89 on its first run) | `heldout9`, frozen before its first run, never tuned on |
+| Task type, 600 agent scenarios | **82%** (ChatGPT 79%, Claude 80%, Gemini 86%; 77% in 1.0.16) | `npm run eval:scenarios`; labels by a separate labeler; also used to find bugs, so not held out |
+| Task type, 300 held-out agent messages | **66%** | `node eval/agents-eval.js --split=held`; never tuned on |
+| Difficulty (simple / medium / hard) | **66/92** on heldout9, no hard task called simple | `node eval/difficulty-eval.js heldout9` |
+| Automatic switching | every due switch made, text never changed, Claude never clicked | 600 scenarios, `tools/switch-harness.mjs` on pages that copy each site's picker |
+| Unit and page tests | 93 pass | `npm test` (node:test, jsdom), plus `npm run smoke` loads the package in a real Chrome |
+
+All test messages so far are synthetic (written by AI agents); there is no number from real users yet.
 
 **Install walkthrough:** a 25-second video in Hebrew, [docs/install-video-he.mp4](docs/install-video-he.mp4).
 
@@ -47,17 +60,50 @@ Everything runs in the browser. The only API permission is `storage` (settings, 
 
 Claude is recommend-only: Anthropic's consumer terms don't allow automated use of claude.ai, so AIdeal never clicks there.
 
+```mermaid
+flowchart LR
+  T[Message box] --> R[request.js<br/>what you typed vs pasted]
+  R --> C[classifier.js<br/>word lists]
+  C -->|clear| D[detect.js<br/>task type]
+  C -->|not sure| E[examples.js<br/>small trained model]
+  E --> D
+  D --> H[difficulty.js<br/>rules + small model]
+  H --> X[decision.js<br/>level, then best option on your plan]
+  P[Plan and preference<br/>storage] --> X
+  K[ranking.js<br/>benchmark scores] --> X
+  X --> B[badge.js<br/>recommendation and why]
+  B -->|Switch, or automatic| S[page.js<br/>site's own picker]
+```
+
+## How it was built and tested
+
+The product decisions, the PRD and every release decision are the author's; the code was written with Claude Code as the coding agent, which the commit trailers record. Each release went through the same gates:
+
+1. **Unit and page tests** (`npm test`): the pipeline, plus each site's picker and badge in jsdom. Every bug found by a person or an agent gets a test that fails before the fix.
+2. **Accuracy sets** (`npm run eval`, `npm run eval:difficulty`): labeled message sets, each committed before its first run; a change that makes a held-out set worse is rolled back, and the newest set is never tuned on.
+3. **Agent rounds**: AI agents act as users. Two rounds of 30 agents wrote 600 scenarios (a message, a site, a plan, a preference, automatic switching on or off) that run in a real Chrome against pages copying each site's picker (`tools/switch-harness.mjs`, `eval/sets/switch-scenarios*.json`).
+4. **Reviews**: six agents read the code looking for bugs (39 found in 1.0.16, all high ones fixed with tests), and a separate security and privacy review checked every promise in the privacy policy against the code.
+5. **Release checks**: `npm run smoke` loads the built package in a real Chrome; `npm run check:models` retrains both models and fails if the shipped weights differ; `docs/LIVE-CHECK.md` is the hand check on the live sites.
+
+## Decisions and what I learned
+
+- **Rules first, a model where rules run out.** Word lists scored 96% on the messages they were tuned on and about 62% on the first fresh set. A small model trained on separate data, with a leakage guard against the test sets, closed most of that gap; the rules still decide the clear cases, so the result is explainable.
+- **Recommend before switching.** Switching is optional and off by default; a wrong suggestion costs a glance, a wrong switch costs trust. Claude stays recommend-only because its terms forbid automation.
+- **Cheaper is a feature.** "Balance" sends quick questions to a light model and keeps the strong model's small allowance for hard tasks; premium options are only suggested under "best fit" for hard tasks.
+- **Privacy as a constraint, not a setting.** Only the `storage` permission, no network code at all, nothing read before consent; that ruled out a cloud classifier and shaped the whole design.
+- **Held-out discipline matters more than the score.** Every number above says whether it was tuned on. The honest gap between 82% on the agent scenarios and 66% on held-out messages is the next thing to close, with real, opt-in user messages.
+
 ## Measurement
 
 Each set was written and labeled before the code scored on it was first run. The sets are small (40 to 60 messages), so a few messages move a score by several points.
 
-**The story in two numbers.** The first word lists scored 48/50 (96%) on the 50 sample messages they had been tuned on, and 25/40 (62.5%) the first time they met a fresh set (heldout3; today's lists score 27/40 there). Every fresh set landed around 60 to 65%. The fix was a small model trained on separate data, a leakage guard that drops training items too similar to the test sets, and keeping each new set out of training.
+**The story in two numbers.** The first word lists scored 48/50 (96%) on the 50 sample messages they had been tuned on, and 25/40 (62.5%) the first time they met a fresh set (heldout3; today's lists score 29/40 there). Every fresh set landed around 60 to 65%. The fix was a small model trained on separate data, a leakage guard that drops training items too similar to the test sets, and keeping each new set out of training.
 
 **The clean number: heldout9** (`eval/sets/heldout9.js`, 100 Hebrew and English messages, committed before its first run on 22 Dec, frozen: no rule or model may change because of it). First run:
 
 | Measure | Result |
 |---|---|
-| Task type (word lists + example model) | 89/100 (89%); word lists alone 81/100 and ask the user about 13 |
+| Task type (word lists + example model) | 89/100 (89%) on its first run, 90/100 today; word lists alone 81/100 and ask the user about 13 |
 | Type mistakes that point to a lighter model than needed | 6/100 |
 | Difficulty (simple / medium / hard) | 66/92 (72%) |
 | Hard tasks found | 8/11; none called simple; no simple task called hard |
@@ -74,14 +120,14 @@ Limits of this number: an AI model wrote and labeled heldout9 (the session that 
 | heldout5 | independent labeler | 37/48 (77%) |
 | heldout6 | independent labeler, adversarial | 35/50 (70%) |
 | heldout7 | independent labeler | 55/60 (92%) |
-| heldout8 | independent writer who saw no data or code | 82/90 (91%) |
-| **All four** | | **209/248 (84%)** |
+| heldout8 | independent writer who saw no data or code | 78/90 (87%) |
+| **All four** | | **205/248 (83%)** |
 
 heldout8 was the cleanest number: it was written, labeled, checked by a second labeler and committed (f8645d7) before any model ran on it, and its first run scored 79/90. Since then the release checks have required these sets not to get worse, so all four now work as validation sets rather than untouched test sets; a fresh human-written set is needed for a clean number. The two labelers agreed on all 90 messages there, so it may be easier than the earlier sets. heldout5 to heldout7 had been measured in earlier rounds, so they are not untouched. In round 18 the model got 600 more training messages from two independent writers and longer training (1200 epochs); both choices were made by cross-validation on the training data, without looking at any test set.
 
-**Labels checked twice.** A blind second labeler relabeled heldout5 to heldout8 and agreed on 232 of 248 (Cohen's kappa 0.83 to 1.00 per set); a third labeler settled the 16 disagreements (`eval/sets/adjudicated.js`). With the settled labels the four sets score 208/248 (84%). The guide all labelers used is `eval/sets/LABELING.md`.
+**Labels checked twice.** A blind second labeler relabeled heldout5 to heldout8 and agreed on 232 of 248 (Cohen's kappa 0.83 to 1.00 per set); a third labeler settled the 16 disagreements (`eval/sets/adjudicated.js`). With the settled labels the four sets score 204/248 (82%). The guide all labelers used is `eval/sets/LABELING.md`.
 
-heldout3 and heldout4 (33/40 and 42/48) are not in the headline: they guided earlier rounds. With realistic pasted text inside the messages (`--real`) the scores are the same, except heldout3 at 34/40, heldout4 at 40/48, heldout5 at 36/48, heldout6 at 34/50 and heldout8 at 81/90.
+heldout3 and heldout4 (33/40 and 42/48) are not in the headline: they guided earlier rounds. With realistic pasted text inside the messages (`--real`) the scores are the same, except heldout3 at 34/40, heldout4 at 40/48, heldout5 at 36/48, heldout6 at 34/50 and heldout8 at 77/90.
 
 The leakage guard drops any training message too similar to a message in heldout3 to heldout8 (an outside audit found that heldout5 and heldout6 had once been left out of it). heldout9 needs no guard: every training file predates it, so none can copy it; any training file added later must be guarded against it. How heldout7 was used: it was never trained on, but it was measured in several rounds, and after a reviewer found near-copies of its messages in new training data the difficulty model's guard was tightened (0.2 instead of 0.3).
 
@@ -114,7 +160,7 @@ Compared with the word lists alone, most of the gain is coverage: on the four se
 
 ## History
 
-The project was built before it was put under version control; the first commits import it one part at a time, so each part can be read on its own. It was developed with an AI coding assistant (Claude), which the commit trailers record.
+The project was built before it was put under version control; the first commits import it one part at a time, so each part can be read on its own.
 
 ## Repository layout
 
@@ -134,6 +180,7 @@ icons/src/      icon sources (SVG)
 npm ci
 npm test                  # unit and page tests
 npm run eval              # task-type scores on every set
+npm run eval:scenarios    # task type on the 600 agent scenarios, per site
 npm run eval:difficulty   # difficulty scores on the clean set
 npm run build             # dist/aideal-v1.zip, manifest at the root
 ```

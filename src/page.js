@@ -224,16 +224,31 @@
     // Switching moves focus into the site's menu; it goes back to where the user was, caret included (round 22: an
     // automatic switch took focus from the message box mid-sentence and never gave it back).
     async function switchTo(target) {
-      const had = document.activeElement;
+      // A switch started from the badge's button starts with focus on the badge: the message box is then where the
+      // user goes back to, with the caret at the end (bug hunt, 24 Dec: focus ended on the picker).
+      const active = document.activeElement;
+      const box = getInput();
+      const fromBadge = !(active && isEditable(active)) && box && box.isConnected;
+      const had = fromBadge ? box : active;
       const sel = typeof getSelection === 'function' ? getSelection() : null;
-      const range = sel && sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+      let range = !fromBadge && sel && sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+      if (fromBadge && sel && typeof document.createRange === 'function') {
+        try { range = document.createRange(); range.selectNodeContents(box); range.collapse(false); } catch (e) { range = null; }
+      }
       let userMoved = false;
       let blockedSend = false;
       aborted = false;
+      const restoreCaret = () => {
+        if (fromBadge && typeof had.value === 'string' && typeof had.setSelectionRange === 'function') {
+          try { had.setSelectionRange(had.value.length, had.value.length); } catch (e) { /* not a text field */ }
+          return;
+        }
+        if (range && sel) { try { sel.removeAllRanges(); sel.addRange(range); } catch (e) { /* the range may be gone */ } }
+      };
       const backToBox = () => {
         if (!had || !had.isConnected || !isEditable(had) || document.activeElement === had || typeof had.focus !== 'function') return;
         had.focus({ preventScroll: true });
-        if (range && sel) { try { sel.removeAllRanges(); sel.addRange(range); } catch (e) { /* the range may be gone */ } }
+        restoreCaret();
       };
       const onKey = (e) => {
         if (!fromUser(e)) return;
@@ -248,8 +263,9 @@
           return;
         }
         if (MODIFIERS.test(e.key) || e.ctrlKey || e.metaKey || e.altKey) return;
-        // Focus moves before the browser inserts the character, so the keystroke goes into the message box.
-        userMoved = true; aborted = true; backToBox();
+        // Focus moves before the browser inserts the character, so the keystroke goes into the message box. Closing
+        // the site's menu afterwards hands focus to the picker, so the box is given focus again at the end.
+        aborted = true; backToBox();
       };
       const onClick = (e) => {
         if (!fromUser(e) || !(e.target instanceof Element) || !e.target.closest(SITE.send.join(','))) return;
@@ -273,7 +289,7 @@
           || (pk && (now === pk || pk.contains(now)));
         if (lost && !userMoved && had && had.isConnected && had !== document.body && typeof had.focus === 'function') {
           had.focus({ preventScroll: true });
-          if (range && sel) { try { sel.removeAllRanges(); sel.addRange(range); } catch (e) { /* the range may be gone */ } }
+          restoreCaret();
         }
       }
     }
@@ -330,14 +346,16 @@
         // A different model first (newer picker, 22 Dec): the first row opens the model list in the same menu, and
         // picking "GPT-6.2 Sol" there keeps the menu open on its slider. The "Default" slider mixes two models
         // (6.2 Sol Instant to High, then 6.3 Astra), so a step that lands on another model also picks the model.
+        // Only rows inside an open menu: a radio elsewhere on the page is never clicked (security review, 24 Dec).
+        const menuRadios = () => [...document.querySelectorAll('[role="menuitemradio"]')].filter((i) => i.closest(MENU_SEL));
         const pickModel = async () => {
           // The row opens the model list; when the list is already showing, a click would close it.
           const row = menu.querySelector('[role="menuitem"]');
-          if (row && ![...document.querySelectorAll('[role="menuitemradio"]')].some(visible)) { row.click(); await sleep(400); }
+          if (row && !menuRadios().some(visible)) { row.click(); await sleep(400); }
           // Separators and badge words ("GPT-6.3 Astra · New") are dropped as in the picker label (bug sweep, 23 Dec).
           const norm = (x) => A.cleanLabel(x).toLowerCase().replace(/^gpt-?\s*/, '').trim();
           const want = norm(target.model);
-          const radios = [...document.querySelectorAll('[role="menuitemradio"]')].filter(visible);
+          const radios = menuRadios().filter(visible);
           // The full name first; then the version alone ("GPT-6.2" for 6.2 Sol, issue #5).
           const radio = radios.find((i) => norm(itemName(i)) === want) || radios.find((i) => A.sameModel(norm(itemName(i)), want));
           last.items.push(['model: ' + (radio ? itemName(radio) : 'not found')]);
@@ -414,6 +432,15 @@
       // Close only a menu that AIdeal opened and that is still open.
       if (opened.some((m) => m.isConnected && visible(m))) pageEscape(opened);
       if (aborted) {
+        // A key typed just after the item was clicked: the switch may have landed, and then it is reported as done
+        // (bug hunt, 24 Dec: "Stopped switching" while the picker showed the new level).
+        if (last.picked) {
+          await sleep(150);
+          cache.picker = null;
+          const label = labelOf(getKnownPicker());
+          const now = A.optionForLabel(siteKey, label, planOf());
+          if (now && now.id === target.id && !A.differentModel(siteKey, label, target)) { aborted = false; last.result = true; return true; }
+        }
         // Stopped before the menu showed: a menu that opens late is closed too, so nothing is left hanging open.
         if (!opened.length) await sleep(300);
         const late = openedMenu(picker, before0);

@@ -678,3 +678,15 @@ test('bug hunt (24 Dec): asks after thanks, feelings next to tasks, a symptom af
   assert.notEqual(A.difficultyOf('Write a follow-up email after our 30 minute video call', 'writing').level, 'hard');
   const t0 = Date.now(); A.detect('fix this?' + '\n'.repeat(100000)); assert.ok(Date.now() - t0 < 2000, 'blank lines are slow');
 });
+
+test('before download (24 Dec): older premium options, low-quota wording, a long paste with no question mark', () => {
+  const A = global.AIdeal;
+  const pro = A.optionsFor('chatgpt', 'pro');
+  const old = { level: 'deep', premium: true, name: '5.6 Pro' };
+  const best = decide({ type: 'short', options: pro, currentId: 'pro', preference: 'best', quota: {}, difficulty: 'simple', other: old });
+  assert.ok(!best.target.premium, 'a simple question on an older Pro should go to the regular deep option');
+  assert.equal(best.reason, 'step_down');
+  const bal = decide({ type: 'analysis', options: pro, currentId: 'pro', preference: 'balance', quota: {}, difficulty: 'hard', other: old });
+  assert.equal(bal.reason, 'step_down', 'Pro to High is a step down, which switches by itself only under savings');
+  const t0 = Date.now(); A.detect('#'.repeat(20000)); assert.ok(Date.now() - t0 < 300, 'a long paste with no question mark is slow');
+});
