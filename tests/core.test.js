@@ -20,9 +20,12 @@ test('classifier meets the PRD target on the 50 sample messages', () => {
 test('held-out sets: no regressions, and reasoning tasks are rarely called short', () => {
   const { evaluate: ev, heldout, heldout2, heldout3 } = require('../eval/run-eval.js');
   // heldout and heldout2 were used to find gaps; heldout3 scored 25/40 clean, then 27/40 after the review fixes.
+  // These are the word lists alone. Since 24 Dec a long paste whose typed request asks no summary gets no summary
+  // hint, so the lists alone ask the user about one more heldout3 message (26/40) and the example model decides; what
+  // ships is the hybrid, checked by npm run eval (hybrid heldout3 33/40 before and after).
   assert.ok(ev(undefined, heldout).correct >= 47, 'heldout');
   assert.ok(ev(undefined, heldout2).correct >= 37, 'heldout2');
-  assert.ok(ev(undefined, heldout3).correct >= 27, 'heldout3');
+  assert.ok(ev(undefined, heldout3).correct >= 26, 'heldout3');
   const { expand } = require('../eval/run-eval.js');
   const probes = require('../eval/sets/probes.js').map(([id, text, expected]) => ({ id, text, expected }));
   const all = [...heldout, ...heldout2, ...heldout3, ...probes];
@@ -677,4 +680,16 @@ test('bug hunt (24 Dec): asks after thanks, feelings next to tasks, a symptom af
   assert.notEqual(A.difficultyOf('implement a lock-free MPMC queue in C++', 'code').level, 'simple');
   assert.notEqual(A.difficultyOf('Write a follow-up email after our 30 minute video call', 'writing').level, 'hard');
   const t0 = Date.now(); A.detect('fix this?' + '\n'.repeat(100000)); assert.ok(Date.now() - t0 < 2000, 'blank lines are slow');
+});
+
+test('before download (24 Dec): older premium options, low-quota wording, a long paste with no question mark', () => {
+  const A = global.AIdeal;
+  const pro = A.optionsFor('chatgpt', 'pro');
+  const old = { level: 'deep', premium: true, name: '5.6 Pro' };
+  const best = decide({ type: 'short', options: pro, currentId: 'pro', preference: 'best', quota: {}, difficulty: 'simple', other: old });
+  assert.ok(!best.target.premium, 'a simple question on an older Pro should go to the regular deep option');
+  assert.equal(best.reason, 'step_down');
+  const bal = decide({ type: 'analysis', options: pro, currentId: 'pro', preference: 'balance', quota: {}, difficulty: 'hard', other: old });
+  assert.equal(bal.reason, 'step_down', 'Pro to High is a step down, which switches by itself only under savings');
+  const t0 = Date.now(); A.detect('#'.repeat(20000)); assert.ok(Date.now() - t0 < 300, 'a long paste with no question mark is slow');
 });

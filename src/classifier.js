@@ -81,6 +81,9 @@
 
   // Messages whose type depends on the conversation, or that ask for help without saying what kind.
   const CONTEXT_ONLY = /^\s*(המשך|תמשיך|תמשיכי|עוד|עוד אחד|עוד פעם|שוב|continue|go on|more|keep going|again|redo|try again|one more|another one|shorter|longer|simpler|make it shorter|make it longer|more detail(s|ed)?|now in (english|hebrew)|in (english|hebrew)( please)?|again in (english|hebrew)|קצר יותר|ארוך יותר|פשוט יותר|יותר קצר|יותר ארוך|יותר פשוט|עכשיו באנגלית|עכשיו בעברית|באנגלית|בעברית)\s*[.!]?\s*$/i;
+  // Short openings that only make sense after an earlier answer: "do it again", "same but for March", "תמשיך מאיפה
+  // שעצרת", "כמו קודם אבל לבן", "מה דעתך?" (24 Dec, training set: the examples read them as quick questions).
+  const CONTEXT_START = /^\s*(do (it|that|this|the same) (again|for)|same (but|thing|again|for|as before)\b|continue (from|where|with)|pick up where|start over|(ו?תמשיך|תמשיכי|המשך)\s+(מאיפה|מהמקום|מאותו|עם)|(בדיוק\s+)?כמו (קודם|מקודם|שעשית)|אותו דבר (אבל|רק|עם|ל)|מה דעתך\s*\??\s*$|what do you think\s*\??\s*$)/i;
   // A short follow-up that points at earlier output ("make it shorter", "תעשה את זה יותר טוב", "the second one"),
   // as long as it isn't a question about something ("what is this...").
   const FOLLOW_UP = /(^|[^a-z])(it|this|that|them|the same|the other|the (first|second|third|next|last|other) one)([^a-z]|$)|אותו דבר|(^|\s)(את\s+)?(זה|זאת|אותו|אותה|אותם)(\s|$)|(^|\s)ה?(ראשון|שני|שלישי|הבא|אחרון)(\s|$)/i;
@@ -111,6 +114,7 @@
   // Common phrases where a list word means something else.
   // Typos and spelling, which the code list would read as a bug ("שגיאה").
   const SPELLING = /(?<=(תקן|תקני|תתקן|תתקני)\s+(לי\s+)?(את\s+)?)ה?שגיאות(?!\s+(ב|של\s+)?(קוד|סקריפט|פונקציה|שאילתה))(\s+(כתיב|הקלדה|ניסוח))?|שגיאות\s+(כתיב|הקלדה|ניסוח)/g;
+  const NO_SUMMARY = /\b(don'?t|do not|not|no|without)( just| only| need( a)?| want( a)?)? (summari[sz]e|a summary|summary)\b|(אל|לא|בלי)\s+(רק\s+)?(תסכם|תסכמי|לסכם|סיכום)|לא\s+(צריך|צריכה|רוצה)\s+(רק\s+)?סיכום/gi;
   const NOT_TASK = /קוד\s+(הנחה|קופון|לבוש|גישה|כניסה)|(promo|discount|coupon|zip|dress|area|postal)\s+code|שרת\s+ה|\bpolish (language|people|food|city|cities|history)|(משימת|פעילות|שיעור)\s+סיכום/gi;
   // In sales and marketing an SQL is a sales-qualified lead, not a database query (10-agent test, 22 Dec).
   const SALES_SQL = /\bmqls?\b|\bleads?\b|לידים|ליד(\s|$)|\bfunnel\b|משפך/i;
@@ -214,6 +218,8 @@
     let lower = instructionPart(t).toLowerCase();
     if (v1) lower = lower.replace(SPELLING, ' הגהה ').replace(NOT_TASK, ' ');
     if (v1 && SALES_SQL.test(lower)) lower = lower.replace(/\bsqls?\b/g, ' ');
+    // "Don't summarize", "אל תסכם", "לא צריכה סיכום": the user says what they don't want (24 Dec, training set).
+    if (v1) lower = lower.replace(NO_SUMMARY, ' ');
     if (v1 && READ_ASK.test(lower)) { scores.summary += 3; signals.push('asks what the text says'); lower = lower.replace(READ_ASK, ' '); }
     const lists = compile(words);
     for (const type of TYPES) {
@@ -242,7 +248,11 @@
       const other = ['code', 'analysis', 'writing'].some((x) => hitsBy[x] && !weakOnly[x]);
       // A paste with a typed request that asks no summary ("tell me which of these we can act on", "something doesn't
       // add up") is material for that request: a small hint only, and the examples model decides (agents set, 23 Dec).
-      scores.summary += v1 && other ? 0 : v1 && !hitsBy.summary && instructionPart(t).replace(/\{paste[^}]*\}/g, '').trim().length > 60 ? 1 : 3;
+      // A typed request that asks no summary ("reply to him firmly", "add rate limiting", "which clauses are a
+      // problem?") gets no summary hint at all: the paste is its material (24 Dec: long pastes were read as summaries
+      // in about one in ten messages of the new training set).
+      const typed = instructionPart(t).replace(/\{paste[^}]*\}/g, '').trim().length;
+      scores.summary += v1 && other ? 0 : v1 && !hitsBy.summary && typed > 40 ? 0 : v1 && !hitsBy.summary && typed > 25 ? 1 : 3;
       signals.push('long pasted text');
     }
     // Several real questions (not "?" inside code or a regex) suggest reasoning.
@@ -275,7 +285,7 @@
       // recipe that uses chickpeas" and "תכין לי תפריט ליום שני" got no badge).
       const followUp = !/\b(give|suggest|recommend)\b|(^|\s)(תכין|תכיני|תן|תני)(\s|$)/i.test(t) && t.length <= 80 && nWords <= 10 && FOLLOW_UP.test(own.replace(/מה\s+(זה|זו|זאת)\s+(?=\S)/g, ' ')) && !asks && !(/\d/.test(t) && /(^|\s)(כמה|מה)(\s|$)|\bhow (many|much)\b/i.test(t));
       const terse = nWords <= 3 && !asks && !GREETING.test(t);
-      if (v1 && (CONTEXT_ONLY.test(t) || VAGUE_HELP.test(t) || followUp)) {
+      if (v1 && (CONTEXT_ONLY.test(t) || VAGUE_HELP.test(t) || followUp || (t.length <= 45 && CONTEXT_START.test(t) && !/:\s*\S/.test(t)))) {
         return done('unclear', 0, ['needs context']);
       }
       // Two or three words: probably about the earlier chat, but not surely ("ספר לי בדיחה").

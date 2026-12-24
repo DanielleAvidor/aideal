@@ -5,8 +5,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const chromium = (await import('@sparticuz/chromium')).default;
-const puppeteer = (await import('puppeteer-core')).default;
+// Uses @sparticuz/chromium when installed; otherwise the Chrome that puppeteer (a dev dependency) downloads.
+let chromium = null;
+try { chromium = (await import('@sparticuz/chromium')).default; } catch (e) { /* not installed */ }
+const puppeteer = (await import(chromium ? 'puppeteer-core' : 'puppeteer')).default;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const at = (...p) => path.join(root, ...p);
@@ -18,7 +20,9 @@ let opts = fs.readFileSync(at('options.html'), 'utf8')
   .replaceAll('src="icons/', 'src="../../icons/').replaceAll('src="src/', 'src="../../src/');
 fs.writeFileSync(at('store/src/options-harness.html'), opts);
 
-const browser = await puppeteer.launch({ args: [...chromium.args, '--allow-file-access-from-files'], executablePath: await chromium.executablePath(), headless: true });
+const browser = chromium
+  ? await puppeteer.launch({ args: [...chromium.args, '--allow-file-access-from-files'], executablePath: await chromium.executablePath(), headless: true })
+  : await puppeteer.launch({ args: ['--no-sandbox', '--allow-file-access-from-files'], headless: true });
 async function shot(file, query, out, w, h, { transparent = false, lang = 'en' } = {}) {
   const p = await browser.newPage();
   await p.setViewport({ width: w, height: h, deviceScaleFactor: 1 });

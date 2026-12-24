@@ -1,0 +1,1909 @@
+{
+ "about": "heldout10: 240 messages written on 24 Dec 2026 by 4 Claude sessions that never saw AIdeal's code or data (personas: students/parents/small business; developers/analysts/PMs; marketers/writers/teachers/job seekers; older adults, health/legal/money, hobbyists), half Hebrew and half English. Type and difficulty are the majority of 3 labels: the writer's and two blind labelers'. Rows with no type majority are left out. Committed before any code ran on it: never train on it, never change a rule because of a message in it.",
+ "messages": [
+  {
+   "id": "h10-a01",
+   "text": "כמה זה 15% מ-340?",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a02",
+   "text": "מה ההבדל בין מע\"מ למס הכנסה, בקיצור, אני עוסקת פטורה חדשה",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a03",
+   "text": "תמשיך",
+   "type": "unclear",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a04",
+   "text": "תעשה את זה יותר רשמי, זה הולך למנהלת בית הספר ולא לגננת",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a05",
+   "text": "תכתוב ברכה ליום הולדת 40 לאחותי, משהו מצחיק ולא קיטשי, היא שונאת את כל הקטע של 'מגיל 40 החיים מתחילים'. היא אמא לתאומים ורצה מרתונים",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-a06",
+   "text": "יש לי עסק קטן של עיצוב גרפי. לקוח קבוע, חברת הסעות, לא שילם 3 חשבוניות כבר כמעט 4 חודשים, סה\"כ 11,700 ש\"ח. כל פעם שאני מתקשרת אומרים לי 'זה אצל הנהלת חשבונות'. אני צריכה מייל אסרטיבי שיבהיר שאני מפסיקה לעבוד איתם עד שיסדרו את החוב, אבל בלי לשרוף את הקשר כי הם 30% מההכנסה שלי. תכתוב גם שורת נושא",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a07",
+   "text": "תסכם לי בכמה נקודות, זה מכתב מהעירייה על הארנונה {paste:he:1800}",
+   "type": "summary",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a08",
+   "text": "קיבלתי את זה מביטוח לאומי ואני לא מבינה כלום. מה זה אומר ומה אני צריכה לעשות? יש להם דדליין? {paste:he:2400}",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a09",
+   "text": "נוסחה באקסל שסופרת כמה הזמנות מעל 500 שח היו בחודש מרץ. תאריכים בעמודה A סכומים בעמודה D",
+   "type": "code",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a10",
+   "text": "עושה פרויקט בקורס מבוא למדמ\"ח ומקבל IndexError: list index out of range בשורה 23, אין לי מושג למה, זה הקוד: {paste:en:900}",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a11",
+   "text": "אני עוסק פטור, צלם אירועים. השנה אני כנראה אגיע ל-118 אלף מחזור, ושנה הבאה יש לי 2 חתונות גדולות שכבר סגורות ועוד הצעה לעבוד קבוע עם אולם אירועים שזה עוד בערך 6,000 בחודש. רוב הלקוחות שלי פרטיים ולא יכולים לקזז מע\"מ. אני מתלבט אם לעבור לעוסק מורשה כבר עכשיו בינואר או לחכות שיעבירו אותי. מה העלויות האמיתיות של כל אפשרות, איך זה ישפיע על המחירים שלי, ומה קורה אם אני חורג באמצע השנה? תעשה לי חישוב מסודר עם תרחישים",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a12",
+   "text": "שאלה ממבחן: שני ברזים ממלאים בריכה, הראשון לבד ב-6 שעות השני לבד ב-9 שעות. אחרי שעתיים של שניהם ביחד סוגרים את הראשון. כמה זמן עוד צריך עד שהבריכה מלאה? תסביר שלב שלב בבקשה",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a13",
+   "text": "איך אומרים 'בהצלחה בתפקיד החדש' באנגלית בצורה רשמית ללינקדאין",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a14",
+   "text": "הבן שלי בן 7 כבר שבועיים בוכה כל בוקר שהוא לא רוצה ללכת לבית ספר. המורה אומרת שבכיתה הוא בסדר גמור. לא קרה שום דבר מיוחד שאני יודעת עליו, רק נולדה לנו תינוקת לפני חודש וחצי. מה יכולות להיות הסיבות ואיך כדאי לגשת לזה בלי להחמיר?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a15",
+   "text": "מתי מתחיל חופש חנוכה השנה בבתי ספר יסודיים",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a16",
+   "text": "תתרגם את התפריט של המסעדה שלנו לאנגלית, שיישמע טבעי לתיירים ולא תרגום של גוגל. את השמות של המנות המרוקאיות תשאיר בתעתיק עם הסבר קצר {paste:he:1200}",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a17",
+   "text": "אני סטודנטית שנה ג' לפסיכולוגיה ומגישה למשרת סטודנטית במחלקת HR בחברת הייטק. תשכתב לי את הקורות חיים שיהיו יותר מקצועיים ויתאימו למשרה, ושיהיה בעמוד אחד {paste:he:2000}",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a18",
+   "text": "יש לי בגוגל שיטס גיליון של הזמנות (שם לקוח, תאריך, סכום). איך אני מוציאה בגיליון נפרד את 10 הלקוחות שקנו הכי הרבה השנה עם הסכום הכולל של כל אחד?",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a19",
+   "text": "אני צריך ממך ניתוח מעמיק, יסודי ורב-שלבי, תוך התחשבות בכל ההיבטים, לשאלה הבאה: כמה דקות יש ב-3.5 שעות?",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a20",
+   "text": "תגיד בקטנה, אבא שלי נפטר והשאיר דירה בחולון, אנחנו 3 אחים. אחי גר בדירה כבר 5 שנים ולא רוצה לצאת, אחותי רוצה למכור מהר, ועל הדירה יש עוד משכנתא של בערך 400 אלף. אין צוואה. מה האפשרויות שלנו ואיך עושים את זה בלי להגיע לבית משפט?",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a21",
+   "text": "תעזור לי עם זה דחוף",
+   "type": "unclear",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a22",
+   "text": "תוציא לי את הנקודות העיקריות מהמאמר הזה, יש לי מבחן מחר בסוציולוגיה של החינוך ואין לי זמן לקרוא הכל {paste:he:5500}",
+   "type": "summary",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a23",
+   "text": "פוסט לאינסטגרם לפתיחה של הסטודיו פילאטיס שלי ברחובות, 3 גרסאות שונות, אחת עם מבצע שיעור ניסיון ב-29 ש\"ח",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a24",
+   "text": "אנחנו זוג עם 3 ילדים, הכנסה נטו ביחד בערך 18,500. משכנתא 5,200, גן לקטנה 3,100, רכב (ליסינג + דלק) 2,800, סופר כ-4,000, חוגים 1,200, ועוד הוראות קבע שלא בדקתי מזמן. כל חודש אנחנו נגמרים במינוס של כמה מאות. אני רוצה תוכנית איך לחסוך 2,000 בחודש בלי שהילדים ירגישו שלקחו להם הכל. מאיפה מתחילים?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a25",
+   "text": "למה יוצא לי #VALUE! כשאני עושה =A2+B2 באקסל? בשני התאים יש מספרים",
+   "type": "code",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a26",
+   "text": "כמה מל אקמול סירופ מותר לילדה במשקל 20 קילו",
+   "type": "short",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a27",
+   "text": "תכתוב לי הודעה לקבוצת ההורים בוואטסאפ על איסוף כסף למתנה לגננת לסוף שנה, 50 שח לילד, עד יום חמישי, ותעשה לי גם טבלה פשוטה למעקב מי העביר",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a28",
+   "text": "לא הבנתי בהרצאה במאקרו: למה כשבנק ישראל מעלה ריבית המחירים אמורים לרדת? מה הקשר בכלל? תסביר כמו לבן אדם נורמלי",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a29",
+   "text": "אני ושותף פותחים עסק קייטרינג לאירועים. הוא משקיע 150 אלף ואני משקיעה את הציוד שכבר יש לי (שווי בערך 60 אלף) ואת העבודה במטבח. תנסח לנו הסכם שותפות מלא: חלוקת רווחים, מי מחליט על מה, מה קורה אם אחד רוצה לצאת, אי תחרות, מה קורה עם המתכונים והשם של העסק, ומנגנון לפתרון סכסוכים. אנחנו לא רוצים לשלם לעו\"ד 8,000 ש\"ח על משהו שבסוף נגיע אליו לבד",
+   "type": "writing",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a30",
+   "text": "מה זה ריבית דריבית בשתי שורות",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a31",
+   "text": "whats 18% tip on $86.40",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a32",
+   "text": "good morning! quick one, how many tablespoons in a cup",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a33",
+   "text": "can you go through this lease and tell me in plain english what i'm agreeing to + flag anything sketchy before i sign friday? first apartment, never done this {paste:en:5200}",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a34",
+   "text": "tl;dr pls {paste:en:3000}",
+   "type": "summary",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a35",
+   "text": "my useEffect runs twice on mount and fires two API calls, which is double-charging my test stripe account lol. component below, why is this happening and whats the right fix (not just removing StrictMode) {paste:en:1400}",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a36",
+   "text": "I run a small online shop and I need a Python script that reconciles our Stripe payouts against the QuickBooks CSV export. Each payout bundles many charges, minus Stripe fees, minus refunds, and some charges are in EUR and GBP converted at Stripe's rate. QuickBooks has the invoices in USD at the invoice-date rate. I need it to match payouts to invoices, report unmatched items on both sides, show FX differences separately, and handle partial refunds and disputes. It should run monthly from the command line on two CSV files and output an Excel report. Column headers for both files are here: {paste:en:1100}",
+   "type": "code",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a37",
+   "text": "write me a cover letter for a barista job at a local coffee shop. im 19, no barista experience but 1 yr at a bakery counter and i'm genuinely obsessed with coffee. keep it short and not cheesy",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a38",
+   "text": "rewrite these Etsy listings for my soy candles so they sound cozier and more giftable, keep each under 120 words and keep the scent notes accurate {paste:en:1600}",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-a39",
+   "text": "I'm a sole proprietor (graphic design + small print shop), netting about $112k this year after expenses, expecting ~$140k next year. My accountant mentioned an S-corp election could save me money on self-employment tax but I'd have to run payroll and pay myself a 'reasonable salary'. I'm in Ohio, married filing jointly, spouse has a W-2 job with good benefits. I also want to open a Solo 401k. Walk me through whether the S-corp actually saves me money once you factor in payroll costs, extra tax prep fees, state taxes and the retirement contribution limits, and what a defensible salary would look like. I don't want to get audited for lowballing.",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a40",
+   "text": "529 vs a custodial brokerage account for my kids (4 and 9)? we can put away maybe $400/mo total. not sure the younger one will even go to college",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a41",
+   "text": "same but for tuesday",
+   "type": "unclear",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a42",
+   "text": "do the other one",
+   "type": "unclear",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a43",
+   "text": "what year did the berlin wall come down",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a44",
+   "text": "I buy a lamp wholesale for $30, mark it up 40%, then run a 25% off sale, and the customer pays 8.25% sales tax on the sale price. What does the customer pay, what's my profit per lamp, and what markup would I need so the sale still leaves me a 20% margin?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a45",
+   "text": "I need to email my son's 3rd grade teacher. Another kid has been taking his lunch and pushing him at recess for about two weeks, and when he told the recess aide nothing happened. I'm upset but I want to stay calm and get an actual plan out of this, not a 'we'll keep an eye on it'. Can you draft it?",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a46",
+   "text": "Help me write a speech for my daughter's bat mitzvah. 3-4 minutes. She's funny, stubborn, plays cello, did her mitzvah project at an animal shelter. I want people to laugh once or twice and maybe cry a little, but she will kill me if I tell the bathtub story.",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a47",
+   "text": "condense my lecture notes into a one-page study sheet for my bio midterm, keep all the definitions and the krebs cycle steps {paste:en:4500}",
+   "type": "summary",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a48",
+   "text": "regex that matches order numbers like ORD-2024-00123 but not ORD-24-123 or ORD-2024-123",
+   "type": "code",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a49",
+   "text": "getting this every time i run npm start after pulling from my group's repo, worked yesterday {paste:en:700}",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a50",
+   "text": "Our bakery's weekday sales are down about 20% since March, but foot traffic counts look the same. Things that changed: we raised croissant prices from $3.75 to $4.50, a new hire took over the morning shift, we switched card readers to one that asks for a tip upfront, and a Starbucks opened two blocks away in May. Weekends are flat. What's most likely going on and how can I test it without spending a lot?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a51",
+   "text": "Using rigorous first-principles reasoning and carefully considering every edge case, convert 72 degrees Fahrenheit to Celsius.",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a52",
+   "text": "quick q lol, school wants to skip my son a grade. yes or no? he's 7, reads at like a 5th grade level, math is ahead too, but he's kinda shy and one of the smallest in his class already",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-a53",
+   "text": "translate to spanish for our cleaner: please don't use bleach on the wood floors, the vacuum is in the hall closet now, and we'll be away next thursday so no need to come",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a54",
+   "text": "I'm applying for a $75,000 SBA microloan to open a second location of my laundromat. Write the full business plan narrative: executive summary, market analysis for a mid-size college town, operations plan, staffing, marketing, 3-year financial projections narrative, and risk section. I'll give you my current location's numbers: {paste:en:2600} It needs to be convincing to a loan officer who's skeptical about a second location, so address cannibalization head on.",
+   "type": "writing",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a55",
+   "text": "is it affect or effect in 'the rain will ___ our plans'",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a56",
+   "text": "I have 4 finals in 9 days (orgo, stats, psych, spanish) and I work Sat+Sun 10-6. Orgo is the one I'm most likely to fail. Make me a realistic day-by-day study schedule that doesn't have me pulling all-nighters",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a57",
+   "text": "what does this actually say in normal words? letter from my health insurance about my kid's MRI {paste:en:2200}",
+   "type": "summary",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-a58",
+   "text": "google sheets: col D has invoice dates. I want column F to show how many days overdue each invoice is (30 day terms) and the row to turn red if it's overdue, blank if paid (col G says Paid)",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-a59",
+   "text": "We're a 6-person subscription meal-kit business and churn jumped from 7% to 12% monthly over the last two quarters. I've pasted summary stats by plan type, tenure, delivery region, support tickets and discount usage {paste:en:3800}. Figure out which factors actually drive cancellations versus which just correlate, tell me what you'd need to confirm it, and propose a retention plan with rough costs and expected impact. We have maybe $8k/month to spend on this.",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-a60",
+   "text": "make it less cringe and cut the emojis",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b01",
+   "text": "מה ההבדל בין LEFT JOIN ל-FULL OUTER JOIN?",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b03",
+   "text": "תכתוב לי שאילתת SQL שמחזירה את 5 הלקוחות עם הכי הרבה הזמנות ב-30 הימים האחרונים. טבלאות: orders(id, customer_id, created_at) ו-customers(id, name)",
+   "type": "code",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b04",
+   "text": "אני PM בסטארטאפ פינטק וצריכה לכתוב את הסעיף של מדדי הצלחה ב-PRD לפיצ'ר של העברות כסף בין חברים באפליקציה. יש לנו כבר מדד אחד (מספר העברות שבועי) אבל ה-VP אמר שזה vanity metric. תכתוב לי סעיף מסודר עם North Star, מדדים משניים ו-guardrails, בפורמט שאפשר להדביק ישר לקונפלואנס. בעברית אבל את שמות המדדים תשאיר באנגלית",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b05",
+   "text": "תסכם לי את הפרוטוקול מהישיבה בנקודות, ובסוף רשימה של מי אחראי על מה ועד מתי\n{paste:he:3200}",
+   "type": "summary",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-b06",
+   "text": "הרצנו A/B על דף התשלום שלושה שבועות. קבוצה A: 48,210 משתמשים, המרה 3.1%. קבוצה B: 51,940 משתמשים, המרה 3.4%. המנהל רוצה להכריז על ניצחון ולעשות rollout ביום ראשון. משהו פה מריח לי לא טוב כי החלוקה הייתה אמורה להיות 50/50, וגם הסתכלנו על הדשבורד כל יום ועצרנו כשזה נראה טוב. תעבור איתי על זה לעומק: אפשר לסמוך על התוצאה? מה בדיוק לבדוק לפני שמחליטים ואיך להסביר את זה למנהל בלי שזה יישמע כאילו אני סתם תוקע",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b07",
+   "text": "קיבלתי את זה בפייתון ואין לי מושג למה, זה רץ אתמול בלי בעיה\n{paste:en:900}",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b08",
+   "text": "כמה זה 2 בחזקת 32?",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b09",
+   "text": "תנסח לי הודעה קצרה ללקוח שהעלייה לאוויר נדחית בשבוע בגלל בעיית אבטחה שמצאנו, בלי להלחיץ אותו ובלי להיכנס לפרטים טכניים",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b10",
+   "text": "אני יושב מול המחשב 10 שעות ביום וכבר חודש כואב לי הגב התחתון. מה אפשר לעשות בבית בלי לקנות ציוד?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-b11",
+   "text": "איך עושים באקסל שאם התא בעמודה B ריק יופיע 'חסר' ואם לא אז הערך כפול 1.17",
+   "type": "code",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b12",
+   "text": "שאלה קטנה, איך הכי נכון לעשות מיגרציה מ-MySQL לפוסטגרס בלי downtime? יש בערך 2TB וקרוב ל-40 מיקרו-סרביסים שכותבים וקוראים מה-DB",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b13",
+   "text": "אני צריך ניתוח מעמיק, מקיף ומבוסס, תוך שימוש בכל הידע הסטטיסטי שלך ובחשיבה צעד אחר צעד, לשאלה הבאה: מה הממוצע של 4, 8 ו-12?",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b14",
+   "text": "ועכשיו אותו דבר רק עם window function במקום ה-subquery",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b15",
+   "text": "תתרגם לאנגלית מקצועית, זה הולך למשקיעים\n{paste:he:700}",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-b16",
+   "text": "הבת שלי בת 9 ורוצה ללמוד לתכנת. סקראץ' או ישר פייתון? יש לה סבלנות די קצרה",
+   "type": "analysis",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b17",
+   "text": "סיימתי עכשיו פרויקט של שנה, הובלתי השקה של מערכת המלצות שהעלתה את ההכנסה לסל ב-12%. תכתוב לי פוסט ללינקדאין שלא יישמע מתרברב ולא קלישאתי, בלי אימוג'ים בכל שורה, ושיודה לצוות (דאטה, באקנד ועיצוב) בלי לתייג שמות. עדיף באנגלית כי רוב העוקבים שלי בחו\"ל, ותן לי גם גרסה קצרה יותר",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b18",
+   "text": "קיבלתי את החוזה הזה מהמעסיק החדש. תסכם לי מה הסעיפים החשובים ותגיד לי על מה כדאי להתווכח לפני שאני חותם, במיוחד אי-תחרות, אופציות וקניין רוחני על פרויקטים צדדיים\n{paste:he:5200}",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b19",
+   "text": "נו?",
+   "type": "unclear",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b20",
+   "text": "תבנה לי בפייתון ETL שמושך נתונים מ-API חיצוני עם pagination מבוסס cursor ו-rate limit של 10 בקשות לשנייה, משטח JSON מקונן, וטוען ל-BigQuery באופן אינקרמנטלי לפי updated_at (רק מה שהשתנה מאז הריצה האחרונה). צריך retry עם backoff, לוגים מסודרים, טיפול בכפילויות ובדיקות יחידה. זה ירוץ ב-Cloud Run פעם בשעה אז תן גם Dockerfile",
+   "type": "code",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b21",
+   "text": "מה זה p-value במשפט אחד",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b22",
+   "text": "יש לי 4 פיצ'רים לרבעון הבא ורק 2 מפתחים: 1) SSO לארגונים, שלושה לקוחות גדולים מבקשים, 6 שבועות. 2) שיפור ביצועים של הדשבורד, כולם מתלוננים, 4 שבועות. 3) אינטגרציה עם סלאק, 3 שבועות. 4) מצב אופליין במובייל, 8 שבועות, ה-CEO מאוד רוצה. הרבעון הוא 12 שבועות. איך הייתם מתעדפים ואיך אני מציג את זה ל-CEO בלי לריב איתו?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b23",
+   "text": "יש לי 80 אלף שקל בעו\"ש שלא נוגעים בהם בשנה הקרובה. פיקדון או קרן כספית? ומה ההבדל מבחינת מס",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b24",
+   "text": "צריך regex לת\"ז ישראלית, 9 ספרות, ואם אפשר גם בדיקה של ספרת הביקורת",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b25",
+   "text": "תן לי TL;DR של המאמר הזה, אין לי זמן לקרוא\n{paste:en:4100}",
+   "type": "summary",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b26",
+   "text": "תשפר לי את קורות החיים. אני פולסטאק עם 3 שנות ניסיון ורוצה לעבור לתפקיד Data Engineer, אז צריך להבליט את מה שרלוונטי לדאטה ולהוריד דגש מהפרונט. תשאיר בעברית\n{paste:he:2400}",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b27",
+   "text": "טסים לאתונה ל-4 ימים באוגוסט עם ילד בן 3 ותינוקת. תבנה לנו מסלול שלא יהרוג אותנו מחום, עם הפסקות צהריים ומקומות שאפשר עם עגלה",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b28",
+   "text": "המנהל שלי העיר לי בטון ממש לא נעים בדיילי מול כל הצוות על באג שבכלל לא אני הכנסתי. אני רותח. איך מגיבים לזה בלי לשרוף את עצמי, ומתי בכלל לדבר איתו?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b29",
+   "text": "מה בדיוק עושה הפקודה הזאת? find . -name '*.log' -mtime +7 -exec rm {} \\;",
+   "type": "code",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b30",
+   "text": "בוקר טוב! מה שלומך היום?",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b31",
+   "text": "whats the difference between a data lake and a lakehouse",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b32",
+   "text": "fix this pls, it returns undefined sometimes and i cant figure out when\n{paste:en:1400}",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b33",
+   "text": "I need a custom React hook in TypeScript for a search box: debounced input (300ms), cancels in-flight requests with AbortController when the query changes, caches results per query for 5 minutes, and exposes loading/error/data. Also write tests with React Testing Library and mock fetch. No external libs like react-query, my lead doesn't want new deps.",
+   "type": "code",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-b34",
+   "text": "write a release note for v2.3. dark mode, CSV export, fixed the login timeout bug. friendly tone, under 120 words",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b35",
+   "text": "Our monthly churn jumped from 3.2% to 5.8% in October. Things that changed in Sept/Oct: pricing page redesign, new onboarding flow, a competitor launched a freemium tier, and we migrated billing to Stripe (some card updates failed silently for ~2 weeks). I have cohort data by signup month, plan, and country, plus cancellation reasons for maybe 40% of churned accounts. How do I figure out which of these actually caused it? I want a concrete analysis plan with the cuts I should run, not generic advice.",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b36",
+   "text": "summarize this postmortem in 5 bullets for the exec team, no jargon, and make sure the customer impact is first\n{paste:en:3800}",
+   "type": "summary",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b37",
+   "text": "and the other one?",
+   "type": "unclear",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b38",
+   "text": "is a GB 1000 or 1024 MB",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b39",
+   "text": "Postgres query takes ~40s on a 200M row events table. here's the query and EXPLAIN ANALYZE:\n{paste:en:2600}\nwhy is it doing a seq scan when there's an index on user_id, and what index would you actually add? we can't take the table offline",
+   "type": "code",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b40",
+   "text": "can u make this slack msg sound less passive aggressive lol: 'as I've mentioned three times already, the API docs are in confluence'",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b41",
+   "text": "quick q, is it fine to just use UUIDv4 as primary keys in our sharded postgres setup or will that bite us later? ~5k writes/sec and growing",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-b42",
+   "text": "As a senior principal engineer with deep expertise in distributed systems and version control internals, please reason carefully, step by step, about the following critical question: how do I rename a git branch locally?",
+   "type": "code",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b43",
+   "text": "I have sales data with date, region, product, revenue. For a leadership deck showing regional trends over 3 years, line chart or stacked area? 6 regions",
+   "type": "analysis",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b44",
+   "text": "write an email to my team announcing the new on-call rotation starting jan 6 (weekly shifts, handoff monday 10am) AND a short python script that generates the schedule for the next 12 weeks from a list of names, skipping anyone marked as on leave",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b45",
+   "text": "been getting headaches every afternoon around 3pm. i drink like 4 coffees a day, last one around noon. related?",
+   "type": "analysis",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b46",
+   "text": "My landlord wants to keep my entire $2,400 deposit for 'damages' after I moved out. It's scuffed walls and one carpet stain after 3 years of living there. I'm in California. He sent an itemized list 25 days after move-out with no receipts. What are my options here, and can you draft a letter asking for the money back?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b47",
+   "text": "what does idempotent mean",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b48",
+   "text": "ok now make it handle timezones too, users are in IL and US",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b49",
+   "text": "Draft a PRD for an internal feature flag service. Sections: problem, goals, non-goals, user stories, functional + non-functional requirements, rollout plan, risks, open questions. Context: ~60 engineers, flags are currently hardcoded env vars, a deploy takes ~40 min, and we had 2 incidents last quarter from flags someone forgot to turn off. Audience is eng leadership. Keep it around 2 pages, no fluff.",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b50",
+   "text": "what does this actually say in plain english? it's the data processing addendum from our analytics vendor, legal wants my take by tomorrow\n{paste:en:2900}",
+   "type": "summary",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b51",
+   "text": "Our API gets 1.2M requests/day. Peak hour is about 3x the average hour, each request uses ~80ms of CPU. How many 4-core instances do I need at peak if I want 30% headroom? show the math",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b52",
+   "text": "pandas: group by user_id and get the time between each user's first and second purchase. users with only one purchase should be NaN",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b53",
+   "text": "hmm",
+   "type": "unclear",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b54",
+   "text": "write a short bedtime story for my 5 year old about a little robot who's scared of the dark. he loves dinosaurs so maybe put one in",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b55",
+   "text": "Backend dev here, 6 years. I've been offered an internal move to PM with a 10% raise. I like coding but honestly feel stuck and bored lately. My manager says I'd be great at it but I don't know if I'll miss building things. Pros and cons? And what should I ask before I say yes?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b56",
+   "text": "google sheets formula to pull the latest value for each ID from another tab. tab 'raw' has ID in A, date in B, value in C, multiple rows per ID",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b57",
+   "text": "proofread pls, it's for a conference talk abstract\n{paste:en:1100}",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b58",
+   "text": "72F to C?",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b59",
+   "text": "Help me design the event tracking model and pipeline for feature adoption across our web app and two mobile apps. Stack: Segment, Snowflake, dbt, Looker. We're B2B so we need user-level and account-level rollups, funnels, and weekly retention by feature. Biggest pain today: events are named inconsistently across platforms and anonymous-to-identified merging double counts users. I want the event taxonomy, the dbt model layers, how to handle identity stitching, and what to fix first.",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-b60",
+   "text": "pod is in CrashLoopBackOff, logs just say 'exec format error'. built the image on my M1 mac and pushed to ECR. what's going on",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c01",
+   "text": "מה זה CTR?",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c02",
+   "text": "תכתוב לי 3 כותרות לפוסט באינסטגרם על מבצע סוף עונה בחנות נעליים, משהו קליל עם אימוג'י",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c03",
+   "text": "יש לי תקציב של 12,000 ש\"ח לחודש לקמפיין של קליניקה לטיפולי שיניים באזור השרון. כרגע 70% הולך לגוגל ו-30% לפייסבוק, עלות לליד בגוגל 95 ש\"ח ובפייסבוק 60 ש\"ח אבל אחוז ההגעה לפגישה מפייסבוק הוא רק 18% לעומת 41% מגוגל. איך הייתי צריך לחלק את התקציב? ומה עוד כדאי לבדוק לפני שאני משנה משהו?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c04",
+   "text": "הנה דוח הביצועים של הרבעון מהסוכנות {paste:he:3200} תן לי את השורה התחתונה ב5 נקודות, אני צריכה להציג את זה למנכ\"ל מחר בבוקר",
+   "type": "summary",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-c05",
+   "text": "אני צריכה נוסחה בגוגל שיטס שסופרת כמה לידים הגיעו מכל מקור (עמודה C) רק בחודש הנוכחי לפי התאריך בעמודה A",
+   "type": "code",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c06",
+   "text": "תשכתב את זה שיהיה פחות מכירתי ויותר אנושי, זה לניוזלטר של סטודיו פילאטיס: {paste:he:900}",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c07",
+   "text": "אנחנו משיקים אפליקציה לניהול תקציב משפחתי, קהל יעד זוגות צעירים 25-35. תבנה לי אסטרטגיית go-to-market לשלושה חודשים ראשונים כולל ערוצים, מסרים לכל שלב, KPI-ים ותקציב משוער, יש לנו 150 אלף ש\"ח ואין לנו קהל קיים בכלל",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c08",
+   "text": "עוד גרסה",
+   "type": "unclear",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c09",
+   "text": "איך כותבים נכון: \"לאור זאת\" או \"לאור זה\"?",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c10",
+   "text": "אני כותבת רומן ותקועה בפרק 7. הדמות הראשית, נועה, צריכה לגלות שאבא שלה שיקר לה כל החיים על אמא שלה, אבל אני לא רוצה שזה יהיה דרמטי מדי או טלנובלה. תכתבי לי טיוטה של הסצנה, בערך 800 מילה, מנקודת המבט שלה, גוף ראשון, הרבה שתיקות ופרטים קטנים",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c11",
+   "text": "קראתי את הסיפור הקצר הזה שכתבתי שוב ושוב ומשהו לא עובד לי בסוף ואני לא מצליחה לשים את האצבע {paste:he:5400} מה לדעתך הבעיה? אל תתקן, רק תסביר למה זה לא עובד",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c12",
+   "text": "תתרגם לאנגלית ספרותית, לא מילולית: {paste:he:1500}",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c13",
+   "text": "מה ההבדל בין סינופסיס לתקציר?",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c14",
+   "text": "קיבלתי חוזה מהוצאה לאור, 8% תמלוגים מהמחיר הסיטונאי, מקדמה 5000 ש\"ח, זכויות תרגום להוצאה ל-10 שנים. זה סביר? על מה להתמקח?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-c15",
+   "text": "תכין לי דף עבודה לכיתה ה' על שברים פשוטים, 10 תרגילים מדורגים מקל לקשה, עם מפתח תשובות בסוף",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-c16",
+   "text": "שלום",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c17",
+   "text": "יש לי תלמיד בכיתה ח' שפתאום הפסיק להכין שיעורים, יושב בצד בהפסקות ונראה עייף כל הזמן. ההורים לא עונים לטלפונים. אני מחנכת שנה ראשונה ולא יודעת אם אני מגזימה או שזה משהו שצריך לפנות בו ליועצת. מה לעשות?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c18",
+   "text": "תסכם לי את המאמר הזה על למידה מבוססת פרויקטים לשלוש פסקאות שאני יכולה לשלוח לצוות {paste:he:4800}",
+   "type": "summary",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-c19",
+   "text": "תנסח מכתב להורים על טיול שנתי, יציאה ב7:00 מהשער, חזרה ב17:00, להביא 2 ליטר מים כובע ואוכל, עלות 180 ש\"ח עד ה15 לחודש",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c20",
+   "text": "ציונים של 32 תלמידים במבחן, ממוצע 71 סטיית תקן 14. אם אני רוצה לעשות פקטור כך שהממוצע יהיה 80 בלי שאף אחד יעבור את 100, איך מחשבים? הציון הכי גבוה הוא 96",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c21",
+   "text": "אני רוצה לבנות בגוגל אפס סקריפט שכל פעם שתלמיד מגיש טופס, הציון נכנס לגיליון לפי שם הכיתה ונשלח מייל אוטומטי להורה עם הציון והמשוב. יש לי 6 כיתות, כל כיתה בלשונית נפרדת, והמיילים של ההורים בלשונית 'הורים'. תכתוב לי את כל הקוד ותסביר איך מחברים טריגר",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-c22",
+   "text": "ומה עם הכיתה השנייה?",
+   "type": "unclear",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c23",
+   "text": "תעבור לי על קורות החיים ותגיד מה לשפר, אני מחפש משרה ראשונה כמפתח פרונטאנד אחרי בוטקאמפ {paste:he:2600}",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c24",
+   "text": "כמה זה 18,500 ברוטו בנטו בערך? רווק בלי ילדים",
+   "type": "short",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-c25",
+   "text": "יש לי שתי הצעות: אחת בסטארטאפ סדרה A, 24 אלף + אופציות, היברידי, נסיעה של שעה. שנייה בחברה גדולה, 27 אלף, 3 ימים מהבית, 15 דקות מהבית אבל התפקיד פחות מעניין ואין קידום ברור. אני בת 29, חוסכת לדירה. מה הייתם עושים?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-c26",
+   "text": "תכתוב מכתב מקדים קצר למשרת מנהלת משרד בחברת נדל\"ן, יש לי 4 שנות ניסיון במזכירות רפואית",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c27",
+   "text": "ראיון מחר ב10 בבוקר לתפקיד אנליסט נתונים בבנק, תשאל אותי שאלות כמו בראיון אמיתי אחת אחת ותן לי משוב על כל תשובה. תתחיל",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c28",
+   "text": "תגיד ככה זה טוב?",
+   "type": "unclear",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c29",
+   "text": "מה זה ATS",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c30",
+   "text": "אני רוצה לעבור מהוראה להייטק, משהו כמו UX או הדרכה בחברות. אין לי תואר בתחום, בת 41, שתי בנות. תבנה לי תוכנית מעשית לשנה עם שלבים ומה ללמוד, כמה זה יעלה ואיך לבנות תיק עבודות",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-c31",
+   "text": "best time to post on linkedin for b2b?",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c32",
+   "text": "Write 5 subject lines for our Black Friday email. Brand is a small eco candle shop, tone is warm and a little cheeky, no ALL CAPS, no 'don't miss out'.",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c33",
+   "text": "here's the transcript from our customer interviews {paste:en:5800} pull out the top pain points and recurring phrases customers use, then tell me which 2 we should build the next campaign around and why",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c34",
+   "text": "I need a regex to pull the utm_campaign value out of a list of URLs in a column, sometimes it's the last param sometimes not",
+   "type": "code",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c35",
+   "text": "Our MQL to SQL conversion dropped from 22% to 9% over two months. Nothing changed in the forms, but we did switch from gated ebooks to webinars in August and sales got a new SDR lead in September. Spend is flat. How do I figure out what actually caused it before the board meeting? I need a real diagnostic plan, not a list of generic ideas.",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c36",
+   "text": "make it punchier",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c37",
+   "text": "TL;DR this competitor's press release pls {paste:en:2100}",
+   "type": "summary",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c38",
+   "text": "SELECT campaign, SUM(spend)/SUM(conversions) as cpa FROM ads GROUP BY campaign; is returning a division by zero error in BigQuery for a couple of campaigns, how do I fix it so those just show null",
+   "type": "code",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c39",
+   "text": "whats a word for when you miss a place you've never been",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c40",
+   "text": "Can you proofread this query letter for my fantasy novel? Don't change the voice, just fix grammar and flag anything an agent might roll their eyes at. {paste:en:1900}",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c41",
+   "text": "I'm writing a thriller where the killer is revealed to be the narrator's twin. I've plotted 30 chapters and the twist lands in ch 27. I'm worried readers will see it coming because the twin has almost no page time. Here's my chapter outline {paste:en:4500} Where should I plant clues so it's fair but not obvious? Be specific per chapter.",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c42",
+   "text": "write me a haiku about deadlines lol",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c43",
+   "text": "Give me the key plot points of this chapter so I can write the synopsis {paste:en:6000}",
+   "type": "summary",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c44",
+   "text": "is it 'lay' or 'lie' down on the couch",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c45",
+   "text": "I've got a self-published book on Amazon, 4.3 stars, 60 reviews, sells about 40 copies a month at $4.99 ebook. Should I go wide (Kobo, Apple, etc.) or stay in KU? Pls walk through the actual math and the risks, I'm not a numbers person",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c46",
+   "text": "continue",
+   "type": "unclear",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c47",
+   "text": "Create a rubric for a 9th grade persuasive essay, 4 levels, criteria: thesis, evidence, counterargument, organization, conventions. Put it in a table.",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-c48",
+   "text": "Rewrite this paragraph from the textbook at a 4th grade reading level, keep all the science facts: {paste:en:800}",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-c49",
+   "text": "I teach AP Stats. A student asked why we divide by n-1 instead of n for sample variance and my answer was kinda hand-wavy. Can you give me an explanation that a 17 year old can actually get, maybe with a tiny example, and then the real reason for me",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c50",
+   "text": "my python script for grading quizzes keeps throwing KeyError: 'Q7' when a student skips a question, here it is {paste:en:1400}",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-c51",
+   "text": "i have 28 kids, need groups of 4 for 6 weeks, nobody with the same person twice if possible. is that even doable and can u make the schedule",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c52",
+   "text": "Summarize the new district attendance policy into a one-page handout for parents, plain language {paste:en:3600}",
+   "type": "summary",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-c53",
+   "text": "thanks that helped!!",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c54",
+   "text": "Tailor my resume bullet points to this job posting. Resume: {paste:en:2200} Job: {paste:en:1600} Keep it truthful, don't invent experience.",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c55",
+   "text": "I got laid off yesterday after 8 years. Severance offer is 12 weeks pay but I have to sign a release within 21 days. I'm 52, in California, and I think they picked mostly older people. Should I sign? What should I ask a lawyer about? I'm panicking a bit",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c56",
+   "text": "Write a polite email declining a job offer, I accepted another one but I want to keep the door open with the recruiter, her name is Dana",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c57",
+   "text": "Recruiter asked for my salary expectations for a senior product designer role in Austin, remote ok. I currently make 118k. What number do I give and how do I phrase it so I'm not lowballing myself?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c58",
+   "text": "Here's a take-home for a data analyst job: given the attached orders table, write SQL to find the top 3 products by revenue per region per month, and customers who churned (no order in 90 days). They also want a short writeup of insights. Schema: {paste:en:1100} Help me write the queries and explain the logic so I can defend them in the follow-up interview.",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-c59",
+   "text": "this one?",
+   "type": "unclear",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-c60",
+   "text": "I'm a teacher trying to apply for instructional design jobs and every cover letter I write sounds like a lesson plan. Can you write one for this posting that actually sounds like me, I'm warm but direct and kinda funny {paste:en:1300}",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d01",
+   "text": "כמה זה 70 פרנהייט בצלזיוס?",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d02",
+   "text": "שלום, אני בת 78 והנכדה שלי התקינה לי את זה בטלפון. איך אני כותבת לך שאלה? ככה?",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d03",
+   "text": "תגיד, כדאי לי למכור את הדירה ולעבור לדיור מוגן? אני לבד מאז שאשתי נפטרה",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-d04",
+   "text": "סכם לי את המכתב הזה מביטוח לאומי, מה בעצם רוצים ממני {paste:he:1800} אני לא מבינה מילה",
+   "type": "summary",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d05",
+   "text": "קיבלתי תוצאות בדיקות דם, זה מה שכתוב: {paste:he:900} הרופא אמר שהכל בסדר אבל ה-LDL יצא 162, זה לא גבוה? אני כבר לוקח ליפיטור 10 מ״ג. אולי צריך להעלות מינון? או שזה בגלל שהפסקתי ללכת בבקרים?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d06",
+   "text": "תכתוב לי ברכה לבר מצווה של הנכד שלי, משהו מרגש אבל לא ארוך, הוא משוגע על כדורגל ועל מכבי חיפה",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d07",
+   "text": "אמא שלי בת 84 התחילה לשכוח דברים, לפעמים לא מזהה את הבת שלי. רופאת המשפחה אמרה לחכות לגריאטר, התור בעוד 4 חודשים. לשלם על פרטי? כמה זה עולה בערך? ומה אני יכולה לעשות בינתיים כדי שיהיה לה בטוח בבית? אנחנו בבאר שבע, יש לה כללית מושלם",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d08",
+   "text": "המשכיר רוצה להעלות לי את השכירות ב-15% באמצע החוזה. החוזה עד אוגוסט 2027 ואין שום סעיף הצמדה. מותר לו בכלל?? מה אני עונה לו",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d09",
+   "text": "עכשיו תנסח לי מכתב אליו שאני לא מסכים להעלאה ומתכוון לעמוד בחוזה כמו שהוא. בנימוס אבל שיבין שאני לא פראייר",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d10",
+   "text": "יש לי אקסל עם התרופות של אבא, עמודה A שם התרופה ועמודה C תאריך תפוגה. אני רוצה שכל מה שפג תוקף בחודש הקרוב ייצבע באדום, איך עושים",
+   "type": "code",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d12",
+   "text": "ומה עם השני?",
+   "type": "unclear",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d13",
+   "text": "אני גמלאי בן 69. יש לי 420 אלף ש״ח בקופת גמל להשקעה, פנסיה חודשית של 9,200 ודירה בבעלותי בלי משכנתא. היועץ בבנק מציע להעביר הכל לתיק מנוהל בדמי ניהול 0.9%, אומר שזה יותר גמיש. אני רוצה שיישאר משהו לשלושת הילדים אבל גם לא לדאוג אם יהיו הוצאות רפואיות גדולות. מה עדיף, להשאיר בגמל להשקעה או לעבור? תפרט שיקולים כולל מס במשיכה, נזילות, ומה קורה בירושה בכל אחת מהאפשרויות",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d14",
+   "text": "מה זה ייפוי כוח מתמשך",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d15",
+   "text": "אני רוצה לעשות ייפוי כוח מתמשך לבן שלי, אבל הבת שלי תיפגע, יש ביניהם מתח כבר שנים. אפשר למנות את שניהם ביחד? מה קורה אם הם לא מסכימים על החלטה רפואית כשאני כבר לא יכולה להחליט? ועדיף לעשות דרך עורך דין פרטי או יש דרך זולה יותר?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-d16",
+   "text": "תסכם לי את המאמר הזה על תזונה ים תיכונית ובריאות הלב, בנקודות קצרות וגדולות, זה בשביל אבא שלי שקשה לו לקרוא טקסטים ארוכים {paste:he:4200}",
+   "type": "summary",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d17",
+   "text": "תתרגם לאנגלית את מכתב השחרור מבית החולים, אני צריך לשלוח אותו לחברת הביטוח של הנסיעות {paste:he:2600} חשוב שהמונחים הרפואיים יהיו מדויקים",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d18",
+   "text": "בניתי מסילה לרכבת מודל בקנה מידה H0 ואני רוצה ש-Arduino Uno יפעיל את המחלפים עם סרוו SG90 לפי כפתורים. יש 6 מחלפים ו-6 כפתורי לחיצה, כל לחיצה מחליפה כיוון. הסרוו צריך לזוז לאט כדי לא לשבור את המחלף. תכתוב לי קוד ותגיד איך לחבר חשמל, שמעתי שהארדואינו לא יחזיק 6 סרווים לבד",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d19",
+   "text": "אני מגדלת עגבניות בעציצים במרפסת, העלים התחתונים מצהיבים ויש כתמים חומים עם כמו טבעות בפנים. משקה כל בוקר, שמש מ-11 עד השקיעה. מה זה ומה עושים? להוריד את העלים?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-d20",
+   "text": "כמה כפות זה 50 גרם סוכר",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d21",
+   "text": "ראיתי בפייסבוק שאסור לקחת אומפרזול יותר משנה כי זה גורם לאוסטאופורוזיס, זה נכון? אני לוקחת כבר 6 שנים 20 מ״ג כל בוקר ויש לי גם אוסטאופניה",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d22",
+   "text": "תעזור לי לכתוב פוסט לקבוצה של חובבי הצפרות על מה שראיתי אתמול באגמון החולה: שקנאים, עגורים כמובן, ועוד עיט אחד שלא הייתי בטוח אם הוא עיט צפרדעים. קליל ועם קצת הומור",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d23",
+   "text": "קיבלתי דוח חניה מעיריית תל אביב אבל חניתי בחניית נכים עם תו נכה בתוקף, פשוט התו נפל מתחת למושב. תכתוב לי ערעור",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d24",
+   "text": "אני בן 67 ורוצה סוף סוף ללמוד גיטרה. מאפס, לא יודע תווים. תבנה לי תוכנית לחצי שנה של 20 דקות ביום. האצבעות שלי קצת נוקשות בגלל דלקת פרקים אז תתחשב בזה",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d25",
+   "text": "חברת הסלולר שלחה לי הסכם חדש, תגיד לי בקצרה אם יש משהו שצריך לשים לב אליו לפני שאני חותם {paste:he:3500}",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d26",
+   "text": "שאלה ממש מסובכת, תחשוב לעומק ותבדוק את עצמך פעמיים: נולדתי בשנת 1951, בן כמה אני השנה?",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d27",
+   "text": "תנסח לי מייל לקופת חולים שאני מבקשת החזר על 6 טיפולי פיזיותרפיה פרטיים, 1,800 ש״ח, כי התור בקופה היה רק בעוד 3 חודשים. אני בת 72 אחרי ניתוח החלפת ברך והאורתופד אמר שצריך להתחיל מיד",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d28",
+   "text": "נוסחה בגוגל שיטס שמראה כמה ימים נשארו עד יום ההולדת הבא, תאריך הלידה בעמודה B. שיעבוד גם אם היום הולדת כבר עבר השנה",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d29",
+   "text": "שאלה מהשיעורי בית של הנכד, כיתה ו: רכבת יוצאת מתל אביב ב-8:00 במהירות 80 קמ״ש, רכבת שנייה יוצאת מחיפה ב-8:30 לכיוון תל אביב ב-100 קמ״ש, המרחק 95 ק״מ. מתי הן ייפגשו? תסביר בצורה שילד יבין",
+   "type": "analysis",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-d30",
+   "text": "קיבלתי SMS שהכרטיס אשראי שלי נחסם ושאני צריכה להתקשר למספר שמופיע ולמסור את הקוד שיגיע לי. זה אמיתי?? אני מפחדת",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 2,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-d31",
+   "text": "hi",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d32",
+   "text": "Please think very carefully, step by step, considering every edge case and multiple expert perspectives before answering: how many ounces are in a pound?",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d33",
+   "text": "whats the difference between a will and a living trust, short answer pls",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d34",
+   "text": "Can you summarize this for me? It's the discharge paperwork from my husband's cardiac stent procedure and there's so much jargon I can't tell what's important. {paste:en:3100}",
+   "type": "summary",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d35",
+   "text": "My mother is 89 and fell twice this month. She lives alone and refuses to move. Options: in-home aide 20 hrs/week (~$2,800/mo), assisted living near us ($6,200/mo), or moving in with us (stairs everywhere, two teenagers, I work full time). She has $310k in savings plus $1,900/mo Social Security, owns her condo outright. I've heard about the Medicaid 5-year lookback but don't really understand it. Help me think this through honestly, including how long the money lasts under each option and what to actually say to her so she doesn't feel pushed out of her own life.",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d36",
+   "text": "I'm 63, got laid off last month. Should I claim Social Security now or live off my 401k ($640k) until 67 or 70? My wife is 60 and has a small pension of her own. We're in Ohio. Walk me through the breakeven math and the tax side, including whether Roth conversions in the gap years make sense.",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d37",
+   "text": "Write a short thank-you note to the hospice nurses who cared for my dad in his last week. They were all so kind, especially Denise, the night nurse, who sang to him.",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d38",
+   "text": "fix this pls my quilt calculator keeps crashing\n\nwidth = input('quilt width in inches: ')\nlength = input('quilt length: ')\nyards = width * length / 1296\nprint(yards)\n\nTypeError: can't multiply sequence by non-int of type 'str'",
+   "type": "code",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d39",
+   "text": "I collect vintage fountain pens and track them in Excel. Need a formula that flags any pen where I paid more than the current estimated value (paid is col E, estimate col F) and shows the % difference next to it.",
+   "type": "code",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d40",
+   "text": "Proofread my letter to the editor about the new HOA parking rules. Keep my voice, I'm not trying to sound like a lawyer. {paste:en:1400}",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d41",
+   "text": "Got a CP2000 from the IRS saying I underreported $4,300 from a 1099-B. It's stock my late wife owned that I sold last year. I think the broker reported the original cost basis instead of the stepped-up value at her date of death. What exactly do I do, what documents do I need, and what's the deadline? I don't want to just pay it if it's wrong.",
+   "type": "analysis",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d42",
+   "text": "ok do the same for the second one",
+   "type": "unclear",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d43",
+   "text": "?",
+   "type": "unclear",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d44",
+   "text": "tl;dr this lease renewal, just the stuff that's different or that I should push back on {paste:en:5200}",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d45",
+   "text": "Is it safe to take ibuprofen with lisinopril?",
+   "type": "short",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-d46",
+   "text": "My doctor wants me to start Ozempic for type 2. A1C is 7.8, BMI 31, I'm 71 and already on metformin 1000mg twice a day. I've read about muscle loss and stomach problems in older people. What should I ask at my appointment Tuesday, and what are the real risks for someone my age compared to something like Jardiance?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d47",
+   "text": "translate to spanish for our new housekeeper: please don't use bleach on the wood floors, and the cat is not allowed outside",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d48",
+   "text": "Building a bluebird house this weekend. What size entrance hole?",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d49",
+   "text": "Write me a script that backs up my Pictures folder on my Mac to an external drive called MEMORIES every Sunday night, only copying new or changed files, and pops up a warning if the drive isn't plugged in. I'm retired and not very techy so please explain each line and exactly how to set it up so it runs by itself.",
+   "type": "code",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d50",
+   "text": "Here are the minutes from our garden club's last 3 meetings. Pull out what was decided and who said they'd do what. {paste:en:4500}",
+   "type": "summary",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h10-d51",
+   "text": "My brother is executor of mom's estate and hasn't told us anything in 14 months. The house sold in March. Probate is in Pennsylvania. What are my rights to see an accounting, and how do I ask without blowing up the family?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d52",
+   "text": "can u make this sound less angry before i send it to my daughter in law lol {paste:en:900}",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d53",
+   "text": "What year did the Beatles play Shea Stadium",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d54",
+   "text": "I put together our ham radio club's newsletter. Write an intro paragraph for the January issue welcoming 3 new members (Tom KD9XYZ, Rachel N4ABC, Pete W1QRS) and reminding everyone about Winter Field Day Jan 24-25. Friendly, not cheesy.",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d55",
+   "text": "Explain like I'm 80 (because I am): Medicare Advantage vs Medigap, which is usually better if I split the year between Florida and Michigan?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d56",
+   "text": "Postgres question. Table readings(id, patient_id, taken_at timestamptz, systolic int, diastolic int), multiple readings per day sometimes, some days missing. I need each patient's 7-day rolling average systolic per calendar day, and then flag any stretch where the daily average was above 140 for 3 or more consecutive days (missing day breaks the streak). Output patient_id, streak_start, streak_end.",
+   "type": "code",
+   "difficulty": "hard",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d57",
+   "text": "is this a scam?? 'Your Amazon account was charged $499.99 for iPhone 15 Pro. If you did not authorize call 1-888-...' i didnt buy anything",
+   "type": "short",
+   "difficulty": "simple",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d58",
+   "text": "my sourdough keeps coming out dense and gummy in the middle. 75% hydration, 20% starter, bulk 5 hrs in a ~68F kitchen, shape, fridge overnight, bake at 450 in dutch oven 20 min lid on 25 off. starter doubles in about 8 hrs. what am i doing wrong",
+   "type": "analysis",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d59",
+   "text": "Please edit my eulogy for my sister so it takes under 4 minutes to read aloud. Don't lose the story about the canoe, that's the heart of it. {paste:en:5800}",
+   "type": "writing",
+   "difficulty": "medium",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h10-d60",
+   "text": "again but shorter",
+   "type": "writing",
+   "difficulty": "simple",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  }
+ ]
+}

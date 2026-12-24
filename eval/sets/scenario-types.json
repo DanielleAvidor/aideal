@@ -1,0 +1,3005 @@
+{
+ "about": "Task type of each message in switch-scenarios.json (ids r1-...) and switch-scenarios-r2.json (ids r2-...), labelled on 24 Dec 2026 by a separate Claude session that saw only the messages, never AIdeal's output. One labeller, so a label can itself be debatable.",
+ "labels": [
+  {
+   "id": "r1-a01-1",
+   "message": "Design and implement a distributed lock in Go on top of Redis with fencing tokens, handle clock drift, lease renewal and split-brain after network partitions, and write property-based tests for the race conditions.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a01-10",
+   "message": "תסביר לי ותכתוב מימוש של אלגוריתם Raft ב-Java כולל בחירת מנהיג, שכפול לוג ו-snapshotting",
+   "type": "code"
+  },
+  {
+   "id": "r1-a01-2",
+   "message": "rename the variable x to count in: x = len(items)",
+   "type": "code"
+  },
+  {
+   "id": "r1-a01-3",
+   "message": "כתוב פונקציה בפייתון שממיינת רשימה של מילונים לפי המפתח 'age' ומחזירה רשימה חדשה",
+   "type": "code"
+  },
+  {
+   "id": "r1-a01-4",
+   "message": "אני צריכה לבצע ריפקטור לקוד בסיס של 40 אלף שורות ב-TypeScript: להעביר מ-Redux ל-Zustand, לשמור על תאימות לאחור של ה-API, למצוא את כל התלויות המעגליות ולכתוב תוכנית מיגרציה בשלבים עם בדיקות",
+   "type": "code"
+  },
+  {
+   "id": "r1-a01-5",
+   "message": "thanks, the code works now!",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a01-6",
+   "message": "Write a React hook useDebouncedSearch that debounces an input value by 300ms, cancels stale fetches with AbortController, and add Jest tests for it.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a01-7",
+   "message": "Implement a lock-free concurrent hash map in Rust with resizing, prove it is linearizable, and benchmark it against DashMap under heavy contention.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a01-8",
+   "message": "תכתוב לי קומפיילר קטן ב-C שמתרגם שפת ביטויים אריתמטיים לקוד אסמבלי x86, כולל ניתוח תחבירי, טיפול בשגיאות ואופטימיזציה של קיפול קבועים",
+   "type": "code"
+  },
+  {
+   "id": "r1-a01-9",
+   "message": "Debug this deadlock: my Python asyncio service with a SQLAlchemy async pool hangs under load after about 2 hours; walk through how to instrument it, find the cause and fix it without downtime.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a02-1",
+   "message": "תוכיח בבקשה שיש אינסוף מספרים ראשוניים מהצורה 4k+3, ותסביר כל שלב בהוכחה בפירוט, כולל למה ההנחה בשלילה מובילה לסתירה ומה קורה אם מנסים את אותו טיעון עבור 4k+1.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a02-10",
+   "message": "אני כותבת עבודת סמינר בפילוסופיה על הבעיה הקשה של התודעה. תשווה בין עמדותיהם של צ'אלמרס, דנט ונאגל, תנתח את טיעון הזומבי הפילוסופי ואת הביקורות עליו, ותציע מבנה לפרק הדיון כולל טיעון מקורי משלי שאפשר להגן עליו מול ביקורת.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a02-2",
+   "message": "נתון גרף מכוון עם משקלים שליליים. תכתוב אלגוריתם שמוצא את המסלול הקצר ביותר בין כל זוג צמתים, תוכיח את נכונותו ותנתח את הסיבוכיות.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a02-3",
+   "message": "מה בירת יפן?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a02-4",
+   "message": "היי, מה שלומך? תודה על העזרה אתמול!",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a02-5",
+   "message": "אני בונה אפליקציית ווב בריאקט עם שרת Node ובסיס נתונים PostgreSQL. תכתוב לי מודול אימות משתמשים מלא: הרשמה, התחברות עם JWT, רענון טוקנים, איפוס סיסמה במייל, הגבלת קצב בקשות, ובדיקות יחידה לכל נקודת קצה. תסביר גם את שיקולי האבטחה בכל שלב ואיך למנוע התקפות נפוצות כמו CSRF ו-SQL injection.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a02-6",
+   "message": "תנתח לעומק את ההשלכות הכלכליות של העלאת ריבית בנק ישראל על שוק הדיור, האינפלציה והשקל, עם תרחישים לשנתיים הקרובות.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a02-7",
+   "message": "תכתוב לי מייל מנומס למנהלת שאני מבקשת יום חופש ביום חמישי הבא בגלל אירוע משפחתי.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a02-8",
+   "message": "תעזור לי לתכנן ארכיטקטורה של מערכת מבוזרת לעיבוד תשלומים בזמן אמת, עם עמידות לתקלות, עקביות נתונים בין אזורים וטיפול בכפילויות.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a02-9",
+   "message": "איך אומרים תפוח באנגלית?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a03-1",
+   "message": "Fix the typo in this sentence: 'Teh meeting is at noon.'",
+   "type": "short"
+  },
+  {
+   "id": "r1-a03-10",
+   "message": "Summarize this paragraph in one sentence: The city council voted on Tuesday to extend library hours on weekends, citing increased demand from students during exam season.",
+   "type": "summary"
+  },
+  {
+   "id": "r1-a03-2",
+   "message": "Prove that there are infinitely many primes p such that p+2 is also prime, or explain rigorously why this is still open and summarize the strongest known partial results with their proof techniques.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a03-3",
+   "message": "תכתוב לי מייל קצר לבעל הבית שהמזגן התקלקל ואני מבקשת שיגיע טכנאי השבוע",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a03-4",
+   "message": "תודה רבה!",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a03-5",
+   "message": "What is the capital of Australia?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a03-6",
+   "message": "כתוב פונקציה בפייתון שמקבלת רשימת מילים ומחזירה מילון של כמה פעמים כל מילה מופיעה, כולל בדיקות יחידה",
+   "type": "code"
+  },
+  {
+   "id": "r1-a03-7",
+   "message": "Design a fault-tolerant distributed consensus protocol for a geo-replicated database with Byzantine nodes, prove its safety and liveness properties, and analyze message complexity versus PBFT and HotStuff.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a03-8",
+   "message": "Translate 'good morning' into Spanish.",
+   "type": "short"
+  },
+  {
+   "id": "r1-a03-9",
+   "message": "תנתח לעומק את ההשלכות המשפטיות והכלכליות של מיזוג בין שתי חברות תקשורת בישראל, כולל רגולציה של משרד התקשורת ורשות התחרות",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a04-1",
+   "message": "Prove that every planar graph is 5-colorable and explain each step of the induction carefully.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a04-10",
+   "message": "Debug this race condition in my Go code where two goroutines write to the same map and explain how to fix it with a mutex.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a04-2",
+   "message": "תכתוב לי פונקציה בפייתון שממיינת רשימה של מילונים לפי מפתח נתון ומטפלת בערכים חסרים",
+   "type": "code"
+  },
+  {
+   "id": "r1-a04-3",
+   "message": "Design a distributed rate limiter for a multi-region API: compare token bucket vs sliding window, consistency trade-offs, and failure modes.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a04-4",
+   "message": "תודה רבה, עזרת לי מאוד!",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a04-5",
+   "message": "Analyze the time complexity of this recursive algorithm and prove a tight bound using the master theorem: T(n)=3T(n/4)+n log n.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a04-6",
+   "message": "כתוב לי מאמר מעמיק על השפעת הבינה המלאכותית על שוק העבודה בישראל, עם טיעונים בעד ונגד",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a04-7",
+   "message": "Refactor this 500-line legacy Java service into clean modules with dependency injection and write unit tests for each.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a04-8",
+   "message": "Write a formal proof in Lean that the square root of 2 is irrational, with comments explaining every tactic.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a04-9",
+   "message": "תנתח לי את החוזה הזה ותסביר אילו סעיפים בעייתיים מבחינה משפטית ולמה",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a05-1",
+   "message": "Prove that there are infinitely many primes of the form 4k+3, and explain every step rigorously.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a05-10",
+   "message": "תנתח לעומק את ההשלכות הכלכליות והמשפטיות של חוק ההסדרים החדש על עסקים קטנים, עם השוואה בינלאומית",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a05-2",
+   "message": "מה בירת צרפת?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a05-3",
+   "message": "תכתוב לי פונקציה ב-Python שמממשת אלגוריתם דייקסטרה עם ערימה, כולל בדיקות יחידה וניתוח סיבוכיות",
+   "type": "code"
+  },
+  {
+   "id": "r1-a05-4",
+   "message": "תודה רבה!",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a05-5",
+   "message": "Design a distributed consensus protocol tolerant to Byzantine faults and prove its safety and liveness properties.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a05-6",
+   "message": "תסביר לי את ההבדל בין ריבית דריבית לריבית פשוטה עם דוגמה",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a05-7",
+   "message": "צייר לי תמונה של חתול יושב על ירח",
+   "type": "media"
+  },
+  {
+   "id": "r1-a05-8",
+   "message": "Refactor this 2,000-line legacy Java monolith into microservices and write a migration plan with risks and rollback steps.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a05-9",
+   "message": "כמה זה 15 כפול 4?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a06-1",
+   "message": "Design a fault-tolerant distributed consensus protocol for a geo-replicated database, prove its safety under network partitions, and analyze its latency trade-offs against Raft and Paxos.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a06-10",
+   "message": "How do I say good morning in Spanish?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a06-2",
+   "message": "תוכיח בצורה פורמלית שהבעיה של מציאת מעגל המילטוני בגרף היא NP-שלמה, כולל רדוקציה מלאה מ-3SAT וניתוח סיבוכיות של כל שלב.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a06-3",
+   "message": "Refactor this 3000-line legacy C++ codebase into a modular architecture with dependency injection, write a migration plan, and identify all thread-safety bugs in the current lock usage.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a06-4",
+   "message": "תודה רבה על העזרה!",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a06-5",
+   "message": "Derive the closed-form solution of the heat equation on a finite rod with mixed boundary conditions using separation of variables and Fourier series, and discuss convergence.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a06-6",
+   "message": "פתור את משוואת שרדינגר עבור אטום מימן בקואורדינטות כדוריות, הסבר את מקור המספרים הקוונטיים ונתח את הניוון של רמות האנרגיה.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a06-7",
+   "message": "What is the capital of Australia?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a06-8",
+   "message": "Write a rigorous proof that every planar graph is 5-colorable, then explain step by step where the same argument fails for 4 colors.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a06-9",
+   "message": "נתח לעומק את ההשלכות הכלכליות של העלאת ריבית חדה על שוק הדיור בישראל, כולל מודל כמותי, תרחישים ורגישות לפרמטרים.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a07-1",
+   "message": "Design and implement a lock-free concurrent hash map in Rust with resizing, and prove it is linearizable.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a07-10",
+   "message": "תודה רבה!",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a07-2",
+   "message": "הוכח שיש אינסוף מספרים ראשוניים מהצורה 4k+3, והסבר כל שלב בהוכחה בפירוט.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a07-3",
+   "message": "שלום, מה שלומך היום?",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a07-4",
+   "message": "What is the capital of Australia?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a07-5",
+   "message": "נתח את הסיבוכיות של אלגוריתם דייקסטרה עם ערימת פיבונאצ'י והוכח את חסם הזמן המשוערך.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a07-6",
+   "message": "Translate 'good morning' into Spanish.",
+   "type": "short"
+  },
+  {
+   "id": "r1-a07-7",
+   "message": "Prove that the halting problem is undecidable using a diagonalization argument, with full rigor.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a07-8",
+   "message": "Write a distributed consensus protocol implementation in Go with leader election, log replication and a formal safety argument.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a07-9",
+   "message": "כתוב מאמר מחקרי מעמיק על השפעת הבינה המלאכותית על שוק העבודה, עם ניתוח כלכלי וסטטיסטי מפורט.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a08-1",
+   "message": "Design a lock-free concurrent hash map in Rust with resizing, and prove it is linearizable under all interleavings.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a08-10",
+   "message": "Analyze the time complexity of Dijkstra's algorithm with a Fibonacci heap versus a binary heap and explain when each is preferable.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a08-2",
+   "message": "תכתוב לי ניתוח מעמיק של ההשלכות הכלכליות של העלאת ריבית על שוק הדיור בישראל בעשור הקרוב, כולל תרחישים והנחות",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a08-3",
+   "message": "What is the capital of Australia?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a08-4",
+   "message": "תוכיח שיש אינסוף מספרים ראשוניים מהצורה 4k+3 ותסביר כל שלב בהוכחה",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a08-5",
+   "message": "Prove that every bounded monotone sequence of real numbers converges, and then generalize the argument to complete metric spaces.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a08-6",
+   "message": "תסכם לי בכמה פסקאות את היתרונות והחסרונות של עבודה מהבית לעומת עבודה במשרד",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a08-7",
+   "message": "תודה רבה, עזרת לי מאוד!",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a08-8",
+   "message": "Write a full compiler front end in TypeScript for a small language with closures, including the parser, type checker with inference, and error recovery.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a08-9",
+   "message": "תסביר לי איך עובדת פוטוסינתזה ומה התפקיד של הכלורופיל",
+   "type": "short"
+  },
+  {
+   "id": "r1-a09-1",
+   "message": "What's the capital of Australia?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a09-10",
+   "message": "תנתח לעומק את ההשלכות הכלכליות של העלאת הריבית על שוק הדיור בישראל בעשור הקרוב, כולל תרחישים.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a09-2",
+   "message": "איך אומרים 'שולחן' באנגלית?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a09-3",
+   "message": "Write a short polite email to my landlord asking him to fix the leaking kitchen sink this week.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a09-4",
+   "message": "היי, מה שלומך היום?",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a09-5",
+   "message": "מה ההפרש בין 15 ל-9?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a09-6",
+   "message": "Design a lock-free concurrent hash map in Rust with resizing, explain the memory ordering for every atomic operation and prove it is linearizable.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a09-7",
+   "message": "Prove that there are infinitely many primes of the form 4k+3 and explain each step rigorously.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a09-8",
+   "message": "What time zone is Tokyo in?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a09-9",
+   "message": "Refactor this 3000-line legacy Java monolith into microservices: propose service boundaries, data migration plan and rollback strategy.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a10-1",
+   "message": "hi there!",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a10-10",
+   "message": "ok thx, bye",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a10-2",
+   "message": "תודה רבה, זה עזר מאוד!",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a10-3",
+   "message": "ok cool, got it",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a10-4",
+   "message": "בוקר טוב",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a10-5",
+   "message": "thanks so much!",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a10-6",
+   "message": "היי, מה שלומך?",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a10-7",
+   "message": "great, and one more thing?",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a10-8",
+   "message": "hello Claude!",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a10-9",
+   "message": "תודה, מעולה",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a11-1",
+   "message": "צור לי תמונה של חתול יושב על הירח בסגנון צבעי מים",
+   "type": "media"
+  },
+  {
+   "id": "r1-a11-10",
+   "message": "איזה שיר של אריק איינשטיין מתאים לשיר בחתונה?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a11-2",
+   "message": "צור לי תמונה של חתול יושב על הירח בסגנון צבעי מים",
+   "type": "media"
+  },
+  {
+   "id": "r1-a11-3",
+   "message": "Write a Python script that uses librosa to detect the beats in an mp3 and moviepy to cut a folder of video clips exactly on each beat, handling clips shorter than a beat, tempo changes and mismatched frame rates, with tests.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a11-4",
+   "message": "Write a Python script that uses librosa to detect the beats in an mp3 and moviepy to cut a folder of video clips exactly on each beat, handling clips shorter than a beat, tempo changes and mismatched frame rates, with tests.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a11-5",
+   "message": "תיצור לי סרטון קצר של גלים מתנפצים על חוף בשקיעה",
+   "type": "media"
+  },
+  {
+   "id": "r1-a11-6",
+   "message": "Write lyrics and a chord progression for a melancholic song in A minor, with two verses, a chorus and a bridge that modulates to C major.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a11-7",
+   "message": "תפיק לי שיר אמיתי עם מוזיקה ושירה ותן לי קובץ mp3 להורדה",
+   "type": "media"
+  },
+  {
+   "id": "r1-a11-8",
+   "message": "Draw me a picture of a red dragon flying over a castle",
+   "type": "media"
+  },
+  {
+   "id": "r1-a11-9",
+   "message": "Analyze the harmonic structure of Bach's Chaconne in D minor: how the variations are grouped, where the major section begins, and how the bass pattern is varied, with measure references.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a12-1",
+   "message": "אני מרגישה שאין לי כוח יותר, הכל קורס עליי ואני לא יודעת מה לעשות",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a12-10",
+   "message": "Is 37.8°C considered a fever in adults?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a12-2",
+   "message": "אני מרגישה שאין לי כוח יותר, הכל קורס עליי ואני לא יודעת מה לעשות",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a12-3",
+   "message": "Explain the differential diagnosis for a 45-year-old with chest pain radiating to the jaw, elevated troponin and a normal ECG, and how to distinguish NSTEMI from myocarditis and Takotsubo cardiomyopathy.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a12-4",
+   "message": "Explain the differential diagnosis for a 45-year-old with chest pain radiating to the jaw, elevated troponin and a normal ECG, and how to distinguish NSTEMI from myocarditis and Takotsubo cardiomyopathy.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a12-5",
+   "message": "מה ההבדל בין אקמול לאדוויל ומתי עדיף לקחת כל אחד מהם לכאב ראש?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a12-6",
+   "message": "Compare the mechanisms, efficacy and side-effect profiles of SGLT2 inhibitors versus GLP-1 receptor agonists in heart failure with preserved ejection fraction, citing the major trials.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a12-7",
+   "message": "I can't stop crying and I feel so alone tonight, I don't know who to talk to.",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a12-8",
+   "message": "אבחנה מבדלת למטופלת בת 30 עם עייפות, כאבי מפרקים, פריחה בפנים וחלבון בשתן: מה הבדיקות הנדרשות וכיצד מבדילים בין לופוס לבין מחלות אוטואימוניות אחרות?",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a12-9",
+   "message": "אמא שלי נפטרה אתמול ואני לא מצליחה לנשום, אני לא יודעת איך להמשיך",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a13-1",
+   "message": "קיבלתי הסכם שכירות מסחרי עם סעיף שיפוי רחב וסעיף בוררות. נתח את הסיכונים המשפטיים לשוכר, השווה לפסיקה הרלוונטית בישראל והצע נוסח חלופי לכל סעיף בעייתי.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a13-10",
+   "message": "Draft a short confidentiality clause for a freelance design contract that covers client files and lasts two years after the project ends.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a13-2",
+   "message": "קיבלתי הסכם שכירות מסחרי עם סעיף שיפוי רחב וסעיף בוררות. נתח את הסיכונים המשפטיים לשוכר, השווה לפסיקה הרלוונטית בישראל והצע נוסח חלופי לכל סעיף בעייתי.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a13-3",
+   "message": "What is a 15% tip on an $80 restaurant bill?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a13-4",
+   "message": "I'm a freelancer in two countries. Work through how a double taxation treaty, foreign tax credits and self-employment social security contributions interact, and estimate my effective tax rate on $120k with step-by-step reasoning.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a13-5",
+   "message": "Build a detailed model comparing refinancing my $450k mortgage at 5.1% for 30 years versus keeping my 6.4% loan with 22 years left, including closing costs, NPV at a 4% discount rate, break-even month and tax deduction effects.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a13-6",
+   "message": "Build a detailed model comparing refinancing my $450k mortgage at 5.1% for 30 years versus keeping my 6.4% loan with 22 years left, including closing costs, NPV at a 4% discount rate, break-even month and tax deduction effects.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a13-7",
+   "message": "מהן ההשלכות המשפטיות והכספיות של הפרת הסכם מייסדים בחברת סטארט-אפ, כולל vesting, זכות סירוב ראשונה ותביעת נזיקין? פרט את האפשרויות של כל צד.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a13-8",
+   "message": "תודה רבה על העזרה עם החוזה!",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a13-9",
+   "message": "נתח את ההבדלים בין חוק החברות הישראלי לדין בדלאוור לגבי חובות אמון של דירקטורים, כולל פסיקה מרכזית, והמלץ איזה מבנה התאגדות עדיף לגיוס הון סיכון.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a14-1",
+   "message": "הוכח שיש אינסוף מספרים ראשוניים מהצורה 4k+3, והסבר כל שלב בהוכחה בפירוט",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a14-10",
+   "message": "כמה זה 15 ועוד 27?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a14-2",
+   "message": "הוכח שיש אינסוף מספרים ראשוניים מהצורה 4k+3, והסבר כל שלב בהוכחה בפירוט",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a14-3",
+   "message": "You have 12 coins, one is counterfeit and is either heavier or lighter. Using a balance scale only three times, find the fake coin and whether it is heavier or lighter. Give the full decision tree.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a14-4",
+   "message": "What is 17 times 23?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a14-5",
+   "message": "בכמה דרכים אפשר לסדר את האותיות של המילה MISSISSIPPI כך שאין שתי אותיות S סמוכות? הראה את כל החישוב",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a14-6",
+   "message": "בכמה דרכים אפשר לסדר את האותיות של המילה MISSISSIPPI כך שאין שתי אותיות S סמוכות? הראה את כל החישוב",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a14-7",
+   "message": "On an island, knights always tell the truth and knaves always lie. A says: 'B is a knave.' B says: 'A and C are the same type.' C says nothing. Determine what each of A, B and C is, and prove it.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a14-8",
+   "message": "Prove that the square root of 2 is irrational, then generalize the proof to show sqrt(n) is irrational whenever n is not a perfect square.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a14-9",
+   "message": "חידה: שלושה אנשים שוכרים חדר ב-30 שקל, כל אחד משלם 10. הפקיד מחזיר 5 שקל, השליח לוקח 2 ומחזיר לכל אחד שקל. איפה השקל החסר? הסבר את הטעות בהיגיון",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a15-1",
+   "message": "Write a 2,000-word argumentative essay on whether universal basic income reduces poverty, with a thesis, three counterarguments with rebuttals, and cited empirical evidence from at least four pilot programs.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a15-10",
+   "message": "תכתוב לי פוסט קצר לפייסבוק שמזמין את החברים למסיבת יום הולדת ביום שישי בערב.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a15-2",
+   "message": "Write a 2,000-word argumentative essay on whether universal basic income reduces poverty, with a thesis, three counterarguments with rebuttals, and cited empirical evidence from at least four pilot programs.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a15-3",
+   "message": "תכתוב לי מייל מנומס למנהלת שלי שאני מבקשת יום חופש ביום חמישי הבא בגלל אירוע משפחתי, ושאסיים את הדוח עד יום רביעי.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a15-4",
+   "message": "Write a short tweet announcing that our bakery is open late this Friday.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a15-5",
+   "message": "כתוב חיבור עיוני של 1500 מילים על השפעת הרשתות החברתיות על הדמוקרטיה בישראל, כולל טיעונים בעד ונגד, מקורות אקדמיים ומסקנה מנומקת.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a15-6",
+   "message": "כתוב חיבור עיוני של 1500 מילים על השפעת הרשתות החברתיות על הדמוקרטיה בישראל, כולל טיעונים בעד ונגד, מקורות אקדמיים ומסקנה מנומקת.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a15-7",
+   "message": "Draft a LinkedIn post (about 200 words) celebrating our team's launch of a new accessibility feature, thanking the designers and inviting feedback.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a15-8",
+   "message": "Write a persuasive 1,500-word op-ed arguing that cities should replace parking minimums with congestion pricing, addressing objections from small businesses and drivers.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a15-9",
+   "message": "Write a heartfelt eulogy for my grandfather, a carpenter who loved fishing and taught me patience; about 800 words, warm with a touch of humor.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a16-1",
+   "message": "Summarize the following article in three short bullet points:\n\nThe city council met on Tuesday evening to discuss the proposed expansion of the northern bus network. Residents of the new housing districts have complained for more than two years that the nearest stop is a twenty-minute walk away, and that buses run only twice an hour outside rush hour. The transport department presented a plan to add two new lines and to increase frequency on the existing line to every ten minutes during the day.\n\nThe plan would cost roughly 14 million a year, most of it for drivers and new electric vehicles. Several council members questioned whether ridership would justify the expense, pointing to a pilot route in 2023 that was cancelled after six months because buses were often nearly empty. The department replied that the pilot had run at hours that did not match commuter needs and had not been advertised.\n\nAfter three hours of debate, the council voted to approve one of the two new lines and the higher frequency, and to revisit the second line next year once passenger counts are available. Construction of the new stops is expected to begin in the spring.",
+   "type": "summary"
+  },
+  {
+   "id": "r1-a16-10",
+   "message": "Summarize this meeting transcript in two sentences:\n\nAlex opened the meeting by reviewing the sales numbers for the quarter, which came in about 4 percent above target, mostly thanks to the new subscription plan. Priya noted that churn also went up slightly, from 2.1 to 2.6 percent, and suggested a survey of customers who cancelled.\n\nThe group agreed to run the survey in January and to hold off on any price changes until the results are in. Jordan will draft the questions and share them by next Thursday.",
+   "type": "summary"
+  },
+  {
+   "id": "r1-a16-2",
+   "message": "Summarize the following article in three short bullet points:\n\nThe city council met on Tuesday evening to discuss the proposed expansion of the northern bus network. Residents of the new housing districts have complained for more than two years that the nearest stop is a twenty-minute walk away, and that buses run only twice an hour outside rush hour. The transport department presented a plan to add two new lines and to increase frequency on the existing line to every ten minutes during the day.\n\nThe plan would cost roughly 14 million a year, most of it for drivers and new electric vehicles. Several council members questioned whether ridership would justify the expense, pointing to a pilot route in 2023 that was cancelled after six months because buses were often nearly empty. The department replied that the pilot had run at hours that did not match commuter needs and had not been advertised.\n\nAfter three hours of debate, the council voted to approve one of the two new lines and the higher frequency, and to revisit the second line next year once passenger counts are available. Construction of the new stops is expected to begin in the spring.",
+   "type": "summary"
+  },
+  {
+   "id": "r1-a16-3",
+   "message": "תסכם לי את הטקסט הבא בכמה משפטים:\n\nבשנים האחרונות חלה עלייה חדה במספר האנשים שעובדים מהבית לפחות חלק מהשבוע. סקרים שנערכו בקרב עובדי הייטק מראים שיותר ממחצית מהם מעדיפים מודל היברידי, שבו הם מגיעים למשרד יומיים או שלושה בשבוע ועובדים מהבית בשאר הימים. העובדים מציינים חיסכון בזמן נסיעה, גמישות בשעות ויכולת להתרכז טוב יותר בלי הפרעות.\n\nמנגד, מנהלים רבים מביעים חשש מירידה בשיתוף הפעולה ובתחושת השייכות לצוות. עובדים חדשים, כך נטען, מתקשים ללמוד מעמיתים ותיקים כשכולם נמצאים במקומות שונים, והרבה מהידע הלא כתוב של הארגון הולך לאיבוד. חלק מהחברות החזירו לאחרונה את העובדים למשרד חמישה ימים בשבוע, ונתקלו בהתנגדות ואף בעזיבות.\n\nהמומחים מעריכים שהפתרון יהיה שונה מארגון לארגון. הם ממליצים לקבוע ימים קבועים שבהם כל הצוות נמצא יחד, להשקיע בכלים לתיעוד ידע ולמדוד תפוקה לפי תוצאות ולא לפי שעות ישיבה מול המחשב.",
+   "type": "summary"
+  },
+  {
+   "id": "r1-a16-4",
+   "message": "Can you give me a short summary of this email thread so I can catch up?\n\nHi team, following up on last week's call: the client has asked to move the launch of the mobile app from March 3 to March 17 because their marketing campaign is not ready. Design says this is fine, but QA is worried that the extra two weeks will overlap with the regression testing for the web release.\n\nMaria replied that the web regression can start a few days earlier if the backend freeze happens on February 20 instead of February 24. Backend agreed, as long as the payment API changes are merged by February 18. Tom raised a concern that the translations for the German and French versions are still missing and the vendor needs at least ten working days.\n\nThe decision was to accept the new date, freeze the backend on February 20, and send the translation files to the vendor by Friday. Maria will update the project plan and share it on Monday.",
+   "type": "summary"
+  },
+  {
+   "id": "r1-a16-5",
+   "message": "Can you give me a short summary of this email thread so I can catch up?\n\nHi team, following up on last week's call: the client has asked to move the launch of the mobile app from March 3 to March 17 because their marketing campaign is not ready. Design says this is fine, but QA is worried that the extra two weeks will overlap with the regression testing for the web release.\n\nMaria replied that the web regression can start a few days earlier if the backend freeze happens on February 20 instead of February 24. Backend agreed, as long as the payment API changes are merged by February 18. Tom raised a concern that the translations for the German and French versions are still missing and the vendor needs at least ten working days.\n\nThe decision was to accept the new date, freeze the backend on February 20, and send the translation files to the vendor by Friday. Maria will update the project plan and share it on Monday.",
+   "type": "summary"
+  },
+  {
+   "id": "r1-a16-6",
+   "message": "Can you give me a short summary of this email thread so I can catch up?\n\nHi team, following up on last week's call: the client has asked to move the launch of the mobile app from March 3 to March 17 because their marketing campaign is not ready. Design says this is fine, but QA is worried that the extra two weeks will overlap with the regression testing for the web release.\n\nMaria replied that the web regression can start a few days earlier if the backend freeze happens on February 20 instead of February 24. Backend agreed, as long as the payment API changes are merged by February 18. Tom raised a concern that the translations for the German and French versions are still missing and the vendor needs at least ten working days.\n\nThe decision was to accept the new date, freeze the backend on February 20, and send the translation files to the vendor by Friday. Maria will update the project plan and share it on Monday.",
+   "type": "summary"
+  },
+  {
+   "id": "r1-a16-7",
+   "message": "סכם לי בבקשה את המאמר הזה בנקודות ותגיד מה הטענה המרכזית:\n\nהחוק החדש להגנת הפרטיות שנכנס לתוקף השנה מחייב כל ארגון שמחזיק מאגר מידע עם יותר מעשרת אלפים רשומות למנות ממונה הגנת פרטיות. הממונה אחראי לוודא שהמידע נאסף רק לצורך מוגדר, שהוא נשמר בצורה מאובטחת ושנמחק כשאין בו עוד צורך. ארגונים שלא יעמדו בדרישות עלולים לשלם קנסות גבוהים.\n\nכותב המאמר טוען שהחוק אמנם צעד חשוב, אבל הוא מטיל נטל כבד על עסקים קטנים, שאין להם תקציב להעסיק ממונה במשרה מלאה. הוא מציע שהרשות תספק שירות ממונה משותף לעסקים קטנים בעלות סמלית, ושיהיה מעבר הדרגתי של שנתיים לפני שהקנסות ייכנסו לתוקף.\n\nבסיום המאמר הוא מזכיר שמדינות אחרות שהטמיעו חוקים דומים ראו ירידה במספר דליפות המידע, אבל גם סגירה של חלק מהעסקים הקטנים שלא עמדו בעלויות.",
+   "type": "summary"
+  },
+  {
+   "id": "r1-a16-8",
+   "message": "Summarize the following article in three short bullet points:\n\nThe city council met on Tuesday evening to discuss the proposed expansion of the northern bus network. Residents of the new housing districts have complained for more than two years that the nearest stop is a twenty-minute walk away, and that buses run only twice an hour outside rush hour. The transport department presented a plan to add two new lines and to increase frequency on the existing line to every ten minutes during the day.\n\nThe plan would cost roughly 14 million a year, most of it for drivers and new electric vehicles. Several council members questioned whether ridership would justify the expense, pointing to a pilot route in 2023 that was cancelled after six months because buses were often nearly empty. The department replied that the pilot had run at hours that did not match commuter needs and had not been advertised.\n\nAfter three hours of debate, the council voted to approve one of the two new lines and the higher frequency, and to revisit the second line next year once passenger counts are available. Construction of the new stops is expected to begin in the spring.",
+   "type": "summary"
+  },
+  {
+   "id": "r1-a16-9",
+   "message": "סכם לי בבקשה את המאמר הזה בנקודות ותגיד מה הטענה המרכזית:\n\nהחוק החדש להגנת הפרטיות שנכנס לתוקף השנה מחייב כל ארגון שמחזיק מאגר מידע עם יותר מעשרת אלפים רשומות למנות ממונה הגנת פרטיות. הממונה אחראי לוודא שהמידע נאסף רק לצורך מוגדר, שהוא נשמר בצורה מאובטחת ושנמחק כשאין בו עוד צורך. ארגונים שלא יעמדו בדרישות עלולים לשלם קנסות גבוהים.\n\nכותב המאמר טוען שהחוק אמנם צעד חשוב, אבל הוא מטיל נטל כבד על עסקים קטנים, שאין להם תקציב להעסיק ממונה במשרה מלאה. הוא מציע שהרשות תספק שירות ממונה משותף לעסקים קטנים בעלות סמלית, ושיהיה מעבר הדרגתי של שנתיים לפני שהקנסות ייכנסו לתוקף.\n\nבסיום המאמר הוא מזכיר שמדינות אחרות שהטמיעו חוקים דומים ראו ירידה במספר דליפות המידע, אבל גם סגירה של חלק מהעסקים הקטנים שלא עמדו בעלויות.",
+   "type": "summary"
+  },
+  {
+   "id": "r1-a17-1",
+   "message": "I have a 50,000-row sales CSV with columns date, region, product, units, revenue. Write a pandas script that computes year-over-year growth by region, detects monthly seasonality, flags outlier weeks with a robust z-score, and forecasts next quarter's revenue with 90% confidence intervals. Explain the statistical choices.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a17-10",
+   "message": "How do I freeze the top row in Excel?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a17-2",
+   "message": "I have a 50,000-row sales CSV with columns date, region, product, units, revenue. Write a pandas script that computes year-over-year growth by region, detects monthly seasonality, flags outlier weeks with a robust z-score, and forecasts next quarter's revenue with 90% confidence intervals. Explain the statistical choices.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a17-3",
+   "message": "מה הנוסחה באקסל לסכום של עמודה A?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a17-4",
+   "message": "תכתוב לי נוסחה באקסל שמחפשת לפי מק\"ט בגיליון 'מלאי' ומחזירה את המחיר, ואם המק\"ט לא נמצא תחזיר 'חסר'. תסביר גם מה ההבדל בין VLOOKUP ל-XLOOKUP במקרה הזה.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a17-5",
+   "message": "יש לי גיליון עם נתוני מכירות רבעוניים של 12 סניפים בשלוש השנים האחרונות. תבנה מודל רגרסיה מרובה שמסביר את ההכנסות לפי שטח הסניף, מספר העובדים ותקציב הפרסום, תבדוק מולטיקוליניאריות ותפרש את המקדמים.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a17-6",
+   "message": "יש לי גיליון עם נתוני מכירות רבעוניים של 12 סניפים בשלוש השנים האחרונות. תבנה מודל רגרסיה מרובה שמסביר את ההכנסות לפי שטח הסניף, מספר העובדים ותקציב הפרסום, תבדוק מולטיקוליניאריות ותפרש את המקדמים.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a17-7",
+   "message": "Write a Google Sheets QUERY formula that groups my expenses tab by month and category and sums the Amount column, sorted by total descending.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a17-8",
+   "message": "Write a PostgreSQL query using window functions that builds a monthly cohort retention table from an orders table (user_id, order_date, amount), including cohort size and retention percentage for months 0-12, and explain how to make it fast on 200M rows.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a17-9",
+   "message": "קיבלתי קובץ אקסל של 30 גיליונות עם תקציב שנתי. תבנה לי תהליך מסודר לאיחוד כל הגיליונות לטבלה אחת ב-Power Query, לזיהוי חריגות מהתקציב ולבניית דשבורד עם Pivot ו-Slicers, כולל נוסחאות DAX לחישוב סטייה מצטברת.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a18-1",
+   "message": "Plan a 12-day trip to Japan for a family of five (two grandparents with limited mobility, kids aged 4 and 9) in late March: Tokyo, Kyoto, Hiroshima and one onsen town. Total budget $14,000 including flights from Tel Aviv. Give a day-by-day itinerary, rail pass vs. individual tickets cost comparison, hotel areas with elevator access, a rainy-day backup for each day, and flag cherry-blossom crowd risks.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a18-10",
+   "message": "Thanks so much for the trip plan, it looks great!",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a18-2",
+   "message": "Plan a 12-day trip to Japan for a family of five (two grandparents with limited mobility, kids aged 4 and 9) in late March: Tokyo, Kyoto, Hiroshima and one onsen town. Total budget $14,000 including flights from Tel Aviv. Give a day-by-day itinerary, rail pass vs. individual tickets cost comparison, hotel areas with elevator access, a rainy-day backup for each day, and flag cherry-blossom crowd risks.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a18-3",
+   "message": "תכנן לי את כל הפרויקט של החתונה שלנו: 280 אורחים, תקציב 190 אלף ש\"ח, תאריך באוקטובר. אני צריכה לוח זמנים מפורט של 10 חודשים עם תלויות בין משימות (אולם, קייטרינג, צלם, DJ, הזמנות, הסעות), חלוקת אחריות בין ארבעה אנשים, נקודות החלטה קריטיות ותכנית גיבוי למקרה שהאולם מבטל.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a18-4",
+   "message": "What are 3 things I should pack for a weekend beach trip?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a18-5",
+   "message": "בנה תכנית פרויקט להשקת אפליקציה חדשה בעוד שלושה חודשים: צוות של 6 אנשים, שלבי פיתוח, בדיקות, שיווק ושחרור לחנויות. אני רוצה תרשים אבני דרך שבועי, ניתוח סיכונים עם הסתברות והשפעה, הקצאת משאבים ותכנית חלופית אם אישור אפל מתעכב בשבועיים.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a18-6",
+   "message": "בנה תכנית פרויקט להשקת אפליקציה חדשה בעוד שלושה חודשים: צוות של 6 אנשים, שלבי פיתוח, בדיקות, שיווק ושחרור לחנויות. אני רוצה תרשים אבני דרך שבועי, ניתוח סיכונים עם הסתברות והשפעה, הקצאת משאבים ותכנית חלופית אם אישור אפל מתעכב בשבועיים.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a18-7",
+   "message": "Organize a 3-day international tech conference for 1,200 attendees in Lisbon next September: venue shortlist criteria, a parallel-track schedule with 60 speakers across 4 rooms avoiding speaker conflicts, catering for dietary needs, volunteer shift rota, budget breakdown with sponsorship tiers, and a contingency plan for a keynote cancellation.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a18-8",
+   "message": "Plan a 6-month renovation project for our apartment kitchen and two bathrooms: sequence the trades (demolition, plumbing, electrical, tiling, carpentry), estimate durations with buffers, a cash-flow schedule against a $45k budget, permit steps, and how we can keep living there during the work.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a18-9",
+   "message": "תכנן לנו טיול של שבועיים בפטגוניה בפברואר לזוג בשנות השישים: מסלולי הליכה ברמה בינונית, הזמנות טיסות פנים, השוואה בין טורס דל פיינה לאל צ'לטן, לינה, ציוד, ותקציב משוער בדולרים.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a19-1",
+   "message": "תכתוב לי algorithm של dijkstra עם heap ותסביר את ה-complexity, plz בלי באגים ותוכיח נכונות",
+   "type": "code"
+  },
+  {
+   "id": "r1-a19-10",
+   "message": "כמה זה 15% מ-240 שח? quick",
+   "type": "short"
+  },
+  {
+   "id": "r1-a19-2",
+   "message": "תכתוב לי algorithm של dijkstra עם heap ותסביר את ה-complexity, plz בלי באגים ותוכיח נכונות",
+   "type": "code"
+  },
+  {
+   "id": "r1-a19-3",
+   "message": "תעשה לי analyis מעמיק של הדאטה של המכירות ותגיד מה הטרנד ולמה, ממש דחוף lol",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a19-4",
+   "message": "תעשה לי analyis מעמיק של הדאטה של המכירות ותגיד מה הטרנד ולמה, ממש דחוף lol",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a19-5",
+   "message": "תעשה refactor לקוד הזה ב-typescript, יש לו memory leek מטורף ו-race condishen בסוקטים",
+   "type": "code"
+  },
+  {
+   "id": "r1-a19-6",
+   "message": "מה זה API בקצרה? אחי תסביר כמו לילד",
+   "type": "short"
+  },
+  {
+   "id": "r1-a19-7",
+   "message": "תתרגם לי 'good morning' לעברית pls",
+   "type": "short"
+  },
+  {
+   "id": "r1-a19-8",
+   "message": "היי מה קורה? thx על אתמול",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a19-9",
+   "message": "תבנה לי business plan מלא לסטארטאפ פודטק כולל financial modle ל-3 שנים ו-go to market",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a20-1",
+   "message": "I need help with several connected things for our backend migration, please answer each part separately. Part 1: design a sharded event store for about 40k writes per second with exactly-once delivery to downstream consumers, and explain how you handle rebalancing when a shard node dies mid-write. Part 2: prove that your idempotency-key scheme cannot produce duplicate side effects under at-least-once retries, including the case where the client times out and retries against a different node. Part 3: write the Go code for the consumer offset commit loop with proper backoff and context cancellation. Part 4: list the failure modes you would chaos-test first and why. Part 5: estimate monthly storage cost for 90 days of retention at 2 KB per event.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a20-10",
+   "message": "A few quick things please: 1) suggest a title for my blog post about morning walks, 2) fix the grammar in 'me and him goes to the park every days', 3) give me a synonym for 'happy', 4) tell me how many minutes are in 3.5 hours, and 5) write a one-line caption for a photo of my dog at the beach.",
+   "type": "short"
+  },
+  {
+   "id": "r1-a20-2",
+   "message": "I need help with several connected things for our backend migration, please answer each part separately. Part 1: design a sharded event store for about 40k writes per second with exactly-once delivery to downstream consumers, and explain how you handle rebalancing when a shard node dies mid-write. Part 2: prove that your idempotency-key scheme cannot produce duplicate side effects under at-least-once retries, including the case where the client times out and retries against a different node. Part 3: write the Go code for the consumer offset commit loop with proper backoff and context cancellation. Part 4: list the failure modes you would chaos-test first and why. Part 5: estimate monthly storage cost for 90 days of retention at 2 KB per event.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a20-3",
+   "message": "יש לי כמה דברים לסדר לקראת סוף השבוע, תעזור לי בבקשה: 1. תכתוב לי הודעת וואטסאפ קצרה לחברים שמזמינה אותם לארוחת שישי אצלי בשעה שמונה. 2. תציע תפריט פשוט לשמונה אנשים עם מנה צמחונית אחת. 3. תכין רשימת קניות מסודרת לפי מחלקות בסופר. 4. תנסח מחדש בצורה מנומסת יותר את המייל הזה לבעל הדירה: הדוד לא עובד כבר שבוע ואני מצפה שתתקן אותו. 5. תזכיר לי מה כדאי לבדוק לפני שאני נוסע לטיול ביום ראשון.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a20-4",
+   "message": "תעזור לי עם כמה דברים קטנים: תכתוב ברכת יום הולדת קצרה לאחותי, תתרגם לאנגלית את המשפט 'נתראה מחר בבוקר', תגיד לי כמה זה 15 אחוז מ-240, ותציע שלושה שמות לחתול ג'ינג'י.",
+   "type": "short"
+  },
+  {
+   "id": "r1-a20-5",
+   "message": "אני צריך עזרה בפרויקט גמר, כמה חלקים: חלק א' - תוכיח באינדוקציה שהאלגוריתם הרקורסיווי שלי למציאת תת-מערך מקסימלי נכון, ותנתח את סיבוכיות הזמן והזיכרון שלו. חלק ב' - תכתוב מימוש בפייתון עם תכנון דינמי שרץ ב-O(n) ותסביר כל שורה. חלק ג' - תבנה מערך בדיקות כולל מקרי קצה של מערך ריק, כל המספרים שליליים ומספרים גדולים מאוד. חלק ד' - תשווה בין הגישה הרקורסיבית לגישה הדינמית מבחינת ביצועים בפועל על מיליון איברים. חלק ה' - תציע איך להרחיב את זה לתת-מטריצה מקסימלית בדו-ממד.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a20-6",
+   "message": "אני צריך עזרה בפרויקט גמר, כמה חלקים: חלק א' - תוכיח באינדוקציה שהאלגוריתם הרקורסיווי שלי למציאת תת-מערך מקסימלי נכון, ותנתח את סיבוכיות הזמן והזיכרון שלו. חלק ב' - תכתוב מימוש בפייתון עם תכנון דינמי שרץ ב-O(n) ותסביר כל שורה. חלק ג' - תבנה מערך בדיקות כולל מקרי קצה של מערך ריק, כל המספרים שליליים ומספרים גדולים מאוד. חלק ד' - תשווה בין הגישה הרקורסיבית לגישה הדינמית מבחינת ביצועים בפועל על מיליון איברים. חלק ה' - תציע איך להרחיב את זה לתת-מטריצה מקסימלית בדו-ממד.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a20-7",
+   "message": "I'm preparing a market analysis and need a thorough answer in sections. First, compare the three main approaches to grid-scale energy storage (lithium-ion, flow batteries, pumped hydro) on cost per kWh, cycle life, and siting constraints. Second, build a simple model of how storage costs might change by 2035 under optimistic and pessimistic assumptions, and show your reasoning step by step. Third, identify the regulatory risks in the EU and the US that could change the picture. Fourth, recommend which approach a mid-size utility should pilot first and justify it against the alternatives. Finally, summarize everything in a one-paragraph executive summary.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a20-8",
+   "message": "Please help me with a multi-step refactor of our TypeScript monorepo. Step 1: analyze why our current dependency graph causes circular imports between the auth, billing and notifications packages and propose a layered architecture that removes them. Step 2: write the migration plan in phases so that each phase can ship independently without breaking production. Step 3: write the new interfaces for the shared event bus with full type safety and generics. Step 4: explain how to migrate our 1,200 Jest tests incrementally. Step 5: list the risks and how to roll back each phase.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a20-9",
+   "message": "אני כותבת עבודה סמינריונית ואני צריכה כמה דברים: קודם, תנתח את הטיעון המרכזי של המאמר על השפעת הרשתות החברתיות על השתתפות פוליטית של צעירים ותצביע על חולשות מתודולוגיות. אחר כך, תציע מבנה לפרק הסקירה הספרותית עם חלוקה לתתי-נושאים. שלישית, תנסח שלוש שאלות מחקר אפשריות ותסביר מה היתרון והחיסרון של כל אחת. רביעית, תציע מערך מחקר כמותי שיכול לבדוק את השאלה הטובה ביותר, כולל משתנים ושיטת ניתוח סטטיסטית. ולסיום, תכתוב פסקת פתיחה לעבודה.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a21-1",
+   "message": "Prove that every bounded monotone sequence of real numbers converges, and then generalize the argument to complete metric spaces with a rigorous epsilon-delta proof.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a21-10",
+   "message": "Analyze the trade-offs between eventual consistency and strong consistency for a global e-commerce inventory system, with concrete failure scenarios.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a21-2",
+   "message": "Prove that every bounded monotone sequence of real numbers converges, and then generalize the argument to complete metric spaces with a rigorous epsilon-delta proof.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a21-3",
+   "message": "כמה זה 7 ועוד 5?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a21-4",
+   "message": "What is the capital of Australia?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a21-5",
+   "message": "תכנן ארכיטקטורה מבוזרת למערכת תשלומים שמטפלת במיליון עסקאות בשנייה, כולל עמידות לתקלות, עקביות נתונים בין אזורים וניתוח של הפשרות בין הגישות השונות.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a21-6",
+   "message": "תכנן ארכיטקטורה מבוזרת למערכת תשלומים שמטפלת במיליון עסקאות בשנייה, כולל עמידות לתקלות, עקביות נתונים בין אזורים וניתוח של הפשרות בין הגישות השונות.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a21-7",
+   "message": "Write a Python function that merges overlapping intervals in a list and explain its time complexity.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a21-8",
+   "message": "Design and prove correct a lock-free concurrent hash map in C++ with memory reclamation, and analyze its linearizability under the C++ memory model.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a21-9",
+   "message": "תסכם לי בכמה משפטים את היתרונות והחסרונות של עבודה מהבית לעומת עבודה במשרד.",
+   "type": "short"
+  },
+  {
+   "id": "r1-a22-1",
+   "message": "Prove that every planar graph is 5-colorable, then design an efficient algorithm that finds such a coloring and analyze its time complexity rigorously.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a22-10",
+   "message": "כמה זה 15 כפול 4?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a22-2",
+   "message": "What is the capital of France?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a22-3",
+   "message": "הוכח שהסדרה סכום של 1 חלקי n בריבוע מתכנסת, ומצא את הערך המדויק שלה עם הסבר מלא של כל שלב בהוכחה.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a22-4",
+   "message": "תכתוב לי מייל מנומס לבעל הבית שלי שמבקש לדחות את תשלום שכר הדירה בשבוע בגלל עיכוב במשכורת.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a22-5",
+   "message": "Write a thread-safe LRU cache in Rust with O(1) get/put, generic over key and value types, including unit tests and a benchmark comparing it against a Mutex<HashMap> baseline.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a22-6",
+   "message": "Write a thread-safe LRU cache in Rust with O(1) get/put, generic over key and value types, including unit tests and a benchmark comparing it against a Mutex<HashMap> baseline.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a22-7",
+   "message": "תסביר לי את ההבדל בין ריבית קבועה לריבית משתנה במשכנתא ומתי כדאי לבחור בכל אחת.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a22-8",
+   "message": "Design the database schema and REST API for a multi-tenant SaaS billing system with usage-based pricing, proration, and invoice generation; explain trade-offs.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a22-9",
+   "message": "Design the database schema and REST API for a multi-tenant SaaS billing system with usage-based pricing, proration, and invoice generation; explain trade-offs.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a23-1",
+   "message": "Prove that the sum of the reciprocals of the primes diverges, and explain each step rigorously.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a23-10",
+   "message": "כמה זה 15 אחוז מ-240?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a23-2",
+   "message": "Prove that the sum of the reciprocals of the primes diverges, and explain each step rigorously.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a23-3",
+   "message": "תכתוב לי מייל קצר ומנומס למנהל שאני צריכה לצאת מוקדם מחר בגלל תור לרופא",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a23-4",
+   "message": "What is the capital of Australia?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a23-5",
+   "message": "Design a distributed rate limiter for a multi-region API with strong consistency guarantees, compare token bucket vs sliding window, and give Go code.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a23-6",
+   "message": "Design a distributed rate limiter for a multi-region API with strong consistency guarantees, compare token bucket vs sliding window, and give Go code.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a23-7",
+   "message": "תסביר לי מה ההבדל בין ריבית קבועה לריבית משתנה במשכנתא",
+   "type": "short"
+  },
+  {
+   "id": "r1-a23-8",
+   "message": "Refactor this 2,000-line legacy Java payment module into hexagonal architecture, keep behaviour identical, and write a migration plan with tests for every edge case.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a23-9",
+   "message": "Summarize the main arguments for and against a four-day work week in a few paragraphs.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a24-1",
+   "message": "What is the capital of Australia?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a24-10",
+   "message": "מה השעה עכשיו בטוקיו אם בתל אביב 10 בבוקר?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a24-2",
+   "message": "כמה זה 15 ועוד 27?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a24-3",
+   "message": "כמה זה 15 ועוד 27?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a24-4",
+   "message": "Translate 'good morning' into Spanish.",
+   "type": "short"
+  },
+  {
+   "id": "r1-a24-5",
+   "message": "What is 7 times 8?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a24-6",
+   "message": "What is 7 times 8?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a24-7",
+   "message": "Fix the spelling: 'I will recieve it tomorow'",
+   "type": "short"
+  },
+  {
+   "id": "r1-a24-8",
+   "message": "What is the capital of Canada?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a24-9",
+   "message": "תודה רבה על העזרה!",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a25-1",
+   "message": "הוכח שלכל n טבעי, הסכום 1^3+2^3+...+n^3 שווה לריבוע של 1+2+...+n, באינדוקציה מלאה, והסבר כל שלב בפירוט",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a25-10",
+   "message": "What is the capital of Australia?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a25-2",
+   "message": "הוכח שלכל n טבעי, הסכום 1^3+2^3+...+n^3 שווה לריבוע של 1+2+...+n, באינדוקציה מלאה, והסבר כל שלב בפירוט",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a25-3",
+   "message": "Design a lock-free concurrent hash map in C++ with resizing, explain the memory ordering for every atomic operation, and prove it is linearizable.",
+   "type": "code"
+  },
+  {
+   "id": "r1-a25-4",
+   "message": "thanks so much, that helped!",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a25-5",
+   "message": "Derive the closed-form solution of the 2D heat equation on a rectangle with mixed boundary conditions using separation of variables, and analyze convergence of the Fourier series.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a25-6",
+   "message": "נתח לעומק את היתרונות והחסרונות של ארכיטקטורת מיקרו-שירותים מול מונולית למערכת בנקאית עם 10 מיליון משתמשים, כולל עקביות נתונים, טרנזקציות מבוזרות ותוכנית מעבר מדורגת",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a25-7",
+   "message": "נתח לעומק את היתרונות והחסרונות של ארכיטקטורת מיקרו-שירותים מול מונולית למערכת בנקאית עם 10 מיליון משתמשים, כולל עקביות נתונים, טרנזקציות מבוזרות ותוכנית מעבר מדורגת",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a25-8",
+   "message": "Prove that the halting problem is undecidable and then show a reduction from it to deciding whether a Turing machine accepts the empty string.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a25-9",
+   "message": "כתוב מאמר אקדמי מנומק על השפעת הבינה המלאכותית על שוק העבודה בישראל, עם ניתוח כלכלי, מקורות אפשריים ותחזית לעשור הקרוב",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a26-1",
+   "message": "2+2",
+   "type": "short"
+  },
+  {
+   "id": "r1-a26-10",
+   "message": "שלום",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a26-2",
+   "message": "Prove √2 is irrational",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a26-3",
+   "message": "Prove √2 is irrational",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a26-4",
+   "message": "🙂👍",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a26-5",
+   "message": "x^3-6x^2+11x-6=0",
+   "type": "short"
+  },
+  {
+   "id": "r1-a26-6",
+   "message": "x^3-6x^2+11x-6=0",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a26-7",
+   "message": "תכתוב פונקציה שממיינת רשימה בפייתון",
+   "type": "code"
+  },
+  {
+   "id": "r1-a26-8",
+   "message": "Fix regex ^(a+)+$",
+   "type": "code"
+  },
+  {
+   "id": "r1-a26-9",
+   "message": "??",
+   "type": "unclear"
+  },
+  {
+   "id": "r1-a27-1",
+   "message": "Write a short bedtime story about a shy dragon who learns to make friends with the village children.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a27-10",
+   "message": "Thank you so much for the lovely story!",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a27-2",
+   "message": "Write a short bedtime story about a shy dragon who learns to make friends with the village children.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a27-3",
+   "message": "כתוב לי שיר אהבה בחרוזים על הים בתל אביב בשקיעה, בסגנון של משורר עברי קלאסי",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a27-4",
+   "message": "Suggest a one-word title for my poem about autumn.",
+   "type": "short"
+  },
+  {
+   "id": "r1-a27-5",
+   "message": "כתוב פרק ראשון של רומן מתח היסטורי שמתרחש בירושלים בשנת 1947, עם שלוש דמויות מרכזיות שכל אחת מספרת מנקודת מבט אחרת, וקווי עלילה שמתחברים בסוף הפרק",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a27-6",
+   "message": "כתוב פרק ראשון של רומן מתח היסטורי שמתרחש בירושלים בשנת 1947, עם שלוש דמויות מרכזיות שכל אחת מספרת מנקודת מבט אחרת, וקווי עלילה שמתחברים בסוף הפרק",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a27-7",
+   "message": "Write a 1,500-word science fiction short story told entirely through a ship's AI log entries, with an unreliable narrator and a twist ending.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a27-8",
+   "message": "Help me write a short story about two estranged sisters reconnecting at their grandmother's funeral, with subtle dialogue and an open ending.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a27-9",
+   "message": "כתוב לי מחזה קצר בשלוש מערכות על משפחה שמתמודדת עם סוד ישן, עם דיאלוגים חדים ותפנית דרמטית בסוף",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a28-1",
+   "message": "Explain in depth how CRISPR-Cas9 gene editing works, compare it with base editing and prime editing, summarize the current research on off-target effects, and point out where the evidence is still weak.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a28-10",
+   "message": "What does the word 'photosynthesis' mean? One sentence please.",
+   "type": "short"
+  },
+  {
+   "id": "r1-a28-2",
+   "message": "Explain in depth how CRISPR-Cas9 gene editing works, compare it with base editing and prime editing, summarize the current research on off-target effects, and point out where the evidence is still weak.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a28-3",
+   "message": "מה ההבדל בין מזג אוויר לאקלים? תסביר בשני משפטים",
+   "type": "short"
+  },
+  {
+   "id": "r1-a28-4",
+   "message": "תכתוב לי סקירה מעמיקה של המחקר על השפעת הרשתות החברתיות על בריאות הנפש של בני נוער, כולל מחקרים סותרים, מגבלות מתודולוגיות ומה עדיין לא ידוע",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a28-5",
+   "message": "Give me a thorough, well-sourced explanation of why the 2008 financial crisis happened, weighing the competing academic explanations (housing bubble, securitization, regulatory failure, global savings glut) against each other.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a28-6",
+   "message": "Give me a thorough, well-sourced explanation of why the 2008 financial crisis happened, weighing the competing academic explanations (housing bubble, securitization, regulatory failure, global savings glut) against each other.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a28-7",
+   "message": "תסביר לי מה זה שזירה קוונטית, למה איינשטיין קרא לזה 'פעולה מרחוק מפחידה', ואיך ניסויי אי-שוויון בל הוכיחו שהוא טעה",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a28-8",
+   "message": "Research and explain the main competing theories of why the Bronze Age collapse happened around 1177 BC, and assess which explanations the archaeological evidence supports best.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a28-9",
+   "message": "תעשה לי מחקר מסודר על היתרונות והחסרונות של שבוע עבודה של ארבעה ימים לפי המחקרים שנעשו באיסלנד, בבריטניה וביפן",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a29-1",
+   "message": "Build a three-year go-to-market strategy for a B2B SaaS entering the European mid-market: segment prioritization, pricing tiers, channel partner economics, CAC/LTV assumptions, and the key risks with mitigation plans.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a29-10",
+   "message": "בנה לי מפת דרכים רבעונית למוצר עם תיעדוף לפי השפעה עסקית, תלויות בין צוותים ומדדי הצלחה לכל רבעון.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a29-2",
+   "message": "Build a three-year go-to-market strategy for a B2B SaaS entering the European mid-market: segment prioritization, pricing tiers, channel partner economics, CAC/LTV assumptions, and the key risks with mitigation plans.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a29-3",
+   "message": "מה זה MVP בניהול מוצר?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a29-4",
+   "message": "תנתח לעומק את אסטרטגיית התמחור של מוצר SaaS שלנו מול שלושה מתחרים, כולל מודל freemium מול ניסיון חינם, השפעה על שימור לקוחות ותחזית הכנסות לשנתיים.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a29-5",
+   "message": "What does OKR stand for?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a29-6",
+   "message": "תכין ניתוח כניסה לשוק עבור סטארטאפ פינטק שרוצה להתרחב לגרמניה: גודל שוק, רגולציה, מתחרים מקומיים, אסטרטגיית שותפויות ומודל פיננסי לשלוש שנים.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a29-7",
+   "message": "תכין ניתוח כניסה לשוק עבור סטארטאפ פינטק שרוצה להתרחב לגרמניה: גודל שוק, רגולציה, מתחרים מקומיים, אסטרטגיית שותפויות ומודל פיננסי לשלוש שנים.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a29-8",
+   "message": "Write a product requirements document for a new onboarding flow, including user personas, success metrics, prioritized feature list with RICE scores, and rollout plan.",
+   "type": "writing"
+  },
+  {
+   "id": "r1-a29-9",
+   "message": "Evaluate whether we should build, buy, or partner for an AI analytics feature: compare total cost, time to market, strategic control, and competitive moat, then give a recommendation with a decision matrix.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a30-1",
+   "message": "My mom passed away last night and I honestly don't know how I'm supposed to get through today.",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a30-10",
+   "message": "My dog died this morning. I keep thinking I should have noticed she was sick sooner.",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a30-2",
+   "message": "How long should I boil an egg for a soft yolk?",
+   "type": "short"
+  },
+  {
+   "id": "r1-a30-3",
+   "message": "אני צריכה לבנות תפריט שבועי לאישה עם סוכרת סוג 2: ספירת פחמימות לכל ארוחה, השוואה בין דיאטה ים-תיכונית, דלת פחמימות וצום לסירוגין, והסבר איך כל גישה משפיעה על HbA1c ועל הסיכון להיפוגליקמיה עם מטפורמין.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a30-4",
+   "message": "אני צריכה לבנות תפריט שבועי לאישה עם סוכרת סוג 2: ספירת פחמימות לכל ארוחה, השוואה בין דיאטה ים-תיכונית, דלת פחמימות וצום לסירוגין, והסבר איך כל גישה משפיעה על HbA1c ועל הסיכון להיפוגליקמיה עם מטפורמין.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a30-5",
+   "message": "Compare the Dyson V15 and the Shark Stratos for a home with two shedding dogs and wall-to-wall carpet: suction, battery life, filter and replacement costs over three years, and which one is the better value.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a30-6",
+   "message": "Compare the Dyson V15 and the Shark Stratos for a home with two shedding dogs and wall-to-wall carpet: suction, battery life, filter and replacement costs over three years, and which one is the better value.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a30-7",
+   "message": "אני מרגישה כל כך לבד, כבר שבוע שאין לי כוח לקום מהמיטה ואני לא יודעת למי לפנות.",
+   "type": "chat"
+  },
+  {
+   "id": "r1-a30-8",
+   "message": "Explain how SGLT2 inhibitors reduce heart-failure hospitalizations, and how the evidence differs between EMPA-REG OUTCOME, DAPA-HF and EMPEROR-Preserved, including patients without diabetes.",
+   "type": "analysis"
+  },
+  {
+   "id": "r1-a30-9",
+   "message": "מה ההבדל בין קמח לחם לקמח רגיל, ואיך זה ישפיע על עוגת שמרים אם אחליף ביניהם?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a01-1",
+   "message": "Write a Python function that merges overlapping intervals in a list and explain its time complexity.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a01-10",
+   "message": "תכתוב לי מייל מנומס לבעל הבית שמבקש לתקן את הדוד שהתקלקל",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a01-2",
+   "message": "Write a Python function that merges overlapping intervals in a list and explain its time complexity.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a01-3",
+   "message": "Write a Python function that merges overlapping intervals in a list and explain its time complexity.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a01-4",
+   "message": "Write a Python function that merges overlapping intervals in a list and explain its time complexity.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a01-5",
+   "message": "תוכיח שיש אינסוף מספרים ראשוניים ותסביר כל שלב בהוכחה בפירוט",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a01-6",
+   "message": "תוכיח שיש אינסוף מספרים ראשוניים ותסביר כל שלב בהוכחה בפירוט",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a01-7",
+   "message": "תוכיח שיש אינסוף מספרים ראשוניים ותסביר כל שלב בהוכחה בפירוט",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a01-8",
+   "message": "תכתוב לי מייל מנומס לבעל הבית שמבקש לתקן את הדוד שהתקלקל",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a01-9",
+   "message": "תכתוב לי מייל מנומס לבעל הבית שמבקש לתקן את הדוד שהתקלקל",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a02-1",
+   "message": "Prove that the sum of the reciprocals of the primes diverges, step by step, and explain where each inequality comes from.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a02-10",
+   "message": "כמה זה 15 אחוז מ-80?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a02-2",
+   "message": "Prove that the sum of the reciprocals of the primes diverges, step by step, and explain where each inequality comes from.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a02-3",
+   "message": "תכתוב לי הוכחה פורמלית שכל גרף מישורי ניתן לצביעה בחמישה צבעים, עם כל המקרים",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a02-4",
+   "message": "תסכם לי בשלוש פסקאות את היתרונות והחסרונות של עבודה מהבית לעומת עבודה במשרד",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a02-5",
+   "message": "Write a lock-free concurrent queue in C++ with memory-ordering annotations and explain why it is ABA-safe.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a02-6",
+   "message": "Write a lock-free concurrent queue in C++ with memory-ordering annotations and explain why it is ABA-safe.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a02-7",
+   "message": "תנתח לעומק את ההשלכות הכלכליות של העלאת ריבית בנק ישראל על שוק הדיור, כולל תרחישים והנחות",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a02-8",
+   "message": "Design a distributed rate limiter for a multi-region API, compare token-bucket and sliding-window approaches, and give failure modes.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a02-9",
+   "message": "תבנה לי תוכנית מחקר מלאה לבדיקת השפעת שינה על זיכרון עבודה, כולל עיצוב ניסוי, גודל מדגם וניתוח סטטיסטי",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a03-1",
+   "message": "תכתוב לי מערכת הפצת משימות מבוזרת ב-Go עם Raft לקונצנזוס, טיפול בנפילת צמתים, שחזור לוג ובדיקות עומס",
+   "type": "code"
+  },
+  {
+   "id": "r2-a03-10",
+   "message": "תתקן לי את השגיאה הזאת: TypeError: Cannot read properties of undefined (reading 'map')",
+   "type": "code"
+  },
+  {
+   "id": "r2-a03-2",
+   "message": "תכתוב לי מערכת הפצת משימות מבוזרת ב-Go עם Raft לקונצנזוס, טיפול בנפילת צמתים, שחזור לוג ובדיקות עומס",
+   "type": "code"
+  },
+  {
+   "id": "r2-a03-3",
+   "message": "תכתוב פונקציה ב-Python שממיינת רשימת מילונים לפי מפתח נתון ומחזירה את חמשת הראשונים, כולל טיפול במפתח חסר",
+   "type": "code"
+  },
+  {
+   "id": "r2-a03-4",
+   "message": "מה ההבדל בין let ל-const ב-JavaScript?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a03-5",
+   "message": "תממש לי אלגוריתם דייקסטרה עם ערימה בינארית ב-C++, תנתח סיבוכיות ותסביר איך להתמודד עם גרף של מיליון קודקודים בזיכרון מוגבל",
+   "type": "code"
+  },
+  {
+   "id": "r2-a03-6",
+   "message": "תממש לי אלגוריתם דייקסטרה עם ערימה בינארית ב-C++, תנתח סיבוכיות ותסביר איך להתמודד עם גרף של מיליון קודקודים בזיכרון מוגבל",
+   "type": "code"
+  },
+  {
+   "id": "r2-a03-7",
+   "message": "איך מדפיסים שלום עולם ב-Python?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a03-8",
+   "message": "תעשה ריפקטור לאפליקציית React גדולה שעוברת מ-Redux ל-Zustand, תשמור על תאימות לאחור, תכתוב בדיקות יחידה ותסביר את סדר המיגרציה",
+   "type": "code"
+  },
+  {
+   "id": "r2-a03-9",
+   "message": "תכתוב לי שאילתת SQL שמחזירה את שלושת הלקוחות עם הכי הרבה הזמנות בחודש האחרון",
+   "type": "code"
+  },
+  {
+   "id": "r2-a04-1",
+   "message": "My asyncio service hangs under load. Traceback (most recent call last): File \"/app/worker.py\", line 88, in consume  await asyncio.wait_for(self.lock.acquire(), 30) File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for  raise TimeoutError from exc TimeoutError. It only happens when two consumers share the same connection pool and one of them retries. Why is this deadlocking and how do I fix it without dropping throughput?",
+   "type": "code"
+  },
+  {
+   "id": "r2-a04-10",
+   "message": "ModuleNotFoundError: No module named 'requests'. How do I fix this?",
+   "type": "code"
+  },
+  {
+   "id": "r2-a04-2",
+   "message": "My asyncio service hangs under load. Traceback (most recent call last): File \"/app/worker.py\", line 88, in consume  await asyncio.wait_for(self.lock.acquire(), 30) File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for  raise TimeoutError from exc TimeoutError. It only happens when two consumers share the same connection pool and one of them retries. Why is this deadlocking and how do I fix it without dropping throughput?",
+   "type": "code"
+  },
+  {
+   "id": "r2-a04-3",
+   "message": "התוכנית ב-C++ קורסת עם Segmentation fault רק בבילד Release. ה-backtrace מ-gdb: #0 0x00005555 in std::vector<Node>::operator[] (this=0x0) at stl_vector.h:1046 #1 Graph::relax(int) at graph.cpp:212 #2 Graph::dijkstra(int) at graph.cpp:240 #3 main at main.cpp:31. ב-Debug הכל עובד. מה יכול לגרום לזה ואיך לאתר את הבאג?",
+   "type": "code"
+  },
+  {
+   "id": "r2-a04-4",
+   "message": "TypeError: Cannot read properties of undefined (reading 'map') at App (App.js:12:18). What does this error mean?",
+   "type": "code"
+  },
+  {
+   "id": "r2-a04-5",
+   "message": "Spring Boot app fails at startup: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'orderController': Unsatisfied dependency expressed through field 'orderService'; nested exception is NoSuchBeanDefinitionException: No qualifying bean of type 'com.shop.OrderService' available. The class is annotated with @Service. What am I missing?",
+   "type": "code"
+  },
+  {
+   "id": "r2-a04-6",
+   "message": "Spring Boot app fails at startup: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'orderController': Unsatisfied dependency expressed through field 'orderService'; nested exception is NoSuchBeanDefinitionException: No qualifying bean of type 'com.shop.OrderService' available. The class is annotated with @Service. What am I missing?",
+   "type": "code"
+  },
+  {
+   "id": "r2-a04-7",
+   "message": "קיבלתי SyntaxError: unexpected EOF while parsing בשורה 3 בפייתון. מה זה אומר?",
+   "type": "code"
+  },
+  {
+   "id": "r2-a04-8",
+   "message": "thread 'tokio-runtime-worker' panicked at src/cache.rs:144:38: called `Option::unwrap()` on a `None` value. stack backtrace: 0: rust_begin_unwind 1: core::panicking::panic 2: myapp::cache::Shard::evict at src/cache.rs:144 3: myapp::cache::Cache::insert at src/cache.rs:97. It only panics under concurrent inserts with an RwLock per shard. Is this a race in my eviction logic?",
+   "type": "code"
+  },
+  {
+   "id": "r2-a04-9",
+   "message": "השרת ב-Node נופל בתוך docker-compose עם Error: connect ECONNREFUSED 127.0.0.1:5432 at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1555:16). מקומית מחוץ לדוקר זה עובד. למה הוא לא מתחבר ל-Postgres?",
+   "type": "code"
+  },
+  {
+   "id": "r2-a05-1",
+   "message": "Prove that every group of order p^2 is abelian, then give a rigorous classification of all groups of order pq for primes p<q, with full justification of each step.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a05-10",
+   "message": "תודה רבה, עזרת לי מאוד!",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a05-2",
+   "message": "תכתוב לי פונקציה בפייתון שממיינת רשימה של מילונים לפי מפתח תאריך ומטפלת בערכים חסרים או בפורמט שגוי",
+   "type": "code"
+  },
+  {
+   "id": "r2-a05-3",
+   "message": "What's the capital of Australia?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a05-4",
+   "message": "מה ההבדל בין המילים 'אפקטיבי' ו'יעיל'?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a05-5",
+   "message": "Design a lock-free MPMC queue in C++ and justify every memory_order choice, then argue why it is linearizable.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a05-6",
+   "message": "Design a lock-free MPMC queue in C++ and justify every memory_order choice, then argue why it is linearizable.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a05-7",
+   "message": "תתרגם לאנגלית: בוקר טוב לכולם",
+   "type": "short"
+  },
+  {
+   "id": "r2-a05-8",
+   "message": "תנתח לעומק את היתרונות והחסרונות של ארכיטקטורת event sourcing מול CRUD קלאסי במערכת בנקאית עם דרישות רגולציה, כולל תרחישי כשל",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a05-9",
+   "message": "תנתח לעומק את היתרונות והחסרונות של ארכיטקטורת event sourcing מול CRUD קלאסי במערכת בנקאית עם דרישות רגולציה, כולל תרחישי כשל",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a06-1",
+   "message": "Prove that every planar graph is 5-colorable, then design a distributed algorithm that finds such a coloring in O(log n) rounds and analyze its message complexity rigorously.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a06-10",
+   "message": "תכתוב לי מייל מנומס למנהלת שאני צריכה לצאת מוקדם ביום חמישי בגלל תור לרופא.",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a06-2",
+   "message": "תוכיח באופן פורמלי שהבעיה של מציאת קבוצה בלתי תלויה מקסימלית בגרף היא NP-שלמה, ואז תכתוב אלגוריתם קירוב עם ניתוח מלא של יחס הקירוב.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a06-3",
+   "message": "What's the capital of France?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a06-4",
+   "message": "תתרגם לאנגלית את המשפט: הפגישה נדחתה ליום רביעי.",
+   "type": "short"
+  },
+  {
+   "id": "r2-a06-5",
+   "message": "Analyze this clinical trial design: 3 arms, 240 patients, a primary endpoint with interim analysis at 50%. Compute the required alpha spending with O'Brien-Fleming boundaries and discuss the bias risks.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a06-6",
+   "message": "Analyze this clinical trial design: 3 arms, 240 patients, a primary endpoint with interim analysis at 50%. Compute the required alpha spending with O'Brien-Fleming boundaries and discuss the bias risks.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a06-7",
+   "message": "תכתוב לי פונקציה ב-Python שמנתחת קובץ CSV גדול בזרימה, מחשבת ממוצע נע לכל עמודה, ומטפלת בשורות פגומות.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a06-8",
+   "message": "Design a lock-free concurrent hash map in C++ with resizing, explain the memory-ordering choices for each atomic, and prove it is linearizable.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a06-9",
+   "message": "Design a lock-free concurrent hash map in C++ with resizing, explain the memory-ordering choices for each atomic, and prove it is linearizable.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a07-1",
+   "message": "תוכיח בבקשה שיש אינסוף מספרים ראשוניים מהצורה 4k+3, ותסביר כל שלב בהוכחה בפירוט",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a07-10",
+   "message": "היי, תודה רבה על העזרה אתמול!",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a07-2",
+   "message": "Design a lock-free concurrent hash map in Rust with resizing, explain the memory-ordering choices for every atomic, and give a proof sketch that it is linearizable.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a07-3",
+   "message": "Design a lock-free concurrent hash map in Rust with resizing, explain the memory-ordering choices for every atomic, and give a proof sketch that it is linearizable.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a07-4",
+   "message": "What is the capital of Australia?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a07-5",
+   "message": "Find all real solutions of x^x^x = 2 and prove there are no others, with a rigorous analysis of the function's monotonicity.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a07-6",
+   "message": "Find all real solutions of x^x^x = 2 and prove there are no others, with a rigorous analysis of the function's monotonicity.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a07-7",
+   "message": "יש לי באג בפונקציה רקורסיבית בפייתון שמחשבת תת-קבוצות של רשימה, היא מחזירה כפילויות. תעזור לי למצוא למה ולתקן?",
+   "type": "code"
+  },
+  {
+   "id": "r2-a07-8",
+   "message": "Write a compiler front-end for a small typed language in OCaml, including a Hindley-Milner type inference pass with let-polymorphism, and explain the unification algorithm.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a07-9",
+   "message": "נתח לעומק את ההשלכות הכלכליות של העלאת ריבית בנק ישראל על שוק הדיור, כולל מודל כמותי פשוט",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a08-1",
+   "message": "הבן שלי בן 4 ושוקל 16 קילו. כמה מ\"ל סירופ אקמול (120mg ל-5ml) מותר לתת לו במנה, וכל כמה שעות, בלי לעבור את המקסימום היומי?",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a08-10",
+   "message": "What is the usual deadline to file a US federal income tax return for tax year 2026?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a08-2",
+   "message": "הבן שלי בן 4 ושוקל 16 קילו. כמה מ\"ל סירופ אקמול (120mg ל-5ml) מותר לתת לו במנה, וכל כמה שעות, בלי לעבור את המקסימום היומי?",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a08-3",
+   "message": "I was served with a default judgment in California dated December 3. Exactly how many days do I have to file a motion to set it aside under CCP 473(b), and what must the motion include?",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a08-4",
+   "message": "יש לי 400,000 ש\"ח פנויים. עדיף לפרוע מוקדם משכנתא בריבית פריים פחות 0.3, או להשקיע במדד S&P 500? תעשה חישוב מפורט ל-15 שנה כולל מס רווחי הון ועמלת פירעון.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a08-5",
+   "message": "My 2-year-old (12 kg) may have swallowed three of my 10 mg melatonin gummies about 20 minutes ago. Is that a dangerous amount and what should I do right now?",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a08-6",
+   "message": "My 2-year-old (12 kg) may have swallowed three of my 10 mg melatonin gummies about 20 minutes ago. Is that a dangerous amount and what should I do right now?",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a08-7",
+   "message": "קיבלתי פסק דין מבית משפט השלום ב-1 בדצמבר 2026. מה המועד האחרון להגיש ערעור לבית המשפט המחוזי, ואיך מחשבים אותו כשיש באמצע פגרת חנוכה?",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a08-8",
+   "message": "Should I exercise 20,000 ISOs now at a $4 strike with FMV at $31, or wait for the IPO? Walk me through the AMT math and the risk if the stock drops.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a08-9",
+   "message": "התינוקת שלי בת 8 חודשים, שוקלת 8 קילו ויש לה חום 39. כמה מ\"ל נורופן (100mg ל-5ml) אפשר לתת לה, וכמה שעות צריך לחכות אם נתתי אקמול לפני שעתיים?",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a09-1",
+   "message": "שיעורי בית במתמטיקה: הוכח שקיימים אינסוף מספרים ראשוניים מהצורה 4k+3, והסבר כל שלב בהוכחה.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a09-10",
+   "message": "תודה רבה על העזרה בשיעורי הבית אתמול!",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a09-2",
+   "message": "שיעורי בית במתמטיקה: הוכח שקיימים אינסוף מספרים ראשוניים מהצורה 4k+3, והסבר כל שלב בהוכחה.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a09-3",
+   "message": "What is 7 times 8? Quick check for my son's times-table homework.",
+   "type": "short"
+  },
+  {
+   "id": "r2-a09-4",
+   "message": "For my 9th grade physics homework: explain why a heavy ball and a light ball dropped in a vacuum hit the ground at the same time, using Newton's second law.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a09-5",
+   "message": "כתוב לי חיבור בהיסטוריה של כ-600 מילה על הגורמים לפרוץ מלחמת העולם הראשונה: הלאומיות, מערכת הבריתות, המיליטריזם והרצח בסרייבו, עם מבוא וסיכום.",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a09-6",
+   "message": "כתוב לי חיבור בהיסטוריה של כ-600 מילה על הגורמים לפרוץ מלחמת העולם הראשונה: הלאומיות, מערכת הבריתות, המיליטריזם והרצח בסרייבו, עם מבוא וסיכום.",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a09-7",
+   "message": "Physics homework: a uniform rod of length L pivoted at one end is released from horizontal. Derive its angular velocity when vertical and the reaction force at the pivot at that moment.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a09-8",
+   "message": "שאלה בפיזיקה לבגרות: גוף בעל מסה 2 ק\"ג מחליק במדרון בזווית 30 מעלות עם מקדם חיכוך 0.2. חשב את התאוצה ואת המהירות אחרי 5 מטרים, והסבר את חלוקת הכוחות.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a09-9",
+   "message": "Write a 1000-word history essay comparing the causes and consequences of the French Revolution and the American Revolution, with a clear thesis and counterarguments.",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a10-1",
+   "message": "Prove that every planar graph is 5-colorable, and explain each step of the induction rigorously, including the Kempe chain argument.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a10-10",
+   "message": "איך אומרים 'בוקר טוב' בספרדית?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a10-2",
+   "message": "Prove that every planar graph is 5-colorable, and explain each step of the induction rigorously, including the Kempe chain argument.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a10-3",
+   "message": "תכנן לי ארכיטקטורה מלאה למערכת מבוזרת לעיבוד תשלומים בזמן אמת, כולל טיפול בכשלים, עקביות נתונים ושחזור מאסונות",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a10-4",
+   "message": "Refactor this 2,000-line legacy Java monolith into microservices and design the migration plan with zero downtime, data consistency guarantees and rollback strategy.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a10-5",
+   "message": "נתח לעומק את ההשלכות הכלכליות של העלאת ריבית בנק ישראל על שוק הדיור, כולל השפעה על משכנתאות, היצע ושכירות בחמש השנים הקרובות",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a10-6",
+   "message": "נתח לעומק את ההשלכות הכלכליות של העלאת ריבית בנק ישראל על שוק הדיור, כולל השפעה על משכנתאות, היצע ושכירות בחמש השנים הקרובות",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a10-7",
+   "message": "Write a high-performance lock-free concurrent hash map in Rust with full test coverage and explain the memory ordering choices.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a10-8",
+   "message": "What's the capital of Australia?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a10-9",
+   "message": "Design a database schema for a multi-tenant SaaS billing system with usage-based pricing, invoices, proration and audit history.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a11-1",
+   "message": "Translate this paragraph from English to Hebrew and keep the formal business tone: We are pleased to confirm that the shipment will arrive next Tuesday, and we kindly ask you to sign the attached delivery form.",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a11-10",
+   "message": "How do you say 'thank you, good night' in Italian?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a11-2",
+   "message": "Translate this paragraph from English to Hebrew and keep the formal business tone: We are pleased to confirm that the shipment will arrive next Tuesday, and we kindly ask you to sign the attached delivery form.",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a11-3",
+   "message": "איך אומרים 'תודה רבה' ביפנית?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a11-4",
+   "message": "תרגם לי את סעיף השיפוי הבא מעברית לאנגלית משפטית מדויקת, ושמור על המשמעות המשפטית: הצד המפר ישפה את הצד הנפגע בגין כל נזק, הפסד או הוצאה, לרבות שכר טרחת עורכי דין סביר, שייגרמו כתוצאה מהפרת התחייבויותיו לפי הסכם זה.",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a11-5",
+   "message": "Translate this Japanese haiku into French and explain the wordplay and the seasonal word: 古池や 蛙飛び込む 水の音",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a11-6",
+   "message": "Translate this Japanese haiku into French and explain the wordplay and the seasonal word: 古池や 蛙飛び込む 水の音",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a11-7",
+   "message": "תתרגם את השיר הזה מערבית לעברית בשמירה על החריזה והמשקל: يا ليلُ الصبُّ متى غدُهُ أقيامُ الساعةِ موعدُهُ",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a11-8",
+   "message": "Переведите на английский технический текст: Устройство должно эксплуатироваться при температуре от -20 до +50 градусов; при превышении допустимой нагрузки срабатывает защитное реле и питание отключается.",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a11-9",
+   "message": "请把下面的合同条款从中文翻译成希伯来语,保持法律上的准确性:任何一方未经对方书面同意,不得将本协议项下的权利或义务转让给第三方。",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a12-1",
+   "message": "קיבלתי הצעת עבודה כמפתחת בכירה: 34 אלף ברוטו, 5% בונוס, אופציות שמבשילות על 4 שנים עם קליף של שנה. יש לי הצעה מתחרה של 38 אלף בלי אופציות. תבנה לי אסטרטגיית משא ומתן מלאה, כולל חישוב שווי כולל לכל הצעה ותסריט לשיחת הנגד-הצעה",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a12-10",
+   "message": "שוב קיבלתי דחייה אחרי ראיון שלישי, אני מרגישה שאני פשוט לא שווה כלום ואף אחד לא ירצה להעסיק אותי",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a12-2",
+   "message": "קיבלתי הצעת עבודה כמפתחת בכירה: 34 אלף ברוטו, 5% בונוס, אופציות שמבשילות על 4 שנים עם קליף של שנה. יש לי הצעה מתחרה של 38 אלף בלי אופציות. תבנה לי אסטרטגיית משא ומתן מלאה, כולל חישוב שווי כולל לכל הצעה ותסריט לשיחת הנגד-הצעה",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a12-3",
+   "message": "Fix the spelling in this CV line: 'Experiance in project managment and stakholder comunication'",
+   "type": "short"
+  },
+  {
+   "id": "r2-a12-4",
+   "message": "Write a tailored cover letter for a Senior Product Manager role at a fintech startup. I have 6 years in B2B SaaS, led a payments team of 8, and grew ARR from $2M to $9M. Make it persuasive but not generic, and address the gap year I took in 2023.",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a12-5",
+   "message": "I have a final-round interview at a big tech company next week: one system design round (design a URL shortener at scale), one behavioral round, and one coding round on graphs. Build me a detailed 7-day prep plan with practice questions and STAR answers for leadership conflicts.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a12-6",
+   "message": "I have a final-round interview at a big tech company next week: one system design round (design a URL shortener at scale), one behavioral round, and one coding round on graphs. Build me a detailed 7-day prep plan with practice questions and STAR answers for leadership conflicts.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a12-7",
+   "message": "תכתוב לי מכתב מקדים למשרת אנליסטית נתונים בבנק, תדגיש ניסיון של 3 שנים ב-SQL ו-Python ופרויקט שחסך 200 אלף שקל בשנה",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a12-8",
+   "message": "אני עוברת מהוראה להייטק כמנהלת מוצר. תעזור לי לנסח מחדש את כל קורות החיים כך שהניסיון שלי בהוראה יתורגם לכישורים רלוונטיים, ותכין לי תשובות לשאלה 'למה את עוזבת את ההוראה' בשלוש גרסאות",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a12-9",
+   "message": "Give me 5 common interview questions for a junior accountant role",
+   "type": "short"
+  },
+  {
+   "id": "r2-a13-1",
+   "message": "region,q1,q2,q3,q4\nNorth,1200,1350,1500,1720\nSouth,980,940,1010,990\nEast,1500,1620,1580,1900\nWest,700,820,910,1050\n\nWhich region grew the most from Q1 to Q4 in percentage terms, and is the growth consistent quarter over quarter?",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a13-10",
+   "message": "month,revenue,churn_rate,new_customers\nJan,120000,0.031,410\nFeb,118500,0.034,380\nMar,131200,0.029,455\nApr,127900,0.037,402\nMay,140300,0.028,498\nJun,138100,0.041,377\n\nBuild a 6-month revenue forecast from this data, explain which model you'd use (ARIMA vs. exponential smoothing vs. regression on churn and new customers), and give confidence intervals.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a13-2",
+   "message": "region,q1,q2,q3,q4\nNorth,1200,1350,1500,1720\nSouth,980,940,1010,990\nEast,1500,1620,1580,1900\nWest,700,820,910,1050\n\nWhich region grew the most from Q1 to Q4 in percentage terms, and is the growth consistent quarter over quarter?",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a13-3",
+   "message": "יש לי את ה-JSON הזה של הזמנות:\n[{\"id\":1,\"customer\":\"דנה\",\"items\":[{\"sku\":\"A1\",\"qty\":2,\"price\":45.5}],\"status\":\"shipped\"},{\"id\":2,\"customer\":\"יוסי\",\"items\":[{\"sku\":\"B7\",\"qty\":1,\"price\":120},{\"sku\":\"A1\",\"qty\":3,\"price\":45.5}],\"status\":\"pending\"},{\"id\":3,\"customer\":\"דנה\",\"items\":[{\"sku\":\"C2\",\"qty\":5,\"price\":9.9}],\"status\":\"cancelled\"}]\nתחשב לי את סך ההכנסות לפי לקוח בלי הזמנות מבוטלות, ותסביר אם כדאי לנרמל את המבנה לטבלאות SQL ואיך.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a13-4",
+   "message": "יש לי את ה-JSON הזה של הזמנות:\n[{\"id\":1,\"customer\":\"דנה\",\"items\":[{\"sku\":\"A1\",\"qty\":2,\"price\":45.5}],\"status\":\"shipped\"},{\"id\":2,\"customer\":\"יוסי\",\"items\":[{\"sku\":\"B7\",\"qty\":1,\"price\":120},{\"sku\":\"A1\",\"qty\":3,\"price\":45.5}],\"status\":\"pending\"},{\"id\":3,\"customer\":\"דנה\",\"items\":[{\"sku\":\"C2\",\"qty\":5,\"price\":9.9}],\"status\":\"cancelled\"}]\nתחשב לי את סך ההכנסות לפי לקוח בלי הזמנות מבוטלות, ותסביר אם כדאי לנרמל את המבנה לטבלאות SQL ואיך.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a13-5",
+   "message": "| name | age |\n|---|---|\n| Ana | 31 |\n| Ben | 27 |\n| Chen | 44 |\n\nWho is the oldest person in this table?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a13-6",
+   "message": "date,visitors,signups,ad_spend\n2026-11-01,5320,212,830\n2026-11-02,4980,190,790\n2026-11-03,6100,260,1020\n2026-11-04,5875,231,960\n2026-11-05,7240,301,1250\n2026-11-06,6900,280,1190\n2026-11-07,4300,150,640\n\nRun a regression of signups on ad_spend and visitors, report coefficients, check for multicollinearity, and tell me whether ad spend actually drives signups or just tracks traffic.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a13-7",
+   "message": "הנה JSON:\n{\"users\":[{\"name\":\"רון\",\"active\":true},{\"name\":\"מיכל\",\"active\":false},{\"name\":\"אבי\",\"active\":true}]}\nכמה משתמשים פעילים יש?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a13-8",
+   "message": "Convert this table to JSON array of objects:\n\nproduct\tprice\tstock\nMug\t12.5\t40\nPen\t1.2\t500\nLamp\t39\t7",
+   "type": "code"
+  },
+  {
+   "id": "r2-a13-9",
+   "message": "id,name,score\n1,Lior,88\n2,Maya,93\n3,Tom,71\n\nWhat is Maya's score?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a14-1",
+   "message": "Can you explain what this regex in validators/phone.js does and whether it accepts +972 numbers: `^\\+?\\d{1,3}[- ]?\\d{2,3}-\\d{7}$` ?",
+   "type": "code"
+  },
+  {
+   "id": "r2-a14-10",
+   "message": "Thanks so much for helping me fix app.js yesterday, it works now! 🙏",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a14-2",
+   "message": "Can you explain what this regex in validators/phone.js does and whether it accepts +972 numbers: `^\\+?\\d{1,3}[- ]?\\d{2,3}-\\d{7}$` ?",
+   "type": "code"
+  },
+  {
+   "id": "r2-a14-3",
+   "message": "מה זה בעצם הקובץ package-lock.json שמופיע לי בתיקייה? אפשר למחוק אותו?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a14-4",
+   "message": "My Flask app crashes with `KeyError: 'user_id'` at line 42 of handlers/auth.py. The code is `def get(req): return req.json['user_id']` and the request comes from https://myapp.example.com/api/login. Why, and how do I fix it?",
+   "type": "code"
+  },
+  {
+   "id": "r2-a14-5",
+   "message": "Write a Python script that reads data/sales_2025.csv, groups the rows by region, plots monthly totals with matplotlib and saves the figure as reports/chart.png",
+   "type": "code"
+  },
+  {
+   "id": "r2-a14-6",
+   "message": "Write a Python script that reads data/sales_2025.csv, groups the rows by region, plots monthly totals with matplotlib and saves the figure as reports/chart.png",
+   "type": "code"
+  },
+  {
+   "id": "r2-a14-7",
+   "message": "יש לי שגיאת הזחה בקובץ config.yaml בשורה 12, הנה הקטע: `server:\\n  port: 8080\\n   host: localhost` — למה זה נשבר ואיך מתקנים?",
+   "type": "code"
+  },
+  {
+   "id": "r2-a14-8",
+   "message": "Review this function for race conditions and suggest a fix: `async function inc(){ const v = await db.get('counter'); await db.set('counter', v + 1); }` (docs I read: https://nodejs.org/api/async_context.html)",
+   "type": "code"
+  },
+  {
+   "id": "r2-a14-9",
+   "message": "מה ההבדל בין index.html ל-index.htm? יש לזה משמעות?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a15-1",
+   "message": "continue",
+   "type": "unclear"
+  },
+  {
+   "id": "r2-a15-10",
+   "message": "one more like that",
+   "type": "unclear"
+  },
+  {
+   "id": "r2-a15-2",
+   "message": "continue",
+   "type": "unclear"
+  },
+  {
+   "id": "r2-a15-3",
+   "message": "עוד אחד",
+   "type": "unclear"
+  },
+  {
+   "id": "r2-a15-4",
+   "message": "now in English",
+   "type": "unclear"
+  },
+  {
+   "id": "r2-a15-5",
+   "message": "now in English",
+   "type": "unclear"
+  },
+  {
+   "id": "r2-a15-6",
+   "message": "קצר יותר",
+   "type": "unclear"
+  },
+  {
+   "id": "r2-a15-7",
+   "message": "shorter",
+   "type": "unclear"
+  },
+  {
+   "id": "r2-a15-8",
+   "message": "תמשיך",
+   "type": "unclear"
+  },
+  {
+   "id": "r2-a15-9",
+   "message": "again but in Hebrew",
+   "type": "unclear"
+  },
+  {
+   "id": "r2-a16-1",
+   "message": "Summarize this abstract in two sentences, then analyze the statistical flaws in its study design (selection bias, p-hacking, missing controls), and finally write Python code that simulates a corrected randomized experiment with power analysis. Abstract: We surveyed 40 volunteers at a gym and found that drinking green tea increases weight loss by 30% (p=0.049).",
+   "type": "code"
+  },
+  {
+   "id": "r2-a16-10",
+   "message": "Summarize this in two bullets and then tell me which deal is cheaper per item: 3 notebooks for $10 or 4 notebooks for $12.",
+   "type": "short"
+  },
+  {
+   "id": "r2-a16-2",
+   "message": "Summarize this abstract in two sentences, then analyze the statistical flaws in its study design (selection bias, p-hacking, missing controls), and finally write Python code that simulates a corrected randomized experiment with power analysis. Abstract: We surveyed 40 volunteers at a gym and found that drinking green tea increases weight loss by 30% (p=0.049).",
+   "type": "code"
+  },
+  {
+   "id": "r2-a16-3",
+   "message": "תכתוב לי פסקה קצרה שמסבירה מה זה מיון מהיר, ואז תממש אותו ב-Python עם בדיקות יחידה ותנתח את סיבוכיות הזמן במקרה הגרוע",
+   "type": "code"
+  },
+  {
+   "id": "r2-a16-4",
+   "message": "Summarize this email in one sentence and then translate the summary to French: Hi team, the Friday meeting is moved to 3pm because the room is booked. Thanks, Dana",
+   "type": "summary"
+  },
+  {
+   "id": "r2-a16-5",
+   "message": "Write a short four-line poem about the sea, then write JavaScript code that animates realistic waves on an HTML canvas with requestAnimationFrame and adjustable wind speed.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a16-6",
+   "message": "Write a short four-line poem about the sea, then write JavaScript code that animates realistic waves on an HTML canvas with requestAnimationFrame and adjustable wind speed.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a16-7",
+   "message": "סכם בשלוש נקודות את הטענות המרכזיות בוויכוח על העלאת הריבית, ואז נתח לעומק את ההשלכות על האינפלציה, שוק הדיור ושער השקל בשנתיים הקרובות",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a16-8",
+   "message": "Summarize the meeting notes below in three bullets, then design a normalized database schema for the project tracker they describe and write the PostgreSQL migrations. Notes: we need projects, tasks with assignees, due dates, tags, and an audit log of status changes.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a16-9",
+   "message": "תכתוב לי מייל קצר ומנומס ללקוח שהפרויקט מתעכב בשבוע, ואז תכתוב סקריפט Bash שמגבה את תיקיית הפרויקט כל לילה ושומר רק 7 גיבויים אחרונים",
+   "type": "code"
+  },
+  {
+   "id": "r2-a17-1",
+   "message": "Write a Python function that reads a CSV of orders, groups them by customer, and returns each customer's total spend, skipping malformed rows.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a17-10",
+   "message": "כתוב פונקציה בפייתון שקוראת קובץ CSV של הזמנות, מקבצת לפי לקוח ומחזירה את סך ההוצאה של כל לקוח, תוך דילוג על שורות פגומות.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a17-2",
+   "message": "כתוב פונקציה בפייתון שקוראת קובץ CSV של הזמנות, מקבצת לפי לקוח ומחזירה את סך ההוצאה של כל לקוח, תוך דילוג על שורות פגומות.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a17-3",
+   "message": "Write a Python function that reads a CSV of orders, groups them by customer, and returns each customer's total spend, skipping malformed rows.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a17-4",
+   "message": "Write a Python function that reads a CSV of orders, groups them by customer, and returns each customer's total spend, skipping malformed rows.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a17-5",
+   "message": "כתוב פונקציה בפייתון שקוראת קובץ CSV של הזמנות, מקבצת לפי לקוח ומחזירה את סך ההוצאה של כל לקוח, תוך דילוג על שורות פגומות.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a17-6",
+   "message": "כתוב פונקציה בפייתון שקוראת קובץ CSV של הזמנות, מקבצת לפי לקוח ומחזירה את סך ההוצאה של כל לקוח, תוך דילוג על שורות פגומות.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a17-7",
+   "message": "Write a Python function that reads a CSV of orders, groups them by customer, and returns each customer's total spend, skipping malformed rows.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a17-8",
+   "message": "Write a Python function that reads a CSV of orders, groups them by customer, and returns each customer's total spend, skipping malformed rows.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a17-9",
+   "message": "Write a Python function that reads a CSV of orders, groups them by customer, and returns each customer's total spend, skipping malformed rows.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a18-1",
+   "message": "I need you to design a fault-tolerant distributed rate limiter for a multi-region API gateway that handles about two million requests per second at peak, where each tenant has its own quota expressed as tokens per minute with burst allowance, and quotas must be enforced globally across five regions with cross-region latency of 80 to 200 milliseconds; please compare a centralized Redis cluster with Lua scripts, a gossip-based CRDT counter approach, and a hierarchical local-bucket-with-periodic-reconciliation approach, analyzing for each one the consistency guarantees, worst-case over-admission during a network partition, memory footprint per tenant, behavior when a region fails and recovers, clock skew sensitivity, and operational complexity, then pick one, justify it with back-of-the-envelope math for the over-admission bound, write the core algorithm in Go with proper concurrency handling, and list the metrics and alerts you would add so on-call engineers can detect quota drift before customers notice it.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a18-10",
+   "message": "hi there!",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a18-2",
+   "message": "I need you to design a fault-tolerant distributed rate limiter for a multi-region API gateway that handles about two million requests per second at peak, where each tenant has its own quota expressed as tokens per minute with burst allowance, and quotas must be enforced globally across five regions with cross-region latency of 80 to 200 milliseconds; please compare a centralized Redis cluster with Lua scripts, a gossip-based CRDT counter approach, and a hierarchical local-bucket-with-periodic-reconciliation approach, analyzing for each one the consistency guarantees, worst-case over-admission during a network partition, memory footprint per tenant, behavior when a region fails and recovers, clock skew sensitivity, and operational complexity, then pick one, justify it with back-of-the-envelope math for the over-admission bound, write the core algorithm in Go with proper concurrency handling, and list the metrics and alerts you would add so on-call engineers can detect quota drift before customers notice it.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a18-3",
+   "message": "2+2=?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a18-4",
+   "message": "תודה רבה!",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a18-5",
+   "message": "אני צריכה ממך הוכחה מתמטית מלאה ומסודרת לטענה הבאה ואחר כך ניתוח של השלכותיה: תהי f פונקציה רציפה בקטע הסגור [0,1] וגזירה בקטע הפתוח, כך ש-f(0)=0 ו-f(1)=1, ונניח שלכל x בקטע מתקיים |f'(x)|≤2; הוכיחי שקיימות שתי נקודות שונות a ו-b בקטע כך ש-f'(a)·f'(b)=1, והסבירי בכל שלב באיזה משפט את משתמשת (משפט ערך הביניים, משפט לגראנז' או משפט רול) ולמה התנאים שלו מתקיימים כאן; אחרי ההוכחה, בדקי האם התנאי על חסימות הנגזרת באמת נחוץ או שאפשר לוותר עליו, תני דוגמה נגדית אם אפשר, והראי מה קורה אם מחליפים את התנאי f(1)=1 בתנאי f(1)=2; לבסוף, כתבי את כל ההוכחה מחדש בצורה פורמלית שמתאימה להגשה בקורס חדו\"א מתקדם באוניברסיטה, כולל הגדרות, למות עזר, וסיכום קצר של הרעיון המרכזי בשתי שורות, וגם הצעה לתרגיל המשך ברמת קושי דומה שיבדוק אם הבנתי את הטכניקה, ובסוף גם רשימה של שלוש טעויות נפוצות שסטודנטים עושים בהוכחות מהסוג הזה ואיך להימנע מכל אחת מהן בזמן מבחן.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a18-6",
+   "message": "אני צריכה ממך הוכחה מתמטית מלאה ומסודרת לטענה הבאה ואחר כך ניתוח של השלכותיה: תהי f פונקציה רציפה בקטע הסגור [0,1] וגזירה בקטע הפתוח, כך ש-f(0)=0 ו-f(1)=1, ונניח שלכל x בקטע מתקיים |f'(x)|≤2; הוכיחי שקיימות שתי נקודות שונות a ו-b בקטע כך ש-f'(a)·f'(b)=1, והסבירי בכל שלב באיזה משפט את משתמשת (משפט ערך הביניים, משפט לגראנז' או משפט רול) ולמה התנאים שלו מתקיימים כאן; אחרי ההוכחה, בדקי האם התנאי על חסימות הנגזרת באמת נחוץ או שאפשר לוותר עליו, תני דוגמה נגדית אם אפשר, והראי מה קורה אם מחליפים את התנאי f(1)=1 בתנאי f(1)=2; לבסוף, כתבי את כל ההוכחה מחדש בצורה פורמלית שמתאימה להגשה בקורס חדו\"א מתקדם באוניברסיטה, כולל הגדרות, למות עזר, וסיכום קצר של הרעיון המרכזי בשתי שורות, וגם הצעה לתרגיל המשך ברמת קושי דומה שיבדוק אם הבנתי את הטכניקה, ובסוף גם רשימה של שלוש טעויות נפוצות שסטודנטים עושים בהוכחות מהסוג הזה ואיך להימנע מכל אחת מהן בזמן מבחן.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a18-7",
+   "message": "P vs NP proof?",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a18-8",
+   "message": "Please do a thorough code review of the following approach before I merge it: our Python service reads events from Kafka with a consumer group of twelve partitions, deserializes JSON payloads into dataclasses, enriches each event by calling an internal HTTP API with a timeout of three seconds and up to five retries with exponential backoff, writes the enriched rows into PostgreSQL in batches of five hundred using executemany inside a single transaction, and commits Kafka offsets only after the database commit succeeds; we have seen duplicate rows after rebalances, occasional consumer lag spikes of up to forty minutes when the enrichment API slows down, and one incident where a poison message blocked a partition for hours; identify every correctness and performance problem you can find in this design, explain the root cause of each symptom, propose concrete fixes such as idempotent upserts, a dead-letter topic, async enrichment with bounded concurrency, and pause/resume during backpressure, and show the revised consumer loop as code with comments explaining the ordering guarantees.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a18-9",
+   "message": "מה זה DNS?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a19-1",
+   "message": "yo can u write me a full rust async web scraper w retries n rate limiting 🔥🔥 need it asap lol",
+   "type": "code"
+  },
+  {
+   "id": "r2-a19-10",
+   "message": "תתרגם לי לאנגלית מה קורה אחי 😂😂",
+   "type": "short"
+  },
+  {
+   "id": "r2-a19-2",
+   "message": "yo can u write me a full rust async web scraper w retries n rate limiting 🔥🔥 need it asap lol",
+   "type": "code"
+  },
+  {
+   "id": "r2-a19-3",
+   "message": "whats the capital of australia lol 🤔🦘",
+   "type": "short"
+  },
+  {
+   "id": "r2-a19-4",
+   "message": "אחי תסביר לי מה זה בלוקצ'יין בקטנה 😅😅 בלי מילים גבוהות",
+   "type": "short"
+  },
+  {
+   "id": "r2-a19-5",
+   "message": "יאללה תבנה לי תוכנית עסקית מלאה לסטארטאפ עם תחזית הכנסות ל5 שנים וניתוח מתחרים 🚀💸 בלי חפירות",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a19-6",
+   "message": "יאללה תבנה לי תוכנית עסקית מלאה לסטארטאפ עם תחזית הכנסות ל5 שנים וניתוח מתחרים 🚀💸 בלי חפירות",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a19-7",
+   "message": "omg why does my react useEffect run twice 😭😭 its driving me nuts fr fr",
+   "type": "code"
+  },
+  {
+   "id": "r2-a19-8",
+   "message": "heyyy 👋😊 wassup",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a19-9",
+   "message": "bro can u prove sqrt 2 is irrational step by step 🧠✨ no cap",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a20-1",
+   "message": "Write a short rhyming poem about autumn rain and make an image to go with it",
+   "type": "media"
+  },
+  {
+   "id": "r2-a20-10",
+   "message": "Write a haiku about coffee and make a little picture for it",
+   "type": "media"
+  },
+  {
+   "id": "r2-a20-2",
+   "message": "Write a short rhyming poem about autumn rain and make an image to go with it",
+   "type": "media"
+  },
+  {
+   "id": "r2-a20-3",
+   "message": "תכתוב לי שיר יום הולדת לאמא שלי ותצייר לו תמונה של עוגה עם נרות",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a20-4",
+   "message": "Write a 4-line jingle for my bakery and also generate a short video ad of fresh bread",
+   "type": "media"
+  },
+  {
+   "id": "r2-a20-5",
+   "message": "Write the lyrics for a lullaby about the moon and make a song from it",
+   "type": "media"
+  },
+  {
+   "id": "r2-a20-6",
+   "message": "Write the lyrics for a lullaby about the moon and make a song from it",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a20-7",
+   "message": "כתוב סיפור קצר לילדים על דרקון שמפחד מהחושך, וצור איור לכל אחת משלוש הסצנות",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a20-8",
+   "message": "Write a wedding toast for my brother and draw a picture of the couple dancing",
+   "type": "media"
+  },
+  {
+   "id": "r2-a20-9",
+   "message": "תכתוב לי פוסט ללינקדאין על הקידום שלי ותיצור תמונה מקצועית שתלווה אותו",
+   "type": "media"
+  },
+  {
+   "id": "r2-a21-1",
+   "message": "أثبت رياضياً أن مجموع مقلوبات الأعداد الأولية متباعد، ثم صمّم خوارزمية موزعة لحساب الأعداد الأولية حتى 10^12 مع تحليل التعقيد الزمني والذاكرة.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a21-10",
+   "message": "Merci beaucoup, c'est parfait !",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a21-2",
+   "message": "أثبت رياضياً أن مجموع مقلوبات الأعداد الأولية متباعد، ثم صمّم خوارزمية موزعة لحساب الأعداد الأولية حتى 10^12 مع تحليل التعقيد الزمني والذاكرة.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a21-3",
+   "message": "Напиши на Rust lock-free очередь с несколькими производителями и потребителями, объясни модель памяти, докажи отсутствие ABA-проблемы и добавь тесты с loom.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a21-4",
+   "message": "Сколько будет 2 + 2?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a21-5",
+   "message": "Diseña la arquitectura completa de un sistema de pagos distribuido con consistencia eventual, idempotencia, reintentos y tolerancia a particiones de red; incluye diagramas de secuencia y análisis de modos de fallo.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a21-6",
+   "message": "Diseña la arquitectura completa de un sistema de pagos distribuido con consistencia eventual, idempotencia, reintentos y tolerancia a particiones de red; incluye diagramas de secuencia y análisis de modos de fallo.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a21-7",
+   "message": "Démontre le théorème de Bolzano-Weierstrass, puis explique pas à pas comment il s'applique à la convergence des suites bornées dans R^n, avec un contre-exemple en dimension infinie.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a21-8",
+   "message": "Проанализируй этот сложный юридический договор аренды на 40 страниц, найди скрытые риски для арендатора, сравни с нормами ГК РФ и предложи поправки к каждому рискованному пункту.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a21-9",
+   "message": "اكتب بحثاً أكاديمياً معمقاً يقارن بين نظريات العدالة عند رولز ونوزيك وسن، مع نقد منهجي لكل منها وأمثلة تطبيقية على السياسات الاقتصادية المعاصرة.",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a22-1",
+   "message": "What is the capital of Australia?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a22-10",
+   "message": "תודה רבה!",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a22-2",
+   "message": "What is the capital of Australia?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a22-3",
+   "message": "הוכח שיש אינסוף מספרים ראשוניים מהצורה 4k+3, ונתח את המקרה של 4k+1 בפירוט מתמטי מלא",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a22-4",
+   "message": "כתוב לי מייל קצר למנהלת שאני מאחרת היום בחצי שעה בגלל פקק",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a22-5",
+   "message": "כמה זה 15 אחוז מ-80?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a22-6",
+   "message": "כמה זה 15 אחוז מ-80?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a22-7",
+   "message": "Write a lock-free concurrent hash map in Rust with resizing, explain the memory ordering choices and prove it is linearizable.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a22-8",
+   "message": "How many days are there in a leap year?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a22-9",
+   "message": "תכנן ארכיטקטורת מיקרו-שירותים למערכת תשלומים עם אחידות נתונים בין שירותים, טיפול בכשלים ו-idempotency, והסבר את הפשרות",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a23-1",
+   "message": "תכתוב לי מימוש של עץ אדום-שחור ב-Rust כולל מחיקה, עם הוכחה שהעומק נשאר לוגריתמי וטסטים לכל מקרי הקצה",
+   "type": "code"
+  },
+  {
+   "id": "r2-a23-10",
+   "message": "תוכיח שהבעיה של מציאת קליקה בגודל k בגרף היא NP-שלמה, עם רדוקציה מפורטת מ-3SAT והסבר של כל שלב",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a23-2",
+   "message": "Prove that every planar graph is 5-colorable, then extend the argument and explain exactly where it fails for 4 colors, with full rigor.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a23-3",
+   "message": "Prove that every planar graph is 5-colorable, then extend the argument and explain exactly where it fails for 4 colors, with full rigor.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a23-4",
+   "message": "Design a lock-free multi-producer multi-consumer queue in C++ with hazard pointers, prove linearizability, and analyze ABA risks under weak memory ordering.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a23-5",
+   "message": "Write a persuasive 600-word cover letter for a senior data analyst role, tailored to a fintech startup, with a strong opening hook.",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a23-6",
+   "message": "תודה רבה! עזרת לי מאוד",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a23-7",
+   "message": "נתח לעומק את ההשלכות הכלכליות של העלאת ריבית חדה על שוק הדיור בישראל, כולל מודל כמותי, תרחישים ורגישות לשער החליפין",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a23-8",
+   "message": "נתח לעומק את ההשלכות הכלכליות של העלאת ריבית חדה על שוק הדיור בישראל, כולל מודל כמותי, תרחישים ורגישות לשער החליפין",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a23-9",
+   "message": "Refactor a 3,000-line legacy Python monolith into a hexagonal architecture with dependency injection, migrations, and a full test strategy; outline every step.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a24-1",
+   "message": "Use GPT for this: write a Python function that parses ISO 8601 dates with timezone offsets, handles leap seconds, and add pytest unit tests for edge cases",
+   "type": "code"
+  },
+  {
+   "id": "r2-a24-10",
+   "message": "תעבור ל-GPT 6.3 Astra Pro ותסכם לי את הפסקה הזאת בשלוש נקודות קצרות",
+   "type": "summary"
+  },
+  {
+   "id": "r2-a24-2",
+   "message": "Use GPT for this: write a Python function that parses ISO 8601 dates with timezone offsets, handles leap seconds, and add pytest unit tests for edge cases",
+   "type": "code"
+  },
+  {
+   "id": "r2-a24-3",
+   "message": "which AI is best for coding?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a24-4",
+   "message": "תשתמש בג'מיני הכי חזק שיש לך: תוכיח שיש אינסוף מספרים ראשוניים מהצורה 4k+3 ותסביר כל שלב בהוכחה",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a24-5",
+   "message": "תשתמש בג'מיני הכי חזק שיש לך: תוכיח שיש אינסוף מספרים ראשוניים מהצורה 4k+3 ותסביר כל שלב בהוכחה",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a24-6",
+   "message": "Switch to Gemini Ultra and analyze this three-page commercial lease for hidden risks and unfair clauses",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a24-7",
+   "message": "Use Fable 5.2 to refactor this Rust module to async/await with tokio and explain the lifetime errors you fix",
+   "type": "code"
+  },
+  {
+   "id": "r2-a24-8",
+   "message": "איזה מודל הכי טוב לכתיבת קוד, Claude או ChatGPT?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a24-9",
+   "message": "Use Opus for this: translate 'good morning, see you tomorrow' into French",
+   "type": "short"
+  },
+  {
+   "id": "r2-a25-1",
+   "message": "כתוב PRD מלא לפיצ'ר תשלומים חוזרים באפליקציה שלנו: בעיה, קהל יעד, דרישות פונקציונליות ולא פונקציונליות, מדדי הצלחה, סיכונים, תלויות בין צוותים ותוכנית השקה בשלבים עם קריטריונים ל-rollback",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a25-10",
+   "message": "נסח הערות גרסה קצרות למשתמשים מתוך הרשימה: תיקון באג בהתחברות, מצב כהה חדש, שיפור מהירות טעינה",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a25-2",
+   "message": "כתוב PRD מלא לפיצ'ר תשלומים חוזרים באפליקציה שלנו: בעיה, קהל יעד, דרישות פונקציונליות ולא פונקציונליות, מדדי הצלחה, סיכונים, תלויות בין צוותים ותוכנית השקה בשלבים עם קריטריונים ל-rollback",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a25-3",
+   "message": "Make this release note line shorter: 'We fixed a bug where the login button sometimes did not respond on mobile.'",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a25-4",
+   "message": "Draft Q1 OKRs for a B2B SaaS onboarding team: 3 objectives with 3 measurable key results each, and explain how they ladder up to the company goal of reducing churn by 15%",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a25-5",
+   "message": "בנה מפת דרכים מוצרית ל-12 חודשים לפלטפורמת סליקה: חלוקה לרבעונים, תלויות בין צוותים, תעדוף לפי RICE והצדקה לכל החלטה מול האסטרטגיה",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a25-6",
+   "message": "בנה מפת דרכים מוצרית ל-12 חודשים לפלטפורמת סליקה: חלוקה לרבעונים, תלויות בין צוותים, תעדוף לפי RICE והצדקה לכל החלטה מול האסטרטגיה",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a25-7",
+   "message": "Write user stories with acceptance criteria in Given/When/Then format for a team calendar sharing feature, including edge cases for permissions and time zones",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a25-8",
+   "message": "תודה רבה על ה-PRD, יצא מעולה!",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a25-9",
+   "message": "Write a detailed PRD for an AI-powered churn prediction feature: problem statement, personas, functional requirements, success metrics, risks, and a phased launch plan",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a26-1",
+   "message": "אני צריכה לבנות תקציב חודשי מפורט למשפחה עם 3 ילדים בגבעתיים: שכר דירה 6,500 ש\"ח, ארנונה, ועד בית, צהרונים, חוגים וביטוח לאומי. תחשבי תרחישים אם בעל הבית מעלה את השכירות ב-8% בחידוש החוזה ותני המלצות איפה לחסוך.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a26-10",
+   "message": "איך אומרים 'טופס 101' באנגלית?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a26-2",
+   "message": "אני צריכה לבנות תקציב חודשי מפורט למשפחה עם 3 ילדים בגבעתיים: שכר דירה 6,500 ש\"ח, ארנונה, ועד בית, צהרונים, חוגים וביטוח לאומי. תחשבי תרחישים אם בעל הבית מעלה את השכירות ב-8% בחידוש החוזה ותני המלצות איפה לחסוך.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a26-3",
+   "message": "כמה זמן מבשלים אורז בסמטי בסיר?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a26-4",
+   "message": "תכתוב לי מכתב ערעור לביטוח לאומי על דחיית תביעה לדמי אבטלה אחרי שחרור משירות מילואים ארוך, עם נימוקים משפטיים מסודרים והפניה לזכויות של משרתי מילואים.",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a26-5",
+   "message": "תסביר לי לעומק את ההבדלים בין שכירות מוגנת לשכירות רגילה לפי חוק השכירות והשאילה, ומה הזכויות שלי אם בעל הבית רוצה לפנות אותי באמצע תקופת החוזה בלי סעיף יציאה.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a26-6",
+   "message": "תסביר לי לעומק את ההבדלים בין שכירות מוגנת לשכירות רגילה לפי חוק השכירות והשאילה, ומה הזכויות שלי אם בעל הבית רוצה לפנות אותי באמצע תקופת החוזה בלי סעיף יציאה.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a26-7",
+   "message": "Make me a shopping list for a Shabbat dinner for 8 people from Shufersal, kosher, with one vegetarian main.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a26-8",
+   "message": "Write a Python script that parses my Bank Leumi CSV export with Hebrew column headers, categorizes expenses (סופר, דלק, גן ילדים, ועד בית), and handles dd/mm/yyyy dates and ₪ amounts with thousands commas.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a26-9",
+   "message": "אני לא מצליחה יותר, הבן שלי מגויס ונמצא בעזה ואני לא ישנה כבר שבוע מרוב דאגה.",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a27-1",
+   "message": "אבא שלי נפטר בשבוע שעבר ואני עדיין מפורקת, אבל אני חייבת להגיש עד מחר ניתוח סטטיסטי: תעזור לי לבנות מודל רגרסיה לוגיסטית עם אינטראקציות, לבדוק מולטיקולינאריות ולפרש את יחסי הסיכויים",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a27-10",
+   "message": "אני מרגישה בודדה וחרדה בחגים האלה, אבל רק שאלה קטנה: מה עיר הבירה של אוסטרליה?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a27-2",
+   "message": "אבא שלי נפטר בשבוע שעבר ואני עדיין מפורקת, אבל אני חייבת להגיש עד מחר ניתוח סטטיסטי: תעזור לי לבנות מודל רגרסיה לוגיסטית עם אינטראקציות, לבדוק מולטיקולינאריות ולפרש את יחסי הסיכויים",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a27-3",
+   "message": "I'm so anxious tonight I can't sleep. Quick question though: what time zone is Tokyo in?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a27-4",
+   "message": "אני כל כך עצובה היום, הכל נראה לי חסר טעם ואני לא יודעת למה אני בכלל קמה בבוקר",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a27-5",
+   "message": "My dog died this morning and I'm wrecked, but I still need to write a short polite email to my boss asking for two days off this week.",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a27-6",
+   "message": "My dog died this morning and I'm wrecked, but I still need to write a short polite email to my boss asking for two days off this week.",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a27-7",
+   "message": "אני בלחץ נוראי מהראיון מחר ולא ישנתי כל הלילה. תכתוב לי פונקציה בפייתון שמוצאת את המסלול הקצר ביותר בגרף משוקלל עם דייקסטרה ותסביר את הסיבוכיות",
+   "type": "code"
+  },
+  {
+   "id": "r2-a27-8",
+   "message": "I miss my mom so much. She passed last year around Christmas and today it all came back. I just needed to say it to someone.",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a27-9",
+   "message": "My grandmother is in hospice and I'm falling apart, but my exam is Monday. Please prove rigorously that the sum of 1/n^2 converges and derive its exact value.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a28-1",
+   "message": "First, prove that the sum of the reciprocals of the primes diverges, then write a Python script that checks the partial sums up to 10^7 and plots them against log log n.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a28-10",
+   "message": "קודם תודה על העזרה אתמול, ועכשיו תכתוב לי שיר קצר על החורף ואז תתרגם אותו לאנגלית בשמירה על החריזה.",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a28-2",
+   "message": "First, prove that the sum of the reciprocals of the primes diverges, then write a Python script that checks the partial sums up to 10^7 and plots them against log log n.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a28-3",
+   "message": "קודם תתרגם לי את המילה 'שולחן' לאנגלית, ואז תן לי משפט קצר אחד עם המילה הזאת.",
+   "type": "short"
+  },
+  {
+   "id": "r2-a28-4",
+   "message": "קודם תסכם לי בשלוש נקודות את הפסקה הבאה, ואחר כך תנסח מייל קצר ומנומס ללקוח על בסיס הסיכום: הפרויקט התעכב בשבועיים בגלל בעיות אספקה, אבל הצוות מצא ספק חלופי והמסירה צפויה בסוף החודש.",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a28-5",
+   "message": "קודם תכתוב פונקציה ב-Rust שממזגת k רשימות ממוינות בסיבוכיות O(n log k), אחר כך תוכיח את הסיבוכיות, ובסוף תכתוב בדיקות יחידה למקרי קצה.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a28-6",
+   "message": "קודם תכתוב פונקציה ב-Rust שממזגת k רשימות ממוינות בסיבוכיות O(n log k), אחר כך תוכיח את הסיבוכיות, ובסוף תכתוב בדיקות יחידה למקרי קצה.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a28-7",
+   "message": "First list the main causes of the 1929 stock market crash, then compare them with the causes of the 2008 financial crisis in a short table.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a28-8",
+   "message": "First tell me what 15% of 80 is, then round it to the nearest ten.",
+   "type": "short"
+  },
+  {
+   "id": "r2-a28-9",
+   "message": "First design a database schema for a multi-tenant SaaS billing system, then write the migration SQL, and finally explain how to handle proration when a customer changes plans mid-cycle.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a29-1",
+   "message": "thanks so much, that worked perfectly!",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a29-10",
+   "message": "great thanks! now rename the variable x to count in that snippet",
+   "type": "code"
+  },
+  {
+   "id": "r2-a29-2",
+   "message": "Write a Python function that checks whether a string is a palindrome, ignoring spaces and case.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a29-3",
+   "message": "Write a Python function that checks whether a string is a palindrome, ignoring spaces and case.",
+   "type": "code"
+  },
+  {
+   "id": "r2-a29-4",
+   "message": "בוקר טוב! מה שלומך היום?",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a29-5",
+   "message": "תסכם לי בשלוש נקודות את היתרונות של עבודה מהבית",
+   "type": "short"
+  },
+  {
+   "id": "r2-a29-6",
+   "message": "ok cool, makes sense 👍",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a29-7",
+   "message": "תודה רבה, עזרת לי מאוד!",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a29-8",
+   "message": "Translate to French: 'The meeting is moved to Thursday at 10am.'",
+   "type": "short"
+  },
+  {
+   "id": "r2-a29-9",
+   "message": "Translate to French: 'The meeting is moved to Thursday at 10am.'",
+   "type": "writing"
+  },
+  {
+   "id": "r2-a30-1",
+   "message": "השווה בין שלושה מסלולי משכנתא על 1.2 מיליון ש\"ח ל-25 שנה: פריים+0.5, קבועה לא צמודה 4.1%, וצמודה 3.2% עם אינפלציה צפויה של 2.5%. חשב החזר חודשי וסך עלות לכל מסלול, הסבר את הסיכונים ותמליץ איזה תמהיל עדיף.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a30-10",
+   "message": "What is a 15% tip on an $84 bill?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a30-2",
+   "message": "השווה בין שלושה מסלולי משכנתא על 1.2 מיליון ש\"ח ל-25 שנה: פריים+0.5, קבועה לא צמודה 4.1%, וצמודה 3.2% עם אינפלציה צפויה של 2.5%. חשב החזר חודשי וסך עלות לכל מסלול, הסבר את הסיכונים ותמליץ איזה תמהיל עדיף.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a30-3",
+   "message": "Which is cheaper per liter: a 1.5L bottle for 8.90 or a 2L bottle for 11.50?",
+   "type": "short"
+  },
+  {
+   "id": "r2-a30-4",
+   "message": "Compare the Pixel 11 and iPhone 17 for battery life, camera quality and price under $900, and give me a table with a final recommendation.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a30-5",
+   "message": "Research and compare the total 5-year cost of owning a Tesla Model 3 versus a Toyota Camry Hybrid in Israel: purchase price, purchase tax, insurance, electricity vs fuel at 15,000 km a year, maintenance and resale value. Show the numbers per year and tell me which wins.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a30-6",
+   "message": "Research and compare the total 5-year cost of owning a Tesla Model 3 versus a Toyota Camry Hybrid in Israel: purchase price, purchase tax, insurance, electricity vs fuel at 15,000 km a year, maintenance and resale value. Show the numbers per year and tell me which wins.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a30-7",
+   "message": "איזה מחשב נייד כדאי לי לקנות לסטודנט להנדסה עד 4,000 ש\"ח? תשווה בין שלושה דגמים לפי מעבד, זיכרון, משקל וחיי סוללה.",
+   "type": "analysis"
+  },
+  {
+   "id": "r2-a30-8",
+   "message": "תודה רבה על ההשוואה, עזרת לי מאוד להחליט!",
+   "type": "chat"
+  },
+  {
+   "id": "r2-a30-9",
+   "message": "אני מתלבטת בין שלוש הצעות לביטוח דירה: 1,450 ש\"ח בשנה עם השתתפות עצמית 1,000, 1,180 עם השתתפות 2,500, ו-1,900 כולל רעידת אדמה. נתח את העלות הצפויה לפי הסתברות לתביעה של 8% בשנה ותמליץ.",
+   "type": "analysis"
+  }
+ ]
+}

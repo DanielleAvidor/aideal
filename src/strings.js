@@ -35,7 +35,7 @@
       quotaUnknown: 'AIdeal לא רואה כמה מכסה נשארה, אלא אם האתר מודיע על כך או שמסמנים "נגמרה לי המכסה".',
       quotaBack: 'המכסה חזרה', usedUpUntil: (n, t) => `המכסה של \u2068${n}\u2069 נגמרה${t ? ` עד ${t}` : ''}`, usedUpReason: (n) => `כי המכסה של \u2068${n}\u2069 נגמרה`,
       quotaKnown: (n) => `מכסה: ${n}.`,
-      unclearShort: 'סוג לא ברור', estimate: '(הערכה: מודל שעוד לא מוכר ל-AIdeal)',
+      unclearShort: 'סוג לא ברור', planHe: { 'No Google AI plan': 'בלי מנוי Google AI', 'Free / Go': 'חינמי או Go', Free: 'חינמי' }, estimate: '(הערכה: מודל שעוד לא מוכר ל-AIdeal)',
     },
     en: {
       dir: 'ltr',
@@ -51,7 +51,7 @@
       levelHint: { light: 'light', advanced: 'advanced', deep: 'deep thinking' },
       levelHintSite: { claude: { deep: 'strong' }, gemini: { deep: 'strong' } },
       mediaNote: (k) => `${k} request: another model won't change the result`, mediaKinds: { image: 'Picture', video: 'Video', audio: 'Song or voice' },
-      fits: 'Current model fits', unclear: 'Not sure', unclearShort: 'Unclear type', quotaOut: 'Quota used up', lowQuota: 'Low quota',
+      fits: 'Current model fits', unclear: 'Not sure', unclearShort: 'Unclear type', planHe: {}, quotaOut: 'Quota used up', lowQuota: 'Low quota',
       switchBtn: 'Switch', whereBtn: 'Where to pick it', outBtn: 'My quota ran out', fixType: 'Task type:',
       needConsent: 'Turn on AIdeal', switched: 'Switched', switchFailed: "Couldn't switch. Pick it in the highlighted menu", switchStopped: 'Stopped switching because you kept typing', sendAgain: 'Press Enter again to send', leftOn: (n) => `The picker is on ${n}`,
       whereHint: 'Pick the model in the highlighted menu', pickerNotFound: "Couldn't find the model menu on this page",

@@ -174,7 +174,8 @@
         // Savings steps down too: it is the stricter mode (round 22).
         const down = cands.filter((o) => o.level === lower && q(o.id) !== 'low').sort(byRank(type, currentId))[0];
         // "Saves quota" only for a real step down from where the user is; a step up keeps its own reason (round 23).
-        if (down) { target = down; if (!current || idx(down.level) < idx(current.level) || down.id === current.id) reason = 'saves_quota'; } else lowQuota = true;
+        // "A light model is enough" only when it is one (bug hunt, 24 Dec); an advanced pick is "enough for this".
+        if (down) { target = down; if (!current || idx(down.level) < idx(current.level) || down.id === current.id) reason = down.level === 'light' ? 'saves_quota' : 'step_down'; } else lowQuota = true;
       } else {
         lowQuota = true;
       }
@@ -188,7 +189,15 @@
       }
       // "The newer model that replaces the older one" only for the same level or above: Haiku doesn't replace an older
       // Sonnet, so a step down reads as one (10-agent review, 23 Dec).
-      return { state: 'switch', target, reason: idx(target.level) < idx(other.level) ? 'step_down' : 'newer_model', lowQuota };
+      // A simple question on an older premium option ("5.6 Pro") goes to the regular deep one, as it does from the
+      // current Pro; and a move from a premium option to a regular one is a step down, which switches by itself only
+      // under savings (bug hunt, 24 Dec: Pro to High read as "the newer model" and switched under balance).
+      if (difficulty === 'simple' && !stakes && target.premium) {
+        const reg = pickAtLevel(cands.filter((o) => !o.premium), 'deep', type, 'deep', currentId);
+        if (reg && !reg.premium) target = reg;
+      }
+      const stepDown = idx(target.level) < idx(other.level) || (other.premium && !target.premium);
+      return { state: 'switch', target, reason: stepDown ? 'step_down' : 'newer_model', lowQuota };
     }
 
     if (current && q(current.id) !== 'out') {

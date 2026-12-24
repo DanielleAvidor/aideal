@@ -101,7 +101,14 @@
     // Sadness, grief, loneliness or being overwhelmed, with no task in it, is no task either: no model advice and no
     // switch (30-agent test, 23 Dec: "I can't stop crying and I feel so alone" switched Gemini to Helium).
     // A question counts as a task unless the question itself is the feeling ("Why does everyone leave me?").
-    const asksSomething = (text.match(/[^.!?:,\n]*\?/g) || []).some((q) => !EMOTION.test(q) && !/\b(why|what'?s wrong with) (me|does everyone|do people)\b|למה (?:כולם|אף אחד|אני)/i.test(q));
+    // The question parts of the text, each from the last stop before it. A linear scan: the regex this replaced
+    // took about a second on a long paste with no question mark (bug hunt, 24 Dec).
+    const questions = [];
+    for (let i = 0, start = 0; i < text.length; i++) {
+      const c = text[i];
+      if (c === '?') { questions.push(text.slice(start, i + 1)); start = i + 1; } else if ('.!:,\n'.includes(c)) start = i + 1;
+    }
+    const asksSomething = questions.some((q) => !EMOTION.test(q) && !/\b(why|what'?s wrong with) (me|does everyone|do people)\b|למה (?:כולם|אף אחד|אני)/i.test(q));
     if (text.length <= 400 && EMOTION.test(text) && !TASK_ASK.test(text) && !asksSomething) return { type: 'unclear', confidence: 0, source: 'personal', keys: [], signals: ['personal: feelings'], askModel: false };
     // Material pasted with no request yet ("paste first, type second"): wait for the request (round 22: a pasted
     // JSON with no ask was "clearly hard", and auto-switch moved to deep thinking before the user typed anything).
@@ -120,6 +127,9 @@
     if (!sure && k.type !== 'code' && mediaRequest(text)) return { type: 'unclear', confidence: 0, source: 'media', media: mediaKind(text), keys: [], signals: ['media request'], askModel: false };
     // A short how-to about a phone or an app, with no code in it, is a short question.
     if (!sure && text.length <= 140 && DEVICE.test(text) && HOW_TO.test(text) && !/[{};=<>]|```/.test(text)) return { type: 'short', confidence: 0.6, source: 'words', keys: [], signals: ['device how-to'], askModel: false };
+    // Asking for a keyboard shortcut is a lookup, however much setup comes with it ("in Excel what's the shortcut to
+    // bold text? I use Windows 11, Office 365…").
+    if (!sure && text.length <= 240 && /\b(keyboard )?shortcuts?\b|קיצור(י)? (מקשים|מקלדת)/i.test(text) && /\?|\b(what|how|which)\b|(^|\s)(מה|איך|איזה)(\s|$)/i.test(text) && !/[{};=<>]|```/.test(text)) return { type: 'short', confidence: 0.6, source: 'words', keys: [], signals: k.signals.concat('asks for a shortcut'), askModel: false };
     if (wordsAreSure(k)) return { type: k.type, confidence: k.confidence, source: 'words', keys: k.keys, signals: k.signals, askModel: false };
     // "Give me an idea for dinner", "תן רעיון לארוחת ערב": a quick suggestion, not "?" (10-agent review, 23 Dec).
     if (k.type === 'short' && text.length <= 90 && IDEA_ASK.test(text)) return { type: 'short', confidence: 0.6, source: 'words', keys: [], signals: k.signals.concat('asks for an idea'), askModel: false };

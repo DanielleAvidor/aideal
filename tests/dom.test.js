@@ -154,8 +154,24 @@ test('switching ignores items that only mention the target in a description', { 
   assert.equal(p.d.querySelector('[data-test-id=bard-mode-menu-button]').textContent, 'Neon');
 });
 
-test('sends: counted once, only when the box empties; quiet after three ignored suggestions', { skip }, async () => {
+test('sends: an Enter or click the page makes up is not counted', { skip }, async () => {
   const p = await page('https://chatgpt.com/c/1', GPT, ON, gptSetup);
+  const input = p.d.getElementById('prompt-textarea');
+  const send = p.d.querySelector('[data-testid=send-button]');
+  for (let n = 0; n < 4; n++) {
+    await wait(850);
+    await p.type('#prompt-textarea', ANALYSIS);
+    input.dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    send.click();
+    await wait(400);
+  }
+  await wait(850);
+  await p.type('#prompt-textarea', ANALYSIS);
+  assert.ok(p.button('Switch'), 'page-made sends were counted as ignored suggestions');
+});
+
+test('sends: counted once, only when the box empties; quiet after three ignored suggestions', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, ON, (w) => { gptSetup(w); w.__aidealTrustSynthetic = true; });
   const input = p.d.getElementById('prompt-textarea');
   const send = p.d.querySelector('[data-testid=send-button]');
   // Enter that does not send (box stays full) is not counted.

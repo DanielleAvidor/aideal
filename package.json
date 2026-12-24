@@ -1,9 +1,9 @@
 {
   "name": "aideal",
-  "version": "1.0.17",
+  "version": "1.0.18",
   "private": true,
   "license": "MIT",
-  "description": "AIdeal Chrome extension",
+  "description": "Chrome extension that recommends the right model and reasoning level on ChatGPT, Claude and Gemini, on your computer only",
   "scripts": {
     "test": "node --test tests/*.test.js",
     "eval": "node eval/run-eval.js",
@@ -11,7 +11,9 @@
     "build": "sh tools/build.sh",
     "check:models": "node tools/train.js && node tools/train-difficulty.js && node tools/ranking.js --check && git diff --exit-code -- src",
     "smoke": "node tools/smoke.mjs",
-    "switch-check": "node tools/switch-harness.mjs eval/sets/switch-scenarios.json"
+    "switch-check": "node tools/switch-harness.mjs eval/sets/switch-scenarios.json",
+    "eval:scenarios": "node eval/scenario-types.js",
+    "eval:heldout10": "node eval/heldout10-eval.js"
   },
   "devDependencies": {
     "jsdom": "^24.0.0",
