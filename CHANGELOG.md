@@ -2,7 +2,13 @@
 
 Each release lists what changed for users first. Before a release, run `docs/LIVE-CHECK.md` and note the result here.
 
-## 1.0.15 (23 Dec 2026, store submission candidate)
+## 1.0.16 (24 Dec 2026, store submission candidate)
+
+- Settings page: a site with no plan chosen read "Not chosen (counts as free)" right after install, before AIdeal had
+  seen the site, which looked like it never checks (user report, 24 Dec). It now reads "Not chosen (detected when you
+  open the site)", and the page shows "detected: Plus" as soon as a chat tab is open.
+
+## 1.0.15 (23 Dec 2026)
 
 - Tested by 30 AI agents (not real people): 300 scenarios on the built package in a real Chrome, on pages that copy
   each site's picker, with "Switch automatically" ticked or left off on the real settings page
