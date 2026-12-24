@@ -23,7 +23,10 @@
   const isAsk = (line) => ASK.test(line);
   const readsAsRequest = (line) => isAsk(line) || /:\s*$/.test(line);
 
-  function typedRequest(text, short) {
+  // opts.voice (default true): keep a long first line that reads as typed. The difficulty model was trained without
+  // this rule and is measured that way, so difficulty.js turns it off; type detection uses it.
+  function typedRequest(text, short, opts) {
+    const useVoice = !opts || opts.voice !== false;
     // Past 20,000 characters keep the start and the end: the ask is often the last line (round 22: "summarize this in
     // 3 bullets" after a 21k paste was cut off, and the paste's first line became the request).
     const t = text.length > 20000 ? text.slice(0, 12000) + '\n' + text.slice(-4000).replace(/^[^\n]*\n/, '') : text;
@@ -36,7 +39,7 @@
     // A long first line is pasted text, unless it reads as typed: the user writing about themselves or asking ("I wrote
     // this essay…", "our sensors die in 3 months…", "can u group them…"). People who type in English often write a
     // long one-line intro before the paste (24 Dec: those intros were dropped, so the paste alone set the type).
-    const voice = lines[0].length > 200 && TYPED_VOICE.test(lines[0].slice(0, 300));
+    const voice = useVoice && lines[0].length > 200 && TYPED_VOICE.test(lines[0].slice(0, 300));
     let first = lines[0].length > 200 && !voice ? '' : voice ? lines[0].slice(0, 200) + ' … ' + lines[0].slice(-150) : lines[0];
     const tailLine = lines[lines.length - 1];
     const last = tailLine.length <= 150 && isAsk(tailLine) && tailLine !== first ? tailLine : '';

@@ -28,7 +28,7 @@
   // The part of the message that holds the task: what the user typed (request.js), without depth words, without
   // pasted rows of data or code, and, when the message is padded, only the sentence that asks.
   function coreOf(text) {
-    const typed = typedRequest(text, 300).request;
+    const typed = typedRequest(text, 300, { voice: false }).request;
     let req = typed;
     // Rows of data or code inside a short message are material, not requirements: their commas and numbers made
     // "turn this into a markdown table" hard (round 22).
@@ -90,7 +90,7 @@
   // "Funny" is left out: "she's acting funny" after a dose is a symptom, not a joke (bug hunt, 24 Dec).
   const JOKE = /\blol\b|\blmao\b|\bhaha\b|😂|🤣|חחח|\bjk\b|\bjoke\b|בדיחה|מצחיק/i;
   function stakesOf(text) {
-    const t = typedRequest(text || '', 600).request;
+    const t = typedRequest(text || '', 600, { voice: false }).request;
     if (JOKE.test(t) && !MED_STRONG_EN.test(t) && !MED_STRONG_HE.test(t) && !MED_DRUG.test(t) && !MED_DRUG_HE.test(t)) return null;
     const drug = MED_DRUG.test(t) || MED_DRUG_HE.test(t);
     const act = MED_ACT.test(t) || MED_ACT_HE.test(t);
