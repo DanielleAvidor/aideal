@@ -16,7 +16,9 @@ A Chrome extension that tells you, before you press send, which model fits the t
 | Task type, earlier clean set | **93/100** (89 on its first run) | `heldout9`, frozen before its first run, never tuned on |
 | Task type, 300 held-out agent messages | **73%** (66% before the 24 Dec retrain) | `node eval/agents-eval.js --split=held`; never tuned on |
 | Task type, 600 agent scenarios | **82%** (ChatGPT 80%, Claude 80%, Gemini 86%; 77% in 1.0.16) | `npm run eval:scenarios`; also used to find bugs, so not held out |
-| Recommended level | right or stronger than needed for **95%** of badges (balance, heldout10); too weak 5%. Exact level 52% on heldout10, 67% on heldout11 | `npm run eval:level` |
+| Never too weak | the suggested model is at least as strong as the task needs for **90-94%** of badges (balance) | `npm run eval:level`, heldout10 and heldout11, difficulty labels from three independent labelers |
+| Within one level | **95-96%** of badges; a light model for a hard task, or the strongest for a simple one, happens in 4-5% | same |
+| Exact level (light, advanced or deep) | **51%** and **59%** (balance). Most misses (66-76%) are one step stronger than needed, which the design accepts on purpose: a weak answer to a hard task costs more than a strong answer to an easy one | same; for scale, a random guess is 33%, always giving the most common level 45-49%, and the labelers agree with each other on 90-94% |
 | Difficulty (simple / medium / hard) | **66/92** on heldout9, no hard task called simple | `node eval/difficulty-eval.js heldout9` |
 | Automatic switching | every due switch made, text never changed, Claude never clicked | 600 scenarios, `tools/switch-harness.mjs` on pages that copy each site's picker |
 | Unit and page tests | 93 pass | `npm test` (node:test, jsdom), plus `npm run smoke` loads the package in a real Chrome |
@@ -144,7 +146,7 @@ The leakage guard drops any training message too similar to a message in heldout
 
 Savings mode uses deep thinking on 18 of 56 messages (balance: 23).
 
-**Exact level is the open gap: heldout11** (`eval/sets/heldout11.json`, 24 Dec, 240 messages, half Hebrew and half English, written and labelled by agents that never saw the code, committed before any run). `npm run eval:level` reports, under balance, how often the suggested level is exactly the one the task needs, stronger or weaker. The two clean sets disagree on direction: on heldout10 the misses are mostly stronger than needed (43%), on heldout11 hard tasks more often get the advanced level (15 of 60). A retrain on 417 more labelled messages, with cut-offs chosen by cross-validation, gained 12 points on its own tuning data but only 2 to 3 points on the clean sets, and sent 4 of 18 hard tasks in savings mode to a weaker model. It was not shipped: when the labels themselves disagree on what "hard" means, more tuning only moves the misses around.
+**Model level on heldout11 and heldout10** (`eval/sets/heldout11.json`: 240 messages, half Hebrew and half English, written by agents that never saw the code and committed before any run). Each message's difficulty was relabelled by three independent labelers against one written rubric (`eval/sets/DIFFICULTY-RUBRIC.md`; 90-94% pairwise agreement, labels in `eval/sets/held-rubric-labels.json`). `npm run eval:level` reports, per preference, how often the suggestion is exact, stronger or weaker than the task needs. The recommendation leans strong on purpose: 90-94% of badges are at least as strong as needed and 95-96% are within one level, while exact level is 51-59%. Raising exact level is the next piece of work: a retrain on rubric labels, with the 1.0.18 model kept as a safety net for hard tasks, reaches 54% and 66% on these sets with no hard task sent weaker than before; it is not in this version yet.
 
 **Adversarial set** (`eval/sets/adversarial.json`, 98 cases written from the 15-agent test of 22 Dec: medical and legal questions, dressed-up easy tasks, hard tasks in disguise, Hebrew, pastes): 97/98 get an acceptable level (21/98 in 1.0.9). These cases were written by the same team that tuned the rules, so they are a regression guard, not an accuracy number.
 
@@ -188,7 +190,7 @@ npm test                  # unit and page tests
 npm run eval              # task-type scores on every set
 npm run eval:scenarios    # task type on the 600 agent scenarios, per site
 npm run eval:heldout10    # task type (Hebrew, English) and recommended level on the newest clean set
-npm run eval:level        # exact model level on heldout11 and heldout10 (stronger, weaker, exact)
+npm run eval:level        # model level on heldout11 and heldout10: never too weak, within one level, exact
 npm run eval:difficulty   # difficulty scores on the clean set
 npm run build             # dist/aideal-v1.zip, manifest at the root
 ```

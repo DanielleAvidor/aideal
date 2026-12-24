@@ -14,7 +14,7 @@
     "switch-check": "node tools/switch-harness.mjs eval/sets/switch-scenarios.json",
     "eval:scenarios": "node eval/scenario-types.js",
     "eval:heldout10": "node eval/heldout10-eval.js",
-    "eval:level": "node eval/level-eval.js heldout11 balance && node eval/level-eval.js heldout10 balance"
+    "eval:level": "node eval/level-eval.js heldout11 balance --labels=eval/sets/held-rubric-labels.json && node eval/level-eval.js heldout10 balance --labels=eval/sets/held-rubric-labels.json"
   },
   "devDependencies": {
     "jsdom": "^24.0.0",
