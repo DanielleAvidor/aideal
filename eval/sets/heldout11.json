@@ -1,0 +1,2165 @@
+{
+ "about": "Fresh held-out set for model level (written 24 Dec 2026 by agents that did not see the code). Report only: never tune on it.",
+ "messages": [
+  {
+   "id": "h11-001",
+   "text": "write a sequence of 5 Shakespearean sonnets, strict iambic pentameter, tracing a year of grief through the seasons",
+   "type": "writing",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-002",
+   "text": "תכתבי לי תיאור מוצר לאתר לסבון טבעי עם שמן זית ולבנדר, 3 גרסאות באורכים שונים",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-003",
+   "text": "what does EOD mean in an email",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-004",
+   "text": "what's the boiling point of water at 2000m altitude roughly",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-005",
+   "text": "whats the capital of kazakhstan",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-006",
+   "text": "Summarize these meeting notes into decisions, action items with owners, and open questions {paste:en:4700}",
+   "type": "summary",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-007",
+   "text": "נוסחה באקסל שמחברת את עמודה B רק אם בעמודה A כתוב \"שולם\"",
+   "type": "code",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-008",
+   "text": "Plan a 4-day trip to Lisbon for me and my partner, we like food and walking, not big on museums. mid-range budget",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-009",
+   "text": "תערוך לי את המכתב הזה לוועדת ערר של ביטוח לאומי, שיהיה ברור ומסודר {paste:he:2800}",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-010",
+   "text": "אמא שלי בת 78, גרה לבד בירושלים והתחילה לשכוח דברים. אני ואחי חלוקים: דיור מוגן, מטפלת זרה, או שתעבור לגור איתי בכפר סבא. תעזור לי לבנות השוואה אמיתית: עלויות, זכאויות מביטוח לאומי וביטוח סיעודי, איכות חיים, והשפעה על המשפחה שלי",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-011",
+   "text": "Can you write a product description for handmade ceramic mugs for my etsy shop? earthy vibe, mention they're dishwasher safe",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-012",
+   "text": "תכתוב לי מייל לבעל הבית שהדוד לא עובד כבר שבוע ושיתקן, תזכיר שזה באחריותו לפי החוזה. תקיף אבל מנומס",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-013",
+   "text": "תכתבי לי מכתב מקדים למשרת מנהלת חשבונות, יש לי 6 שנות ניסיון במשרד רו\"ח ועכשיו אני רוצה לעבור לחברה. מקצועי ולא חנפני",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-014",
+   "text": "Translate this Hebrew poem into English verse, keep the rhyme and the double meanings where you can {paste:he:800}",
+   "type": "writing",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-015",
+   "text": "My 7 year old has a meltdown every morning before school, it started after winter break. What could be going on and how should we handle it?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-016",
+   "text": "Supply chain problem: 3 warehouses, 8 stores, different shipping costs per route and capacity limits, numbers below. Find the minimum cost allocation and tell me which constraints are binding {paste:en:1300}",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-017",
+   "text": "כמה כפיות יש בכף?",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-018",
+   "text": "difference between a Roth IRA and a traditional IRA, quick version",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 2,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-019",
+   "text": "what time zone is Phoenix in, do they do daylight savings?",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-020",
+   "text": "הבן שלי בן 3 עדיין לא מדבר במשפטים, רק מילים בודדות. מתי צריך להתחיל לדאוג ולמי פונים?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-021",
+   "text": "אם אצלנו עכשיו 15:00 מה השעה בניו יורק",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-022",
+   "text": "Prove that sqrt(2) is irrational, then generalize to show sqrt(n) is irrational whenever n isn't a perfect square",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-023",
+   "text": "כמה שוקל ליטר שמן זית",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-024",
+   "text": "I'm 38, $180k in a 401k, $40k brokerage, $60k student loans at 6.8%, about $1,500/mo free cash. Pay down the loans aggressively, max a Roth, or save for a house down payment in 3 years? Walk through the math under a few return assumptions",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-025",
+   "text": "does the 10-year rule for inherited IRAs mean I have to take money out every year or just empty it by year 10",
+   "type": "short",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-026",
+   "text": "Write a newsletter intro for our bakery's December update, we're adding a gluten free line and we're closed Dec 25-26",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-027",
+   "text": "תסביר לי מה הקוד הזה עושה שורה שורה, קיבלתי אותו מעובד שעזב {paste:en:2400}",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-028",
+   "text": "turn these into a professional project update email for the exec team: - migration 80% done - blocked on vendor API keys since tues - QA starts next week if unblocked - budget on track - need decision on extending contractor by 1 month",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-029",
+   "text": "אני צריך פוסט ללינקדאין על זה שעזבתי את החברה אחרי 8 שנים, שיהיה מרגש אבל בלי קלישאות",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-030",
+   "text": "github actions workflow that runs tests on PRs and deploys to vercel when we merge to main",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-031",
+   "text": "write pytest tests for this, cover the edge cases: def parse_duration(s): \"\"\"'1h30m' -> 5400, '45s' -> 45, '2h' -> 7200\"\"\" ...",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-032",
+   "text": "Write a parser for a small expression language (ints, + - * /, parentheses, variables, let bindings) in TypeScript, with error messages that show line and column",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-033",
+   "text": "שאלה במתמטיקה: רוכב יצא מעיר א במהירות 18 קמ\"ש, אחרי שעה יצא אחריו רוכב שני ב-24 קמ\"ש. אחרי כמה זמן מהיציאה של השני הוא ישיג אותו ובאיזה מרחק?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-034",
+   "text": "תכתבי לי קורות חיים בעברית, אני מחפשת עבודה ראשונה אחרי תואר בפסיכולוגיה. עבדתי 3 שנים כמלצרית, התנדבתי בער\"ן, הייתי עוזרת מחקר במעבדה לשנה, יש לי אנגלית ברמה גבוהה ושליטה ב-SPSS",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-035",
+   "text": "אם אני יוצא מתל אביב ב-7:30 לאילת ועוצרים פעם אחת לחצי שעה, מתי בערך מגיעים",
+   "type": "analysis",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 2,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-036",
+   "text": "קיבלתי שתי הצעות, סטארטאפ עם 28 אלף ואופציות או חברה ציבורית עם 25 אלף ויציבות. יש לי משכנתא ותינוקת בת חצי שנה. תעזור לי לחשוב",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 1
+  },
+  {
+   "id": "h11-037",
+   "text": "We're a 30-person SaaS company, $4M ARR, 18 months runway, net revenue retention 104%, burn about $220k/mo. The board wants us to either raise a Series A now at a flat valuation, cut burn 30% to get to profitability, or take an acquisition offer at 3x ARR. Lay out the tradeoffs and what you'd recommend",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-038",
+   "text": "Can you summarize this article in 5 bullet points? {paste:en:4300}",
+   "type": "summary",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-039",
+   "text": "תכתוב לי אלגוריתם בפייתון שמשבץ משמרות ל-25 עובדים בשבוע. אילוצים: אין שתי משמרות לילה ברצף, כל אחד לפחות 2 משמרות, העדפות אישיות, ושישי-שבת מתחלקים בהוגנות לאורך החודש",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-040",
+   "text": "A train leaves at 9am going 60mph, another leaves the same station at 10:30 going 80mph in the same direction. When does the second one catch up and how far from the station?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-041",
+   "text": "write a bedtime story about a turtle who wants to be a race car, for a 4 year old, about 5 minutes of reading",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-042",
+   "text": "what year did the berlin wall fall",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-043",
+   "text": "I need a polite but firm email to a client who's 60 days overdue on a $4,800 invoice. We've sent two reminders. Mention the late fee in our contract without sounding threatening",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-044",
+   "text": "כמה מיליליטר בכוס מדידה",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-045",
+   "text": "מה הפקודה בלינוקס לראות כמה מקום תופסת תיקייה",
+   "type": "code",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-046",
+   "text": "Give me a chapter-by-chapter summary of Pride and Prejudice for my book club",
+   "type": "summary",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-047",
+   "text": "Our site conversion dropped from 3.1% to 2.2% after a redesign 3 weeks ago, traffic is about the same. What should I check first?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-048",
+   "text": "how many weeks are there between Jan 6 and March 31",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-049",
+   "text": "summarize the plot of Inception, I fell asleep halfway through",
+   "type": "summary",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-050",
+   "text": "Rewrite our employee handbook in plain language, keep every policy intact, and flag any sections that contradict each other {paste:en:6000}",
+   "type": "writing",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 2,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-051",
+   "text": "תנסח לי תגובה לביקורת של 2 כוכבים שקיבלנו בגוגל על המסעדה, הלקוח כתב שחיכה 40 דק לאוכל. אני רוצה להתנצל בלי להודות בכל מה שהוא אומר",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-052",
+   "text": "I'm writing a fantasy novel. Here's my outline and character bible. Write chapter 1 (~3500 words) that introduces the three POV characters without info-dumping and quietly plants the betrayal in act 3 {paste:en:6000}",
+   "type": "writing",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-053",
+   "text": "אני כותב רומן ותקוע בפרק 12. הנה התקציר של כל מה שקרה עד עכשיו והדמויות. תכתוב לי את הפרק הבא כך שיתחבר לקווים הפתוחים ושנועה תעבור שינוי אמין {paste:he:5600}",
+   "type": "writing",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-054",
+   "text": "תכתוב סיפור קצר של בערך 3000 מילים, ריאליסטי, על אישה בת 70 שחוזרת לקיבוץ שגדלה בו אחרי 50 שנה. מתח שקט, בלי סוף טוב מדי",
+   "type": "writing",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-055",
+   "text": "תודה רבה!! עזרת ממש",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-056",
+   "text": "תתקן לי שגיאות כתיב: אני רוצע להזמין תור לרופא שינים ביום שלישי אם אפשר בבוקר",
+   "type": "writing",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-057",
+   "text": "hmm not quite",
+   "type": "unclear",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-058",
+   "text": "תנתח לי את סקר שביעות הרצון של העובדים: 340 תשובות. מה הדפוסים, איפה יש הבדלים בין מחלקות, ומה מובהק ומה סתם רעש {paste:he:5000}",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-059",
+   "text": "Refactor this 1200-line React class component into hooks and smaller components without changing behavior, and point out where the hidden side effects are {paste:en:6000}",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-060",
+   "text": "תוכיח שיש אינסוף מספרים ראשוניים מהצורה 4k+3",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-061",
+   "text": "אני מתלבטת בין מדעי המחשב באוניברסיטה הפתוחה לבין בוטקמפ של חצי שנה. אני בת 34 ועובדת במשרה מלאה. מה היתרונות והחסרונות?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-062",
+   "text": "make this sound less passive aggressive: \"As per my last email, the report is still missing.\"",
+   "type": "writing",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-063",
+   "text": "השאילתה הזאת לוקחת 40 שניות על טבלה של 30 מיליון שורות בפוסטגרס, הנה ה-EXPLAIN ANALYZE. איך מאיצים? {paste:en:2900}",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-064",
+   "text": "מה זה ריבית פריים",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-065",
+   "text": "כמה ימי חופש מגיעים לי לפי החוק אחרי 3 שנים במשרה מלאה, 5 ימים בשבוע",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-066",
+   "text": "write a quick email to my landlord saying rent will be 2 days late this month",
+   "type": "writing",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-067",
+   "text": "נו?",
+   "type": "unclear",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-068",
+   "text": "Write 5 instagram captions for a dog grooming salon's holiday promo, playful not cringe",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-069",
+   "text": "תוציא לי את עיקרי הדברים מהתמלול של הפודקאסט, מחולק לפי נושאים {paste:he:5500}",
+   "type": "summary",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-070",
+   "text": "יש לי memory leak באפליקציית אנדרואיד בקוטלין, הזיכרון עולה כל פעם שחוזרים למסך הראשי. יש fragment עם RecyclerView, ViewModel שמחזיק listener לשירות מיקום, ו-observer על LiveData. איפה לחפש?",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-071",
+   "text": "summarize this research paper for a non-technical audience but keep the limitations {paste:en:5600}",
+   "type": "summary",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-072",
+   "text": "I run a small landscaping business, 4 employees. Should I switch from paper invoices to something like QuickBooks or Jobber? What should I be looking at?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-073",
+   "text": "{paste:he:3200} מה בעצם כתוב פה? בקצרה",
+   "type": "summary",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-074",
+   "text": "how many tablespoons in a cup",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-075",
+   "text": "שאילתת SQL: צריך לכל לקוח את סך ההזמנות שלו ב-2025 ואת התאריך של ההזמנה האחרונה. יש טבלאות customers, orders, order_items",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-076",
+   "text": "Proofread and tighten my personal statement for med school, don't change my voice {paste:en:3900}",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-077",
+   "text": "תתרגם את זה לאנגלית מקצועית, זה למצגת למשקיעים {paste:he:2100}",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-078",
+   "text": "I have 3 customer interview transcripts, pull out the common pain points and anything surprising {paste:en:6000}",
+   "type": "summary",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 2,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-079",
+   "text": "כתוב על התרופה \"לפני האוכל\", זה כמה זמן לפני בערך?",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-080",
+   "text": "Draft a screenplay for a 12-minute short film: two estranged siblings clearing out their late father's storage unit. Proper format, subtext-heavy dialogue, and an ending that recontextualizes the first scene",
+   "type": "writing",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-081",
+   "text": "fix the grammar: me and him was going to the store but it were closed",
+   "type": "writing",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-082",
+   "text": "תכתוב לי מחזה קצר בשלוש מערכות על משפחה שרבה על ירושה של דירה בבת ים, לכל דמות קול משלה, דיאלוגים טבעיים, ותפנית במערכה השלישית",
+   "type": "writing",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-083",
+   "text": "whats the standard VAT rate in the UK",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-084",
+   "text": "תעשי לי TLDR: \"הורים יקרים, בעקבות עבודות תשתית ברחוב הרצל, החל מיום ראשון ה-5.1 ייסגר שער הכניסה הראשי של בית הספר. הכניסה תתאפשר משער הצפוני בלבד בין השעות 7:30-8:15. האיסוף בסוף היום יהיה גם הוא מהשער הצפוני. נבקש לא לעצור ברחוב הרצל ולהקפיד על הוראות המאבטח. העבודות צפויות להימשך כשלושה שבועות. בברכה, הנהלת בית הספר\"",
+   "type": "summary",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-085",
+   "text": "Our Go service occasionally returns stale data after a write, maybe 1 in 500 requests. We use a read replica and an in-process LRU cache with 30s TTL. Writes go to primary and invalidate the cache via pubsub. Here's the relevant code, what's the race? {paste:en:5200}",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-086",
+   "text": "סכם לי את הפרוטוקול של ישיבת הצוות, רק החלטות ומשימות לפי אחראי {paste:he:4200}",
+   "type": "summary",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-087",
+   "text": "תתרגם את השיר הזה לאנגלית כך שישמור על החריזה והמשקל, לא תרגום מילולי {paste:he:700}",
+   "type": "writing",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-088",
+   "text": "תשכתב את כל המסמך הזה לשפה פשוטה למבוגרים, בלי לאבד אף פרט משפטי {paste:he:6000}",
+   "type": "writing",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-089",
+   "text": "Should I get the 128GB or 256GB iPhone if I take a lot of photos but pay for iCloud?",
+   "type": "analysis",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-090",
+   "text": "Two offers: $95k fully remote at a startup or $110k hybrid (3 days) with a 50 min commute at a big bank. I value flexibility but I have student loans. Help me think it through",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 1
+  },
+  {
+   "id": "h11-091",
+   "text": "כמה זה 15% מ-2340",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-092",
+   "text": "pros and cons of leasing vs buying an EV right now if I drive about 12k miles a year",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-093",
+   "text": "תכתוב ברכה קצרה ליום הולדת 40 לחבר מהעבודה, משהו מצחיק אבל לא מוגזם",
+   "type": "writing",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-094",
+   "text": "css to center a div horizontally and vertically",
+   "type": "code",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-095",
+   "text": "docker-compose לאפליקציית node עם postgres ו-redis, לפיתוח מקומי",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-096",
+   "text": "rust won't compile, lifetime error I don't get at all. I'm trying to return an iterator over a Vec field from a method on &self and then filter it with a closure that captures a local String",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-097",
+   "text": "קיבלתי את הסטאק טרייס הזה בשרת, מה הבעיה? {paste:en:3100}",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-098",
+   "text": "give me the gist of this in one sentence: \"Effective January 15, all expense reports must be submitted through Concur within 30 days of the transaction date. Reports submitted after 30 days will require VP approval. Receipts are required for all expenses over $25. Mileage will be reimbursed at the current IRS rate. Please contact finance@ with questions.\"",
+   "type": "summary",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-099",
+   "text": "מתי ט\"ו בשבט השנה",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-100",
+   "text": "אפשר להקפיא שמנת מתוקה?",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-101",
+   "text": "My wife and I are deciding between moving to Denver, staying in Chicago, or moving near her parents in Raleigh. Two kids (4 and 8), my job is remote but hers isn't unless she switches, her parents' health is declining, plus housing costs and schools. Build me an actual decision framework with weights, not just a pros/cons list",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-102",
+   "text": "18% tip on $64.50?",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-103",
+   "text": "באיזו שנה עבר חוק השבות ומה התיקון הכי משמעותי שעשו בו",
+   "type": "short",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-104",
+   "text": "תמצת לי את שלושה ימים וילד של א.ב. יהושע ב-3 משפטים",
+   "type": "summary",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 2,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-105",
+   "text": "write a resignation letter, been here 4 years, leaving on good terms, giving 3 weeks notice",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-106",
+   "text": "Make a Google Apps Script that emails me every Monday morning with the rows from my Tasks sheet where status is \"overdue\"",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-107",
+   "text": "אני מורה לספרות, תכתוב לי 10 שאלות פתוחות על \"הכלה ומצוד הפרפרים\" של עגנון לכיתה י",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-108",
+   "text": "כמה נקודות זיכוי מגיעות לאישה נשואה עם שני ילדים בגילאי 3 ו-7?",
+   "type": "short",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-109",
+   "text": "Boil this down to the key takeaways for my manager, she won't read the whole thing {paste:en:5100}",
+   "type": "summary",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-110",
+   "text": "יש לנו באג שקורה רק בפרודקשן בערך פעם ביום: משתמשים מקבלים את הסל של משתמש אחר. אנחנו על Next.js עם קאש ברדיס וסשנים ב-JWT. הנה הקוד של ה-middleware ושל שכבת הקאש, תעזור לי למצוא מה גורם לזה {paste:en:5400}",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-111",
+   "text": "happy retirement card message for a coworker, short and warm",
+   "type": "writing",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-112",
+   "text": "אני צריכה לכתוב הצעת מחקר לתואר שני בחינוך מיוחד על שילוב ילדים על הרצף בכיתות רגילות. תכתוב לי טיוטה מלאה: רקע תיאורטי, סקירת ספרות, שאלות מחקר, השערות ומתודולוגיה",
+   "type": "writing",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-113",
+   "text": "מותר לתת לילד אקמול וגם נורופן באותו יום? הוא בן 4 ויש לו חום 39",
+   "type": "short",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 2,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-114",
+   "text": "explain what this regex does: ^(?=.*[A-Z])(?=.*\\d)(?!.*\\s).{8,}$",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-115",
+   "text": "אני מנהלת צוות של 6 אנשים ושניים מהם לא מסתדרים, זה כבר משפיע על כולם. איך הייתם ניגשים לזה?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-116",
+   "text": "יש לי עסק לאיפור כלות. בעונה אני מסרבת לעבודות ובחורף כמעט אין כלום. 2 מאפרות עובדות איתי כפרילנסריות. איך לבנות את העסק שההכנסה תתפזר על כל השנה?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-117",
+   "text": "תרגם לאנגלית: אשמח לקבל הצעת מחיר מעודכנת עד סוף השבוע",
+   "type": "writing",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-118",
+   "text": "Write a 4000-word literary short story about a lighthouse keeper in 1920s Maine whose letters to his drowned son keep getting answered. Leave it ambiguous whether it's supernatural. Restrained prose, no melodrama.",
+   "type": "writing",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-119",
+   "text": "תכתוב לי קומפוננטה בריאקט של טופס הרשמה עם ולידציה לאימייל וסיסמה, עם tailwind",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-120",
+   "text": "Zebra-style logic puzzle, 5 houses, 15 clues pasted below. Who owns the fish? Show the reasoning, not just the answer {paste:en:900}",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-121",
+   "text": "תכתוב לי חיבור עמדה של 1500 מילה: האם צריך שבוע עבודה של 4 ימים בישראל. עם טיעונים כלכליים, טיעון נגד והפרכה שלו, ומקורות",
+   "type": "writing",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-122",
+   "text": "another one",
+   "type": "unclear",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-123",
+   "text": "למה ה-useEffect שלי רץ פעמיים ולפעמים ה-state מתעדכן עם ערך ישן? זה קורה רק כשהמשתמש לוחץ מהר על שני כפתורים אחד אחרי השני",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-124",
+   "text": "100 prisoners, 100 boxes with their numbers placed randomly, each prisoner can open 50. Explain why the loop strategy gives about 31% survival and derive that probability",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-125",
+   "text": "תכנן לי לוח זמנים לשיפוץ דירת 4 חדרים ב-10 שבועות: חשמל, אינסטלציה, ריצוף, מטבח, צבע. החשמלאי פנוי רק בשבועות 1-3 ו-7, הרצף רק מ-4, המטבח מגיע בשבוע 6 וצריך ריצוף לפני, ואנחנו חייבים לגור בדירה מהשבוע השמיני. מה הסדר האופטימלי ואיפה צוואר הבקבוק?",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-126",
+   "text": "תסכם את פסק הדין הזה בשפה פשוטה, כולל הנימוקים של כל שופט ולמה דעת המיעוט שונה {paste:he:6000}",
+   "type": "summary",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-127",
+   "text": "Why did the Roman Republic fall? What are the main competing explanations historians give",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-128",
+   "text": "why does my sourdough come out dense and gummy in the middle? 75% hydration, 4 hour bulk at about 68F, baked at 450 in a dutch oven",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-129",
+   "text": "We're migrating a 2TB MySQL database to Postgres with zero downtime. App is Django. Walk me through the plan: dual writes vs CDC, how to verify the data, cutover, and rollback",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-130",
+   "text": "My dad was just diagnosed with stage 3 colon cancer. The oncologist gave us two treatment options and I'm trying to understand the tradeoffs before the next appointment. Here's what they wrote. What should we be asking? {paste:en:2600}",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-131",
+   "text": "excel formula to get the month name from a date in A2",
+   "type": "code",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-132",
+   "text": "מה זה resilience",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-133",
+   "text": "convert 72F to celsius",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-134",
+   "text": "תעזור לי לתכנן ארכיטקטורה למערכת זימון תורים לרשת של 40 מרפאות, עם תזכורות SMS, סנכרון ליומן גוגל וזמינות בזמן אמת. צפי 200 אלף משתמשים. מה לבחור ל-DB ולתורים ואיך מונעים כפל הזמנות",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-135",
+   "text": "Write me a cover letter for a junior data analyst role at a healthcare nonprofit. I have a stats degree, one internship building dashboards in Tableau, and I volunteered at a food bank for 2 years",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-136",
+   "text": "מה ההבדל בין מע\"מ למס הכנסה",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-137",
+   "text": "convert this jquery to vanilla js {paste:en:1400}",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-138",
+   "text": "write a best man speech, about 3 min. groom is my brother Jake, they met at a climbing gym, he once got us lost for 6 hours on a \"shortcut\"",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-139",
+   "text": "Does a UK limited company director need to file a self assessment if they only take dividends under the allowance?",
+   "type": "short",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-140",
+   "text": "לא הבנתי",
+   "type": "unclear",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-141",
+   "text": "תשווה לי בין מאזדה 3 לטויוטה קורולה היברידית 2023 יד שנייה, למישהו שנוסע 25 אלף קמ בשנה",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-142",
+   "text": "שאלה בהסתברות: בכד 5 כדורים אדומים ו-7 כחולים. מוציאים 4 בלי החזרה. ידוע שיצאו לפחות 2 אדומים. מה ההסתברות שהכדור הראשון שהוצא היה כחול?",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-143",
+   "text": "hey",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-144",
+   "text": "Should our 3-person nonprofit accept a $250k grant from a company whose values partly conflict with our mission? Think through reputational, financial, legal and donor angles, and what conditions we could negotiate",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-145",
+   "text": "same but shorter",
+   "type": "unclear",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-146",
+   "text": "tldr {paste:en:2100}",
+   "type": "summary",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-147",
+   "text": "Analyze this A/B test: control 12,400 users at 3.2% conversion, variant 12,100 at 3.5%. But the variant ran through a holiday week for half its duration. Is the result trustworthy and what would you do?",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-148",
+   "text": "is it affect or effect in \"the weather will ___ our plans\"",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-149",
+   "text": "ok now do the other thing",
+   "type": "unclear",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-150",
+   "text": "how long do hard boiled eggs last in the fridge",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-151",
+   "text": "can I take ibuprofen if I'm already on lisinopril?",
+   "type": "short",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 2,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-152",
+   "text": "מה הבירה של אוסטרליה",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-153",
+   "text": "יש לי 50 אלף ש\"ח בעו\"ש. מה האפשרויות ומה ההבדל בסיכון ביניהן? אולי אצטרך את הכסף בעוד שנתיים",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-154",
+   "text": "למה אני מקבל TypeError: Cannot read properties of undefined (reading 'map') בריאקט כשהדף נטען?",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-155",
+   "text": "why does this throw KeyError: 'date' when the column is clearly there? df = pd.read_csv('data.csv'); df['date'] = pd.to_datetime(df['date'])",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-156",
+   "text": "תסביר לי למה במונטי הול עדיף להחליף, ואז תפתור את הגרסה עם 4 דלתות שבה המנחה פותח שתיים",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-157",
+   "text": "תבנה לי תוכנית טיול של 5 ימים בצפון עם שני ילדים בני 6 ו-9, אנחנו לא אוהבים לנסוע יותר משעה ביום",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-158",
+   "text": "SQL: top 5 products by revenue per region for last quarter. tables: sales(id, product_id, region_id, amount, sold_at), products(id, name), regions(id, name)",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-159",
+   "text": "הנה המכירות שלי מהחודשים האחרונים, למה לדעתך ירדנו בנובמבר? {paste:he:2200}",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-160",
+   "text": "יש לנו מונוליט ישן ב-PHP של 80 אלף שורות, תעזור לי לבנות תוכנית לפרק אותו לשירותים בלי להשבית את האתר. להתחיל מהמודול של התשלומים",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-161",
+   "text": "תנסח לי הודעה קצרה למורה שהבן שלי לא יגיע מחר כי הוא חולה",
+   "type": "writing",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-162",
+   "text": "Summarize this year's 10-K risk factors and flag which risks are new compared to last year's (both pasted below) {paste:en:6000}",
+   "type": "summary",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 2,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-163",
+   "text": "Help me write an email to my sister. We haven't spoken in a year after a fight about mom's care. I want to reach out without rehashing who was right",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 1
+  },
+  {
+   "id": "h11-164",
+   "text": "חידת היגיון: חמישה חברים, אבי, בתיה, גדי, דנה והילה, יושבים בשורה. אבי לא בקצה. בתיה מימין לגדי (לא בהכרח צמוד). דנה בדיוק באמצע. הילה צמודה לאבי. גדי לא צמוד לדנה. מי יושב איפה? תמצא את כל הפתרונות",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-165",
+   "text": "תכתוב טקסט לדף אודות באתר של סטודיו לפילאטיס ברמת גן, קהל יעד נשים 30-50",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-166",
+   "text": "תעשה לי ניתוח SWOT לבית קפה קטן שאני רוצה לפתוח ליד תחנת הרכבת בפתח תקווה",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-167",
+   "text": "Is it worth converting my sole prop to an S corp? Net profit about $140k, California, I don't pay myself a formal salary right now. Include reasonable salary, payroll costs, CA franchise tax and the QBI effect",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-168",
+   "text": "אוקיי ועכשיו מה",
+   "type": "unclear",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-169",
+   "text": "summarize the main argument of Federalist No. 10",
+   "type": "summary",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 2,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-170",
+   "text": "how do i undo git add",
+   "type": "code",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-171",
+   "text": "k8s pods get OOMKilled only during the nightly batch job, but memory metrics never show above 60% of the limit. JVM app, Java 17, -Xmx set to 75% of the container limit. what could cause this?",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-172",
+   "text": "Implement a rate limiter in Python that works across multiple server instances with Redis, sliding window, and degrades gracefully if Redis is briefly unavailable",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-173",
+   "text": "למה הבצק שלי לא תופח? שמתי שמרים יבשים, מים פושרים וחיכיתי שעתיים",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-174",
+   "text": "בגוגל שיטס אני רוצה שבגיליון סיכום יופיע לכל עובד סך השעות שלו מגיליון דיווחים לפי החודש שבוחרים בתא A1",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-175",
+   "text": "יש לי 3 חוות דעת של שמאים על הדירה, תסכם לי במה הם מסכימים ובמה לא {paste:he:4800}",
+   "type": "summary",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 2,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-176",
+   "text": "Design the data model and API for a multi-tenant appointment booking system with recurring availability, timezones, buffers between appointments, and double-booking prevention under concurrent requests",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-177",
+   "text": "Write a 2000 word persuasive essay arguing that cities should eliminate parking minimums. Take the strongest counterarguments seriously and cite real studies",
+   "type": "writing",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-178",
+   "text": "תסכמי לי את החוזה שכירות הזה, מה ההתחייבויות שלי כשוכרת ומה של המשכיר {paste:he:5800}",
+   "type": "summary",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-179",
+   "text": "עוד",
+   "type": "unclear",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-180",
+   "text": "אנחנו עסק של 12 עובדים עם מחזור של 6 מיליון בשנה ורווח נקי של בערך 8%. מתלבטים אם לפתוח סניף שני בבאר שבע (השקעה של 900 אלף) או להשקיע באתר אונליין (בערך 350 אלף). תבנה לי ניתוח עם תרחיש אופטימי, בסיס ופסימי",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-181",
+   "text": "who painted girl with a pearl earring",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-182",
+   "text": "צריך לכתוב פרסר לקבצי בנק בפורמט MT940 שמגיעים מכמה בנקים, לכל אחד שינויים קטנים בפורמט, ולהמיר ל-JSON אחיד. איך לבנות את זה כך שיהיה קל להוסיף בנק חדש?",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-183",
+   "text": "where am I leaking money? take home is 6200/mo. rent 2100, car payment + insurance 650, eating out ~800, groceries 600, subscriptions 140, amazon ~400, gym 90, phone 85. trying to save 1000 a month",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-184",
+   "text": "?",
+   "type": "unclear",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-185",
+   "text": "translate to spanish: the meeting is moved to thursday at 3pm",
+   "type": "writing",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-186",
+   "text": "תכתוב נאום קצר לחתונה של אחותי, אני האח הגדול, משהו של 2-3 דקות. הם הכירו בצבא, הוא חנון מחשבים רציני והיא רקדנית",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-187",
+   "text": "תעשה את זה שוב אבל אחרת",
+   "type": "unclear",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-188",
+   "text": "Compare Notion, Obsidian and Logseq for a grad student who wants to keep research notes and sync between laptop and phone",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-189",
+   "text": "תעשה לי סיכום של תקופת המנדט הבריטי לבגרות בהיסטוריה, עם התאריכים החשובים",
+   "type": "summary",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 2,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-190",
+   "text": "good substitute for buttermilk?",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-191",
+   "text": "thanks, that worked!",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-192",
+   "text": "איך אומרים בהצלחה ביפנית",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-193",
+   "text": "תעזור לי לבנות מודל תמחור לאפליקציית SaaS לניהול קליניקות. יש 3 פיצ'רים עיקריים, מתחרים גובים בין 99 ל-450 ש\"ח לחודש, רוב הלקוחות קטנים. אני רוצה מודל שממקסם הכנסות בלי להבריח את הקטנים, כולל מה עושים עם הלקוחות הקיימים",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-194",
+   "text": "write a toast for my parents 40th anniversary, they're both retired teachers and love terrible puns",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-195",
+   "text": "Explain how mortgage points work and when it actually makes sense to buy them",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-196",
+   "text": "קיבלתי את זה מהגן, מה הדברים החשובים שאני צריכה לזכור {paste:he:1400}",
+   "type": "summary",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-197",
+   "text": "תחשב לי כמה באמת עולה לי האוטו בחודש: שווה 120 אלף, ביטוח 6000 בשנה, דלק 900 בחודש, טיפולים בערך 3000 בשנה, ירידת ערך. מול ליסינג ב-2400 לחודש. מה עדיף על פני 4 שנים?",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-198",
+   "text": "Explain the difference between correlation and causation with an example my high school class would get, plus a common trap students fall into",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-199",
+   "text": "תסכם לי בכמה נקודות {paste:he:1800}",
+   "type": "summary",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-200",
+   "text": "Write a bash script that backs up my postgres db every night, keeps the last 7 backups, and emails me if it fails",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-201",
+   "text": "Can you condense my thesis chapter into a 250-word abstract {paste:en:5800}",
+   "type": "summary",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-202",
+   "text": "איך מבטלים בגיט את הקומיט האחרון בלי לאבד את השינויים",
+   "type": "code",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-203",
+   "text": "write a python script that renames all the jpgs in a folder to the date they were taken (from EXIF)",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-204",
+   "text": "כמה זה 350 דולר בשקלים בערך?",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-205",
+   "text": "בדיוק כמו קודם בבקשה",
+   "type": "unclear",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-206",
+   "text": "continue",
+   "type": "unclear",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-207",
+   "text": "How should I structure a 1:1 with a direct report who's been underperforming for 2 months? I want to be fair but clear",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-208",
+   "text": "I roll a fair die until I get two 6s in a row. What's the expected number of rolls? Show the derivation",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-209",
+   "text": "make me a 12 week plan to go from running 5k to a half marathon, I can run 4 days a week",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-210",
+   "text": "rewrite my linkedin headline, it sounds too stiff: \"Results-driven professional with 10+ years of experience leveraging cross-functional synergies\"",
+   "type": "writing",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-211",
+   "text": "מה עדיף לדירה קטנה, מייבש רגיל או מייבש עם משאבת חום? בקיצור",
+   "type": "analysis",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 2,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-212",
+   "text": "חידה: 12 מטבעות, אחד מזויף ושונה במשקל ולא ידוע אם כבד או קל. יש מאזני כפות ו-3 שקילות. איך מוצאים אותו וגם יודעים אם הוא כבד או קל?",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-213",
+   "text": "אני בן 41, יש לי 400 אלף בקרן השתלמות, 900 אלף בפנסיה ו-200 אלף נזיל. תעזור לי לחשוב על פיזור, מס, ומה למשוך מתי. לא רוצה המלצה על מניות, רק מסגרת חשיבה",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-214",
+   "text": "how many ounces is 250 grams",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-215",
+   "text": "איך כותבים ב-PowerShell סקריפט שעובר על כל קבצי ה-log בתיקייה, מוצא שורות עם ERROR ושומר אותן לקובץ אחד עם שם הקובץ המקורי",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-216",
+   "text": "למה במשבר של 2008 הבנקים בישראל כמעט לא נפגעו לעומת ארה\"ב? אני רוצה הסבר של המנגנונים, לא רק \"רגולציה\"",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-217",
+   "text": "תכתוב לי פונקציה בפייתון שמקבלת רשימת תאריכים בפורמט dd/mm/yyyy ומחזירה אותם ממוינים, ומדלגת על תאריכים לא תקינים",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-218",
+   "text": "Draft the project narrative section (about 800 words) of a grant application for a community garden in a low-income neighborhood, focus on food access and youth involvement",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-219",
+   "text": "תכתוב סיפור לפני השינה לילדה בת 5 על דינוזאור שמפחד מהחושך",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-220",
+   "text": "is a tomato a fruit or a vegetable lol",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-221",
+   "text": "יש לנו 3 ילדים ושנינו עובדים. מתלבטים אם לעבור מתל אביב לחריש, למודיעין או להישאר. תיקח בחשבון מחירי דירות, זמן נסיעה (אני ברמת החייל, בעלי בחיפה), בתי ספר, עלות גנים, והאם למכור את הדירה שלנו או להשכיר. אני רוצה ניתוח מסודר עם מספרים",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-222",
+   "text": "תסכם את השרשור מהקבוצה של הבניין, מה הוחלט בסוף לגבי המעלית? {paste:he:2600}",
+   "type": "summary",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-223",
+   "text": "regex שבודק מספר טלפון ישראלי, נייד ונייח, עם או בלי מקף, עם או בלי 972+",
+   "type": "code",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-224",
+   "text": "היי מה נשמע",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-225",
+   "text": "תעשה את זה יותר מנומס: תחזירו לי את הכסף כבר שבועיים שאני מחכה",
+   "type": "writing",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-226",
+   "text": "לתבוע את הקבלן בתביעות קטנות או ללכת לבוררות? הנזק 38 אלף, בחוזה יש סעיף בוררות, יש לי תמונות וחוות דעת של מהנדס. הוא טוען שהרטיבות באה מהשכנים. מה הסיכויים, העלויות והזמנים בכל מסלול?",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-227",
+   "text": "how much can I gift my kid this year without having to file a gift tax return",
+   "type": "short",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-228",
+   "text": "מה ההבדל בין גרש לאפוסטרוף",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-229",
+   "text": "תכתוב לי פנייה לעירייה בקשר להנחה בארנונה, אני סטודנטית במשרה מלאה ועובדת חלקית",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-230",
+   "text": "מה ההבדל בין קופת גמל להשקעה לקרן השתלמות, בכמה מילים",
+   "type": "short",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 2,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-231",
+   "text": "מי כתב את סיפור על אהבה וחושך",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-232",
+   "text": "Rewrite this job posting to be more inclusive and less corporate {paste:en:2300}",
+   "type": "writing",
+   "difficulty": "medium",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-233",
+   "text": "תשכתב את זה שיישמע יותר אקדמי: \"בעצם הרבה מחקרים מראים שילדים שקוראים הרבה מצליחים יותר בבית ספר, אבל זה לא תמיד ככה\"",
+   "type": "writing",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-234",
+   "text": "תכין לי תוכנית למידה לבגרות במתמטיקה 5 יחידות, נשארו לי 7 שבועות ואני חלש בהסתברות ובאינטגרלים",
+   "type": "analysis",
+   "difficulty": "medium",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-235",
+   "text": "hiking Angels Landing in July, better to go at sunrise or late afternoon?",
+   "type": "analysis",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 2,
+   "agree_difficulty": 2
+  },
+  {
+   "id": "h11-236",
+   "text": "Our CUDA reduction kernel over floats gives slightly different results each run on the same input. Bug or expected? How do I make it deterministic without killing performance?",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-237",
+   "text": "define amortization",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-238",
+   "text": "יש לנו deadlock בג'אווה תחת עומס, שני threads מחכים אחד לשני ולא הצלחנו לשחזר מקומית. משתמשים ב-synchronized בשני מקומות וגם ב-ReentrantLock בשירות של המלאי. מאיפה מתחילים?",
+   "type": "code",
+   "difficulty": "hard",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-239",
+   "text": "כמה קלוריות יש בתפוח בינוני",
+   "type": "short",
+   "difficulty": "simple",
+   "lang": "he",
+   "agree_type": 3,
+   "agree_difficulty": 3
+  },
+  {
+   "id": "h11-240",
+   "text": "Explain why the Monty Hall answer changes if the host doesn't know where the car is and just happens to open a goat door",
+   "type": "analysis",
+   "difficulty": "hard",
+   "lang": "en",
+   "agree_type": 3,
+   "agree_difficulty": 2
+  }
+ ]
+}
