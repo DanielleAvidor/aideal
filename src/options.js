@@ -10,8 +10,8 @@ const T = HE ? {
     ['נשאר במחשב', 'בלי חשבון ובלי שרת. AIdeal לא שומר את ההודעות ולא שולח אותן לשום מקום.']],
   demo: ['ניתוח וחשיבה', 'חשיבה מעמיקה', 'משימה מורכבת', 'להחליף'],
   statusOn: 'פועל', statusPaused: 'מושהה', statusOff: 'עוד לא הופעל',
-  toolsHint: 'AIdeal מזהה לבד את התוכנית בכל אתר: מהתווית ליד שם החשבון, ומהמודלים שהבורר מציע. הוא בודק שוב בכל ביקור, כך ששדרוג או ביטול נקלטים לבד. כאן אפשר לתקן אם זוהה משהו לא נכון.',
-  unset: 'זיהוי אוטומטי (מומלץ)', unsetSeen: (p) => `זיהוי אוטומטי (זוהה: ${p})`, planMissing: 'בחלק מהאתרים התוכנית עוד לא זוהתה. היא תזוהה כשתפתחו אותם, ועד אז AIdeal מניח תוכנית חינמית.',
+  toolsHint: 'AIdeal מזהה לבד את התוכנית בכל אתר, מהתווית ליד שם החשבון ומהמודלים שבבורר, ובודק שוב בכל ביקור. אם משהו זוהה לא נכון, אפשר לתקן בתפריט.',
+  unset: 'אוטומטי (מומלץ)', unsetSeen: () => 'אוטומטי (מומלץ)', foundOn: (p, d) => `זוהה: ${p}, ${d === 0 ? 'היום' : d === 1 ? 'אתמול' : `לפני ${d} ימים`}`, notFound: 'עוד לא זוהה. הוא יזוהה כשתפתחו את האתר.', pickedNote: (p) => `נבחר ידנית: ${p}`, planMissing: 'בחלק מהאתרים התוכנית עוד לא זוהתה. היא תזוהה כשתפתחו אותם, ועד אז AIdeal מניח תוכנית חינמית.',
   seenItem: (site, plan) => `${site}: התוכנית שזוהתה באתר היא ${plan}`, lockedItem: (site, opt) => `${site}, ${opt}: האתר הראה שהאפשרות נעולה`,
   wipeConfirm: 'ללחוץ שוב כדי למחוק הכול', planHe: { 'No Google AI plan': 'בלי מנוי Google AI', 'Free / Go': 'חינמי או Go', Free: 'חינמי' },
   prefHint: 'אפשר לשנות בכל רגע. ההמלצה מתעדכנת מיד.',
@@ -20,7 +20,7 @@ const T = HE ? {
   consentBtn: 'להפעיל את AIdeal', consentDone: 'AIdeal פועל.',
   reloadNote: 'בלשוניות של ChatGPT, Claude או Gemini שכבר היו פתוחות צריך לרענן את העמוד פעם אחת.',
   pauseLabel: 'להשהות את AIdeal (בלי למחוק נתונים)',
-  toolsTitle: 'התוכנית בכל אתר (מזוהה אוטומטית)', none: 'לא בשימוש', free: 'חינמי', paid: 'בתשלום', pro: 'בתשלום, התוכנית הגבוהה',
+  toolsTitle: 'התוכנית שלך בכל אתר', none: 'לא בשימוש', free: 'חינמי', paid: 'בתשלום', pro: 'בתשלום, התוכנית הגבוהה',
   prefTitle: 'מה חשוב',
   best: ['הכי מתאים למשימה', 'תמיד המודל שמדורג הכי גבוה לסוג המשימה.'],
   balance: ['איזון (ברירת מחדל)', 'מודל קל למשימות פשוטות, מודל חזק כשצריך, וחיסכון כשהמכסה נמוכה.'],
@@ -50,8 +50,8 @@ const T = HE ? {
     ['Stays on your computer', 'No account and no server. AIdeal never saves your messages and never sends them anywhere.']],
   demo: ['Analysis', 'Deep thinking', 'Complex task', 'Switch'],
   statusOn: 'On', statusPaused: 'Paused', statusOff: 'Not on yet',
-  toolsHint: "AIdeal finds your plan on each site by itself: from the label next to your account name and the models the picker offers. It checks again on every visit, so an upgrade or a cancellation is picked up. Correct it here if something was found wrong.",
-  unset: 'Detect automatically (recommended)', unsetSeen: (p) => `Detect automatically (found: ${p})`, planMissing: "Some sites have no plan found yet. It is found when you open them; until then AIdeal assumes the free plan.",
+  toolsHint: "AIdeal finds your plan on each site by itself, from the label next to your account name and the models in the picker, and checks again on every visit. If something was found wrong, correct it in the menu.",
+  unset: 'Automatic (recommended)', unsetSeen: () => 'Automatic (recommended)', foundOn: (p, d) => `Found: ${p}, ${d === 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`}`, notFound: 'Not found yet. It is found when you open the site.', pickedNote: (p) => `Picked by hand: ${p}`, planMissing: "Some sites have no plan found yet. It is found when you open them; until then AIdeal assumes the free plan.",
   seenItem: (site, plan) => `${site}: plan detected on the site: ${plan}`, lockedItem: (site, opt) => `${site}, ${opt}: the site showed this option as locked`,
   wipeConfirm: 'Click again to delete everything', planHe: {},
   prefHint: 'You can change this any time. The suggestion updates right away.',
@@ -60,7 +60,7 @@ const T = HE ? {
   consentBtn: 'Turn on AIdeal', consentDone: 'AIdeal is on.',
   reloadNote: 'ChatGPT, Claude or Gemini tabs that were already open need one page reload.',
   pauseLabel: 'Pause AIdeal (keeps your data)',
-  toolsTitle: 'Your plan on each site (found automatically)', none: 'Not used', free: 'Free', paid: 'Paid', pro: 'Paid, top plan',
+  toolsTitle: 'Your plan on each site', none: 'Not used', free: 'Free', paid: 'Paid', pro: 'Paid, top plan',
   prefTitle: 'What matters',
   best: ['Best fit for the task', 'Always the model ranked highest for the task type.'],
   balance: ['Balance (default)', 'A light model for simple tasks, a strong one when needed, saving when quota is low.'],
@@ -176,6 +176,17 @@ async function renderPage() {
     const label = document.createElement('label');
     const title = document.createElement('span'); title.textContent = name;
     label.append(title);
+    // What was found, in words (user report, 24 Dec: a menu that only said "automatic" read as if nothing was found).
+    const site0 = (globalThis.AIdeal && globalThis.AIdeal.SITES && globalThis.AIdeal.SITES[key]) || {};
+    const nameOf = (v) => { const n = (site0.planNames && site0.planNames[v]) || T[v] || v; return T.planHe[n] || n; };
+    const found = document.createElement('span');
+    const sp0 = seenPlan(key), rec = seenAll[key] || {};
+    const days = Math.max(0, Math.floor((Date.now() - (rec.planAt || Date.now())) / 864e5));
+    // The account label wins over a plan picked by hand (content.js planOf); a menu or picker guess does not.
+    const shown = sp0 && (rec.from === 'account' || !s.plans[key]) ? T.foundOn(nameOf(sp0), days) : s.plans[key] ? T.pickedNote(nameOf(s.plans[key])) : T.notFound;
+    found.className = 'found' + (sp0 || s.plans[key] ? ' ok' : '');
+    found.textContent = shown;
+    label.append(found);
     const sel = document.createElement('select');
     sel.dataset.key = 'plan-' + key;
     // Plan names are the provider's own; unknown sites fall back to Free / Paid / Paid, top plan.
@@ -193,7 +204,7 @@ async function renderPage() {
     {
       const o = document.createElement('option');
       const sp = seenPlan(key);
-      o.value = ''; o.textContent = sp ? T.unsetSeen(planLabel(sp)) : T.unset;
+      o.value = ''; o.textContent = sp ? T.unsetSeen() : T.unset;
       sel.prepend(o);
     }
     sel.value = s.plans[key] || '';

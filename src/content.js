@@ -78,7 +78,7 @@
     }
     return null;
   }
-  let accountCheckedAt = 0;
+  let accountCheckedAt = 0, planReadHere = false;
   async function notePlanFromPage() {
     if (!alive() || Date.now() - accountCheckedAt < 5000) return;
     accountCheckedAt = Date.now();
@@ -88,6 +88,22 @@
     await saveSite('seen', state.seen);
     schedule();
   }
+  // The plan as soon as the page shows it, with nothing typed yet (user report, 24 Dec: a fresh install showed "not
+  // detected yet" on every site, because the label was read only while a message was being written). The account
+  // label first; on a site without one (Gemini), an option in the picker that only paid plans have, kept like the
+  // menu's guess so the settings page can show it.
+  async function notePlanNow() {
+    if (!alive() || !state.settings || !state.settings.consent || state.settings.off || !active()) return;
+    await notePlanFromPage();
+    if (accountSeen() || (state.settings.plans && state.settings.plans[siteKey])) return;
+    inferPlan(labelOf(findPicker()));
+    if (pickerPlan && (!seenPlan() || planRank(pickerPlan) > planRank(seenPlan()))) {
+      state.seen = { plan: pickerPlan, planAt: Date.now(), from: 'picker' };
+      await saveSite('seen', state.seen);
+    }
+  }
+  // Done for this page once the account label was read, or, on a site that shows none, once the picker gave a plan.
+  const readPlan = () => notePlanNow().then(() => { planReadHere = accountSeen() || (!SITE.accountPlan && !!pickerPlan && !!seenPlan()); });
   function inferPlan(label) {
     if (!label || (state.settings && state.settings.plans[siteKey]) || pickerPlan) return;
     // The option the label names, and the smallest plan that has it, when the free plan doesn't (Helium means AI Plus
@@ -839,6 +855,9 @@
   const observer = new MutationObserver((muts) => {
     if (!badge.hidden) place(); // a site dialog may have opened or closed; a hidden badge has nothing to move
     if (!state.settings || !state.settings.consent) return;
+    // The account label and the picker usually draw after the page loads: look again (at most every 5 seconds) until
+    // this page's plan is known.
+    if (!planReadHere && Date.now() - accountCheckedAt >= 5000) readPlan();
     // The box changed without an input event, or the site moved to another chat without reloading (issue #2).
     if (location.pathname !== lastPath) { followPath(); schedule(); }
     else {
@@ -874,5 +893,8 @@
     pending.push(...document.querySelectorAll('[role="alert"],[role="status"],[role="alertdialog"]'));
     scan();
     schedule();
+    readPlan();
+    // The live sites draw the account block late, often with no change the observer would act on in time.
+    for (const t of [2000, 6000, 15000]) setTimeout(() => { if (!planReadHere) { accountCheckedAt = 0; readPlan(); } }, t);
   });
 })();

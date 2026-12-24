@@ -2,6 +2,12 @@
 
 Each release lists what changed for users first. Before a release, run `docs/LIVE-CHECK.md` and note the result here.
 
+## 1.0.20 (24 Dec 2026)
+
+- The plan is read as soon as a site shows it, with nothing typed: the account label (looked for again for a few seconds while the page draws), or, on a site without one, a paid-only option in the picker. Before, a fresh install showed "not found yet" until a message was written.
+- The settings page shows the plan first, with what was found on each site ("Found: Plus, today"); the menu only corrects it.
+- Note: tabs opened before installing or updating AIdeal need one refresh.
+
 ## 1.0.19 (24 Dec 2026)
 
 - The plan on each site is found automatically: the plan word next to the account name wins over a plan picked by hand and is read again on every visit, so an upgrade or cancellation is picked up. Picking a plan moved from the first steps of the settings page to a card for correcting a wrong guess.

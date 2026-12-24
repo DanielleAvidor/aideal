@@ -790,6 +790,30 @@ test('no plan chosen: the plan word by the account name is read without opening 
   }
 });
 
+test('the plan is read when the page shows it, before anything is typed (user report, 24 Dec)', { skip }, async () => {
+  const html = `<body><form><div id="prompt-textarea" contenteditable="true"></div><button type="button" data-testid="send-button">send</button></form>
+      <button aria-label="Select ChatGPT model" aria-haspopup="menu">6.2 Sol Light</button></body>`;
+  const p = await page('https://chatgpt.com/', html, Object.assign({}, ON, { plans: {} }), (w) => {
+    // The account block draws a moment after the page, as on the live site.
+    setTimeout(() => {
+      const nav = w.document.createElement('nav');
+      nav.innerHTML = '<div><div>Dani</div>\n<div>Plus</div><button aria-label="Open profile menu" aria-haspopup="menu"></button></div>';
+      w.document.body.prepend(nav);
+    }, 1200);
+  });
+  await wait(7000);
+  assert.equal(p.data.seen && p.data.seen.chatgpt && p.data.seen.chatgpt.plan, 'paid');
+  assert.equal(p.data.seen.chatgpt.from, 'account');
+});
+
+test('with no account label, a paid-only option in the picker is kept as the plan before anything is typed', { skip }, async () => {
+  const html = '<body><rich-textarea><div contenteditable="true"></div></rich-textarea><button class="send-button">s</button><button data-test-id="bard-mode-menu-button" aria-haspopup="menu">Neon</button></body>';
+  const p = await page('https://gemini.google.com/app', html, Object.assign({}, ON, { plans: {} }));
+  await wait(1500);
+  assert.equal(p.data.seen && p.data.seen.gemini && p.data.seen.gemini.plan, 'paid');
+  assert.equal(p.data.seen.gemini.from, 'picker');
+});
+
 test('the plan word by the account name wins over a plan chosen in settings (user request, 24 Dec)', { skip }, async () => {
   const html = `<body><nav><div><div>Dani</div>\n<div>Plus</div><button aria-label="Open profile menu" aria-haspopup="menu"></button></div></nav>
       <form><div id="prompt-textarea" contenteditable="true"></div><button type="button" data-testid="send-button">send</button></form>
@@ -824,7 +848,7 @@ test('the settings page loads without errors and lists what the site menu showed
   const items = [...w.document.querySelectorAll('#dataList li')].map((l) => l.firstChild.textContent);
   assert.ok(items.some((t) => /ChatGPT/.test(t) && /Plus/.test(t)), JSON.stringify(items));
   assert.ok(items.some((t) => /Neon/.test(t)), JSON.stringify(items));
-  assert.match(w.document.querySelector('#tools select').options[0].textContent, /Plus/);
+  assert.match(w.document.querySelector('#tools .found').textContent, /Plus.*(today|היום)/);
 });
 
 // 30-agent test (23 Dec): with "Switch automatically" on and savings chosen, a step down is switched too; under

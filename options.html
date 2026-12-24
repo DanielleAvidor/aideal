@@ -78,7 +78,9 @@
     footer{margin-top:28px;color:var(--muted);font-size:13px}
     footer a{color:inherit}
     [hidden]{display:none!important}
-  </style>
+      .found{display:block;font-size:13px;margin:4px 0 8px;color:var(--muted)}
+    .found.ok{color:inherit;font-weight:600}
+</style>
 </head>
 <body>
 <main>
@@ -102,24 +104,23 @@
     <p class="muted" id="reloadNote" hidden></p>
   </div>
 
+  <!-- The plan on each site is found automatically and shown here first (user report, 24 Dec); the menu only corrects it. -->
   <section>
-    <h2><span class="num">1</span><span id="prefTitle"></span></h2>
+    <h2><span class="num">1</span><span id="toolsTitle"></span></h2>
+    <p class="hint" id="toolsHint"></p>
+    <div id="tools"></div>
+    <p class="hint" id="planMissing" role="status" hidden></p>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span><span id="prefTitle"></span></h2>
     <p class="hint" id="prefHint"></p>
     <div id="prefs"></div>
     <label class="auto"><input type="checkbox" id="autoOn"> <strong id="autoLabel"></strong><div class="muted" id="autoHint"></div></label>
   </section>
 
   <section>
-    <h2><span class="num">2</span><span id="moreTitle"></span></h2>
-    <!-- The plan on each site is found automatically (user request, 24 Dec); this card only corrects a wrong one. -->
-    <details class="card" id="toolsCard">
-      <summary id="toolsTitle"></summary>
-      <div>
-        <p class="hint" id="toolsHint"></p>
-        <div id="tools"></div>
-        <p class="hint" id="planMissing" role="status" hidden></p>
-      </div>
-    </details>
+    <h2><span class="num">3</span><span id="moreTitle"></span></h2>
     <details class="card">
       <summary id="nanoTitle"></summary>
       <div>

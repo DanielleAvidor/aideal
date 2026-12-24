@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AIdeal",
-  "version": "1.0.19",
+  "version": "1.0.20",
   "description": "Suggests which model fits each task in ChatGPT, Claude and Gemini. Runs locally; AIdeal never sends your messages anywhere.",
   "icons": {
     "16": "icons/icon16.png",
