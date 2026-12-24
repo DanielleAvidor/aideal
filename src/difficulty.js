@@ -212,13 +212,13 @@
   // How the rules and the model are combined, chosen by 5-fold cross-validation on the training data, with similar
   // messages kept in one fold and a cost table where a hard task called simple costs most: hard if either says so
   // (unless the model is confident it's simple), simple only when both lean that way or the model is sure.
-  const MODEL_HARD = 0.35, MODEL_SIMPLE = 0.4, MODEL_SIMPLE_ALONE = 0.65, MODEL_VETO = 0.6, MODEL_HARD_ALONE = 0.54, MODEL_CAP_UP = 0.6, MODEL_CAP_MEDIUM = 0.7;
+  const TH = { hard: 0.3, simple: 0.6, simpleAlone: 0.8, veto: 0.55, hardAlone: 0.54, capUp: 0.55, capMedium: 0.6 };
   // "Clearly hard", which savings mode needs before it spends deep thinking: the rules say hard and the model agrees
   // a little, or the model alone is confident and hard is its top answer. Chosen on the same cross-validation
   // (tools/clear-hard-cv.js): medium and simple tasks sent to deep thinking 64 -> 26, and 110 of 182 hard tasks stay there.
   const CLEAR_RULE = 0.3, CLEAR_MODEL = 0.5;
 
-  function difficultyOf(text, type) {
+  function difficultyOf(text, type, probs) {
     const t = (text || '').trim();
     if (!t || !type || type === 'unclear') return { level: null, why: [], points: 0 };
     const { typed, core: req, padded } = coreOf(t);
@@ -319,12 +319,12 @@
     // A summary with a question about it ("what do they actually want from me, anything to worry about?") is not capped.
     const capped = level === 'simple' && (light || quick || explainOnly || type === 'short' || (type === 'summary' && reqLen <= 60 && !req.includes('?')));
 
-    const p = modelProbs(t);
+    const p = probs === undefined ? modelProbs(t) : probs;
     let clear = level === 'hard';
     if (p && capped) {
       // A light job, a quick question or a plain summary: the model may make it medium, never hard. Round 21 (10-agent
       // test): "10 subject lines", "תסביר לי בפשטות" and "git: undo last commit" went to deep thinking.
-      if (!explainOnly && (p[2] >= MODEL_CAP_UP || p[1] >= MODEL_CAP_MEDIUM) && p[0] < MODEL_SIMPLE) level = 'medium';
+      if (!explainOnly && (p[2] >= TH.capUp || p[1] >= TH.capMedium) && p[0] < TH.simple) level = 'medium';
       // A summary is short only in the request; the material can make it hard ("into the 3-4 real underlying issues").
       if (!light && !quick && type === 'summary' && p[2] >= 0.65) level = 'hard';
       if (stakes && level === 'simple') { level = 'medium'; why.push('high stakes'); }
@@ -332,15 +332,15 @@
     }
     if (p) {
       const ruleLevel = level;
-      const ruleHard = ruleLevel === 'hard' && p[0] < MODEL_VETO;
+      const ruleHard = ruleLevel === 'hard' && p[0] < TH.veto;
       // With no sign of a hard task in the rules, the model alone needs more confidence (0.35 -> 0.45): at 0.35 a
       // birthday greeting, a WhatsApp question and a parents' email went to deep thinking (10-agent test, 22 Dec).
-      const modelHard = hard === 0 ? MODEL_HARD_ALONE : MODEL_HARD;
+      const modelHard = hard === 0 ? TH.hardAlone : TH.hard;
       if (ruleHard || p[2] >= modelHard) level = 'hard';
       // The model may veto one step, never two: a rule-hard proof the model calls simple is medium (round 22:
       // "prove there are infinitely many primes, short pls" went to Haiku). A rule point blocks "simple" too.
       else if (ruleLevel === 'hard' || hard > 0) level = 'medium';
-      else if ((ruleLevel === 'simple' && p[0] >= MODEL_SIMPLE) || p[0] >= MODEL_SIMPLE_ALONE) level = 'simple';
+      else if ((ruleLevel === 'simple' && p[0] >= TH.simple) || p[0] >= TH.simpleAlone) level = 'simple';
       else level = 'medium';
       if (level === 'hard' && ruleLevel !== 'hard') why.unshift('like hard examples');
       const top = p[2] >= p[0] && p[2] >= p[1];
@@ -361,7 +361,7 @@
     ? d.points <= 1 && !top(d.probs) && (!d.probs || d.probs[2] < 0.4)
     : d.points <= 1 && (!d.probs || d.probs[2] < 0.5));
 
-  const api = { difficultyOf, softMedium, stakesOf, distressed, coreOf, difficultyRequest: request, difficultyModelInput: modelInput };
+  const api = { difficultyThresholds: TH, difficultyOf, softMedium, stakesOf, distressed, coreOf, difficultyRequest: request, difficultyModelInput: modelInput };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AIdeal = Object.assign(root.AIdeal || {}, api);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -20,13 +20,19 @@ function grams(s) {
 const words = (s) => new Set(s.toLowerCase().replace(/\{[^}]*\}/g, '').split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1));
 const jaccard = (a, b) => { let i = 0; for (const x of a) if (b.has(x)) i++; return i / (a.size + b.size - i); };
 const HELD = require('../eval/sets/heldout7.js').map((r) => r[1]);
+// Files added after heldout8 (training5, training6) are guarded against every report-only set written since.
+const LATER = [...require('../eval/sets/heldout8.js').map((r) => r[1]), ...require('../eval/sets/heldout9.js').map((r) => r[1]),
+  ...require('../eval/sets/heldout10.json').messages.map((m) => m.text), ...require('../eval/sets/heldout11.json').messages.map((m) => m.text),
+  ...require('../eval/sets/agents600.json').filter((m) => m.split === 'held').map((m) => m.text)];
+const laterG = LATER.map(grams), laterW = LATER.map(words);
 const heldG = HELD.map(grams), heldW = HELD.map(words);
 // heldout8 and heldout9 need no guard here: every file this model trains on (training, training2, training3 and
 // heldout3 to heldout6) was written before them (heldout8: round 18; heldout9: 22 Dec, store review). Any training file
 // added later must be guarded against both.
 // 0.2 after review: near-paraphrases of heldout7 slipped past 0.3.
 const GUARD = 0.2;
-const tooClose = (t) => { const g = grams(t), w = words(t); return heldG.some((h) => jaccard(g, h) >= GUARD) || heldW.some((h) => w.size && jaccard(w, h) >= GUARD); };
+const tooClose = (t, later = false) => { const g = grams(t), w = words(t); return heldG.some((h) => jaccard(g, h) >= GUARD) || heldW.some((h) => w.size && jaccard(w, h) >= GUARD)
+  || (later && (laterG.some((h) => jaccard(g, h) >= GUARD) || laterW.some((h) => w.size && jaccard(w, h) >= GUARD))); };
 
 function dataset() {
   const out = [];
@@ -39,11 +45,16 @@ function dataset() {
   const labels = require('../eval/sets/difficulty-labels.js');
   for (const f of ['../eval/sets/heldout3.js', '../eval/sets/heldout4.js']) for (const r of require(f)) out.push({ text: r[1], type: r[2], level: labels[r[0]] });
   for (const f of ['../eval/sets/heldout5.js', '../eval/sets/heldout6.js']) for (const r of require(f)) out.push({ text: r[1], type: r[2], level: r[4] });
+  // Round 25 (24 Dec, level accuracy): two newer sets with difficulty labels, 749 messages written by other agents.
+  for (const f of ['../data/training5.js', '../data/training6.js']) for (const [text, type, level] of require(f)) out.push({ text, type, level, later: true });
   const usable = out.filter((x) => LEVELS.includes(x.level));
-  const kept = usable.filter((x) => !tooClose(x.text));
+  const kept = usable.filter((x) => !tooClose(x.text, x.later));
   return { kept, dropped: usable.length - kept.length };
 }
 
+// Hard examples count 1.4 times in training (round 25, chosen on cross-validation and the agents' tune half): with
+// the bigger data the model got shy of hard, and fewer hard tasks kept deep thinking (62% -> 70% on cross-validation).
+const HARD_WEIGHT = Number(process.env.AIDEAL_HARD_WEIGHT || 1.4);
 function scores(v, W, B) {
   const k = LEVELS.length;
   const z = Array.from(B);
@@ -54,7 +65,7 @@ function scores(v, W, B) {
   return e.map((x) => x / s);
 }
 
-function train(items, { epochs = 300, lr = 5, l2 = 1e-4 } = {}) {
+function train(items, { epochs = 300, lr = 5, l2 = 1e-4, hardWeight = HARD_WEIGHT } = {}) {
   const k = LEVELS.length;
   const W = new Float32Array(SIZE * k);
   const B = new Float32Array(k);
@@ -66,6 +77,8 @@ function train(items, { epochs = 300, lr = 5, l2 = 1e-4 } = {}) {
     for (let n = 0; n < X.length; n++) {
       const p = scores(X[n], W, B);
       p[Y[n]] -= 1;
+      const wt = Y[n] === 2 ? hardWeight : 1;
+      for (let c = 0; c < k; c++) p[c] *= wt;
       for (let c = 0; c < k; c++) gB[c] += p[c];
       for (const [i, x] of X[n]) {
         let g = gW.get(i);
