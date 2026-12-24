@@ -2,7 +2,19 @@
 
 Each release lists what changed for users first. Before a release, run `docs/LIVE-CHECK.md` and note the result here.
 
-## 1.0.16 (24 Dec 2026, store submission candidate)
+## 1.0.17 (24 Dec 2026, store submission candidate)
+
+- Round 2 of the 30-agent test (new scenarios on 1.0.16): a thank-you with what it was for ("תודה רבה על העזרה
+  בשיעורי הבית אתמול!") shows no badge; "what does this error mean?" and "what's the difference between let and
+  const?" count as simple, so savings no longer switches up to Think for them; a Hebrew request for a distributed
+  system in Go is code, not writing. A request in parts ("a short email, then a Bash backup script") is read by its
+  heaviest part, not its first. Follow-ups like "קצר יותר" or "now in English" show nothing and never switch. "I feel
+  worthless" in Hebrew counts as feelings, with no advice. A thanks that says what it was for shows no badge.
+- More sadness and worry in Hebrew ("אני כל כך עצובה היום", "לא ישנה כבר שבוע מרוב דאגה") gets no advice and no
+  switch; sadness next to a real question or task ("...but please prove...", "רק שאלה קטנה: ...?") is still advised.
+  "Merci", "gracias", "danke" and other thanks show no badge.
+
+## 1.0.16 (24 Dec 2026)
 
 - Settings page: a site with no plan chosen read "Not chosen (counts as free)" right after install, before AIdeal had
   seen the site, which looked like it never checks (user report, 24 Dec). It now reads "Not chosen (detected when you

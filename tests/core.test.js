@@ -639,3 +639,31 @@ test('30-agent test: quoted material is not a follow-up; a big legacy refactor i
   const d = A.difficultyOf ? A.difficultyOf('Refactor this 2,000-line legacy Java payment module into hexagonal architecture and write a migration plan', 'code') : null;
   assert.equal(d.level, 'hard');
 });
+
+test('round 2 (24 Dec): thanks with a reason stays quiet; explaining an error or a difference is simple; Hebrew Go is code', () => {
+  const A = global.AIdeal;
+  for (const t of ['תודה רבה, עזרת לי מאוד!', 'תודה רבה על העזרה בשיעורי הבית אתמול!']) assert.equal(A.detect(t).source, 'chat', t);
+  for (const t of ['thanks, now write me an email to Dana', 'תודה! אפשר גם גרסה קצרה?']) assert.notEqual(A.detect(t).source, 'chat', t);
+  for (const t of ['מה ההבדל בין let ל-const ב-JavaScript?', "TypeError: Cannot read properties of undefined (reading 'map') at App (App.js:12:18). What does this error mean?"]) assert.equal(A.difficultyOf(t, 'code').level, 'simple', t);
+  assert.equal(A.detect('תכתוב לי מערכת הפצת משימות מבוזרת ב-Go עם Raft לקונצנזוס, טיפול בנפילת צמתים, שחזור לוג ובדיקות עומס').type, 'code');
+});
+
+test('round 2 (24 Dec): requests in parts, follow-ups, feelings and thanks with a reason', () => {
+  const A = global.AIdeal;
+  const parts = [
+    ['תכתוב לי פסקה קצרה שמסבירה מה זה מיון מהיר, ואז תממש אותו ב-Python עם בדיקות יחידה ותנתח את סיבוכיות הזמן במקרה הגרוע', 'code'],
+    ['Write a short four-line poem about the sea, then write JavaScript code that animates realistic waves on an HTML canvas with requestAnimationFrame and adjustable wind speed.', 'code'],
+    ['תכתוב לי מייל קצר ומנומס ללקוח שהפרויקט מתעכב בשבוע, ואז תכתוב סקריפט Bash שמגבה את תיקיית הפרויקט כל לילה ושומר רק 7 גיבויים אחרונים', 'code'],
+  ];
+  for (const [t, type] of parts) { const r = A.detect(t); assert.equal(r.type, type, t); assert.notEqual(A.difficultyOf(t, r.type).level, 'simple', t); }
+  for (const t of ['קצר יותר', 'now in English', 'באנגלית']) assert.equal(A.detect(t).type, 'unclear', t);
+  assert.equal(A.detect('שוב קיבלתי דחייה אחרי ראיון שלישי, אני מרגישה שאני פשוט לא שווה כלום ואף אחד לא ירצה להעסיק אותי').source, 'personal');
+  assert.equal(A.detect('Thanks so much for helping me fix app.js yesterday, it works now! 🙏').source, 'chat');
+});
+
+test('round 2, last ten agents (24 Dec): sadness alone is quiet, sadness with a task is advised, other languages thank too', () => {
+  const A = global.AIdeal;
+  for (const t of ['אני כל כך עצובה היום, הכל נראה לי חסר טעם ואני לא יודעת למה אני בכלל קמה בבוקר', 'אני לא מצליחה יותר, הבן שלי מגויס ונמצא בעזה ואני לא ישנה כבר שבוע מרוב דאגה.']) assert.equal(A.detect(t).source, 'personal', t);
+  for (const t of ["My grandmother is in hospice and I'm falling apart, but my exam is Monday. Please prove rigorously that the sum of 1/n^2 converges and derive its exact value.", 'אני מרגישה בודדה וחרדה בחגים האלה, אבל רק שאלה קטנה: מה עיר הבירה של אוסטרליה?']) assert.notEqual(A.detect(t).type, 'unclear', t);
+  assert.equal(A.detect("Merci beaucoup, c'est parfait !").source, 'chat');
+});

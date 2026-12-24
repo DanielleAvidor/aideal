@@ -171,7 +171,7 @@
     // Also asks to keep it short or simple ("in 3 sentences", "בפשטות", "משהו חם ולא ארוך"): the 10-agent test of
     // 22 Dec found these sent to deep thinking because the example model saw a long-looking request.
     light: rx('\\bfix (the )?(typos?|spelling|grammar)\\b|\\btypos? only\\b|\\bspell ?check\\b|\\btl;?dr\\b|\\btranslate\\b|\\bin (one|two|three|\\d) (lines?|sentences?)\\b|\\b(one|two|three|\\d)[- ]sentences?\\b|\\bin (one|two|three|four|five|\\d) (bullets?|bullet points|points)\\b|\\bin a sentence\\b|\\bturn (this|it|these) into\\b|\\bconvert (this|it|these)\\b|\\breformat\\b|\\bas a (markdown )?table\\b|\\bconvert \\d|\\bone[- ]line(r)?\\b|\\bregex\\b|\\bformula\\b|\\bvlookup\\b|\\bcaption\\b|\\bsubject lines?\\b|\\btitle for\\b|\\bshort(er|en)?\\b(?! stor)|\\bbrief(ly)?\\b|\\bin simple terms\\b|\\bsimply\\b|\\breword\\b|\\brephrase\\b|\\brewrite (this|it|the) (sentence|paragraph|line|message|email)\\b|\\bsound (more|less)\\b|\\bsynonym\\b',
-      he('ב(?:שלוש|שתי|ארבע|חמש|כמה|-?\\d+) נקודות|תקן שגיאות|תקני שגיאות|תתקן שגיאות|תתקני שגיאות|שגיאות כתיב|תרגם|תרגמי|תתרגם|תתרגמי|במשפט אחד|בשורה אחת|בכמה משפטים|נוסחה|נוסחת|קצר|קצרה|קצרים|לא ארוך|בקצרה|בפשטות|תקצר|תקצרי|נרדפת|כיתוב|כותרת')),
+      he('ב(?:שלוש|שתי|ארבע|חמש|כמה|-?\\d+) נקודות|בקטנה|בלי מילים גבוהות|תקן שגיאות|תקני שגיאות|תתקן שגיאות|תתקני שגיאות|שגיאות כתיב|תרגם|תרגמי|תתרגם|תתרגמי|במשפט אחד|בשורה אחת|בכמה משפטים|נוסחה|נוסחת|קצר|קצרה|קצרים|לא ארוך|בקצרה|בפשטות|תקצר|תקצרי|נרדפת|כיתוב|כותרת')),
     // Summaries that need structure, not just shortening.
     structured: rx('\\bby (topic|theme|owner|date)\\b|\\baction items\\b|\\bdecisions\\b', he('לפי נושאים|לפי נושא|לפי אחראי|לפי תאריך|משימות|החלטות|בטבלה')),
   };
@@ -284,7 +284,10 @@
     const strict = /\bexactly\b|\bmust\b|\bhas to\b|\bdo not\b|\bdon't change\b|\blegal(ly)?\b|\bkeep the (same|meaning|syllables)\b|\bkeep (the|my|his|her|their) (voice|tone|slang|meaning)\b|\bclauses?\b|\brider\b|\bcontract\b|\bbrief\b|סעיף|חוזה|בריף|בדיוק|חייב|חייבת|משפטי(ת)?(?=$|[\s,.;:!?])|אסור|לשמור על/i.test(req);
     // Creative copy (slogans, names, witty lines) is the product itself for many users, not a light job.
     const creative = /\b(slogans?|taglines?|witty|brand names?|naming)\b|סלוגן|שנון|שנונה|שם למותג|שמות למותג|קריאייטיב/i.test(req);
-    const light = !strict && !creative && hard === 0 && ((reqLen <= 160 && parts <= 1) || RULES.light.test(req.slice(0, 40))) && has('light');
+    // A request in parts ("a short paragraph on quicksort, then implement it with tests") is as light as its heaviest
+    // part, not its first one (30-agent test round 2, 24 Dec).
+    const multi = /\b(and then|then|after that|afterwards)\b|(^|\s)(ואז|אחר כך|אחרי זה|ולאחר מכן)(\s|$)/i.test(req);
+    const light = !strict && !creative && !multi && hard === 0 && ((reqLen <= 160 && parts <= 1) || RULES.light.test(req.slice(0, 40))) && has('light');
     // A one-line question that asks to make nothing, with no sign of a hard task: a quick question.
     const QUICK_START = /^\s*(what|who|when|where|which|how|is|are|does|do|did|can|should|what's|how's|מה|מי|מתי|איפה|איך|כמה|האם|איזה|איזו)(\s|$)/i;
     const pasted = t.length - typed.length > 300;
@@ -297,23 +300,29 @@
       // Asking why, what would happen, or which fits me is reasoning, not a quick fact.
       && !/\bworth\b|שווה ל|\bunder (the )?(gdpr|ccpa|hipaa|law|act|section|article)\b|לפי (חוק|תיקון|סעיף|תקנות|פקודת)|^\s*(if|suppose|אם|נניח)\s|\bexplain (how|why)\b|תסביר איך|תסביר למה|\? ?תסביר|\bwhy\b|\bwhat would happen\b|\bany idea\b|\bfor me\b|\bshould i\b|(^|\s)ו?למה(\s|$)|מתאים לי|כדאי לי|עדיף לי/i.test(req);
     if (quick) why.push('quick question');
+    // Asking what an error means or how two things differ, with nothing to fix or write, is an explanation the light
+    // level gives well (30-agent test, 24 Dec: "what's the difference between let and const" went to Think on savings).
+    const explainOnly = type === 'code' && reqLen <= 300 && !stakes && hard === 0
+      && /\bwhat does (this|that|the|it)( error| message| warning| exception)? mean\b|\bwhat('s| is) the difference between\b|(^|\s)מה (זה|השגיאה(?: הזאת| הזו)?) (אומר|אומרת)(\s|\?|$)|(^|\s)מה ההבדל בין/i.test(req)
+      && !/\b(fix|solve|refactor|write|implement|build|optimi[sz]e)\b|תתקן|תתקני|תפתור|תכתוב|תבנה|תממש/i.test(req);
+    if (explainOnly && !quick) why.push('explain only');
 
     let level;
     // A short question is short in words only: "is 2^31-1 prime" or "simple q: is P = NP" can be hard (round 22).
     if (type === 'short') level = hard >= 2 ? 'hard' : hard === 1 ? 'medium' : 'simple';
     else if (type === 'summary') level = has('judge') ? 'hard' : t.length > 6000 || has('structured') ? 'medium' : 'simple';
-    else if (light || quick) level = hard >= 2 ? 'medium' : 'simple';
+    else if (light || quick || explainOnly) level = hard >= 2 ? 'medium' : 'simple';
     else level = hard >= 2 ? 'hard' : 'medium';
     // Rule levels the model may raise by one step only, and only when it is fairly sure.
     // A summary with a question about it ("what do they actually want from me, anything to worry about?") is not capped.
-    const capped = level === 'simple' && (light || quick || type === 'short' || (type === 'summary' && reqLen <= 60 && !req.includes('?')));
+    const capped = level === 'simple' && (light || quick || explainOnly || type === 'short' || (type === 'summary' && reqLen <= 60 && !req.includes('?')));
 
     const p = modelProbs(t);
     let clear = level === 'hard';
     if (p && capped) {
       // A light job, a quick question or a plain summary: the model may make it medium, never hard. Round 21 (10-agent
       // test): "10 subject lines", "תסביר לי בפשטות" and "git: undo last commit" went to deep thinking.
-      if ((p[2] >= MODEL_CAP_UP || p[1] >= MODEL_CAP_MEDIUM) && p[0] < MODEL_SIMPLE) level = 'medium';
+      if (!explainOnly && (p[2] >= MODEL_CAP_UP || p[1] >= MODEL_CAP_MEDIUM) && p[0] < MODEL_SIMPLE) level = 'medium';
       // A summary is short only in the request; the material can make it hard ("into the 3-4 real underlying issues").
       if (!light && !quick && type === 'summary' && p[2] >= 0.65) level = 'hard';
       if (stakes && level === 'simple') { level = 'medium'; why.push('high stakes'); }
