@@ -6,7 +6,7 @@ A Chrome extension that tells you, before you press send, which model fits the t
 
 ![The AIdeal badge above a message box, recommending deep thinking for an analysis task (illustration on a sample page)](store/screenshots/screenshot-1-en.png)
 
-**Status:** 1.0.17, early beta (24 Dec 2026). Last checked by hand on the live sites on 22 Dec; switching tested in 600 scenarios in a real Chrome; [CHANGELOG](CHANGELOG.md) for each release. The product requirements document (in Hebrew) is [docs/PRD.md](docs/PRD.md).
+**Status:** 1.0.18, early beta (24 Dec 2026). Last checked by hand on the live sites on 22 Dec; switching tested in 600 scenarios in a real Chrome; [CHANGELOG](CHANGELOG.md) for each release. The product requirements document (in Hebrew) is [docs/PRD.md](docs/PRD.md).
 
 ### Results at a glance
 

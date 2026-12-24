@@ -2,7 +2,34 @@
 
 Each release lists what changed for users first. Before a release, run `docs/LIVE-CHECK.md` and note the result here.
 
-## 1.0.17 (24 Dec 2026, store submission candidate)
+## 1.0.18 (24 Dec 2026, next store update)
+
+- Task-type detection, measured on heldout10, a new clean set of 238 messages committed before its first run: 78% to
+  84% (English 71% to 82%, Hebrew 86% to 87%); the older held-out agent half 66% to 73%.
+  - A long one-line intro typed before a paste ("I wrote this essay…", "our sensors die in 3 months…") is read as the
+    request, not as pasted text; this was most of the gap in English.
+  - A paste whose typed request asks for something else (a reply, a fix, a review) gets no summary hint; "don't
+    summarize" and "אל תסכם" no longer count as asking for one.
+  - "Do it again", "same but for March", "תמשיך מאיפה שעצרת", "כמו קודם אבל…" are follow-ups that need the chat.
+  - Asking for a keyboard shortcut is a quick question.
+  - The example model is retrained with 449 new messages (data/training6.js), written by four writers who never saw
+    the code and kept only where a blind labeler agreed, guarded against heldout10.
+- Before release (24 Dec), the remaining medium and low findings:
+  - After a switch started from the badge's button, focus and the caret go back to the message box; a key typed just
+    after the switch landed no longer reports it as stopped; the switch clicks only rows inside the open menu.
+  - An Enter or click that the page makes up is no longer counted as a send.
+  - Two tabs saving at once no longer drop each other's detected plan, locked options or quota marks (3 of 10 runs
+    lost one before); a write that started before "Delete all data" no longer brings data back.
+  - Settings page: focus stays on the control the user was on when a chat tab changes something; after deleting an
+    item focus moves to the next one; "Everything deleted" stays and is announced.
+  - An older premium option ("5.6 Pro") is treated like the current one: a simple question goes to the regular deep
+    option, and Pro to High is a step down, which switches by itself only under savings.
+  - A long paste with no question mark no longer takes most of a second to check.
+  - The badge's "Why" line names Gemini plans in Hebrew.
+  - Store images re-rendered with the current badge and settings text; store texts and privacy policy aligned.
+  - New: `npm run eval:scenarios`, task-type accuracy on the 600 agent scenarios per site (82%).
+
+## 1.0.17 (24 Dec 2026, submitted to the Chrome Web Store)
 
 - Round 2 of the 30-agent test (new scenarios on 1.0.16): a thank-you with what it was for ("תודה רבה על העזרה
   בשיעורי הבית אתמול!") shows no badge; "what does this error mean?" and "what's the difference between let and
@@ -28,30 +55,6 @@ Each release lists what changed for users first. Before a release, run `docs/LIV
     the model it started on; typing in another field during a switch stays there; Hebrew "חשיבה" is Think.
   - Settings page: options named as your plan names them, detected plans older than 30 days left out.
   - A run of blank lines in a paste no longer freezes the tab.
-- Task-type detection, measured on heldout10, a new clean set of 238 messages committed before its first run: 78% to
-  84% (English 71% to 82%, Hebrew 86% to 87%); the older held-out agent half 66% to 73%.
-  - A long one-line intro typed before a paste ("I wrote this essay…", "our sensors die in 3 months…") is read as the
-    request, not as pasted text; this was most of the gap in English.
-  - A paste whose typed request asks for something else (a reply, a fix, a review) gets no summary hint; "don't
-    summarize" and "אל תסכם" no longer count as asking for one.
-  - "Do it again", "same but for March", "תמשיך מאיפה שעצרת", "כמו קודם אבל…" are follow-ups that need the chat.
-  - Asking for a keyboard shortcut is a quick question.
-  - The example model is retrained with 449 new messages (data/training6.js), written by four writers who never saw
-    the code and kept only where a blind labeler agreed, guarded against heldout10.
-- Before release (24 Dec), the remaining medium and low findings:
-  - After a switch started from the badge's button, focus and the caret go back to the message box; a key typed just
-    after the switch landed no longer reports it as stopped; the switch clicks only rows inside the open menu.
-  - An Enter or click that the page makes up is no longer counted as a send.
-  - Two tabs saving at once no longer drop each other's detected plan, locked options or quota marks (3 of 10 runs
-    lost one before); a write that started before "Delete all data" no longer brings data back.
-  - Settings page: focus stays on the control the user was on when a chat tab changes something; after deleting an
-    item focus moves to the next one; "Everything deleted" stays and is announced.
-  - An older premium option ("5.6 Pro") is treated like the current one: a simple question goes to the regular deep
-    option, and Pro to High is a step down, which switches by itself only under savings.
-  - A long paste with no question mark no longer takes most of a second to check.
-  - The badge's "Why" line names Gemini plans in Hebrew.
-  - Store images re-rendered with the current badge and settings text; store texts and privacy policy aligned.
-  - New: `npm run eval:scenarios`, task-type accuracy on the 600 agent scenarios per site (82%).
 - Security and privacy review (code, permissions, storage, store texts): no network, no message text stored or sent,
   nothing read before consent. Fixed: Switch never clicks a row the menu shows as locked or as an upgrade offer; the
   built-in model is not asked while AIdeal is paused, and the background checks consent and pause itself; the privacy
