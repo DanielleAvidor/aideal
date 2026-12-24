@@ -31,6 +31,7 @@ const tooClose = (t) => {
   return heldGrams.some((h) => jaccard(g, h) >= 0.3) || heldWords.some((h) => w.size && jaccard(w, h) >= 0.3);
 };
 
+// heldout11 (24 Dec) needs no guard yet: no training file was added after it. Guard it before adding one.
 const LATER = [...require('../eval/sets/agents600.json').filter((m) => m.split === 'held').map((m) => m.text), ...rows('../eval/sets/heldout9.js').map((m) => m.text),
   ...require('../eval/sets/heldout10.json').messages.map((m) => m.text)];
 const laterG = LATER.map(grams), laterW = LATER.map(words);
