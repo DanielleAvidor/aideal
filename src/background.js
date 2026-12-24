@@ -88,7 +88,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === 'openOptions') { chrome.runtime.openOptionsPage(); return false; }
   if (msg.type === 'nanoState') { nanoState().then((state) => sendResponse({ state })); return true; }
   if (msg.type === 'nanoClassify' && typeof msg.text === 'string') {
-    nanoClassify(msg.text, (sender.tab && sender.tab.id) || 'page').then((r) => sendResponse(r || { type: null, difficulty: null }), () => sendResponse({ type: null, difficulty: null }));
+    // The page's own checks come first; this one holds even if a page skipped them (security review, 24 Dec).
+    chrome.storage.local.get('settings').then((d) => {
+      const st = d.settings || {};
+      if (!st.consent || st.off || st.nano === false) { sendResponse({ type: null, difficulty: null }); return; }
+      nanoClassify(msg.text, (sender.tab && sender.tab.id) || 'page').then((r) => sendResponse(r || { type: null, difficulty: null }), () => sendResponse({ type: null, difficulty: null }));
+    }, () => sendResponse({ type: null, difficulty: null }));
     return true;
   }
   return false;

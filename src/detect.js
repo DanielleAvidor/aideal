@@ -36,9 +36,10 @@
   // Emoji, punctuation and invisible characters are stripped first, and up to three chat words count: "great, thanks!",
   // "ok thanks 🙌" and "מעולה תודה" still got a switch prompt (round 22). Emoji only, laughter and a bare number too.
   const CHAT_WORD = /^(תודה|רבה|תודות|סבבה|אחלה|מעולה|מושלם|יופי|אוקיי?|אוקי|בסדר|כן|לא|נהדר|וואו|מדהים|אש|פצצה|אחי|אחותי|גבר|עבד|עובד|עבדה|הסתדר|סגור|חמוד|תותח|אלוף|אלופה|thanks?|thank|you|thx|ty|tysm|ok(ay)?|k|cool|great|perfect|nice|got|it|yes|yep|no|nope|awesome|amazing|lol|lmao|haha+|ח{2,}|so|much|a|lot|super|wow|sure|alright|fine|good|hi|hello|hey|hiya|yo|there|everyone|all|morning|evening|night|helped|שלום|היי|הי|בוקר|ערב|לילה|טוב|מה|קורה|נשמע|העניינים|עזרת|עזרתם|הצלת|מלא|ממש|לי|שלומך|מהשלומך|מהנשמע|מהקורה|bye|goodbye|cya|later|dude|bro|claude|chatgpt|gemini|ביי|להתראות|היום|אתמול|על|העזרה|ותודה)$/i;
-  const EMOTION = /\bcan'?t stop crying\b|\b(i'?m|i am|i feel|feeling|i'?ve been feeling) (so |really |very |completely |totally )?(alone|lonely|sad|depressed|heartbroken|devastated|overwhelmed|miserable|empty|broken)\b|\bpanic attack\b|\bfalling apart\b|\bi'?m not (ok|okay)\b|\bcan'?t cope\b|\bdon'?t know who to talk to\b|\b(passed away|died) (yesterday|today|last (night|week)|this (morning|week))\b|אין לי כוח יותר|(?:ה)?כל קורס|קורס(?:ת)? עליי|נפטר(?:ה)? (?:אתמול|היום|הבוקר|השבוע)|לא מצליח(?:ה)? לנשום|(?:מרגיש|מרגישה) (?:כל כך |ממש )?(?:לבד|בודד|בודדה|ריקנ(?:י|ית)|מדוכא(?:ת)?|עצוב|עצובה|שבור|שבורה)|לא (?:מפסיק|מפסיקה) לבכות|התקף (?:חרדה|פאניקה)|אני לא בסדר|לא יודע(?:ת)? איך להמשיך|אין לי עם מי לדבר/i;
+  const EMOTION = /\bcan'?t stop crying\b|\b(i'?m|i am|i feel|feeling|i'?ve been feeling) (so |really |very |completely |totally )?(alone|lonely|sad|depressed|heartbroken|devastated|overwhelmed|miserable|empty|broken)\b|\bfalling apart\b|\bi'?m not (ok|okay)\s*[.!]?\s*$|\bcan'?t cope\b|\bdon'?t know who to talk to\b|\bpassed away (yesterday|today|last (night|week)|this (morning|week))\b|אין לי כוח יותר|הכל קורס|קורס(?:ת)? עליי|נפטר(?:ה)? (?:אתמול|היום|הבוקר|השבוע)|לא מצליח(?:ה)? לנשום|(?:מרגיש|מרגישה) (?:כל כך |ממש )?(?:לבד|בודד|בודדה|ריקנ(?:י|ית)|מדוכא(?:ת)?|עצוב|עצובה|שבור|שבורה)|לא (?:מפסיק|מפסיקה) לבכות|התקף (?:חרדה|פאניקה)|אני לא בסדר|לא יודע(?:ת)? איך להמשיך|אין לי עם מי לדבר|(?:אני )?(?:כל כך |ממש )(?:עצוב|עצובה|בודד|בודדה|חרד|חרדה|מדוכא|מדוכאת)|(?:אני )?(?:עצוב|עצובה|בודדה|חרדה) (?:היום|כל הזמן|לאחרונה)|הכל נראה (?:לי )?חסר טעם|(?:אני )?לא (?:מצליח|מצליחה) יותר(?=\s*[,.!]|$)|לא (?:ישן|ישנה) כבר|מרוב דאגה|(?:אני )?(?:פשוט )?לא שווה כלום|אני כישלון|אף אחד לא ירצה|\bi'?m (a )?(failure|worthless)\b|\bfeel worthless\b/i;
   // A task in the same message keeps it a task ("help me write a eulogy for my mom who passed away yesterday").
-  const TASK_ASK = /\b(suggest|recommend|ideas?|can (you|u)|could you|write|draft|summari[sz]e|translate|explain|plan|compare|list|code|fix|edit|rewrite|eulogy|email|letter|speech)\b|תכתוב|תכתבי|לכתוב|תנסח|תנסחי|לנסח|נסח|תמליץ|תמליצי|תציע|תציעי|רעיונות|תסכם|תסכמי|תתרגם|תסביר|תסבירי|הספד|מייל|מכתב|נאום|תתכנן|תשווה/i;
+  const TASK_ASK = /\b(prove|derive|solve|calculate|help|make|give|build|prioriti[sz]e|organi[sz]e|prepare|suggest|recommend|ideas?|can (you|u)|could you|write|draft|summari[sz]e|translate|explain|plan|compare|list|code|fix|edit|rewrite|eulogy|email|letter|speech)\b|תכתוב|תכתבי|לכתוב|תנסח|תנסחי|לנסח|נסח|תמליץ|תמליצי|תציע|תציעי|רעיונות|תסכם|תסכמי|תתרגם|תסביר|תסבירי|הספד|מייל|מכתב|נאום|תתכנן|תשווה|תוכיח|תוכיחי|תפתור|תחשב|תעזור|תעזרי|תבנה|תבני|תן לי|תני לי|תכין|תכיני|תארגן|להתכונן/i;
+  const MAKE_ASK = /\b(summari[sz]e|compare|focus|help|give|build|create|make|generate|organi[sz]e|prioriti[sz]e|prepare|show|tell)\b|(^|\s)[וש]?(תסכם|תסכמי|תשווה|תעזור|תעזרי|תבנה|תבני|תן|תני|תכין|תכיני|תארגן|תראה|תגיד|תמליץ)(\s|$)/i;
   const WRITE_VERB = /^(write|תכתוב|תכתבי|תכתבו|כתוב|כתבי|כתבו|לכתוב)$/i;
   function chatOnly(text) {
     const t = (text || '').replace(/[\p{Extended_Pictographic}\u200b-\u200f\u202a-\u202e\u2060\ufe0f\u{1F3FB}-\u{1F3FF}]/gu, ' ').replace(/[!?.,;:'"()\-–—]+/g, ' ').trim();
@@ -49,7 +50,21 @@
     // thanks for yesterday ("תודה על העזרה אתמול") count too (30-agent test, 23 Dec: they got a "short question" badge).
     const anchor = /^(היי|הי|שלום|תודה|ותודה|ביי|להתראות|hi|hello|hey|thanks?|thx|ty|bye|goodbye)$/i;
     const greetingOnly = w.some((x) => anchor.test(x)) && !w.some((x, k) => /^(מה|what)$/i.test(x) && !/^(שלומך|נשמע|קורה|העניינים|up)$/i.test(w[k + 1] || ''));
-    return CHAT.test(text || '') || (w.length <= (greetingOnly ? 7 : 4) && w.every((x) => CHAT_WORD.test(x)));
+    // Thanks with what it was for and nothing asked ("תודה רבה על העזרה בשיעורי הבית אתמול!", "תודה רבה, עזרת לי
+    // מאוד!"): no task (30-agent test, 24 Dec: both got a badge).
+    // What the thanks is for ("for helping me fix app.js yesterday") is no new ask: it is left out of the check.
+    // The strip stops at "now"/"עכשיו", where a new ask begins ("thanks for the draft, now make it shorter").
+    const asked = (text || '').replace(/\b(for|on)\b(?:(?!\bnow\b)[^.!?,])*|(^|\s)על\s(?:(?!עכשיו)[^.!?,])*/i, ' ');
+    const thanksStart = /^\s*(תודה|thanks?\b|thank you\b|thx\b|ty\b|merci\b|gracias\b|danke\b|grazie\b|obrigad[oa]\b|спасибо|شكرا)/i;
+    // What is left after the thanks must name no task: no ask word and nothing the classifier counts (bug hunt, 24 Dec:
+    // "Thanks! Now summarize the article" and "תודה, תסכם לי" were taken for thanks). A thank-you note to write is a task.
+    const rest = asked.replace(thanksStart, ' ');
+    const k = root.AIdeal && root.AIdeal.classify ? root.AIdeal.classify(rest) : null;
+    const restTask = (k && k.scores && Object.values(k.scores).some((x) => x > 0)) || TASK_ASK.test(rest) || MAKE_ASK.test(rest);
+    const thanksOnly = w.length <= 14 && thanksStart.test(text || '') && !/\?/.test(text || '') && !restTask
+      && !/^\s*(thank[- ]you|thanks) (note|letter|card|email|message|speech)\b|^\s*תודה ל\S+[^.!?]*(ברכה|מכתב|הודעה|נאום)/i.test(text || '')
+      && !/\b(can|could|would|please|pls|write|make|add|fix|also|but|next|another|again)\b|תוכל|תוכלי|תכתוב|תכתבי|תעשה|תעשי|תוסיף|תוסיפי|תתקן|תתקני|תסביר|תסבירי|(^|\s)גם(\s|$)|אבל|בבקשה|אפשר|רק ש/i.test(asked);
+    return CHAT.test(text || '') || thanksOnly || (w.length <= (greetingOnly ? 7 : 4) && w.every((x) => CHAT_WORD.test(x)));
   }
   // Everyday device how-to ("how do I make the letters bigger on my phone"): a quick answer, not code.
   const DEVICE = /(טלפון|פלאפון|אייפון|סמסונג|אנדרואיד|וואטסאפ|ווטסאפ|ווצאפ|אינסטגרם|פייסבוק|טיקטוק|iphone|android|samsung|whatsapp|instagram|facebook|tiktok)/i;
@@ -85,7 +100,9 @@
     if (A.distressed && A.distressed(text)) return { type: 'unclear', confidence: 0, source: 'personal', keys: [], signals: ['personal'], askModel: false };
     // Sadness, grief, loneliness or being overwhelmed, with no task in it, is no task either: no model advice and no
     // switch (30-agent test, 23 Dec: "I can't stop crying and I feel so alone" switched Gemini to Helium).
-    if (text.length <= 400 && EMOTION.test(text) && !TASK_ASK.test(text)) return { type: 'unclear', confidence: 0, source: 'personal', keys: [], signals: ['personal: feelings'], askModel: false };
+    // A question counts as a task unless the question itself is the feeling ("Why does everyone leave me?").
+    const asksSomething = (text.match(/[^.!?:,\n]*\?/g) || []).some((q) => !EMOTION.test(q) && !/\b(why|what'?s wrong with) (me|does everyone|do people)\b|למה (?:כולם|אף אחד|אני)/i.test(q));
+    if (text.length <= 400 && EMOTION.test(text) && !TASK_ASK.test(text) && !asksSomething) return { type: 'unclear', confidence: 0, source: 'personal', keys: [], signals: ['personal: feelings'], askModel: false };
     // Material pasted with no request yet ("paste first, type second"): wait for the request (round 22: a pasted
     // JSON with no ask was "clearly hard", and auto-switch moved to deep thinking before the user typed anything).
     if (A.typedRequest && text.length > 300) {
@@ -114,6 +131,15 @@
     const named = ['code', 'analysis'].includes(k.type) ? k.type : ((sc.code || 0) > (sc.writing || 0) || (sc.analysis || 0) > (sc.writing || 0)) ? ((sc.code || 0) >= (sc.analysis || 0) ? 'code' : 'analysis') : null;
     if (e && e.type === 'writing' && named && wHits.length && wHits.every((x) => WRITE_VERB.test(x))) {
       return { type: named, confidence: 0.5, source: 'words', keys: k.keys, signals: k.signals.concat('only the verb says writing'), askModel: true };
+    }
+    // The examples name a type that none of the message's words point to, or the words already chose code over
+    // writing ("an email, then a Bash script"): the words win (30-agent test round 2, 24 Dec: mixed requests were
+    // read by their first clause only). Only for a request in parts ("..., then ...").
+    const hitTypes = ['code', 'analysis', 'writing', 'summary'].filter((x) => k.signals.some((g) => g.startsWith(x + ': ')));
+    const multiPart = /\b(and then|then|after that|afterwards)\b|(^|\s)(ואז|אחר כך|אחרי זה|ולאחר מכן)(\s|$)/i.test(text);
+    if (e && e.prob >= EXAMPLES_MIN && multiPart && hitTypes.length && !k.signals.includes('only a noun points to the type') && (!hitTypes.includes(e.type) || (e.type === 'writing' && k.signals.includes('mixed: code wins')))) {
+      const top = k.signals.includes('mixed: code wins') ? 'code' : hitTypes.slice().sort((a, b) => (sc[b] || 0) - (sc[a] || 0))[0];
+      if (top !== e.type) return { type: top, confidence: 0.5, source: 'words', keys: k.keys, signals: k.signals.concat('words over examples'), askModel: true };
     }
     if (e && e.prob >= EXAMPLES_MIN) {
       const type = e.type === 'code' && !CODE_HINT.test(text) ? 'analysis' : e.type;

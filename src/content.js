@@ -164,7 +164,7 @@
     state.seen = (d.seen && d.seen[siteKey]) || null;
     state.settings = Object.assign({ consent: false, off: false, preference: 'balance', plans: {}, nano: true }, d.settings);
     Object.assign(S, A.strings(state.settings.lang));
-    if (typeof refreshNano === 'function' && state.settings.consent) refreshNano();
+    if (typeof refreshNano === 'function' && state.settings.consent && !state.settings.off) refreshNano();
     state.quota = (d.quota && d.quota[siteKey]) || {};
     state.corrections = d.corrections || {};
   }
@@ -230,7 +230,8 @@
     return A.modelInLabel(siteKey, label) ? Object.assign({}, cur, { name: label }) : cur;
   };
   // A new chat starts on a landing path and moves to its own address after the first message.
-  const LANDING = /^\/(|new|app|chat|c|g\/[^/]+)\/?$/;
+  // New-chat pages, also on a second Google account (/u/1/app), a Gem and a ChatGPT project (bug hunt, 24 Dec).
+  const LANDING = /^(\/u\/\d+)?\/(|new|app|chat|c|gem\/[^/]+|g\/[^/]+(\/project)?)\/?$/;
   const chatKey = () => location.pathname;
   let lastPath = location.pathname;
   // Counts are kept per chat (at most 20 chats); only a new chat's first address hands its count to its own address.
@@ -357,12 +358,12 @@
     const known = nano.answers.get(text);
     if (known && (known.type || known.difficulty || Date.now() - known.at < 30000)) return;
     clearTimeout(nanoTimer);
-    nanoTimer = setTimeout(() => { if (textOf(getInput()).trim() === text) askNano(text); }, 1500);
+    nanoTimer = setTimeout(() => { if (active() && state.settings.consent && textOf(getInput()).trim() === text) askNano(text); }, 1500);
   }
 
   // One question at a time; while one is out, only the newest text waits. A failed answer is kept for 30 s.
   function askNano(text) {
-    if (nano.state !== 'available' || !alive()) return;
+    if (nano.state !== 'available' || !alive() || !active() || !state.settings.consent) return;
     const known = nano.answers.get(text);
     if (known && (known.type || Date.now() - known.at < 30000)) return;
     if (nano.pending) { if (nano.pending !== text) nano.next = text; return; }
@@ -391,13 +392,18 @@
     state.timer = null;
     if (!alive()) return teardown();
     if (!state.settings) return;
+    // A switch that waits from an earlier run is dropped; this run arms a new one if it still holds (bug hunt, 24 Dec:
+    // pausing AIdeal or deleting all data left a pending automatic switch that still fired).
+    clearTimeout(autoTimer);
     followPath();
-    notePlanFromPage();
     // Settings, billing and pricing pages have no chat: nothing to show there. Checked on each run, since these sites
     // move between pages without reloading (round 23: the manifest's exclude list never applied after the first page).
     if (/^\/(settings|upgrade|admin|pricing|billing|account)\b/.test(location.pathname) || /#pricing\b/.test(location.hash)) return hide();
     if (!active()) return hide();
     if (!state.settings.consent) return render(null, null);
+    // The account's plan is read and kept only once AIdeal is on and allowed (bug hunt, 24 Dec: it was stored before
+    // consent, while paused and right after "Delete all data").
+    notePlanFromPage();
     const text = textOf(getInput()).trim();
     if (!text) {
       state.manualType = null; state.classified = null; state.lastDecision = null; state.correctedThisDraft = false;
@@ -533,19 +539,27 @@
     if (!cur || (down && state.settings.preference !== 'savings')) return;
     const id = decision.target.id;
     const draft = textOf(getInput()).trim();
-    autoTimer = setTimeout(async () => {
+    const fromId = cur.id;
+    const fire = async () => {
       const d = state.lastDecision;
       if (state.autoDone || state.switching || !d || d.state !== 'switch' || !d.target || d.target.id !== id || !alive()) return;
+      // Still on, still allowed, and the picker still where it was when this was armed: a pick the user made in the
+      // site's own menu meanwhile is theirs (bug hunt, 24 Dec).
+      if (!active() || !state.settings.consent || !state.settings.autoSwitch) return;
+      const now = currentOption();
+      if (!now || now.id !== fromId) return;
       if (chatKey() !== chat || textOf(getInput()).trim() !== draft || !draft) return;
-      if (Date.now() - state.lastKeyAt < AUTO_WAIT - 100 || state.menuOpen) return;
-      if (document.querySelector('[aria-haspopup][aria-expanded="true"]')) return; // the user has a menu open
+      if (Date.now() - state.lastKeyAt < AUTO_WAIT - 100) return;
+      // A menu is open (AIdeal's or the site's): wait for it to close rather than drop the switch.
+      if (state.menuOpen || document.querySelector('[aria-haspopup][aria-expanded="true"]')) { autoTimer = setTimeout(fire, 800); return; }
       state.autoDone = true;
       const ok = await runSwitch(d.target);
       if (ok) state.autoTo = { chat, id: d.target.id };
       const r = switchResult(ok, S.autoSwitched(d.target.name));
       flash(r.cls, r.text);
       setTimeout(schedule, 2500);
-    }, AUTO_WAIT);
+    };
+    autoTimer = setTimeout(fire, AUTO_WAIT);
   }
   // What the badge says after a switch: done, stopped because the user typed, or failed, plus where the picker ended up
   // when a failed switch changed it, and a reminder to press Enter again when a send was held back (store review).
@@ -676,7 +690,8 @@
     // switch is skipped (bug sweep, 23 Dec).
     if (!d) {
       setTimeout(() => {
-        if (textOf(getInput()).trim()) return;
+        if (textOf(getInput()).trim()) { state.autoDone = false; return; }
+        state.autoTo = null;
         followPath();
         state.manualType = null; state.correctedThisDraft = false; state.autoDone = false;
         schedule();
@@ -685,7 +700,11 @@
     }
     const counts = d.state === 'switch' && !!currentOption() && d.target;
     setTimeout(() => {
-      if (textOf(getInput()).trim()) return; // not sent (blocked, or a newline in a long message)
+      // Not sent (blocked, or a newline in a long message): the draft goes on, and so may its automatic switch.
+      if (textOf(getInput()).trim()) { state.autoDone = false; return; }
+      // Sent: the last automatic switch belonged to that message, so a later pick in the site's menu is no undo of it
+      // (bug hunt, 24 Dec: following AIdeal's next suggestion by hand turned automatic switching off for the chat).
+      state.autoTo = null;
       followPath();
       // Only the same suggestion ignored again counts: a different one (a lighter model for an easy message after
       // three ignored "use Opus") is news and shows in full. Before 1.0.7 any three ignored suggestions in a chat

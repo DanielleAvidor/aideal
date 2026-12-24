@@ -57,7 +57,7 @@
         opt('chatgpt', 'xhigh', 'extra[ -]?high|x-?high|\\bmax\\b|\\bultra\\b|\\bpersistent\\b|גבוה (במיוחד|מאוד)', 'deep', { cost: 4 }),
         opt('chatgpt', 'high', '\\bhigh\\b|thinking|גבוה', 'deep', { cost: 3 }),
         opt('chatgpt', 'medium', 'medium|standard|בינוני', 'advanced', { cost: 2 }),
-        opt('chatgpt', 'think', '\\bthink(ing)?\\b|luna medium', 'advanced', { cost: 2 }),
+        opt('chatgpt', 'think', '\\bthink(ing)?\\b|luna medium|חשיבה', 'advanced', { cost: 2 }),
         opt('chatgpt', 'instant', 'instant|\\blight\\b|\\bminimal\\b|\\bnone\\b|מיידי|קל(?![\\u0590-\\u05FF])', 'light', { cost: 1 }),
       ],
       plans: { free: ['instant', 'think'], paid: ['instant', 'medium', 'high', 'xhigh'], pro: ['instant', 'medium', 'high', 'xhigh', 'pro'] },

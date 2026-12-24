@@ -25,6 +25,7 @@ async function page(url, html, settings, setup, stored) {
   const data = Object.assign({ settings }, stored || {});
   const sent = [];
   const network = [];
+  const listeners = [];
   w.chrome = {
     runtime: { id: 'test', lastError: null, sendMessage: (m, cb) => { sent.push(m); if (cb && w.__reply) setTimeout(() => cb(w.__reply(m)), 5); } },
     storage: {
@@ -33,7 +34,7 @@ async function page(url, html, settings, setup, stored) {
         set: async (o) => { Object.assign(data, JSON.parse(JSON.stringify(o))); },
         clear: async () => { for (const k of Object.keys(data)) delete data[k]; },
       },
-      onChanged: { addListener() {} },
+      onChanged: { addListener(f) { listeners.push(f); }, removeListener() {} },
     },
   };
   w.fetch = () => { network.push('fetch'); throw new Error('network'); };
@@ -57,7 +58,13 @@ async function page(url, html, settings, setup, stored) {
   // The point-at-the-picker button was renamed; tests keep the old name.
   const KIND = { 'Where to switch': /^Where to (switch|pick it)$/ };
   const button = (label) => [...badge().querySelectorAll('button')].find((b) => (KIND[label] ? KIND[label].test(b.textContent) : b.textContent === label));
-  return { w, d, data, sent, network, type, badge, button, shadow: () => shadow };
+  // A change made elsewhere (the settings page): stored, then announced as Chrome does.
+  const setSettings = async (patch) => {
+    const oldValue = data.settings; data.settings = Object.assign({}, data.settings, patch);
+    listeners.forEach((f) => f({ settings: { oldValue, newValue: data.settings } }, 'local'));
+    await wait(50);
+  };
+  return { w, d, data, sent, network, type, badge, button, setSettings, shadow: () => shadow };
 }
 
 // A ChatGPT-like page whose picker opens a new role=menu on pointerdown, like Radix menus.
@@ -804,4 +811,14 @@ test('automatic switching steps down under savings only', { skip }, async () => 
   await wait(2600);
   assert.equal(bal.d.querySelector('button[aria-label="Select ChatGPT model"]').textContent, '6.2 Sol Extra High');
   assert.match(bal.badge().textContent, /6\.2 Sol Light/);
+});
+
+// Bug hunt (24 Dec): pausing AIdeal while an automatic switch waits stops it.
+test('automatic switching: a pause during the wait cancels the switch', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, { ...ON, autoSwitch: true }, gptSetup);
+  await p.type('#prompt-textarea', ANALYSIS);
+  await wait(300);
+  await p.setSettings({ off: true });
+  await wait(2600);
+  assert.equal(p.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'Instant');
 });

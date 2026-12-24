@@ -2,7 +2,38 @@
 
 Each release lists what changed for users first. Before a release, run `docs/LIVE-CHECK.md` and note the result here.
 
-## 1.0.16 (24 Dec 2026, store submission candidate)
+## 1.0.17 (24 Dec 2026, store submission candidate)
+
+- Round 2 of the 30-agent test (new scenarios on 1.0.16): a thank-you with what it was for ("תודה רבה על העזרה
+  בשיעורי הבית אתמול!") shows no badge; "what does this error mean?" and "what's the difference between let and
+  const?" count as simple, so savings no longer switches up to Think for them; a Hebrew request for a distributed
+  system in Go is code, not writing. A request in parts ("a short email, then a Bash backup script") is read by its
+  heaviest part, not its first. Follow-ups like "קצר יותר" or "now in English" show nothing and never switch. "I feel
+  worthless" in Hebrew counts as feelings, with no advice. A thanks that says what it was for shows no badge.
+- More sadness and worry in Hebrew ("אני כל כך עצובה היום", "לא ישנה כבר שבוע מרוב דאגה") gets no advice and no
+  switch; sadness next to a real question or task ("...but please prove...", "רק שאלה קטנה: ...?") is still advised.
+  "Merci", "gracias", "danke" and other thanks show no badge.
+- Bug hunt (6 code reviewers, 39 findings; all 7 high ones fixed):
+  - Pausing AIdeal, choosing "none" or deleting all data while an automatic switch waited no longer lets it fire. It
+    also no longer overrides a model the user picked by hand meanwhile, waits instead of giving up when a menu is
+    open, and following a later suggestion by hand no longer turns automatic switching off for the chat.
+  - The plan on the account label is read and stored only after consent and while AIdeal is on; draft text no longer
+    reaches Chrome's built-in model after a pause.
+  - A thanks followed by a new ask ("Thanks! Now summarize…") is a task again; feelings next to a task ("I'm
+    overwhelmed, help me prioritize…") get advice; "panic attack" as a topic, a phone that "died", "כל קורס" and
+    "לא מצליח יותר להתקמפל" are no longer taken for distress.
+  - "She's acting funny" after a dose keeps the medicine on the careful side; "implement a lock-free queue" is no
+    quick question; a "30 minute video call", port numbers and "how many features" no longer count as hard.
+  - Picker: an option whose description says "Upgrade your workflow" can be switched to; a failed switch goes back to
+    the model it started on; typing in another field during a switch stays there; Hebrew "חשיבה" is Think.
+  - Settings page: options named as your plan names them, detected plans older than 30 days left out.
+  - A run of blank lines in a paste no longer freezes the tab.
+- Security and privacy review (code, permissions, storage, store texts): no network, no message text stored or sent,
+  nothing read before consent. Fixed: Switch never clicks a row the menu shows as locked or as an upgrade offer; the
+  built-in model is not asked while AIdeal is paused, and the background checks consent and pause itself; the privacy
+  policy, store texts and consent text now say the plan is also read from the label next to the account name.
+
+## 1.0.16 (24 Dec 2026)
 
 - Settings page: a site with no plan chosen read "Not chosen (counts as free)" right after install, before AIdeal had
   seen the site, which looked like it never checks (user report, 24 Dec). It now reads "Not chosen (detected when you
