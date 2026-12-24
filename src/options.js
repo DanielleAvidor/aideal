@@ -11,7 +11,7 @@ const T = HE ? {
   demo: ['ניתוח וחשיבה', 'חשיבה מעמיקה', 'משימה מורכבת', 'להחליף'],
   statusOn: 'פועל', statusPaused: 'מושהה', statusOff: 'עוד לא הופעל',
   toolsHint: 'AIdeal מזהה לבד את התוכנית בכל אתר: מהתווית ליד שם החשבון, ומהמודלים שהבורר מציע. הוא בודק שוב בכל ביקור, כך ששדרוג או ביטול נקלטים לבד. כאן אפשר לתקן אם זוהה משהו לא נכון.',
-  unset: 'זיהוי אוטומטי (מומלץ)', unsetSeen: (p) => `זיהוי אוטומטי (זוהה: ${p})`, planMissing: 'בחלק מהאתרים התוכנית עוד לא זוהתה. היא תזוהה כשתפתחו אותם, ועד אז AIdeal מניח תוכנית חינמית.',
+  unset: 'זיהוי אוטומטי (מומלץ)', unsetSeen: (p, d) => `זיהוי אוטומטי (זוהה: ${p}, ${d === 0 ? 'היום' : d === 1 ? 'אתמול' : `לפני ${d} ימים`})`, planMissing: 'בחלק מהאתרים התוכנית עוד לא זוהתה. היא תזוהה כשתפתחו אותם, ועד אז AIdeal מניח תוכנית חינמית.',
   seenItem: (site, plan) => `${site}: התוכנית שזוהתה באתר היא ${plan}`, lockedItem: (site, opt) => `${site}, ${opt}: האתר הראה שהאפשרות נעולה`,
   wipeConfirm: 'ללחוץ שוב כדי למחוק הכול', planHe: { 'No Google AI plan': 'בלי מנוי Google AI', 'Free / Go': 'חינמי או Go', Free: 'חינמי' },
   prefHint: 'אפשר לשנות בכל רגע. ההמלצה מתעדכנת מיד.',
@@ -51,7 +51,7 @@ const T = HE ? {
   demo: ['Analysis', 'Deep thinking', 'Complex task', 'Switch'],
   statusOn: 'On', statusPaused: 'Paused', statusOff: 'Not on yet',
   toolsHint: "AIdeal finds your plan on each site by itself: from the label next to your account name and the models the picker offers. It checks again on every visit, so an upgrade or a cancellation is picked up. Correct it here if something was found wrong.",
-  unset: 'Detect automatically (recommended)', unsetSeen: (p) => `Detect automatically (found: ${p})`, planMissing: "Some sites have no plan found yet. It is found when you open them; until then AIdeal assumes the free plan.",
+  unset: 'Detect automatically (recommended)', unsetSeen: (p, d) => `Detect automatically (found: ${p}, ${d === 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`})`, planMissing: "Some sites have no plan found yet. It is found when you open them; until then AIdeal assumes the free plan.",
   seenItem: (site, plan) => `${site}: plan detected on the site: ${plan}`, lockedItem: (site, opt) => `${site}, ${opt}: the site showed this option as locked`,
   wipeConfirm: 'Click again to delete everything', planHe: {},
   prefHint: 'You can change this any time. The suggestion updates right away.',
@@ -193,7 +193,7 @@ async function renderPage() {
     {
       const o = document.createElement('option');
       const sp = seenPlan(key);
-      o.value = ''; o.textContent = sp ? T.unsetSeen(planLabel(sp)) : T.unset;
+      o.value = ''; o.textContent = sp ? T.unsetSeen(planLabel(sp), Math.max(0, Math.floor((Date.now() - (seenAll[key].planAt || Date.now())) / 864e5))) : T.unset;
       sel.prepend(o);
     }
     sel.value = s.plans[key] || '';

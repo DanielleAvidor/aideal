@@ -824,7 +824,7 @@ test('the settings page loads without errors and lists what the site menu showed
   const items = [...w.document.querySelectorAll('#dataList li')].map((l) => l.firstChild.textContent);
   assert.ok(items.some((t) => /ChatGPT/.test(t) && /Plus/.test(t)), JSON.stringify(items));
   assert.ok(items.some((t) => /Neon/.test(t)), JSON.stringify(items));
-  assert.match(w.document.querySelector('#tools select').options[0].textContent, /Plus/);
+  assert.match(w.document.querySelector('#tools select').options[0].textContent, /Plus.*(today|היום)/);
 });
 
 // 30-agent test (23 Dec): with "Switch automatically" on and savings chosen, a step down is switched too; under
