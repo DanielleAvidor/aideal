@@ -790,6 +790,19 @@ test('no plan chosen: the plan word by the account name is read without opening 
   }
 });
 
+test('the plan word by the account name wins over a plan chosen in settings (user request, 24 Dec)', { skip }, async () => {
+  const html = `<body><nav><div><div>Dani</div>\n<div>Plus</div><button aria-label="Open profile menu" aria-haspopup="menu"></button></div></nav>
+      <form><div id="prompt-textarea" contenteditable="true"></div><button type="button" data-testid="send-button">send</button></form>
+      <button aria-label="Select ChatGPT model" aria-haspopup="menu">6.2 Sol Light</button></body>`;
+  const p = await page('https://chatgpt.com/', html, Object.assign({}, ON, { plans: { chatgpt: 'free' } }));
+  await p.type('#prompt-textarea', ANALYSIS);
+  await wait(500);
+  assert.equal(p.data.seen && p.data.seen.chatgpt && p.data.seen.chatgpt.plan, 'paid');
+  assert.equal(p.data.seen.chatgpt.from, 'account');
+  // Read as Plus, the badge names Plus options ("Luna" is Free's model).
+  assert.ok(!/Luna/.test(p.badge().textContent), p.badge().textContent);
+});
+
 test('the settings page loads without errors and lists what the site menu showed', async () => {
   const { JSDOM } = require('jsdom');
   const fs = require('fs'), path = require('path');
