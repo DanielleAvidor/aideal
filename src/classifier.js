@@ -23,7 +23,7 @@
         'לבנות אתר', 'נבנה אתר', 'תבנה אתר', 'תבני אתר', 'בניית אתר', 'דף נחיתה', 'לבנות אפליקציה', 'נבנה אפליקציה', 'תבנה אפליקציה', 'תבני אפליקציה',
         // Developer words written in Hebrew letters (round 22: "תעשה לי קוורי" was a summary, "רג'קס" writing).
         'דיבאג', 'לדבג', 'אררור', 'ארור', 'ריפקטור', 'קוורי', 'קווארי', "רג'קס", 'רגקס', 'רג׳קס', 'פול ריקווסט', 'קומפוננטה', 'פנדס',
-        'דאטה פריים', 'גוגל שיטס', 'בשיטס', 'תהליכי זומבי', 'נוסחה בשיטס', 'פלקסבוקס', 'טיילווינד', 'אלגוריתם', 'סיבוכיות', 'ב-go', 'קונצנזוס', 'מערכת מבוזרת', 'ריגקס', 'רג׳קס', "רג'קס", "ג'ייסון", 'ג׳ייסון', 'דאטאבייס', 'דטאבייס', 'אנדפוינט', 'דוקר', 'קוברנטיס', 'ריאקט', 'מתקמפל', 'קומפילציה', 'טסטים', "ג'אווהסקריפט", 'ג׳אווהסקריפט', 'בפייתון', 'אס קיו אל', 'אייפיאיי', 'פרונטאנד', 'בקאנד'],
+        'דאטה פריים', 'גוגל שיטס', 'בשיטס', 'תהליכי זומבי', 'נוסחה בשיטס', 'פלקסבוקס', 'טיילווינד', 'אלגוריתם', 'סיבוכיות', 'מערכת מבוזרת', 'אלגוריתם קונצנזוס', 'ריגקס', 'רג׳קס', "רג'קס", "ג'ייסון", 'ג׳ייסון', 'דאטאבייס', 'דטאבייס', 'אנדפוינט', 'דוקר', 'קוברנטיס', 'ריאקט', 'מתקמפל', 'קומפילציה', 'טסטים', "ג'אווהסקריפט", 'ג׳אווהסקריפט', 'בפייתון', 'אס קיו אל', 'אייפיאיי', 'פרונטאנד', 'בקאנד'],
       en: ['function', 'def', 'import', 'debug', 'bug', 'code', 'script', 'refactor', 'regex', 'sql', 'query', 'compile',
         'python', 'javascript', 'typescript', 'java', 'reactjs', 'react component', 'react hook', 'html', 'css', 'api endpoint', 'stack trace', 'excel formula',
         // Everyday developer tools and terms.
@@ -35,7 +35,7 @@
         'memory leak', 'oom', 'segfault', 'null pointer', 'unit test', 'flaky test', 'ci pipeline', 'github actions', 'kubernetes', 'nginx', 'webpack', 'vite',
         'google sheets', 'sumifs', 'countif', 'index match', 'arrayformula', 'lambda function', 'cron job', 'zombie process',
         // Systems and algorithm tasks asked with "write" or "design" (30-agent test, 23 Dec: read as writing).
-        'in go', 'golang', 'in rust', 'in c++', 'redis', 'raft', 'paxos', 'distributed lock', 'leader election', 'log replication', 'race condition',
+        'in go', 'ב-go', 'golang', 'in rust', 'in c++', 'redis', 'raft consensus', 'paxos', 'distributed lock', 'leader election', 'log replication', 'race condition',
         'thread-safe', 'thread safety', 'property-based test', 'algorithm', 'time complexity'],
       // Developer words as Israelis write them in Hebrew letters (round 22).
     },
@@ -159,7 +159,8 @@
   // A real error message: TypeError, NullPointerException, a traceback, or "Error:" with details.
   const ERROR_MSG = /\b[A-Z][A-Za-z]*(Error|Exception)\b|\bTraceback\b|Segmentation fault|undefined is not/;
   // "Error: ..." counts only next to another code sign (a declined card is not a bug).
-  const ERROR_LINE = /(^|\n)\s*Error:\s*\S/;
+  // Line by line, with no \s that spans lines: blank-line runs made the old pattern quadratic (bug hunt, 24 Dec).
+  const ERROR_LINE = /^[ \t]*Error:[ \t]*\S/m;
   // Backticks count only around something that looks like code, not a quoted word or phrase.
   // Each pattern is linear: the text is checked on every pause in typing and can be long.
   const BACKTICK_SPAN = /`[^`\n]{1,200}`/g;
@@ -270,7 +271,9 @@
       // Quoted text or text after a colon is the material itself ("Fix the spelling: 'I will recieve it tomorow'"), so
       // an "it" in there doesn't point at the chat (30-agent test, 23 Dec: no badge at all).
       const own = t.replace(/(["'“”‘’׳״]).{3,}?\1/g, ' ').replace(/:\s*\S.*$/, ' ');
-      const followUp = t.length <= 80 && nWords <= 10 && FOLLOW_UP.test(own.replace(/מה\s+(זה|זו|זאת)\s+(?=\S)/g, ' ')) && !asks && !(/\d/.test(t) && /(^|\s)(כמה|מה)(\s|$)|\bhow (many|much)\b/i.test(t));
+      // A request to make something is no follow-up, even with "that" or "שני" in it (bug hunt, 24 Dec: "Give me a
+      // recipe that uses chickpeas" and "תכין לי תפריט ליום שני" got no badge).
+      const followUp = !/\b(give|suggest|recommend)\b|(^|\s)(תכין|תכיני|תן|תני)(\s|$)/i.test(t) && t.length <= 80 && nWords <= 10 && FOLLOW_UP.test(own.replace(/מה\s+(זה|זו|זאת)\s+(?=\S)/g, ' ')) && !asks && !(/\d/.test(t) && /(^|\s)(כמה|מה)(\s|$)|\bhow (many|much)\b/i.test(t));
       const terse = nWords <= 3 && !asks && !GREETING.test(t);
       if (v1 && (CONTEXT_ONLY.test(t) || VAGUE_HELP.test(t) || followUp)) {
         return done('unclear', 0, ['needs context']);

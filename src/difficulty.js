@@ -87,10 +87,11 @@
   const MONEY_HE = heW('מס הכנסה|לדווח למס|רשות המסים|משכנתא|להשקיע (?:את|ב|כסף|\\d)\\S*|השקעה ב\\S*|פנסיה|קרן השתלמות|קרן ההשתלמות|לפדות|הלוואה|הלוואות|לקנות דירה|מס על|מס שבח|חוב|חובות|פשיטת רגל|מניות|קריפטו|ביטקוין');
   const DECIDES = /\b(should|or|vs|worth|better|smart|good idea|do i (have|need) to|must i|what do i do|what should i do|ignore)\b|\?|או|כדאי|עדיף|שווה|חכם|האם|חייב|צריך ל|מה עושים|מה לעשות|להתעלם/i;
   // "Prove you're not a robot lol", "my teen wants to sue me over screen time lol": a joke, not a case.
-  const JOKE = /\blol\b|\blmao\b|\bhaha\b|😂|🤣|חחח|\bjk\b|\bfunny\b|\bjoke\b|בדיחה|מצחיק/i;
+  // "Funny" is left out: "she's acting funny" after a dose is a symptom, not a joke (bug hunt, 24 Dec).
+  const JOKE = /\blol\b|\blmao\b|\bhaha\b|😂|🤣|חחח|\bjk\b|\bjoke\b|בדיחה|מצחיק/i;
   function stakesOf(text) {
     const t = typedRequest(text || '', 600).request;
-    if (JOKE.test(t) && !MED_STRONG_EN.test(t) && !MED_STRONG_HE.test(t)) return null;
+    if (JOKE.test(t) && !MED_STRONG_EN.test(t) && !MED_STRONG_HE.test(t) && !MED_DRUG.test(t) && !MED_DRUG_HE.test(t)) return null;
     const drug = MED_DRUG.test(t) || MED_DRUG_HE.test(t);
     const act = MED_ACT.test(t) || MED_ACT_HE.test(t);
     if (MED_STRONG_EN.test(t) || MED_STRONG_HE.test(t) || (drug && (act || PREGNANT.test(t) || SUBSTANCE.test(t)))
@@ -254,11 +255,12 @@
     if ((type === 'code' || /\bbug\b|באג|\b(can'?t|cannot|unable to) reproduce\b|לא מצליח(?:ה)? לשחזר/i.test(req)) && has('elusive')) hard += 2;
     // A big build: a whole site, app or system with many features (user's chat, 23 Dec: "a crazy website with lots of
     // features" got the medium level). Planning a long or 3D film too.
-    if (/(?:מלא|הרבה|המון|עם\s+כל\s+ה)\s*(?:פיצ['׳]?רים|פיצרים|תכונות|פונקציות|אפשרויות)|\b(lots of|many|tons of|full of|loads of) features\b|\bfull[- ]featured\b|\b(complete|entire|whole|full) (app|application|website|web app|platform|system|saas)\b|(?:אתר|אפליקציה|מערכת|פלטפורמה) (?:שלם|שלמה|מלא|מלאה)/i.test(req)) { hard += 2; why.push('big build'); }
+    if (/(?:מלא|הרבה|המון|עם\s+כל\s+ה)\s*(?:פיצ['׳]?רים|פיצרים|תכונות|פונקציות)|(?<!how )\b(lots of|many|tons of|full of|loads of) features\b|\bfull[- ]featured\b|\b(build|make|create|code|develop)\b[^.?]{0,30}\b(complete|entire|whole|full) (app|application|website|web app|platform|saas)\b|(?:אתר|אפליקציה|פלטפורמה) (?:שלם|שלמה|מלא|מלאה)/i.test(req)) { hard += 2; why.push('big build'); }
     // A large existing codebase to restructure (30-agent test, 23 Dec: "refactor this 2,000-line legacy module into
     // hexagonal architecture with a migration plan" was "enough" on the medium model).
-    if (/\b\d[\d,]{2,}[- ]?(line|lines|loc)\b|\d[\d,]{2,}\s*שורות|\blegacy (code|codebase|module|system|app)\b|\bmigration plan\b|קוד (?:ישן|לגאסי)|תוכנית מיגרציה/i.test(req) && /\b(refactor|rewrite|migrate|port|restructure|architecture)\b|ריפקטור|לשכתב|תשכתב|ארכיטקטורה|מיגרציה/i.test(req)) { hard += 2; why.push('large refactor'); }
-    if (/סרט|video|movie|film|אנימציה|animation/i.test(req) && /\d+\s*(דק|דקות|min\b|mins\b|minutes?)|תלת[\s-]?מימד|\b3d\b/i.test(req)) { hard += 2; why.push('long film'); }
+    if (/\b\d{1,3},?\d{3,}[- ]?(line|lines|loc)\b|\d{1,3},?\d{3,}\s*שורות|\blegacy (code|codebase|module|system|app)\b|\bmigration plan\b|קוד (?:ישן|לגאסי)|תוכנית מיגרציה/i.test(req) && /\b(refactor|rewrite|migrate|restructure|architecture)\b|ריפקטור|לשכתב|תשכתב|ארכיטקטורה|מיגרציה/i.test(req)) { hard += 2; why.push('large refactor'); }
+    // Only a film to make ("a 30 minute video call" and "סרטן" are not one; bug hunt, 24 Dec).
+    if (/(^|[^\u0590-\u05FF])ו?ה?(סרט|סרטון|אנימציה)(?![\u0590-\u05FF])|\b(video|movie|film|animation)\b/i.test(req) && /\b(make|create|generate|produce|animate|render)\b|(^|\s)[וש]?(תיצור|תיצרי|ליצור|צור|תעשה|תעשי|לעשות|תפיק|תפיקי|להפיק|תכין|תכיני|להכין)(\s|$)/i.test(req) && /\d+\s*(דק|דקות|min\b|mins\b|minutes?)|תלת[\s-]?מימד|\b3d\b/i.test(req)) { hard += 2; why.push('long film'); }
     if (has('judge')) hard += 1;
     if (has('tradeoffs')) hard += 1;
     if (type === 'analysis') {
@@ -293,7 +295,7 @@
     const pasted = t.length - typed.length > 300;
     const quick = reqLen <= (type === 'code' ? 65 : 90) && !pasted && !req.includes('\n') && hard === 0 && nums < 3 && !stakes
       && (type === 'code' || QUICK_START.test(req) || /\?\s*\S{0,12}\s*$/.test(req))
-      && !/\b(writ\w*|draf\w*|create|build|design|plan|generate|prepare)\b|(^|\s)[וש]?(תכתוב|תכתבי|תכתבו|תבנה|תבני|תבנו|תכין|תכיני|תכינו|תתכנן|תתכנני|תנסח|תנסחי|לכתוב|לנסח|לנתח|לתכנן|לבנות|להכין|לסכם)(\s|$)/i.test(req)
+      && !/\b(writ\w*|draf\w*|create|build|design|plan|generate|prepare|implement\w*|make|optimi[sz]e|refactor|convert|debug|add)\b|(^|\s)[וש]?(תכתוב|תכתבי|תכתבו|תבנה|תבני|תבנו|תכין|תכיני|תכינו|תתכנן|תתכנני|תנסח|תנסחי|לכתוב|לנסח|לנתח|לתכנן|לבנות|להכין|לסכם)(\s|$)/i.test(req)
       // A bug that comes and goes, or a choice between two courses of action, is no quick question.
       && !(type === 'code' && /\b(bug|race|deadlock|crash\w*|leak\w*|hangs?)\b|באג|קורס|נתקע/i.test(req))
       && !/(^|\s)ל\S{2,}[^?]{0,80}\sאו\s|מתלבט|מתלבטת|דעתכם|מה לעשות|\bor should\b/i.test(req)
@@ -304,7 +306,7 @@
     // level gives well (30-agent test, 24 Dec: "what's the difference between let and const" went to Think on savings).
     const explainOnly = type === 'code' && reqLen <= 300 && !stakes && hard === 0
       && /\bwhat does (this|that|the|it)( error| message| warning| exception)? mean\b|\bwhat('s| is) the difference between\b|(^|\s)מה (זה|השגיאה(?: הזאת| הזו)?) (אומר|אומרת)(\s|\?|$)|(^|\s)מה ההבדל בין/i.test(req)
-      && !/\b(fix|solve|refactor|write|implement|build|optimi[sz]e)\b|תתקן|תתקני|תפתור|תכתוב|תבנה|תממש/i.test(req);
+      && !multi && !/\b(fix|solve|refactor|write|implement|build|optimi[sz]e|convert|add|debug|rewrite|then)\b|תתקן|תתקני|תפתור|תכתוב|תבנה|תממש|תמיר|תוסיף|ואז/i.test(req);
     if (explainOnly && !quick) why.push('explain only');
 
     let level;

@@ -151,7 +151,9 @@
     }
     function itemsIn(menu) {
       return [...menu.querySelectorAll(ITEM_SEL)].filter(visible).filter((i) =>
-        !i.closest('a[href]') && !i.matches('a[href]') && i.getAttribute('aria-disabled') !== 'true' && !SKIP_ITEM.test(i.textContent || ''));
+        // The item's own name, not its description: "Upgrade your workflow" under Neon doesn't make Neon an upsell (bug
+        // hunt, 24 Dec: the menu check counted it open, the switch skipped it).
+        !i.closest('a[href]') && !i.matches('a[href]') && i.getAttribute('aria-disabled') !== 'true' && !SKIP_ITEM.test(itemName(i)));
     }
 
     // Short lines of an item: its name, wherever the site puts it, without a long description.
@@ -235,6 +237,11 @@
       };
       const onKey = (e) => {
         if (!fromUser(e)) return;
+        // Typing in another field of the page (a search box, a chat's new name) is the user's own: the switch stops,
+        // but the key and the focus stay where they are (bug hunt, 24 Dec: the letters landed in the draft).
+        const t = e.target;
+        const inMenu = t instanceof Element && t.closest(MENU_SEL + ',[role="menu"],[role="listbox"]');
+        if (t instanceof Element && isEditable(t) && t !== had && !(had && had.contains && had.contains(t)) && !inMenu) { userMoved = true; aborted = true; return; }
         if (isSendKey(e)) {
           // Held back, not lost: the badge asks the user to press Enter again once the switch is over.
           e.preventDefault(); e.stopImmediatePropagation(); blockedSend = true; backToBox();
@@ -289,7 +296,8 @@
       last.endLabel = endLabel.slice(0, 60);
       if (mayUndo && !aborted && endLabel && endLabel !== startLabel && !(A.otherModel && A.otherModel(siteKey, startLabel, startOpt))) {
         const first = last;
-        const undone = await switchInner(Object.assign({}, startOpt, { model: startOpt.model }), false);
+        // Back to the model the label named ("6.1 Terra Medium"), not the option's ranked model (bug hunt, 24 Dec).
+        const undone = await switchInner(Object.assign({}, startOpt, { model: (A.modelInLabel && A.modelInLabel(siteKey, startLabel)) || startOpt.model }), false);
         cache.picker = null;
         first.undone = undone;
         first.endLabel = labelOf(getKnownPicker()).slice(0, 60);

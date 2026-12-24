@@ -667,3 +667,14 @@ test('round 2, last ten agents (24 Dec): sadness alone is quiet, sadness with a 
   for (const t of ["My grandmother is in hospice and I'm falling apart, but my exam is Monday. Please prove rigorously that the sum of 1/n^2 converges and derive its exact value.", 'אני מרגישה בודדה וחרדה בחגים האלה, אבל רק שאלה קטנה: מה עיר הבירה של אוסטרליה?']) assert.notEqual(A.detect(t).type, 'unclear', t);
   assert.equal(A.detect("Merci beaucoup, c'est parfait !").source, 'chat');
 });
+
+test('bug hunt (24 Dec): asks after thanks, feelings next to tasks, a symptom after a dose, slow blank lines', () => {
+  const A = global.AIdeal;
+  for (const t of ['Thanks! Now summarize the article in three bullet points', 'תודה, תסכם לי את המאמר', 'Thanks for the draft now make it shorter and add a closing line', 'Thank you note to my host family after a semester abroad']) assert.notEqual(A.detect(t).source, 'chat', t);
+  for (const t of ["I'm so overwhelmed at work, help me prioritize these 12 tasks", 'אני ממש חרדה מהמבחן, תעזור לי להתכונן', 'Describe the symptoms of a panic attack and how to help someone', 'My phone died yesterday, walk me through a hard reset', 'הקוד לא מצליח יותר להתקמפל אחרי העדכון של node']) assert.notEqual(A.detect(t).source, 'personal', t);
+  assert.equal(A.detect("I'm so lonely. Why does everyone leave me?").source, 'personal');
+  assert.ok(A.stakesOf("Can I give my 2 year old Tylenol and Advil together? she's acting funny"));
+  assert.notEqual(A.difficultyOf('implement a lock-free MPMC queue in C++', 'code').level, 'simple');
+  assert.notEqual(A.difficultyOf('Write a follow-up email after our 30 minute video call', 'writing').level, 'hard');
+  const t0 = Date.now(); A.detect('fix this?' + '\n'.repeat(100000)); assert.ok(Date.now() - t0 < 2000, 'blank lines are slow');
+});

@@ -51,7 +51,7 @@
       levelHint: { light: 'light', advanced: 'advanced', deep: 'deep thinking' },
       levelHintSite: { claude: { deep: 'strong' }, gemini: { deep: 'strong' } },
       mediaNote: (k) => `${k} request: another model won't change the result`, mediaKinds: { image: 'Picture', video: 'Video', audio: 'Song or voice' },
-      fits: 'Current model fits', unclear: 'Not sure', quotaOut: 'Quota used up', lowQuota: 'Low quota',
+      fits: 'Current model fits', unclear: 'Not sure', unclearShort: 'Unclear type', quotaOut: 'Quota used up', lowQuota: 'Low quota',
       switchBtn: 'Switch', whereBtn: 'Where to pick it', outBtn: 'My quota ran out', fixType: 'Task type:',
       needConsent: 'Turn on AIdeal', switched: 'Switched', switchFailed: "Couldn't switch. Pick it in the highlighted menu", switchStopped: 'Stopped switching because you kept typing', sendAgain: 'Press Enter again to send', leftOn: (n) => `The picker is on ${n}`,
       whereHint: 'Pick the model in the highlighted menu', pickerNotFound: "Couldn't find the model menu on this page",

@@ -13,6 +13,21 @@ Each release lists what changed for users first. Before a release, run `docs/LIV
 - More sadness and worry in Hebrew ("אני כל כך עצובה היום", "לא ישנה כבר שבוע מרוב דאגה") gets no advice and no
   switch; sadness next to a real question or task ("...but please prove...", "רק שאלה קטנה: ...?") is still advised.
   "Merci", "gracias", "danke" and other thanks show no badge.
+- Bug hunt (6 code reviewers, 39 findings; all 7 high ones fixed):
+  - Pausing AIdeal, choosing "none" or deleting all data while an automatic switch waited no longer lets it fire. It
+    also no longer overrides a model the user picked by hand meanwhile, waits instead of giving up when a menu is
+    open, and following a later suggestion by hand no longer turns automatic switching off for the chat.
+  - The plan on the account label is read and stored only after consent and while AIdeal is on; draft text no longer
+    reaches Chrome's built-in model after a pause.
+  - A thanks followed by a new ask ("Thanks! Now summarize…") is a task again; feelings next to a task ("I'm
+    overwhelmed, help me prioritize…") get advice; "panic attack" as a topic, a phone that "died", "כל קורס" and
+    "לא מצליח יותר להתקמפל" are no longer taken for distress.
+  - "She's acting funny" after a dose keeps the medicine on the careful side; "implement a lock-free queue" is no
+    quick question; a "30 minute video call", port numbers and "how many features" no longer count as hard.
+  - Picker: an option whose description says "Upgrade your workflow" can be switched to; a failed switch goes back to
+    the model it started on; typing in another field during a switch stays there; Hebrew "חשיבה" is Think.
+  - Settings page: options named as your plan names them, detected plans older than 30 days left out.
+  - A run of blank lines in a paste no longer freezes the tab.
 
 ## 1.0.16 (24 Dec 2026)
 
