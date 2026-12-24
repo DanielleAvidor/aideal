@@ -3,8 +3,13 @@
 for (const f of ['strings', 'ranking', 'sites', 'request', 'classifier', 'examples', 'examples-model', 'detect', 'difficulty-model', 'difficulty', 'decision']) require(`../src/${f}.js`);
 const A = globalThis.AIdeal;
 const { expand } = require('./expand.js');
-const set = process.argv[2] || 'heldout11', pref = process.argv[3] || 'balance';
-const msgs = require(`./sets/${set}.json`).messages;
+const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const set = args[0] || 'heldout11', pref = args[1] || 'balance';
+// --labels=file.json: difficulty labels by id from another labeling (e.g. the rubric relabel) in place of the set's own.
+const lab = process.argv.find((a) => a.startsWith('--labels='));
+const relabelRaw = lab ? JSON.parse(require('fs').readFileSync(lab.slice(9), 'utf8')) : null;
+const relabel = relabelRaw && relabelRaw.labels ? relabelRaw.labels : relabelRaw;
+const msgs = require(`./sets/${set}.json`).messages.map((m) => (relabel && relabel[m.id] ? { ...m, difficulty: relabel[m.id] } : m));
 const OPTS = A.SITES.claude.options.filter((o) => ['haiku', 'sonnet', 'opus'].includes(o.id));
 const LV = { light: 0, advanced: 1, deep: 2 }, NEED = { simple: 0, medium: 1, hard: 2 };
 const out = { shown: 0, exact: 0, strong: 0, weak: 0, none: 0 }, byNeed = {};

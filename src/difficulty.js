@@ -184,8 +184,7 @@
 
   // The difficulty model (tools/train-difficulty.js): the same character and word patterns as the example model,
   // trained on about 700 messages labeled simple / medium / hard. Weights in src/difficulty-model.js.
-  let DW = null, DS = 1, DB = null;
-  // The model sees only what the user typed, plus a word that says whether something was pasted after it,
+    // The model sees only what the user typed, plus a word that says whether something was pasted after it,
   // never the pasted text itself (its words say nothing about how hard the request is).
   function modelInput(text) {
     const t = text;
@@ -194,16 +193,18 @@
     const codeLines = t.split('\n').filter((l) => CODE_LIKE.test(l)).length;
     return req + (codeLines >= 3 ? ' pastedcode' : ' pastedtext');
   }
-  function modelProbs(text) {
+  const LOADED = {};
+  function modelProbs(text, key = 'DIFFICULTY_MODEL') {
     const A = root.AIdeal || {};
-    if (!DW && A.DIFFICULTY_MODEL) {
-      const m = A.DIFFICULTY_MODEL;
+    if (!LOADED[key] && A[key]) {
+      const m = A[key];
       const bytes = typeof atob === 'function' ? Uint8Array.from(atob(m.w), (c) => c.charCodeAt(0)) : Uint8Array.from(Buffer.from(m.w, 'base64'));
-      DW = new Int8Array(bytes.buffer, bytes.byteOffset, bytes.length); DS = m.scale; DB = m.b;
+      LOADED[key] = { W: new Int8Array(bytes.buffer, bytes.byteOffset, bytes.length), S: m.scale, B: m.b };
     }
-    if (!DW || !A.examplesVector) return null;
-    const z = DB.slice();
-    for (const [i, x] of A.examplesVector(modelInput(text))) for (let c = 0; c < 3; c++) z[c] += DW[i * 3 + c] * DS * x;
+    const M = LOADED[key];
+    if (!M || !A.examplesVector) return null;
+    const z = M.B.slice();
+    for (const [i, x] of A.examplesVector(modelInput(text))) for (let c = 0; c < 3; c++) z[c] += M.W[i * 3 + c] * M.S * x;
     const mx = Math.max(...z);
     const e = z.map((x) => Math.exp(x - mx));
     const sum = e.reduce((a, x) => a + x, 0);
@@ -212,13 +213,17 @@
   // How the rules and the model are combined, chosen by 5-fold cross-validation on the training data, with similar
   // messages kept in one fold and a cost table where a hard task called simple costs most: hard if either says so
   // (unless the model is confident it's simple), simple only when both lean that way or the model is sure.
-  const TH = { hard: 0.3, simple: 0.6, simpleAlone: 0.8, veto: 0.55, hardAlone: 0.54, capUp: 0.55, capMedium: 0.6 };
+  const TH = { hard: 0.25, simple: 0.55, simpleAlone: 0.65, veto: 0.75, hardAlone: 0.54, capUp: 0.55, capMedium: 0.6 };
   // "Clearly hard", which savings mode needs before it spends deep thinking: the rules say hard and the model agrees
   // a little, or the model alone is confident and hard is its top answer. Chosen on the same cross-validation
   // (tools/clear-hard-cv.js): medium and simple tasks sent to deep thinking 64 -> 26, and 110 of 182 hard tasks stay there.
-  const CLEAR_RULE = 0.3, CLEAR_MODEL = 0.5;
+  TH.clearRule = 0.3; TH.clearModel = 0.4; TH.clearAny = true;
+  // Round 25b: the model and thresholds of 1.0.18, kept as a safety net. The new model, trained on rubric labels, places
+  // simple and medium tasks better, but on the clean sets it let a few hard tasks through to a weaker model. A task
+  // either model calls hard stays hard, so no hard task gets a weaker model than in 1.0.18 (data/difficulty-guard-model.json).
+  const TH_GUARD = { hard: 0.35, simple: 0.4, simpleAlone: 0.65, veto: 0.6, hardAlone: 0.54, capUp: 0.6, capMedium: 0.7, clearRule: 0.3, clearModel: 0.5, clearAny: false };
 
-  function difficultyOf(text, type, probs) {
+  function rawDifficulty(text, type, probs, th) {
     const t = (text || '').trim();
     if (!t || !type || type === 'unclear') return { level: null, why: [], points: 0 };
     const { typed, core: req, padded } = coreOf(t);
@@ -261,6 +266,8 @@
     if (/\b\d{1,3},?\d{3,}[- ]?(line|lines|loc)\b|\d{1,3},?\d{3,}\s*שורות|\blegacy (code|codebase|module|system|app)\b|\bmigration plan\b|קוד (?:ישן|לגאסי)|תוכנית מיגרציה/i.test(req) && /\b(refactor|rewrite|migrate|restructure|architecture)\b|ריפקטור|לשכתב|תשכתב|ארכיטקטורה|מיגרציה/i.test(req)) { hard += 2; why.push('large refactor'); }
     // Only a film to make ("a 30 minute video call" and "סרטן" are not one; bug hunt, 24 Dec).
     if (/(^|[^\u0590-\u05FF])ו?ה?(סרט|סרטון|אנימציה)(?![\u0590-\u05FF])|\b(video|movie|film|animation)\b/i.test(req) && /\b(make|create|generate|produce|animate|render)\b|(^|\s)[וש]?(תיצור|תיצרי|ליצור|צור|תעשה|תעשי|לעשות|תפיק|תפיקי|להפיק|תכין|תכיני|להכין)(\s|$)/i.test(req) && /\d+\s*(דק|דקות|min\b|mins\b|minutes?)|תלת[\s-]?מימד|\b3d\b/i.test(req)) { hard += 2; why.push('long film'); }
+    // Concurrent code (lock-free structures, thread safety) is hard to get right however short the ask (round 25b).
+    if (type === 'code' && /\b(lock[- ]free|wait[- ]free|thread[- ]safe|concurren\w*|mutex\w*|atomics?|mpmc|spsc)\b/i.test(req)) { hard += 1; why.push('concurrency'); }
     if (has('judge')) hard += 1;
     if (has('tradeoffs')) hard += 1;
     if (type === 'analysis') {
@@ -298,6 +305,8 @@
       && !/\b(writ\w*|draf\w*|create|build|design|plan|generate|prepare|implement\w*|make|optimi[sz]e|refactor|convert|debug|add)\b|(^|\s)[וש]?(תכתוב|תכתבי|תכתבו|תבנה|תבני|תבנו|תכין|תכיני|תכינו|תתכנן|תתכנני|תנסח|תנסחי|לכתוב|לנסח|לנתח|לתכנן|לבנות|להכין|לסכם)(\s|$)/i.test(req)
       // A bug that comes and goes, or a choice between two courses of action, is no quick question.
       && !(type === 'code' && /\b(bug|race|deadlock|crash\w*|leak\w*|hangs?)\b|באג|קורס|נתקע/i.test(req))
+      // Concurrent code is never a quick one-liner, however short the ask ("implement a lock-free MPMC queue in C++").
+      && !(type === 'code' && /\b(lock[- ]free|wait[- ]free|thread[- ]safe|concurren\w*|mutex\w*|atomics?|mpmc|spsc)\b/i.test(req))
       && !/(^|\s)ל\S{2,}[^?]{0,80}\sאו\s|מתלבט|מתלבטת|דעתכם|מה לעשות|\bor should\b/i.test(req)
       // Asking why, what would happen, or which fits me is reasoning, not a quick fact.
       && !/\bworth\b|שווה ל|\bunder (the )?(gdpr|ccpa|hipaa|law|act|section|article)\b|לפי (חוק|תיקון|סעיף|תקנות|פקודת)|^\s*(if|suppose|אם|נניח)\s|\bexplain (how|why)\b|תסביר איך|תסביר למה|\? ?תסביר|\bwhy\b|\bwhat would happen\b|\bany idea\b|\bfor me\b|\bshould i\b|(^|\s)ו?למה(\s|$)|מתאים לי|כדאי לי|עדיף לי/i.test(req);
@@ -324,7 +333,7 @@
     if (p && capped) {
       // A light job, a quick question or a plain summary: the model may make it medium, never hard. Round 21 (10-agent
       // test): "10 subject lines", "תסביר לי בפשטות" and "git: undo last commit" went to deep thinking.
-      if (!explainOnly && (p[2] >= TH.capUp || p[1] >= TH.capMedium) && p[0] < TH.simple) level = 'medium';
+      if (!explainOnly && (p[2] >= th.capUp || p[1] >= th.capMedium) && p[0] < th.simple) level = 'medium';
       // A summary is short only in the request; the material can make it hard ("into the 3-4 real underlying issues").
       if (!light && !quick && type === 'summary' && p[2] >= 0.65) level = 'hard';
       if (stakes && level === 'simple') { level = 'medium'; why.push('high stakes'); }
@@ -332,23 +341,35 @@
     }
     if (p) {
       const ruleLevel = level;
-      const ruleHard = ruleLevel === 'hard' && p[0] < TH.veto;
+      const ruleHard = ruleLevel === 'hard' && p[0] < th.veto;
       // With no sign of a hard task in the rules, the model alone needs more confidence (0.35 -> 0.45): at 0.35 a
       // birthday greeting, a WhatsApp question and a parents' email went to deep thinking (10-agent test, 22 Dec).
-      const modelHard = hard === 0 ? TH.hardAlone : TH.hard;
+      const modelHard = hard === 0 ? th.hardAlone : th.hard;
       if (ruleHard || p[2] >= modelHard) level = 'hard';
       // The model may veto one step, never two: a rule-hard proof the model calls simple is medium (round 22:
       // "prove there are infinitely many primes, short pls" went to Haiku). A rule point blocks "simple" too.
       else if (ruleLevel === 'hard' || hard > 0) level = 'medium';
-      else if ((ruleLevel === 'simple' && p[0] >= TH.simple) || p[0] >= TH.simpleAlone) level = 'simple';
+      else if ((ruleLevel === 'simple' && p[0] >= th.simple) || p[0] >= th.simpleAlone) level = 'simple';
       else level = 'medium';
       if (level === 'hard' && ruleLevel !== 'hard') why.unshift('like hard examples');
       const top = p[2] >= p[0] && p[2] >= p[1];
       // Clearly hard needs more than depth words or digits: a proof or puzzle, three rule points, or the model's top answer.
-      clear = level === 'hard' && ((ruleHard && p[2] >= CLEAR_RULE && (top || puzzle || hard >= 3 || why.includes('design') || why.includes('elusive'))) || (p[2] >= CLEAR_MODEL && top));
+      clear = level === 'hard' && ((ruleHard && p[2] >= th.clearRule && (top || puzzle || hard >= 3 || why.includes('design') || why.includes('elusive') || th.clearAny)) || (p[2] >= th.clearModel && (top || th.clearAny)));
     }
     if (stakes && level === 'simple') { level = 'medium'; why.push('high stakes'); }
     return { level, why, points: hard, probs: p, clear, stakes };
+  }
+
+  // probs: the model's answer given from outside (cross-validation in tools/), which also leaves out the safety net.
+  function difficultyOf(text, type, probs) {
+    const r = rawDifficulty(text, type, probs, TH);
+    if (probs !== undefined || !r.level || (r.level === 'hard' && r.clear)) return r;
+    const gp = modelProbs((text || '').trim(), 'DIFFICULTY_GUARD');
+    if (!gp) return r;
+    const g = rawDifficulty(text, type, gp, TH_GUARD);
+    if (g.level !== 'hard') return r;
+    if (r.level === 'hard') return { ...r, clear: !!g.clear };
+    return { ...r, level: 'hard', clear: !!g.clear, why: ['like hard examples', ...r.why.filter((w) => w !== 'like hard examples')] };
   }
 
   // A medium task with no sign of a hard one: at most one rule point and the model not leaning hard. Balance may

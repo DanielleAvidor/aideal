@@ -30,7 +30,7 @@ console.log('current', JSON.stringify(start), show(s0));
 const grid = (lo, hi) => { const o = []; for (let x = lo; x <= hi + 1e-9; x += 0.05) o.push(Number(x.toFixed(2))); return o; };
 // Product limits kept from earlier rounds: the model alone calls a task hard only at 0.54 or more (22 Dec: a birthday
 // greeting and a parents' email went to deep thinking at 0.35), and lifts a light job only when fairly sure (round 21).
-const RANGE = { hard: [0.3, 0.6], hardAlone: [0.54, 0.75], simple: [0.25, 0.6], simpleAlone: [0.4, 0.8], veto: [0.45, 0.8], capUp: [0.55, 0.8], capMedium: [0.6, 0.85] };
+const RANGE = { hard: [0.15, 0.6], hardAlone: [0.54, 0.75], simple: [0.25, 0.6], simpleAlone: [0.4, 0.8], veto: [0.45, 0.9], capUp: [0.55, 0.8], capMedium: [0.6, 0.85] };
 for (const k of Object.keys(RANGE)) TH[k] = Math.min(RANGE[k][1], Math.max(RANGE[k][0], TH[k]));
 let best = score();
 for (let pass = 0; pass < 3; pass++) for (const k of Object.keys(RANGE)) {

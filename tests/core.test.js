@@ -239,7 +239,8 @@ test('difficulty model on the clean seventh set (written before it was trained)'
   assert.ok(sav.hard.deep >= 14 && sav.hard.light <= 1, JSON.stringify(sav.hard));
   assert.ok(bal.hard.deep >= 16 && bal.hard.light <= 1, JSON.stringify(bal.hard));
   const size = require('fs').statSync(require.resolve('../src/difficulty-model.js')).size;
-  assert.ok(size < 100 * 1024, `${size} bytes`);
+  // Two models since round 25b (the new one and the 1.0.18 one as a safety net for hard tasks).
+  assert.ok(size < 140 * 1024, `${size} bytes`);
   assert.ok(require('../manifest.json').content_scripts[0].js.includes('src/difficulty-model.js'));
 });
 
