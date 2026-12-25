@@ -1,6 +1,6 @@
 {
   "name": "aideal",
-  "version": "1.0.20",
+  "version": "1.0.21",
   "private": true,
   "license": "MIT",
   "description": "Chrome extension that recommends the right model and reasoning level on ChatGPT, Claude and Gemini, on your computer only",

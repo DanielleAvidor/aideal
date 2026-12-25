@@ -7,6 +7,7 @@ body{background:radial-gradient(1200px 700px at 85% 0%,#2e2a6e 0%,#141634 45%,#0
 .copy{position:absolute;top:70px;left:0;right:0;text-align:center;z-index:1}
 .brand{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:22px;margin-bottom:26px}
 .brand img{width:44px;height:44px}
+.brand img.wm{width:auto;height:27px}
 h1{font-size:50px;line-height:1.1;margin:0 auto 16px;letter-spacing:-.02em;max-width:1000px}
 h1 em{font-style:normal;background:linear-gradient(90deg,#2dd4bf,#818cf8 50%,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
 p.sub{font-size:20px;line-height:1.5;color:#c7cbe6;margin:0 auto;max-width:820px}
@@ -71,7 +72,7 @@ function badgeFor(input,send,type,dec,cur){
 const O={opus:{id:'opus',level:'deep',name:'Opus 5.6'},sonnet:{id:'sonnet',level:'advanced',name:'Sonnet 5.6'},haiku:{id:'haiku',level:'light',name:'Haiku 5.5'},
  instant:{id:'instant',level:'light',name:'6.2 Sol Light'},medium:{id:'medium',level:'advanced',name:'6.2 Sol Medium'},high:{id:'high',level:'deep',name:'6.2 Sol High'},
  neon:{id:'neon',level:'deep',name:'Neon'},helium:{id:'helium',level:'advanced',name:'Helium'}};
-const head=(h)=>`<div class="copy"><div class="brand"><img src="../../icons/icon128.png">AIdeal</div><h1>${h[0]}</h1><p class="sub">${h[1]||''}</p></div>`;
+const head=(h)=>`<div class="copy"><div class="brand"><img src="../../icons/icon128.png"><img class="wm" src="../../brand/wordmark-dark.svg" alt="AIdeal"></div><h1>${h[0]}</h1><p class="sub">${h[1]||''}</p></div>`;
 // One large example: the real badge, scaled up from the corner it is anchored to, so it stays readable in the store.
 function one(tag,text,type,dec,cur){
   document.body.insertAdjacentHTML('beforeend',`<div class="one"><div class="tag" dir="ltr"><b>${tag[0]}</b> · ${tag[1]}</div><div class="box"><span id="in">${text}</span><span class="send" id="snd"></span></div></div><div class="note">${C.note}</div>`);
@@ -102,7 +103,7 @@ if(SHOT==='1'){
  document.body.insertAdjacentHTML('beforeend',html);
 }else if(SHOT==='tile'){
  document.body.style.cssText='width:440px;height:280px';
- html=`<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><img src="../../icons/icon128.png" style="width:84px;height:84px"><div style="font-size:34px;font-weight:800;margin-top:10px">AIdeal</div><div style="font-size:16px;color:#c7cbe6;margin-top:4px">${he?'איזה מודל מתאים, ולמה':'Which model fits, and why'}</div></div></div>`;
+ html=`<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><img src="../../icons/icon128.png" style="width:84px;height:84px"><img src="../../brand/wordmark-dark.svg" alt="AIdeal" style="display:block;height:40px;margin:14px auto 0"><div style="font-size:16px;color:#c7cbe6;margin-top:8px">${he?'איזה מודל מתאים, ולמה':'Which model fits, and why'}</div></div></div>`;
  document.body.insertAdjacentHTML('beforeend',html);
 }
 </script></body></html>

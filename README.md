@@ -1,4 +1,4 @@
-# AIdeal
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="brand/wordmark-dark.svg"><img src="brand/wordmark.svg" alt="AIdeal" height="48"></picture></h1>
 
 [![test](https://github.com/DanielleAvidor/aideal/actions/workflows/test.yml/badge.svg)](https://github.com/DanielleAvidor/aideal/actions/workflows/test.yml)
 
