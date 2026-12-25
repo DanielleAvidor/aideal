@@ -2,6 +2,10 @@
 
 Each release lists what changed for users first. Before a release, run `docs/LIVE-CHECK.md` and note the result here.
 
+## 1.0.21 (25 Dec 2026)
+
+- New wordmark: "AIdeal" is written in a serif face with "AI" in purple, so it reads as "AI + deal" and not "Aldeal". It appears on the settings page, in the README and in the store images. The icon is unchanged.
+
 ## 1.0.20 (24 Dec 2026)
 
 - The plan is read as soon as a site shows it, with nothing typed: the account label (looked for again for a few seconds while the page draws), or, on a site without one, a paid-only option in the picker. Before, a fresh install showed "not found yet" until a message was written.
