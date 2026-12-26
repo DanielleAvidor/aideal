@@ -53,7 +53,7 @@ A Chrome extension that shows a small badge above the message box: the task type
 
 ## Evidence so far
 
-- **Validated:** detection on synthetic messages written by separate AI sessions; switching never changed the user's text in 1,320 real-Chrome runs; one real user's four notes, all shipped in 1.0.6.
+- **Validated:** detection on synthetic messages written by separate AI sessions; switching never changed the user's text in 1,680 real-Chrome runs; one real user's four notes, all shipped in 1.0.6.
 - **Not validated:** that real users feel the problem strongly enough to install and keep it. That is the next milestone.
 
 **Stop conditions:** if fewer than 30% of beta users hit a quota wall at least weekly, the focus moves from saving quota to answer quality. If most beta users don't switch models and don't want the suggestion, the idea is re-examined before more building.

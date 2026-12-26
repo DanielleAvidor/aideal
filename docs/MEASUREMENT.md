@@ -87,7 +87,7 @@ End to end on heldout9 (Claude, balance): 9 of 92 recommendations too weak (1 of
 
 - 600 scenarios on 1.0.17: every due switch made, the typed text never changed, Claude never clicked.
 - 360 scenarios on 1.0.21: 160 of 162 due switches made (one missed on ChatGPT, one on Gemini), zero page errors, the typed text never changed, Claude 120 of 120 recommend-only.
-- The same 360 on 1.0.22: all 161 due switches made, zero page errors, the typed text never changed, Claude 120 of 120 recommend-only. In one Gemini run the switch was made but the badge then read "Helium fits" instead of saying it had switched.
+- The same 360 on 1.0.22: all 161 due switches made, zero page errors, the typed text never changed, Claude 120 of 120 recommend-only. In one Gemini run the switch was made but the badge then read "Helium fits" instead of saying it had switched; after the QA fixes, the same 360 again: all 161 made, each with its "switched" message.
 
 ## Safety re-tests
 
