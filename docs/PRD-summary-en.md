@@ -2,6 +2,8 @@
 
 *One-page English summary of the [full PRD (Hebrew)](PRD.md). Danielle Avidor, product owner. 26 Dec 2026, extension 1.0.22.*
 
+**Release status:** 1.0.22 raised exact-level accuracy but failed the hard-task guardrail, so it stays on GitHub and the next store update waits for 1.0.23, which will be measured on a new scenario set written before any tuning.
+
 ## Problem
 
 AI chat apps now put several models and reasoning levels in one picker, each with its own allowance. Most people never touch it. Quick questions burn the strong model's small allowance, and hard tasks get a weak answer from the fast one. Built-in automatic choice doesn't explain itself, ignores how much allowance is left, and ignores what the user cares about.
@@ -42,11 +44,11 @@ A Chrome extension that shows a small badge above the message box: the task type
 | Metric | Target | Status |
 |---|---|---|
 | **North star:** times per week a user is stuck without quota on the model they need | Halve it after 2 weeks | Baseline collected in beta week 1 |
-| **Guardrail:** hard tasks given a weaker model than needed | At most 5% | 5/30 and 15/53 on two synthetic sets (1.0.21: 3 and 12): not met yet |
+| **Guardrail:** hard tasks given a weaker model than needed | At most 5% | 5/30 and 15/53 on two synthetic sets (1.0.21: 3 and 12): **failed, and worse than 1.0.21**, so 1.0.22 does not go to the store |
 | Suggestions accepted (switch within 10 s, then send) | 30% | Beta |
 | Users who understand why a model was suggested | 4 of 5 | Moderated sessions |
 | Task type correct on a clean set, first run | 80% | 89/100 (heldout9), 78% (heldout10), synthetic |
-| Exact model level per site and mode, clean set, first run | 85% in every cell | 82-90%, 6 of 9 cells (600 held-out QA cases, synthetic) |
+| Exact model level per site and mode, clean set, first run | 85% in every cell | 82-90%: 6 of 9 cells met, 3 below (Gemini 82-84%, Claude savings 83%); 600 held-out QA cases, synthetic |
 | Outside users still using it after 2 weeks | 3 of 5 | Beta |
 
 ## Evidence so far

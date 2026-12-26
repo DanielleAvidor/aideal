@@ -8,7 +8,7 @@ People on paid AI plans get several models in one picker, and most never touch i
 
 ![AIdeal recommending a stronger model for a hard task on ChatGPT, a lighter one for an easy task on Gemini, and showing where to pick on Claude (real extension code on a sample chat page)](docs/demo.gif)
 
-**Status:** 1.0.22, early beta. Version 1.0.17 was submitted to the Chrome Web Store (unlisted, in review). Built from first PRD to store submission between 21 and 25 Dec 2026.
+**Status:** 1.0.22, early beta. Version 1.0.17 was submitted to the Chrome Web Store (unlisted, in review). 1.0.22 will not go to the store: it failed my own release guardrail (more hard tasks got a too-weak model, see below), so the next store update waits for 1.0.23, measured on a new set written before any tuning. Built from first PRD to store submission between 21 and 25 Dec 2026.
 
 **Read next:** [5-minute product summary (English)](docs/PRD-summary-en.md) · [full PRD (Hebrew)](docs/PRD.md) · [how it was measured](docs/MEASUREMENT.md) · [try it](#try-it-5-minutes-no-coding)
 
@@ -25,8 +25,8 @@ The lesson I'd bring to any team: my first word lists scored 96% on the messages
 | Question | Answer (1.0.22) |
 |---|---|
 | Does it read the task right? | **78%** on 238 fresh messages, on the first run. A fix round the same day, informed by that result, brought it to 84%, so 84% is a validation number, not a clean one. |
-| Does it pick the right level? | **82-90%** exact, per site and mode, on 600 cases from 20 writers, on the first run (target 85%: met in 6 of 9 cells, not yet on Gemini or in Claude's savings mode). 1.0.21 scored 59-84% on the same cases. |
-| Does it under-power hard tasks? | The suggestion is at least as strong as needed for **90-94%** of badges. The miss that matters: on hard tasks, a weaker model in 15 of 53 (heldout11) and 5 of 30 (heldout10), up from 12 and 3 in 1.0.21. |
+| Does it pick the right level? | **82-90%** exact, per site and mode, on 600 cases from 20 writers, on the first run (target 85%: met in 6 of 9 cells; 3 are below it: Gemini best fit and balance at 82%, Gemini savings at 84%, Claude savings at 83%). 1.0.21 scored 59-84% on the same cases. |
+| Does it under-power hard tasks? | The suggestion is at least as strong as needed for **90-94%** of badges. The miss that matters: on hard tasks, a weaker model in 15 of 53 (heldout11) and 5 of 30 (heldout10), up from 12 and 3 in 1.0.21. **This fails the release guardrail** (at most 5%), which is why 1.0.22 is not going to the store. |
 | Does it break your chat? | **1,320** automated runs in a real Chrome, on pages that copy each site's picker: the text you typed never changed, and Claude was never clicked. Latest run: all 161 due switches made (1.0.22). |
 | Privacy | One permission (`storage`) and no network code. Tests check that nothing is sent. |
 

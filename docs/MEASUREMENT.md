@@ -68,7 +68,7 @@ Claude savings (15). On the tune half, after tuning: 86-91%.
 
 For scale: a random guess is right 33% of the time, always giving the most common level 45-49%, and the labelers agree with each other on 90-94%. `npm run eval:heldout10` reports 57% exact on heldout10 instead of 61% because it uses the original labels rather than the rubric relabels.
 
-**The trade-off I chose.** The recommendation leans strong on purpose: a weak answer to a hard task costs more than a strong answer to an easy one. Every attempt to cut "stronger than needed" raised "weaker than needed" almost one for one. The number to watch is the hard-task row. 1.0.22 cut "stronger than needed" and paid for it there: 12 to 15 of 53 on heldout11 and 3 to 5 of 30 on heldout10. That is the main open gap.
+**The trade-off I chose.** The recommendation leans strong on purpose: a weak answer to a hard task costs more than a strong answer to an easy one. Every attempt to cut "stronger than needed" raised "weaker than needed" almost one for one. The number to watch is the hard-task row. 1.0.22 cut "stronger than needed" and paid for it there: 12 to 15 of 53 on heldout11 and 3 to 5 of 30 on heldout10. That is the main open gap, and it fails the release guardrail (at most 5%), so 1.0.22 is not going to the store. 1.0.23 has to fix it and will be measured on a new set written before any tuning.
 
 ## Difficulty
 

@@ -7,7 +7,8 @@ Each release lists what changed for users first. Before a release, run `docs/LIV
 From a QA round with 40 agents: each wrote 30 cases (10 per site) with the level each mode should pick, and checked
 automatic switching in a real Chrome on sample pages. The rules were chosen on half the cases (a01-a20) and measured
 once on the other half (a21-a40), committed before that run: exact level from the light model, per site and mode,
-59-84% in 1.0.21 and 82-90% now; 6 of 9 cells reach 85% (`npm run eval:qa40`).
+59-84% in 1.0.21 and 82-90% now; 6 of 9 cells reach 85% (`npm run eval:qa40`). Not for the store: hard tasks given a
+weaker model rose (see the last line), which fails the release guardrail; the next store update waits for 1.0.23.
 
 - Best fit now gives the level the task needs, on the strongest model at that level (premium models too for a hard
   task). Before, it took the top-ranked model for the task type, so medium writing, code and analysis went to deep
