@@ -1,11 +1,14 @@
-# AIdeal 1.0.21 – Chrome Web Store submission package
+# AIdeal 1.0.22 – Chrome Web Store submission package
 
-Everything below is ready to paste into the Chrome Web Store developer console. Nothing has been
-submitted. Opening the developer account, paying the one-time fee, accepting the developer
-agreement and pressing Submit are the owner's steps.
+**Do not submit 1.0.22.** Version 1.0.17 was submitted on 25 Dec 2026 (unlisted) and is in review. 1.0.22 failed the
+release guardrail (more hard tasks got a too-weak model), so the next store update is 1.0.23. The texts below are kept
+current with the code so they are ready for that submission.
+
+Opening the developer account, paying the one-time fee, accepting the developer agreement and pressing Submit are the
+owner's steps.
 
 ## Package
-- Upload: `dist/aideal-v1.zip`, built with `npm run build` (manifest at the root, version 1.0.21).
+- Upload: `dist/aideal-v1.zip`, built with `npm run build` (manifest at the root, version 1.0.22).
 - The store takes the name ("AIdeal"), the summary and the icon from `manifest.json`.
 
 ## Store listing tab
@@ -103,7 +106,7 @@ Paste this, so the reviewer doesn't see an empty badge and think the extension i
 AIdeal needs no account of its own and no login to any AIdeal service. It works on chatgpt.com, claude.ai and
 gemini.google.com while you are signed in to them; a free ChatGPT account is enough to see it work.
 
-1. After installing, the settings page opens. Press "Turn on AIdeal". Leave the plans as they are (Free).
+1. After installing, the settings page opens. Press "Turn on AIdeal". Leave each plan on "Automatic".
 2. Open chatgpt.com, signed in to a free account, and start a new chat.
 3. Type, without sending: "Prove that the square root of 2 is irrational, step by step".
    A small badge appears above the message box: Analysis, a recommendation for the "Think" option and a Switch button.

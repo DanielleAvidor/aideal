@@ -76,8 +76,8 @@
       // On Plus, Extra High uses the allowance fastest: recommended only under "best fit", like Pro (see decision.js).
       planPremium: { paid: ['xhigh'] },
       // A limit reached, never a mention of limits (round 22: bare "usage limit" matched upgrade banners).
-      quotaLow: "(?:^|\\s)([1-9]|10)\\s+(messages?|responses?)\\s+(left|remaining)|almost at your limit|(almost|nearly|running) out of|running low|נותרו\\s+([1-9]|10)\\s+(הודעות|תגובות)",
-      quotaOut: "you've (reached|hit) (the |your )?([\\w.-]+ ){0,3}(limit|cap)\\b(?! of (what|my|this))|\\blimit reached|\\bno more (messages|responses)\\b|(?<!(almost|nearly|running) )\\bout of [\\w -]{0,25}messages|הגעת (למגבלה|למגבלת|למכסה)|נגמרה (לך )?המכסה",
+      quotaLow: "(?:^|\\s)([1-9]|10)\\s+(messages?|responses?)\\s+(left|remaining)|almost at your limit|(almost|nearly|running) out of|running low|(?:נותרו|נשארו)\\s+(?:לך\\s+)?([1-9]|10)\\s+(הודעות|תגובות)",
+      quotaOut: "you('ve| have) (reached|hit) (the |your )?([\\w.-]+ ){0,3}(limit|cap)\\b(?! of (what|my|this))|\\blimit reached|\\bno more (messages|responses)\\b|(?<!(almost|nearly|running) )\\bout of [\\w -]{0,25}messages|הגעת (למגבלה|למגבלת|למכסה)|נגמרה (לך )?המכסה",
     },
     claude: {
       name: 'Claude',
@@ -100,7 +100,7 @@
       planNames: { free: 'Free', paid: 'Pro', pro: 'Max / Team / Enterprise' },
       // The sidebar's account button names the plan ("Max plan"). Not yet seen live by AIdeal: docs/LIVE-CHECK.md.
       accountPlan: { sel: '[data-testid="user-menu-button"], nav button[aria-haspopup="menu"], button[aria-haspopup="menu"][data-testid*="user"]', up: 0, re: '\\b(free|pro|max|team|enterprise) plan\\b', map: { free: 'free', pro: 'paid', max: 'pro', team: 'pro', enterprise: 'pro' } },
-      quotaLow: "(?:^|\\s)([1-9]|10)\\s+messages?\\s+(left|remaining)|almost at your limit|approaching (your |the )?(usage )?limit|(almost|nearly|running) out of|running low|נותרו\\s+([1-9]|10)\\s+הודעות",
+      quotaLow: "(?:^|\\s)([1-9]|10)\\s+messages?\\s+(left|remaining)|almost at your limit|approaching (your |the )?(usage )?limit|(almost|nearly|running) out of|running low|(?:נותרו|נשארו)\\s+(?:לך\\s+)?([1-9]|10)\\s+הודעות",
       quotaOut: "(?<!(almost|nearly|running) )\\bout of (free |extra )?(messages|usage)\\b|\\blimit reached|\\bno more (messages|responses)\\b|\\blimits? will reset\\b|you('ve| have) (reached|hit) (your|the) ([\\w.-]+ ){0,3}limit|הגעת (למגבלה|למגבלת|למכסה)|נגמרה (לך )?המכסה",
     },
     gemini: {
@@ -124,7 +124,7 @@
       planNames: { free: 'No Google AI plan', plus: 'Google AI Plus', paid: 'Google AI Pro', pro: 'Google AI Ultra' },
       // The tier label next to the account avatar ("Pro", live 23 Dec). No label says nothing: no free guess from it.
       accountPlan: { sel: '.mavatar-tier-label', up: 0, map: { plus: 'plus', pro: 'paid', ultra: 'pro' } },
-      quotaLow: "almost at your limit|you're close to your limit|approaching (your |the )?limit|(almost|nearly|running) out of|נותרו\\s+([1-9]|10)\\s+(הודעות|תגובות)",
+      quotaLow: "almost at your limit|you're close to your limit|approaching (your |the )?limit|(almost|nearly|running) out of|(?:נותרו|נשארו)\\s+(?:לך\\s+)?([1-9]|10)\\s+(הודעות|תגובות)",
       quotaOut: "you('ve| have) (reached|hit) (your|the) ([\\w.-]+ ){0,3}limit|\\blimit reached|\\bno more (messages|responses)\\b|\\blimit( for [\\w .-]{1,20})? (will )?resets? (at|on|tomorrow|in)|הגעת (למגבלה|למגבלת|למכסה|למכסה היומית)|נגמרה (לך )?המכסה",
     },
   };
@@ -143,7 +143,9 @@
   // current model read as an older one and a working switch read as failed.
   const BADGE_WORDS = /\b(new|latest|default|beta|preview|legacy|recommended|experimental|updated)\b/gi;
   function cleanLabel(label) {
-    return String(label || '').replace(/[\u2010-\u2015]/g, '-').replace(/\u00ad/g, '')
+    // Direction and zero-width marks, common in right-to-left pages, made "6.2 Sol\u200f High" read as an older model
+    // and a working switch read as failed (QA, 26 Dec).
+    return String(label || '').replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '').replace(/[\u2010-\u2015]/g, '-').replace(/\u00ad/g, '')
       .replace(/[·•|,()[\]–—:]/g, ' ').replace(BADGE_WORDS, ' ').replace(/\s+/g, ' ').trim();
   }
   function optionForLabel(siteKey, label, plan) {
@@ -202,9 +204,11 @@
     }
     // Older only when its version is below the newest AIdeal knows: "GPT-7 High" is newer, not an old model kept in
     // "Older models" (round 23). A newer one is read as its level until AIdeal learns it.
-    const v = parseFloat((m.match(/^\d+(\.\d+)?/) || [])[0]);
-    const newest = Math.max(...current.map((c) => parseFloat(c) || 0));
-    return !(v && newest && v > newest);
+    // Major and minor apart here too: "6.10 Sol" is newer than 6.3, not 6.1 (QA, 26 Dec).
+    const ver = (x) => { const v = (String(x).match(/^(\d+)(?:\.(\d+))?/) || []); return v[1] ? [+v[1], +(v[2] || 0)] : null; };
+    const v = ver(m);
+    const newest = current.map(ver).filter(Boolean).sort((a, b) => b[0] - a[0] || b[1] - a[1])[0];
+    return !(v && newest && (v[0] > newest[0] || (v[0] === newest[0] && v[1] > newest[1])));
   }
 
   // For switching: the label names a model other than the option's own, current or not (the Default slider runs
@@ -222,7 +226,19 @@
     if (/\b(instant|light|lite|mini|nano|flash|fast|haiku|auto|minimal|none|quick)\b|אוטומטי|מהיר/.test(l)) return 'light';
     return null;
   }
-  const api = { SITES, cleanLabel, siteForHost, optionForLabel, optionsFor, estimateLevel, modelInLabel, shortModel, sameModel, otherModel, differentModel, LEVELS: ['light', 'advanced', 'deep'] };
+  // A plan picked by hand on the settings page holds while the account label still says what it said when it was
+  // picked (or says nothing). When the label changes later (an upgrade or a cancellation), the label wins again.
+  // "Not used" always holds. A pick saved before 1.0.22 has no basis and gives way to the label, as before (QA, 26 Dec:
+  // "Not used" and corrections were ignored once the label had been read).
+  function choiceHolds(settings, key, labelPlan) {
+    const chosen = settings && settings.plans && settings.plans[key];
+    if (!chosen) return false;
+    if (chosen === 'none') return true;
+    const basis = settings.planBasis && Object.prototype.hasOwnProperty.call(settings.planBasis, key) ? settings.planBasis[key] : undefined;
+    if (basis === undefined) return !labelPlan;
+    return !labelPlan || labelPlan === basis;
+  }
+  const api = { SITES, choiceHolds, cleanLabel, siteForHost, optionForLabel, optionsFor, estimateLevel, modelInLabel, shortModel, sameModel, otherModel, differentModel, LEVELS: ['light', 'advanced', 'deep'] };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AIdeal = Object.assign(root.AIdeal || {}, api);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

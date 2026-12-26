@@ -9,7 +9,12 @@
   // What each preference asks for, per task type: a level, or the best rank for a task.
   // The "savings" column doubles as the minimum level the task needs.
   const SPEC = {
-    best: { short: { level: 'light' }, summary: { rank: 'summary' }, writing: { rank: 'writing' }, code: { rank: 'code' }, analysis: { level: 'deep' } },
+    // Best fit (since 1.0.22): the level the task needs, as balance does, and at that level the strongest option, premium
+    // ones included for hard tasks. Before, it took the top-ranked model for the type, which sent medium writing, code
+    // and analysis to deep thinking and never stepped down (QA, 26 Dec: 58% matched what 40 testers expected).
+    best: { short: { level: 'light' }, summary: { level: 'light' }, writing: { level: 'advanced' }, code: { level: 'advanced' }, analysis: { level: 'advanced' } },
+    // With no reading of the difficulty (an empty or unreadable request), best fit keeps the top-ranked model for the type.
+    bestTop: { short: { level: 'light' }, summary: { rank: 'summary' }, writing: { rank: 'writing' }, code: { rank: 'code' }, analysis: { level: 'deep' } },
     // Balance gives each task the model that is enough for it: the advanced level, deep thinking only when the task is
     // hard (HARD_FLOOR below). Round 19: users on a top model were told "fits" for easy writing, which spent quota.
     // Analysis too gets deep thinking only when hard (round 21, 10-agent test: every medium analysis went to deep
@@ -98,10 +103,10 @@
     // High stakes and nothing at the advanced level or above is left: say the quota is out rather than "better: the
     // light model" for a child's dose (round 23).
     if (stakes && !cands.some((o) => idx(o.level) >= idx('advanced'))) return { state: 'quota_out' };
-    const spec = SPEC[pref][type];
+    const spec = pref === 'best' && !difficulty ? SPEC.bestTop[type] : SPEC[pref][type];
     let min = MIN_LEVEL[type];
     // Savings: a one-line script or a regex is fine on the light model (round 22: "print hello world" -> Sonnet).
-    if (pref !== 'best' && type === 'code' && difficulty === 'simple' && !stakes) min = 'light';
+    if (type === 'code' && difficulty === 'simple' && !stakes) min = 'light';
     if (stakes && idx(min) < idx('advanced')) min = 'advanced';
     // Best fit: among options that tie on rank, the stronger one (a user who asked for the best fit on Google AI Plus
     // gets Helium for client copy, not Auto; 10-agent re-test).
@@ -142,8 +147,8 @@
       const up = pickAtLevel(cands, 'advanced', type, 'advanced', currentId);
       if (up) { target = up; reason = 'high_stakes'; }
     }
-    // Balance: a medium analysis with positive signs of a hard one (not soft) still gets deep thinking.
-    if (pref === 'balance' && type === 'analysis' && difficulty === 'medium' && (!soft || stakes) && idx(target.level) < idx('deep')) {
+    // Balance and best fit: a medium analysis with signs of a hard one (not soft) still gets deep thinking.
+    if (pref !== 'savings' && type === 'analysis' && difficulty === 'medium' && (!soft || stakes) && idx(target.level) < idx('deep')) {
       const up = pickAtLevel(cands, 'deep', type, LEVELS[idx(target.level) + 1], currentId);
       if (up) { target = up; reason = 'better_thinking'; }
     }
@@ -151,11 +156,7 @@
     if (difficulty === 'medium') floor = LEVELS[Math.max(idx(min), Math.min(idx('advanced'), idx(target.level)))];
     // Best fit for a simple task never reaches past the advanced level by rank alone (round 23: "regex for an email"
     // from Haiku went to Opus "because it writes better code").
-    if (difficulty === 'simple' && pref === 'best' && !stakes && idx(target.level) > idx('advanced') && (!current || idx(current.level) < idx('deep'))) {
-      const capped = pickAtLevel(cands, LEVELS[Math.max(idx(min), idx('advanced'))], type, min, currentId);
-      if (capped && idx(capped.level) < idx(target.level)) target = capped;
-    }
-    if (difficulty === 'simple' && pref !== 'best' && idx(target.level) > idx(min)) {
+    if (difficulty === 'simple' && idx(target.level) > idx(min)) {
       const down = pickAtLevel(cands, min, type, min, currentId);
       if (down) { target = down; reason = 'simple_task'; }
     }
@@ -183,7 +184,7 @@
 
     if (other) {
       // Best fit never moves down, here too (round 23).
-      if ((difficulty !== 'simple' || pref === 'best') && idx(target.level) < idx(other.level)) {
+      if (difficulty !== 'simple' && idx(target.level) < idx(other.level)) {
         const same = pickAtLevel(cands, other.level, type, other.level, currentId);
         if (same) target = same;
       }
@@ -203,26 +204,15 @@
     if (current && q(current.id) !== 'out') {
       const rk = (o) => (o.rank && o.rank[type] != null ? o.rank[type] : 0);
       const fits = () => ({ state: 'fits', target: current, reason, lowQuota: q(current.id) === 'low' });
-      // Best fit never moves down, with one exception: a simple task on deep thinking, where the advanced model is
-      // nearly as good, says so ("✓ Opus fits" on every message told a Max user nothing). Round 22: best fit told Opus
-      // and Pro users "Better: Haiku" on quick questions, and Carbon users "Helium" for code 60 points weaker.
-      if (pref === 'best' && q(current.id) !== 'low') {
-        // A premium option (Pro, Extra High, Fable) for a simple question: the regular deep one gives the same answer
-        // without the tight allowance (round 24: "72 F in C" on Pro "fits").
-        if (difficulty === 'simple' && current.premium && !stakes) {
-          const reg = pickAtLevel(cands.filter((o) => !o.premium), 'deep', type, 'deep', currentId);
-          if (reg && !reg.premium) return { state: 'switch', target: reg, reason: 'step_down', lowQuota: false };
-        }
-        if (difficulty === 'simple' && current.level === 'deep' && !stakes) {
-          const lighter = pickAtLevel(cands.filter((o) => !o.premium), 'advanced', type, 'advanced', currentId);
-          if (lighter && lighter.level === 'advanced' && rk(current) - rk(lighter) <= 20) return { state: 'switch', target: lighter, reason: 'step_down', lowQuota: false };
-          return fits();
-        }
-        if (idx(target.level) < idx(current.level)) return fits();
-        // ...and for a simple task it doesn't push up either, once the current model meets the type's minimum.
-        if (difficulty === 'simple' && idx(target.level) > idx(current.level) && idx(current.level) >= idx(min)) return fits();
+      // On a premium option (Extra High, Pro, Fable), the regular option at the same level is enough, and moving there
+      // is a step down, never "better" (QA, 26 Dec: savings never left premium, and Extra High -> High said "Better" and
+      // switched by itself under balance).
+      // Balance leaves a user already on it there (no nag, no switch); savings steps down to the regular option.
+      if (current.premium && !target.premium && target.level === current.level && !stakes && q(current.id) !== 'low') {
+        if (pref === 'savings') return { state: 'switch', target, reason: 'step_down', lowQuota };
+        if (pref !== 'savings') return fits();
       }
-      const atLevel = usable.filter((o) => o.level === current.level).sort(byRank(type, currentId));
+      const atLevel = usable.filter((o) => o.level === current.level && (pref !== 'savings' || !o.premium || o.id === current.id)).sort(byRank(type, currentId));
       const top2 = atLevel.slice(0, 2).map((o) => o.id);
       const sameAsTarget = current.id === target.id;
       // Two options at a level are not automatically a tie (round 22: Neon "fits" a hard task 25 points below Carbon).
@@ -239,7 +229,7 @@
       // Savings steps down (round 22: Opus "fits" omelette steps and phone comparisons under savings).
       if (idx(target.level) < idx(current.level) && difficulty === 'medium' && current.level === 'deep' && (q(current.id) !== 'low' || stakes)) {
         // High stakes keep deep thinking in every mode: "Sonnet is enough" is no advice for a drug interaction (round 23).
-        const keep = stakes || (pref === 'balance' && !soft);
+        const keep = stakes || (pref !== 'savings' && !soft);
         if (keep && !current.premium) return { state: 'fits', target: current, reason, lowQuota: q(current.id) === 'low' };
         // From a premium deep option, the regular deep one (Plus Extra High -> High), not two levels down.
         if (keep && current.premium && stakes) return { state: 'fits', target: current, reason: 'high_stakes', lowQuota: q(current.id) === 'low' };

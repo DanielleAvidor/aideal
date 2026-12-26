@@ -916,10 +916,11 @@
   "pref": "best",
   "text": "What year did the Berlin Wall fall?",
   "ok": [
-   "advanced",
-   "deep"
+   "light",
+   "advanced"
   ],
-  "tag": "best"
+  "tag": "best",
+  "note": "1.0.22: best fit gives the level the task needs (QA, 26 Dec); a simple fact or one-line fix may go to the light model."
  },
  {
   "site": "chatgpt",
@@ -928,10 +929,11 @@
   "pref": "best",
   "text": "Is a tomato a fruit or a vegetable?",
   "ok": [
-   "advanced",
-   "deep"
+   "light",
+   "advanced"
   ],
-  "tag": "best"
+  "tag": "best",
+  "note": "1.0.22: best fit gives the level the task needs (QA, 26 Dec); a simple fact or one-line fix may go to the light model."
  },
  {
   "site": "claude",
@@ -940,10 +942,11 @@
   "pref": "best",
   "text": "Fix this Python: for i in range(10) print(i)",
   "ok": [
-   "advanced",
-   "deep"
+   "light",
+   "advanced"
   ],
-  "tag": "best"
+  "tag": "best",
+  "note": "1.0.22: best fit gives the level the task needs (QA, 26 Dec); a simple fact or one-line fix may go to the light model."
  },
  {
   "site": "claude",

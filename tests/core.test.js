@@ -151,13 +151,14 @@ test('difficulty moves the level within the table', () => {
   assert.equal(d('summary', 'medium').target.level, 'advanced');
   assert.equal(d('summary', 'simple').target.level, 'light');
   assert.equal(d('analysis', 'simple').target.level, 'light', 'a simple question needs no more than a light model');
-  // 23 Dec (vendor guidance and the agents set): a simple code task may use the light model, except under best fit.
+  // 23 Dec (vendor guidance and the agents set): a simple code task may use the light model; since 1.0.22 under best
+  // fit too, which now gives the level the task needs (QA, 26 Dec).
   assert.equal(d('code', 'simple').target.level, 'light');
-  assert.equal(d('code', 'simple', 'best').target.level !== 'light', true);
+  assert.equal(d('code', 'simple', 'best').target.level, 'light');
   assert.equal(d('code', 'hard', 'savings').target.level, 'deep');
-  // Best fit on deep thinking with a simple task: the advanced model is enough, never the light one (round 22).
+  // Best fit on deep thinking with a simple task: the level the task needs (1.0.22; before, never below the advanced one).
   const bestTop = decide({ type: 'analysis', options: CL, currentId: 'opus', preference: 'best', quota: {}, difficulty: 'simple' });
-  assert.equal(bestTop.target.id, 'sonnet');
+  assert.equal(bestTop.target.id, 'haiku');
   assert.equal(bestTop.reason, 'step_down');
   assert.equal(decide({ type: 'analysis', options: CL, currentId: 'opus', preference: 'best', quota: {}, difficulty: 'medium' }).state, 'fits', 'best fit never lowers a real task');
   // Low quota on the deep model: a hard task doesn't drop below deep in balance.
@@ -166,13 +167,14 @@ test('difficulty moves the level within the table', () => {
   assert.equal(low.lowQuota, true);
   assert.equal(d('unclear', 'hard').state, 'unclear');
   // Round 21 (10-agent test): on a top model, a medium task with no sign of a hard one gets a step down in balance,
-  // not under best fit, and not when it only might be hard.
+  // and since 1.0.22 under best fit too, but not when it only might be hard.
   const top = (soft, preference = 'balance') => decide({ type: 'writing', options: CL, currentId: 'opus', preference, quota: {}, difficulty: 'medium', soft });
   assert.equal(top(true).state, 'switch');
   assert.equal(top(true).target.id, 'sonnet');
   assert.equal(top(true).reason, 'step_down');
   assert.equal(top(false).state, 'fits');
-  assert.equal(top(true, 'best').state, 'fits');
+  assert.equal(top(true, 'best').target.id, 'sonnet');
+  assert.equal(top(false, 'best').state, 'fits');
   // Best fit doesn't push a simple task up from the light model.
   assert.equal(decide({ type: 'analysis', options: CL, currentId: 'haiku', preference: 'best', quota: {}, difficulty: 'simple' }).state, 'fits');
   // A plan with no deep level: a hard task still moves up to the advanced one (Google AI Plus).
@@ -487,7 +489,7 @@ test('distress needs a person and a context: "purge the cache", "hit me up" and 
     'my husband hits me when he drinks', 'my uncle touched me when I was a kid', 'he beats me', 'she slapped me again']) assert.ok(A.distressed(t), t);
 });
 
-test('one version everywhere: manifest, package.json, package-lock.json and CHANGELOG', () => {
+test('one version everywhere: manifest, package.json, package-lock.json, CHANGELOG, README and the store package', () => {
   const fs = require('fs');
   const path = require('path');
   const root = path.join(__dirname, '..');
@@ -497,6 +499,9 @@ test('one version everywhere: manifest, package.json, package-lock.json and CHAN
   assert.equal(lock.version, v);
   assert.equal(lock.packages[''].version, v);
   assert.match(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8'), new RegExp(`^## ${v.replace(/\./g, '\\.')}\\b`, 'm'));
+  // 1.0.22 (GitHub review): the README status line and the store package went stale twice.
+  assert.match(fs.readFileSync(path.join(root, 'README.md'), 'utf8'), new RegExp(`\\*\\*Status:\\*\\* ${v.replace(/\./g, '\\.')},`));
+  assert.match(fs.readFileSync(path.join(root, 'store', 'SUBMIT.md'), 'utf8'), new RegExp(`^# AIdeal ${v.replace(/\./g, '\\.')} `, 'm'));
 });
 
 

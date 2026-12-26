@@ -146,7 +146,7 @@ test('switching ignores items that only mention the target in a description', { 
     });
     Object.defineProperty(w.HTMLElement.prototype, 'innerText', { get() { return this.textContent; }, configurable: true });
   });
-  await p.type('rich-textarea [contenteditable]', 'Compare two job offers and tell me which is better');
+  await p.type('rich-textarea [contenteditable]', 'Prove that the square root of 2 is irrational and explain each step');
   const sw = p.button('Switch');
   assert.ok(sw, p.badge().textContent);
   sw.click();
@@ -735,7 +735,9 @@ test('no plan chosen: a ChatGPT level slider with more than two levels reads as 
     <button aria-label="Select ChatGPT model" aria-haspopup="menu">6.2 Sol Instant</button></body>`;
   const p = await page('https://chatgpt.com/', html, Object.assign({}, ON, { plans: {} }));
   await p.type('#prompt-textarea', ANALYSIS);
-  assert.match(p.badge().textContent, /Luna/, 'with nothing else to go on, the free plan');
+  // 6.2 Sol is a paid-only model, so the picker label alone says paid (QA, 26 Dec: it read as Free and offered Luna).
+  assert.doesNotMatch(p.badge().textContent, /Luna/, 'a paid-only model in the picker is not the free plan');
+  assert.match(p.badge().textContent, /6\.2 Sol High/);
   // The user opens the picker: its menu has a five-step level slider.
   const pk = p.d.querySelector('button[aria-label="Select ChatGPT model"]');
   pk.setAttribute('aria-expanded', 'true');

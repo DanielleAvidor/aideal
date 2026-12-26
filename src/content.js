@@ -54,9 +54,15 @@
   const accountSeen = () => !!(state.seen && state.seen.from === 'account' && seenPlan());
   // The account label wins over the plan chosen in settings too: a plan picked once goes out of date when the user
   // upgrades or cancels, and the label is read again every visit (user request, 24 Dec: "it should know by itself").
-  const planOf = () => (accountSeen() ? state.seen.plan : null)
-    || (state.settings && state.settings.plans[siteKey])
-    || [pickerPlan, seenPlan()].filter(Boolean).sort((a, b) => planRank(b) - planRank(a))[0] || 'free';
+  // A plan picked by hand wins while the label hasn't changed since it was picked, and "Not used" always wins
+  // (sites.js choiceHolds; QA, 26 Dec).
+  const planOf = () => {
+    const label = accountSeen() ? state.seen.plan : null;
+    if (A.choiceHolds(state.settings, siteKey, label)) return state.settings.plans[siteKey];
+    return label || (state.settings && state.settings.plans[siteKey])
+      || [pickerPlan, seenPlan()].filter(Boolean).sort((a, b) => planRank(b) - planRank(a))[0] || 'free';
+  };
+  const notUsed = () => !!(state.settings && state.settings.plans && state.settings.plans[siteKey] === 'none');
   // Reads the plan word next to the account name (sites.js accountPlan). Nothing else on the page is read for it.
   function planFromPage() {
     const ap = SITE.accountPlan;
@@ -80,7 +86,7 @@
   }
   let accountCheckedAt = 0, planReadHere = false;
   async function notePlanFromPage() {
-    if (!alive() || Date.now() - accountCheckedAt < 5000) return;
+    if (!alive() || notUsed() || Date.now() - accountCheckedAt < 5000) return;
     accountCheckedAt = Date.now();
     const plan = planFromPage();
     if (!plan || (accountSeen() && state.seen.plan === plan && Date.now() - state.seen.planAt < 864e5)) return;
@@ -106,6 +112,11 @@
   const readPlan = () => notePlanNow().then(() => { planReadHere = accountSeen() || (!SITE.accountPlan && !!pickerPlan && !!seenPlan()); });
   function inferPlan(label) {
     if (!label || (state.settings && state.settings.plans[siteKey]) || pickerPlan) return;
+    // A model the free plan doesn't have ("6.2 Sol Light" on ChatGPT) means a paid plan, whatever the level word says:
+    // "Light" alone reads as Free's Instant, so a Plus account was taken for Free and offered 5.6 Luna (QA, 26 Dec).
+    const named = A.modelInLabel(siteKey, label);
+    const freeModels = A.optionsFor(siteKey, 'free').map((x) => x.model && A.shortModel(x.model)).filter(Boolean);
+    if (named && (SITE.currentModels || []).includes(named) && freeModels.length && !freeModels.some((f) => A.sameModel(named, f))) { pickerPlan = 'paid'; return; }
     // The option the label names, and the smallest plan that has it, when the free plan doesn't (Helium means AI Plus
     // on Gemini, not the paid plan with Neon).
     // A label the free plan's own options can read says nothing about the plan: "Thinking" is Think on Free, and
@@ -204,7 +215,12 @@
   }
   // Only the keys this script reads; the listener goes with teardown (store review).
   const KEYS = ['settings', 'quota', 'corrections', 'locked', 'seen'];
-  const onStorage = (changes, area) => { if (area === 'local' && KEYS.some((k) => k in changes)) load().then(schedule); };
+  // Not while a switch runs or its message shows: a lock noted by the switch itself wiped "Switched" at once (QA 20, 26
+  // Dec, Google AI Plus); the check 2.5 s after the message picks the change up.
+  const onStorage = (changes, area) => {
+    if (area !== 'local' || !KEYS.some((k) => k in changes)) return;
+    load().then(() => { if (!state.switching && Date.now() - (state.switchEndAt || 0) > 2600) schedule(); });
+  };
   chrome.storage.onChanged.addListener(onStorage);
 
   // ---------- badge (badge.js) ----------
@@ -258,7 +274,7 @@
   };
   // A new chat starts on a landing path and moves to its own address after the first message.
   // New-chat pages, also on a second Google account (/u/1/app), a Gem and a ChatGPT project (bug hunt, 24 Dec).
-  const LANDING = /^(\/u\/\d+)?\/(|new|app|chat|c|gem\/[^/]+|g\/[^/]+(\/project)?)\/?$/;
+  const LANDING = /^(\/u\/\d+)?\/(|new|app|chat|c|gem\/[^/]+|g\/[^/]+(\/project)?|project\/[^/]+)\/?$/;
   const chatKey = () => location.pathname;
   let lastPath = location.pathname;
   // Counts are kept per chat (at most 20 chats); only a new chat's first address hands its count to its own address.
@@ -266,17 +282,19 @@
     const now = location.pathname;
     if (now === lastPath) return;
     if (LANDING.test(lastPath) && state.ignored[lastPath] && !state.ignored[now] && Date.now() - state.lastSendAt < 10000) state.ignored[now] = state.ignored[lastPath];
+    if (LANDING.test(lastPath) && state.landingUndo === lastPath && !LANDING.test(now) && Date.now() - state.lastSendAt < 10000) state.autoOff[now] = true;
+    state.landingUndo = null;
     if (LANDING.test(lastPath)) delete state.ignored[lastPath];
     const keys = Object.keys(state.ignored);
     if (keys.length > 20) delete state.ignored[keys[0]];
     lastPath = now;
     state.expanded = false;
     // A draft's own choices stay with it: a type picked by hand in one chat doesn't follow the user to the next.
-    state.manualType = null; state.correctedThisDraft = false; state.autoDone = false;
+    state.manualType = null; state.correctedThisDraft = false; state.autoDone = false; state.autoLevel = null;
     // Another chat: a pending automatic switch belonged to the one the user left (round 22), and so did the last one.
     clearTimeout(autoTimer);
     state.autoTo = null;
-    state.autoDone = false;
+    state.autoDone = false; state.autoLevel = null;
   }
 
   // The current model as a guess from its name, ranked like the plan's best option at that level.
@@ -434,7 +452,7 @@
     const text = textOf(getInput()).trim();
     if (!text) {
       state.manualType = null; state.classified = null; state.lastDecision = null; state.correctedThisDraft = false;
-      state.autoDone = false; clearTimeout(autoTimer);
+      state.autoDone = false; state.autoLevel = null; clearTimeout(autoTimer);
       return hide();
     }
     // With no language chosen in the settings, the badge follows what the user writes: Hebrew text, Hebrew badge,
@@ -477,7 +495,13 @@
     const est = !cur && !otherCurrent() ? estimatedCurrent() : null;
     // The user moved back from an automatic switch in this chat: leave this chat's model alone from now on.
     // Never for the new-chat page: every new chat starts there, so one undo there would turn switching off for good.
-    if (state.autoTo && state.autoTo.chat === chatKey() && cur && cur.id !== state.autoTo.id) { if (!LANDING.test(chatKey())) state.autoOff[chatKey()] = true; state.autoTo = null; }
+    // On a new-chat page the undo is kept aside and moves with the chat to its own address after the first send (QA,
+    // 26 Dec: the undo was lost and the next message switched again). Never while a switch is running: the picker is
+    // mid-change then, not undone (QA: a storage change mid-switch turned switching off for the chat).
+    if (!state.switching && state.autoTo && state.autoTo.chat === chatKey() && cur && cur.id !== state.autoTo.id) {
+      if (!LANDING.test(chatKey())) state.autoOff[chatKey()] = true; else state.landingUndo = chatKey();
+      state.autoTo = null;
+    }
     const opts = availableOptions();
     const decision = A.decide({
       type, options: est ? opts.concat(est) : opts, currentId: cur ? cur.id : est ? est.id : undefined,
@@ -551,12 +575,21 @@
   // Round 22 (15-agent test): never in another chat than the one it was armed in, never after the text changed or
   // was sent, never while AIdeal's own menu or the site's is open, never two at once, never down a level unless the
   // preference is savings (otherwise a step down stays a suggestion), and not in a chat where the user undid an automatic switch or keeps ignoring the suggestion.
+  let pendingFire = null;
+  const LVS = ['light', 'advanced', 'deep'];
+  // One automatic switch per message, with one exception: when the message grew into a harder task after a pause, one
+  // more switch up is allowed (QA, 26 Dec: "quick question" + pause switched to Light, and the proof typed after it
+  // stayed there).
+  const autoSpent = (target) => state.autoDone && !(state.autoLevel && target && LVS.indexOf(target.level) > LVS.indexOf(state.autoLevel));
   function maybeAutoSwitch(decision) {
     clearTimeout(autoTimer);
+    pendingFire = null;
     if (!state.settings.autoSwitch || !SITE.canSwitch || newerModel() || !decision || decision.state !== 'switch' || !decision.target) return;
-    if (state.autoDone || state.switching || !getKnownPicker()) return;
+    if (autoSpent(decision.target) || state.switching || !getKnownPicker()) return;
     const chat = chatKey();
     if (state.autoOff[chat] && !LANDING.test(chat)) return;
+    // Switched back by hand on a new chat's page: not again in this message, even one level up (QA 20, 26 Dec).
+    if (state.landingUndo && state.landingUndo === chat) return;
     const ig = state.ignored[chat];
     if (ig && ig.id === decision.target.id && ig.n >= 3) return;
     const cur = currentOption();
@@ -568,26 +601,36 @@
     const id = decision.target.id;
     const draft = textOf(getInput()).trim();
     const fromId = cur.id;
-    const fire = async () => {
+    // now: the user pressed Enter (or Send) before the pause ran out; the send is held, the switch runs at once, and the
+    // badge asks for Enter again (QA, 26 Dec: a send within about 1.8 s of the last key went on the old model).
+    const fire = async (force) => {
+      pendingFire = null;
       const d = state.lastDecision;
-      if (state.autoDone || state.switching || !d || d.state !== 'switch' || !d.target || d.target.id !== id || !alive()) return;
+      if (autoSpent(d && d.target) || state.switching || !d || d.state !== 'switch' || !d.target || d.target.id !== id || !alive()) return;
       // Still on, still allowed, and the picker still where it was when this was armed: a pick the user made in the
       // site's own menu meanwhile is theirs (bug hunt, 24 Dec).
       if (!active() || !state.settings.consent || !state.settings.autoSwitch) return;
       const now = currentOption();
       if (!now || now.id !== fromId) return;
       if (chatKey() !== chat || textOf(getInput()).trim() !== draft || !draft) return;
-      if (Date.now() - state.lastKeyAt < AUTO_WAIT - 100) return;
+      if (!force && Date.now() - state.lastKeyAt < AUTO_WAIT - 100) return;
       // A menu is open (AIdeal's or the site's): wait for it to close rather than drop the switch.
-      if (state.menuOpen || document.querySelector('[aria-haspopup][aria-expanded="true"]')) { autoTimer = setTimeout(fire, 800); return; }
+      if (state.menuOpen || document.querySelector('[aria-haspopup][aria-expanded="true"]')) { if (!force) { autoTimer = setTimeout(fire, 800); pendingFire = () => fire(true); } else flash('warn', S.sendAgain); return; }
       state.autoDone = true;
+      state.autoLevel = d.target.level;
       const ok = await runSwitch(d.target);
       if (ok) state.autoTo = { chat, id: d.target.id };
+      // Stopped because the user kept typing: the next pause may try again (QA, 26 Dec: it never ran again for that
+      // message, so it went out on the weaker model).
+      else if ((lastSwitch() || {}).stopped) { state.autoDone = false; state.autoLevel = null; }
       const r = switchResult(ok, S.autoSwitched(d.target.name));
-      flash(r.cls, r.text);
+      // A held send always gets "press Enter again", whether the switch worked or not (QA 20, 26 Dec: a failed switch
+      // swallowed the Enter with no word).
+      flash(r.cls, force && !r.text.includes(S.sendAgain) ? r.text + ' · ' + S.sendAgain : r.text);
       setTimeout(schedule, 2500);
     };
     autoTimer = setTimeout(fire, AUTO_WAIT);
+    pendingFire = () => fire(true);
   }
   // What the badge says after a switch: done, stopped because the user typed, or failed, plus where the picker ended up
   // when a failed switch changed it, and a reminder to press Enter again when a send was held back (store review).
@@ -603,7 +646,7 @@
   }
   async function runSwitch(target) {
     if (state.switching) return state.switching;
-    state.switching = switchTo(target).finally(() => { state.switching = null; });
+    state.switching = switchTo(target).finally(() => { state.switching = null; state.switchEndAt = Date.now(); });
     return state.switching;
   }
 
@@ -711,17 +754,18 @@
     evaluate(); // the decision as it stood at the moment of sending
     // Sent: an automatic switch now would change the model for the next message, not this one (round 22).
     clearTimeout(autoTimer);
-    state.autoDone = true;
+    pendingFire = null;
+    state.autoDone = true; state.autoLevel = null;
     const d = state.lastDecision;
     state.lastSendAt = now;
     // A message with no badge (thanks, a follow-up) still ends its draft: the next one starts fresh, or its automatic
     // switch is skipped (bug sweep, 23 Dec).
     if (!d) {
       setTimeout(() => {
-        if (textOf(getInput()).trim()) { state.autoDone = false; return; }
+        if (textOf(getInput()).trim()) { state.autoDone = false; state.autoLevel = null; return; }
         state.autoTo = null;
         followPath();
-        state.manualType = null; state.correctedThisDraft = false; state.autoDone = false;
+        state.manualType = null; state.correctedThisDraft = false; state.autoDone = false; state.autoLevel = null;
         schedule();
       }, 300);
       return;
@@ -729,7 +773,9 @@
     const counts = d.state === 'switch' && !!currentOption() && d.target;
     setTimeout(() => {
       // Not sent (blocked, or a newline in a long message): the draft goes on, and so may its automatic switch.
-      if (textOf(getInput()).trim()) { state.autoDone = false; return; }
+      // The site didn't send (an answer still streaming, a newline): the draft goes on, and so does its switch, armed
+      // again (QA, 26 Dec: the waiting switch was dropped and the next Enter sent on the old model).
+      if (textOf(getInput()).trim()) { state.autoDone = false; state.autoLevel = null; schedule(); return; }
       // Sent: the last automatic switch belonged to that message, so a later pick in the site's menu is no undo of it
       // (bug hunt, 24 Dec: following AIdeal's next suggestion by hand turned automatic switching off for the chat).
       state.autoTo = null;
@@ -745,7 +791,7 @@
       } else delete state.ignored[chatKey()];
       state.manualType = null;
       state.correctedThisDraft = false;
-      state.autoDone = false;
+      state.autoDone = false; state.autoLevel = null;
       schedule();
     }, 300);
   }
@@ -766,14 +812,30 @@
     if ((e.ctrlKey || e.metaKey) && /^Key[XYZ]$/.test(e.code || '')) onInput(e);
     if (e.key !== 'Enter' || e.shiftKey || e.isComposing || !state.settings || !state.settings.consent || !active()) return;
     const input = getInput();
-    if (real(e) && input && (e.target === input || input.contains(e.target)) && textOf(input).trim()) onSend();
+    if (real(e) && input && (e.target === input || input.contains(e.target)) && textOf(input).trim()) {
+      if (holdForSwitch(e)) return;
+      onSend();
+    }
   };
+  // A due automatic switch that hasn't run yet: hold this send, switch now, and ask for Enter again.
+  function holdForSwitch(e) {
+    if (!pendingFire || state.switching) return false;
+    // A menu is open: the switch can't run now, so the send goes through rather than being swallowed (QA 20).
+    if (state.menuOpen || document.querySelector('[aria-haspopup][aria-expanded="true"]')) return false;
+    evaluate();
+    const go = pendingFire;
+    if (!go) return false;
+    e.preventDefault(); e.stopImmediatePropagation();
+    clearTimeout(autoTimer);
+    go();
+    return true;
+  }
   const onClick = (e) => {
     if (e.composedPath().includes(host)) return;
     closeMenu(false);
     if (!state.settings || !state.settings.consent || !active()) return;
     const t = e.target instanceof Element && e.target.closest(SITE.send.join(','));
-    if (t && real(e)) onSend();
+    if (t && real(e)) { if (holdForSwitch(e)) return; onSend(); }
   };
   document.addEventListener('input', onInput, true);
   for (const t of ['cut', 'drop', 'paste']) document.addEventListener(t, onInput, true);
@@ -825,9 +887,13 @@
       // A re-rendered block may hold a short notice inside it.
       else for (const c of [...n.querySelectorAll('*')].slice(0, 300)) if (readable(c) && (c.textContent || '').trim().length <= 200 && !c.firstElementChild) candidates.push(c);
     }
+    // A file the user attached is the user's own words too: its chip sits in the form ("API limit reached -
+    // screenshot.png" marked the model used up and switched; QA, 26 Dec).
+    const FILE_CHIP = '[data-testid*="attachment" i],[data-testid*="file" i],[class*="attachment" i],[class*="file-" i],[class*="upload" i],[aria-label*="attachment" i],[aria-label*="file" i],[aria-label*="קובץ"],[aria-label*="צירוף"]';
+    const FILE_NAME = /\S\.(png|jpe?g|gif|webp|heic|svg|pdf|docx?|xlsx?|csv|tsv|txt|md|json|pptx?|zip|rtf|odt|mp[34]|mov|wav|py|js|ts|html?)\b/i;
     for (const n of candidates) {
       const text = (n.textContent || '').trim();
-      if (!text) continue;
+      if (!text || FILE_NAME.test(text) || (zone && zone.contains(n) && n.closest(FILE_CHIP))) continue;
       const notice = A.noticeFromText(text, SITE, Date.now());
       // Charge the notice to the model it names next to the limit ("limit for High", "Opus limit"), never to a
       // fallback it mentions ("responses now come from Instant", "עברנו ל-Helium"); else to the one in use.
@@ -863,6 +929,14 @@
     else {
       const box = getInput();
       if (box && muts.some((m) => m.target === box || box.contains(m.target))) schedule();
+      // A model picked in the site's own menu: the badge follows it, instead of keeping the old advice until the next
+      // key (QA 20, 26 Dec). At most twice a second, and not while AIdeal switches.
+      else if (box && !state.switching && Date.now() - (state.pickerCheckedAt || 0) > 500 && textOf(box).trim()) {
+        state.pickerCheckedAt = Date.now();
+        const cur = currentOption();
+        const id = cur ? cur.id : null;
+        if (id !== state.pickerSeen) { const had = state.pickerSeen !== undefined; state.pickerSeen = id; if (had && Date.now() - (state.switchEndAt || 0) > 2600) schedule(); }
+      }
     }
     for (const m of muts) for (const n of m.addedNodes) if (n instanceof Element) pending.push(n);
     if (pending.length > 500) pending = pending.slice(-500);
