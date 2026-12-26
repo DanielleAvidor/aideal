@@ -176,6 +176,10 @@
     }
     // "Explain ..." with nothing else to go on is a request to explain something: analysis, not "?" (10-agent test).
     if (/\bexplain\b|(^|\s)ו?(תסביר|תסבירי|להסביר)(\s|$)/i.test(text) && !k.signals.includes('needs context')) return { type: 'analysis', confidence: 0.4, source: 'words', keys: [], signals: k.signals.concat('asks to explain'), askModel: true };
+    // A plain question ("whats the minimum ceiling height for a habitable room under the IRC") or a request for a
+    // recipe or one line of text is a task, not "?" (QA, 26 Dec: three such asks got no advice).
+    if (text.length <= 200 && !text.includes('\n') && /^\s*(what|whats|what's|how|hows|how's|which|who|when|where|is|are|can|does|do)\b|^\s*[וש]?(מה|איך|כמה|איזה|איזו|מי|מתי|איפה|האם)(\s|$)/i.test(text)) return { type: 'short', confidence: 0.4, source: 'words', keys: [], signals: k.signals.concat('a plain question'), askModel: true };
+    if (text.length <= 200 && /\b(recipe|one line|a line|a sentence|a caption|a toast|a note)\b|(^|\s)(מתכון|שורה|משפט|ברכה)(\s|$)/i.test(text)) return { type: 'writing', confidence: 0.4, source: 'words', keys: [], signals: k.signals.concat('asks for a bit of text'), askModel: true };
     return { type: 'unclear', confidence: e ? e.prob : 0, source: 'none', keys: k.keys, signals: k.signals, askModel: true };
   }
 

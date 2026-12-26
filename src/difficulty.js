@@ -27,11 +27,27 @@
   const DATA_LINE = (l) => l.length < 200 && (l.match(/[,\t|]/g) || []).length >= 2;
   // The part of the message that holds the task: what the user typed (request.js), without depth words, without
   // pasted rows of data or code, and, when the message is padded, only the sentence that asks.
+  const LIGHT_HEAD = /\b(summari[sz]e|sum (this|it) up|tl;?dr|shorten|condense|translate|rewrite|rephrase|reword|proofread|fix (the |my )?(grammar|spelling|typos)|make (this|it) (sound )?(more|less)|turn (this|these|it|my)\b[^:]{0,40}\binto)\b|(^|\s)[ו]?(תסכם|תסכמי|סכם|סכמי|תמצת|תמצתי|תקצר|תקצרי|קצר|תתרגם|תתרגמי|תרגם|תרגמי|תנסח|תנסחי|נסח|תשכתב|תשכתבי|תתקן|תתקני)(\s|$)/i;
   function coreOf(text) {
-    const typed = typedRequest(text, 300, { voice: false }).request;
+    let typed = typedRequest(text, 300, { voice: false }).request;
+    // A description typed before pasted code or logs belongs to the request too ("random 502s under load, 1 in 50
+    // requests … here's the config: <config> what's causing it?"): only the line after the paste was read (QA, 26 Dec).
+    const all = (text || '').split('\n');
+    const firstPaste = all.findIndex((l) => CODE_LIKE.test(l) || DATA_LINE(l));
+    if (firstPaste > 0) {
+      const lead = all.slice(0, firstPaste).join('\n').trim();
+      const pasteAt = all.slice(0, firstPaste).join('\n').length;
+      const typedAt = (text || '').lastIndexOf(typed.trim().slice(0, 40));
+      if (lead && lead.length <= 700 && typedAt > pasteAt && !typed.includes(lead.split('\n')[0].slice(0, 40)) && all.length - firstPaste >= 3) typed = lead + '\n' + typed;
+    }
     let req = typed;
     // Rows of data or code inside a short message are material, not requirements: their commas and numbers made
     // "turn this into a markdown table" hard (round 22).
+    // "Summarize in 2 lines: <text>", "תרגם לאנגלית: <text>": a short light ask with its material after the colon on the
+    // same line. The material's commas and numbers are not requirements (QA, 26 Dec: "summarize in 2 lines: …" went to
+    // deep thinking). Not when the ask adds a second job ("…and explain what's hard in it").
+    const inline = req.match(/^([^:\n]{3,90}):\s+(\S[\s\S]{40,})$/);
+    if (inline && LIGHT_HEAD.test(inline[1]) && !/\b(explain|why|analy[sz]e|flag|risks?|evaluate|critique|and then|then)\b|ותסביר|ותסבירי|תסביר|למה|ותנתח|סיכונים/i.test(inline[1])) req = inline[1];
     const lines = req.split('\n');
     const kept = lines.filter((l) => !DATA_LINE(l) && !CODE_LIKE.test(l));
     if (kept.length && kept.length < lines.length && lines.length - kept.length >= 2) req = kept.join('\n');
@@ -139,12 +155,12 @@
 
   const RULES = {
     // Explicit asks for reasoning.
-    reasoning: rx('\\bexplain (why|how you)\\b|\\byour reasoning\\b|\\bwalk me through\\b|\\bthink (it )?through\\b|\\bshow (your|the) (work|math|reasoning)\\b|\\bpro+ve?s?\\b(?! (you|me|it to|yourself)\\b)|\\bproo?fs?\\b(?! of (purchase|address|concept|delivery|income|residence))|\\bshow that\\b(?! (you|i|it.?s|this is) (can|are|am|is)\\b)|\\bdemonstrate that\\b|\\bhypothes[ie]s\\b',
+    reasoning: rx('\\bexplain (why|how you)\\b|\\breason (it |this |that )?through\\b|\\byour reasoning\\b|\\bwalk me through\\b|\\bthink (it )?through\\b|\\bshow (your|the) (work|math|reasoning)\\b|\\bpro+ve?s?\\b(?! (you|me|it to|yourself)\\b)|\\bproo?fs?\\b(?! of (purchase|address|concept|delivery|income|residence))|\\bshow that\\b(?! (you|i|it.?s|this is) (can|are|am|is)\\b)|\\bdemonstrate that\\b|\\bhypothes[ie]s\\b',
       he('תסביר(?:י)? (?:למה|איך)|תנמק|תנמקי|תנמקו|נמק|נמקי|תוכיח|תוכיחי|תוכיחו|הוכיחו|הוכח|הוכיחי|הוכחה|השערות|הראה ש\\S*|תראה ש\\S*')),
     // Math, logic and estimate problems that look short: number theory, named puzzles, induction, termination.
     // Round 22 (15-agent test): "is 561 prime? quick", "simple q: is P = NP" and "show sqrt 2 is irrational" got Haiku.
-    puzzle: rx('\\bprimes?\\b(?! (minister|time|video|day|member|rib))|\\birrational\\b|\\bcarmichael\\b|\\bp ?= ?np\\b|\\bcollatz\\b|\\bhalting problem\\b|\\bmonty hall\\b|\\bknights and knaves\\b|\\begg drop\\b|\\bpirates?\\b[^.?]*\\bcoins?\\b|\\binduction\\b|\\bterminates?\\b|\\b\\d+! (or|vs\\.?|versus)\\b|\\b\\d+\\^\\d{2,}|\\babelian\\b|\\bisomorphi\\w*|\\buniformly continuous\\b|\\bdivisible by\\b|\\brigou?rous(ly)? proof\\b',
-      he('ראשוני|ראשוניים|אי רציונלי|אי-רציונלי|אינדוקציה|מתחלק ב\\S*')),
+    puzzle: rx('\\bprimes?\\b(?! (minister|time|video|day|member|rib))|\\birrational\\b|\\bcarmichael\\b|\\bp ?= ?np\\b|\\bcollatz\\b|\\bhalting problem\\b|\\bmonty hall\\b|\\bknights and knaves\\b|\\begg drop\\b|\\bpirates?\\b[^.?]*\\bcoins?\\b|\\binduction\\b|\\bterminates?\\b|\\b\\d+! (or|vs\\.?|versus)\\b|\\b\\d+\\^\\d{2,}|\\babelian\\b|\\bisomorphi\\w*|\\buniformly continuous\\b|\\bdivisible by\\b|\\blogic (puzzle|game)s?\\b|\\bbat and (a )?ball\\b|\\blily ?pads?\\b|\\bdifferential equations?\\b|\\by\\x27\\x27 ?[+-]|\\bvariation of parameters\\b|\\beigen\\w*|\\blsat\\b|\\briddle\\b|\\brigou?rous(ly)? proof\\b',
+      he('מספר ראשוני|מספרים ראשוניים|ראשוני\\?|הוא ראשוני|אי רציונלי|אי-רציונלי|אינדוקציה|מתחלק ב\\S*')),
     // Probability and estimates: often a trap, worth more than a light model, not always deep thinking.
     estimate: rx('\\bprobability\\b|\\bodds\\b|\\bexpected (number|value|flips|tosses)\\b|\\bballpark\\b|\\bfermi\\b|\\bestimate (how|the)\\b|\\brough(ly)? (guess|estimate)\\b|\\bhow many \\w+( \\w+)? (fit )?in (a|an|the|chicago|new york|london|tel aviv)\\b|\\bat least one (is a |of them )?(boy|girl)\\b',
       he('הסתברות|סיכוי ש\\S*|אומדן|הערכה גסה|בערך כמה|כמה .{2,20} יש ב')),
@@ -156,15 +172,15 @@
     explain: rx('\\bexplain\\b', he('תסביר|תסבירי')),
     compare: rx('\\bcompare\\b|\\bwhich one (to|should|would)\\b', he('השווה|תשווה|תשווי|השוואה', '[וה]?')),
     // Weighing options under conditions.
-    tradeoffs: rx('\\btrade-?offs?\\b|\\btrad-?offs?\\b|\\bpros and cons\\b|\\bweigh(ing)?\\b|\\btake into account\\b|\\bgiven (that|my|our)\\b|\\bor should (i|we)\\b',
+    tradeoffs: rx('\\btrade-?offs?\\b|\\btrad-?offs?\\b|\\bpros and cons\\b|\\bweigh(ing)?\\b|\\btake into account\\b|\\bgiven (that|my|our|a|an|the)\\b|\\bor should (i|we)\\b',
       he('יתרונות וחסרונות|לשקול|בהתחשב|בהינתן|או שאני|או שאנחנו')),
     // Designing something with parts (counted only for code and analysis, or with a design verb).
     design: rx('\\bdesi?i?gn\\b|\\bdesing\\b|\\barchitecture\\b|\\bstrategy\\b|\\bpricing\\b|\\bschema\\b|\\bbusiness plan\\b|\\bgo-to-market\\b|\\broadmap\\b',
       he('ארכיטקטורה|אסטרטגיה|תמחור|תוכנית עסקית|לתכנן מערכת')),
     designVerb: rx('\\b(design|plan|build|create|define|come up with) (a|an|the|our|my)\\b', he('תבנה|תבני|תתכנן|תתכנני|תגדיר|תגדירי')),
     // Problems that appear only sometimes: the hard kind of bug.
-    elusive: rx('\\bonly (when|for|on|after)\\b|\\bsometimes\\b|\\brandomly\\b|\\bintermittent(ly)?\\b|\\brace condition\\b|\\bconcurrent(ly)?\\b|\\bin parallel\\b|\\bdeadlocks?\\b|\\binfinite loops?\\b|\\bmemory leak\\b|\\bfires twice\\b|\\bat the same time\\b|\\bone day off\\b|\\bworks locally but\\b|\\b\\d+ (in|out of) \\d+\\b',
-      he('רק כש|רק כאשר|רק אחרי|לפעמים|באותו זמן|בו זמנית|לסירוגין|לא עקבי|באופן לא עקבי|במקביל|מדי פעם|יום אחד אחורה|יום אחד קדימה', '')),
+    elusive: rx('\\bonly (when|for|on|after)\\b|\\bsometimes\\b|\\brandomly\\b|\\bintermittent(ly)?\\b|\\brace condition\\b|\\bconcurrent(ly)?\\b|\\bin parallel\\b|\\bdeadlocks?\\b|\\binfinite loops?\\b|\\bmemory leaks?\\b|\\bmemory (slowly |keeps )?(grows|climbs|rises|creeps)\\b|\\boom ?kill\\w*|\\bleaks? memory\\b|\\bnon-?deterministic\\b|\\bdifferent (result|row count|output|answer)s? (on )?every\\b|\\bfires twice\\b|\\bat the same time\\b|\\bone day off\\b|\\bworks locally but\\b|\\b(works|fast|fine|ok|okay)\\b[^.?\\n]{0,40}\\b(locally|in staging|in dev|on my machine|single[- ]threaded|when i run it)\\b[^.?\\n]{0,40}\\bbut\\b|\\bfast in \\w+ but\\b|\\b\\d+ (in|out of) \\d+\\b',
+      he('דליפת זיכרון|הזיכרון (?:שלו |שלה )?עולה|רק כש|רק כאשר|רק אחרי|לפעמים|באותו זמן|בו זמנית|לסירוגין|לא עקבי|באופן לא עקבי|במקביל|מדי פעם|יום אחד אחורה|יום אחד קדימה', '')),
     // Finding causes or patterns in data.
     causes: rx("\\bwhy (did|do|does|is|are|might)\\b|\\bwhat (caused|explains)\\b|\\bwhere (are we|do we) los|\\bpatterns?\\b|what's going on",
       he('מה גרם|איפה אנחנו מפסידים|איפה מפסידים|למה ירד|למה ירדו|למה עלה|למה עלו')),
@@ -174,8 +190,8 @@
     // Light jobs that stay light even with a long paste, when the request itself is short.
     // Also asks to keep it short or simple ("in 3 sentences", "בפשטות", "משהו חם ולא ארוך"): the 10-agent test of
     // 22 Dec found these sent to deep thinking because the example model saw a long-looking request.
-    light: rx('\\bfix (the )?(typos?|spelling|grammar)\\b|\\btypos? only\\b|\\bspell ?check\\b|\\btl;?dr\\b|\\btranslate\\b|\\bin (one|two|three|\\d) (lines?|sentences?)\\b|\\b(one|two|three|\\d)[- ]sentences?\\b|\\bin (one|two|three|four|five|\\d) (bullets?|bullet points|points)\\b|\\bin a sentence\\b|\\bturn (this|it|these) into\\b|\\bconvert (this|it|these)\\b|\\breformat\\b|\\bas a (markdown )?table\\b|\\bconvert \\d|\\bone[- ]line(r)?\\b|\\bregex\\b|\\bformula\\b|\\bvlookup\\b|\\bcaption\\b|\\bsubject lines?\\b|\\btitle for\\b|\\bshort(er|en)?\\b(?! stor)|\\bbrief(ly)?\\b|\\bin simple terms\\b|\\bsimply\\b|\\breword\\b|\\brephrase\\b|\\brewrite (this|it|the) (sentence|paragraph|line|message|email)\\b|\\bsound (more|less)\\b|\\bsynonym\\b',
-      he('ב(?:שלוש|שתי|ארבע|חמש|כמה|-?\\d+) נקודות|בקטנה|בלי מילים גבוהות|תקן שגיאות|תקני שגיאות|תתקן שגיאות|תתקני שגיאות|שגיאות כתיב|תרגם|תרגמי|תתרגם|תתרגמי|במשפט אחד|בשורה אחת|בכמה משפטים|נוסחה|נוסחת|קצר|קצרה|קצרים|לא ארוך|בקצרה|בפשטות|תקצר|תקצרי|נרדפת|כיתוב|כותרת')),
+    light: rx('\\bgive me \\d+ (fun |quick |short |easy |cute )*(ideas?|names?|questions?|jokes?|examples?|tips?|words?)\\b|\\bfix (the )?(typos?|spelling|grammar)\\b|\\btypos? only\\b|\\bspell ?check\\b|\\btl;?dr\\b|\\btranslate\\b|\\bin (one|two|three|\\d) (lines?|sentences?)\\b|\\b(one|two|three|\\d)[- ]sentences?\\b|\\bin (one|two|three|four|five|\\d) (bullets?|bullet points|points)\\b|\\bin a sentence\\b|\\bturn (this|it|these) into\\b|\\bconvert (this|it|these)\\b|\\breformat\\b|\\bas a (markdown )?table\\b|\\bconvert \\d|\\bone[- ]line(r)?\\b|\\bregex\\b|\\bformula\\b|\\bvlookup\\b|\\bcaption\\b|\\bsubject lines?\\b|\\btitle for\\b|\\bshort(er|en)?\\b(?! stor)|\\bbrief(ly)?\\b|\\bin simple terms\\b|\\bsimply\\b|\\breword\\b|\\brephrase\\b|\\brewrite (this|it|the) (sentence|paragraph|line|message|email)\\b|\\bsound (more|less)\\b|\\bsynonym\\b',
+      he('תן לי \\d+ (?:שמות|רעיונות|שאלות|דוגמאות|טיפים)|תני לי \\d+ (?:שמות|רעיונות|שאלות|דוגמאות|טיפים)|ב(?:שלוש|שתי|ארבע|חמש|כמה|-?\\d+) נקודות|בקטנה|בלי מילים גבוהות|תקן שגיאות|תקני שגיאות|תתקן שגיאות|תתקני שגיאות|שגיאות כתיב|תרגם|תרגמי|תתרגם|תתרגמי|במשפט אחד|בשורה אחת|בכמה משפטים|נוסחה|נוסחת|קצר|קצרה|קצרים|לא ארוך|בקצרה|בפשטות|תקצר|תקצרי|נרדפת|כיתוב|כותרת')),
     // Summaries that need structure, not just shortening.
     structured: rx('\\bby (topic|theme|owner|date)\\b|\\baction items\\b|\\bdecisions\\b', he('לפי נושאים|לפי נושא|לפי אחראי|לפי תאריך|משימות|החלטות|בטבלה')),
   };
@@ -217,6 +233,11 @@
   // messages kept in one fold and a cost table where a hard task called simple costs most: hard if either says so
   // (unless the model is confident it's simple), simple only when both lean that way or the model is sure.
   const TH = { hard: 0.25, simple: 0.55, simpleAlone: 0.65, veto: 0.75, hardAlone: 0.54, capUp: 0.55, capMedium: 0.6 };
+  // 1.0.22 (26 Dec), chosen on the tune half of the 40-agent QA (eval/sets/qa40-tune.json), never on qa40-held: the model alone
+  // needs 0.68 to call a task hard (study plans, itineraries and budgets at 0.55-0.67 were medium to every tester), one
+  // soft point needs 0.6, and soft points alone need the model at 0.4, in the guard too.
+  TH.hardAlone = 0.68; TH.hardOneSoft = 0.6; TH.softRule = 0.4;
+  const SOFT_POINTS = ['crash', 'performance', 'explain', 'compare', 'tradeoffs', 'decision', 'numbers', 'many parts', 'causes', 'conditions', 'data', 'long request', 'scenario'];
   // "Clearly hard", which savings mode needs before it spends deep thinking: the rules say hard and the model agrees
   // a little, or the model alone is confident and hard is its top answer. Chosen on the same cross-validation
   // (tools/clear-hard-cv.js): medium and simple tasks sent to deep thinking 64 -> 26, and 110 of 182 hard tasks stay there.
@@ -224,7 +245,7 @@
   // Round 25b: the model and thresholds of 1.0.18, kept as a safety net. The new model, trained on rubric labels, places
   // simple and medium tasks better, but on the clean sets it let a few hard tasks through to a weaker model. A task
   // either model calls hard stays hard, so no hard task gets a weaker model than in 1.0.18 (data/difficulty-guard-model.json).
-  const TH_GUARD = { hard: 0.35, simple: 0.4, simpleAlone: 0.65, veto: 0.6, hardAlone: 0.54, capUp: 0.6, capMedium: 0.7, clearRule: 0.3, clearModel: 0.5, clearAny: false };
+  const TH_GUARD = { hard: 0.35, simple: 0.4, simpleAlone: 0.65, veto: 0.6, hardAlone: 0.68, hardOneSoft: 0.6, softRule: 0.4, capUp: 0.6, capMedium: 0.7, clearRule: 0.3, clearModel: 0.5, clearAny: false };
 
   function rawDifficulty(text, type, probs, th) {
     const t = (text || '').trim();
@@ -255,7 +276,13 @@
     const lookup = /\bhow many (cups|ounces|oz|grams|tablespoons|teaspoons|ml|liters?|inches|feet|cm|meters|miles|km|days|hours|minutes|seconds|weeks)\b|\bprobability of (heads|tails|rolling a \d)\b/i.test(req);
     if ((has('estimate') && !lookup) || /\b(piano tuners|golf balls|ping pong balls|gas stations|barbers)\b[^.?]{0,40}\b(in|are there)\b|(^|\s)כמה\s(?!(?:זה )?עול|זמן)[^?]{0,60}\sבערך|(^|\s)בערך כמה\s/i.test(req)) { hard += 1; if (!why.includes('estimate')) why.push('estimate'); }
     // Long or literary writing: a 2,000-word story is not a light job (round 22: it got "Haiku is enough").
-    const words = Math.max(0, ...(req.match(/\b\d[\d,]*(?=[- ]?words?\b)/gi) || []).map((x) => +x.replace(/,/g, '')));
+    const words = Math.max(0, ...(req.match(/\b\d[\d,]*(?=[- ]?words?\b)|\d[\d,]*(?=\s*מילים)/gi) || []).map((x) => +x.replace(/,/g, '')));
+    // Verse with strict form (rhyme, meter, syllables, a melody to fit), written or translated: translating a song so it can
+    // still be sung is one of the hardest writing jobs (QA, 26 Dec: four such asks got the light model as "translate").
+    const verse = /\b(rhym\w*|meter|metre|iambic|trochaic|syllables?|sonnet|villanelle|sestina|haiku sequence|be sung|sing it|same (melody|tune))\b|חרוז|חריזה|בחרוזים|משקל|הברות|שיר ערש|שיישאר מתנגן|לשיר את זה/i.test(req)
+      && /\b(keep|keeping|strict|must|has to|still|same|scheme|in|with|write|translate)\b|לשמור|שיישאר|ותשמור|תשמור|לתרגם|תתרגם|תרגם|תכתוב|תכתבי/i.test(req);
+    if (verse) { hard += 2; why.push('verse'); }
+    if (type === 'writing' && words >= 1200) { hard += 1; why.push('long'); }
     if (type === 'writing' && (words >= 800 || /\bshort story\b|\bnovel\b|\bchapter\b|\bscreenplay\b|\bin the style of\b|\bliterary\b|\bplot twist\b|\btwist ending\b|סיפור קצר|פרק ב|בסגנון של/i.test(req))) { hard += 1; why.push('long or literary'); }
     // Design counts when something is to be designed, not for "our architecture team" in a sentence of context (round 23).
     if ((type === 'analysis' || RULES.designVerb.test(req) || /\bhow (would|should|do) (you|i|we) (design|architect|structure|build)\b|\b(design|architect)(ing)? (a|an|the|our|my|this)\b/i.test(req)) && has('design')) hard += 2;
@@ -263,7 +290,7 @@
     if ((type === 'code' || /\bbug\b|באג|\b(can'?t|cannot|unable to) reproduce\b|לא מצליח(?:ה)? לשחזר/i.test(req)) && has('elusive')) hard += 2;
     // A big build: a whole site, app or system with many features (user's chat, 23 Dec: "a crazy website with lots of
     // features" got the medium level). Planning a long or 3D film too.
-    if (/(?:מלא|הרבה|המון|עם\s+כל\s+ה)\s*(?:פיצ['׳]?רים|פיצרים|תכונות|פונקציות)|(?<!how )\b(lots of|many|tons of|full of|loads of) features\b|\bfull[- ]featured\b|\b(build|make|create|code|develop)\b[^.?]{0,30}\b(complete|entire|whole|full) (app|application|website|web app|platform|saas)\b|(?:אתר|אפליקציה|פלטפורמה) (?:שלם|שלמה|מלא|מלאה)/i.test(req)) { hard += 2; why.push('big build'); }
+    if (/(?:מלא|הרבה|המון|עם\s+כל\s+ה)\s*(?:פיצ['׳]?רים|פיצרים|תכונות|פונקציות)|(?<!how )\b(lots of|many|tons of|full of|loads of) features\b|\bfull[- ]featured\b|\b(build|make|create|code|develop)\b[^.?]{0,30}\b(complete|entire|whole|full) (app|application|website|web app|platform|saas|(chrome |browser )?extension|game|bot|system)\b|(?:אתר|אפליקציה|פלטפורמה) (?:שלם|שלמה|מלא|מלאה)/i.test(req)) { hard += 2; why.push('big build'); }
     // A large existing codebase to restructure (30-agent test, 23 Dec: "refactor this 2,000-line legacy module into
     // hexagonal architecture with a migration plan" was "enough" on the medium model).
     if (/\b\d{1,3},?\d{3,}[- ]?(line|lines|loc)\b|\d{1,3},?\d{3,}\s*שורות|\blegacy (code|codebase|module|system|app)\b|\bmigration plan\b|קוד (?:ישן|לגאסי)|תוכנית מיגרציה/i.test(req) && /\b(refactor|rewrite|migrate|restructure|architecture)\b|ריפקטור|לשכתב|תשכתב|ארכיטקטורה|מיגרציה/i.test(req)) { hard += 2; why.push('large refactor'); }
@@ -272,7 +299,28 @@
     // Concurrent code (lock-free structures, thread safety) is hard to get right however short the ask (round 25b).
     if (type === 'code' && /\b(lock[- ]free|wait[- ]free|thread[- ]safe|concurren\w*|mutex\w*|atomics?|mpmc|spsc)\b/i.test(req)) { hard += 1; why.push('concurrency'); }
     if (has('judge')) hard += 1;
+    // An error or crash from production to explain is debugging, never a quick one ("getting this in prod, what's going
+    // on? panic: runtime error …" got the light model on best fit).
+    if (type === 'code' && /\bpanic:|\btraceback\b|\bexception\b|\bsegmentation (fault|violation)\b|\bsigsegv\b|\bstack ?trace\b|\bnullpointer\w*|\bnil pointer\b|\buncaught\b/i.test(t) && /\b(prod|production|going on|why|cause[sd]?|crash\w*|keeps)\b|למה|מה קורה|בפרודקשן/i.test(req)) { hard += 1; why.push('crash'); }
+    // Making slow code or a slow query fast at scale is more than a quick fix ("slow on 400M rows … how do I speed it up").
+    if (type === 'code' && /\b(slow|slower|speed (it|this) up|optimi[sz]e|performance|takes \d+ ?(s|sec|seconds|minutes))\b|איטי|איטית|לייעל|ביצועים/i.test(req)) { hard += 1; why.push('performance'); }
+    // Going through a contract, lease or policy for what could hurt the user: every clause counts, and a missed one costs
+    // money (QA, 26 Dec: "review this clause from my business loan and tell me everything that could hurt me" got the
+    // middle model in savings; the testers called eight such asks hard).
+    const contractDoc = /\b(contract|clause|lease|agreement|msa|nda|terms|indemnit\w*|liability|non-?compete|offer letter|policy)\b|חוזה|סעיף|הסכם|תנאי השכירות|חוזה השכירות/i;
+    const contractAsk = /\b(flag|review|go through|look over|check|what am i (actually )?giving|could hurt|bad for me|red flags?|risks?|watch out|before i sign|unfair|push back|negotiate)\b|תבדוק|תבדקי|תעבור על|תעברי על|מה בעייתי|בעייתי|מסוכן|לא הוגן|לפני שאני חותם|לפני שאני חותמת|דגלים אדומים|לשים לב/i;
+    if (type !== 'code' && contractDoc.test(req) && contractAsk.test(req) && !/\b(write|draft|create|make)\b|תכתוב|תנסח|תכין/i.test(req.slice(0, 40))) { hard += 2; why.push('contract review'); }
+    // A translation whose legal meaning must stay exactly the same is a legal job, not a light one.
+    if (/\btranslat\w*\b|(^|\s)[ו]?(תתרגם|תתרגמי|תרגם|תרגמי|לתרגם)(\s|$)/i.test(req) && /\blegal(ly)?\b|\bexact(ly)?\b|\bmust (stay|remain|keep)\b|\bbinding\b|משפטי|בדיוק|מחייב/i.test(req) && !why.includes('verse')) { hard += 2; why.push('strict translation'); }
+    // A letter from a bank, court, tax office or lawyer with "what do they want, anything to worry about".
+    if (/\b(bank|court|irs|tax (office|authority)|lawyer|attorney|insurer|insurance|landlord|council|municipality)\b|מהבנק|הבנק|בית משפט|מס הכנסה|רשות המסים|ביטוח לאומי|עורך דין|עורכת דין|העירייה|חברת הביטוח/i.test(req)
+      && /\b(worry|worried|concern\w*|what (are|do) they (actually )?(saying|want)|should i be)\b|לדאוג|להיות מודאג|מה הם (בעצם )?(אומרים|רוצים)|מה רוצים ממני/i.test(req)) { hard += 2; why.push('official letter'); }
+    // Security review: how something could be abused or attacked.
+    if (/\b(privilege escalation|abused?|attack surface|threat model\w*|exploit\w*|vulnerab\w*|pen ?test|lateral movement)\b|מודל איומים|threat model|פרצות|ניצול לרעה/i.test(req)) { hard += 2; why.push('security'); }
     if (has('tradeoffs')) hard += 1;
+    // A what-if with a question, read as writing or a short question ("if I double the price and lose a third of the
+    // customers, do I earn more? explain"), is still reasoning about a scenario.
+    if (type !== 'analysis' && type !== 'code' && /\?/.test(req) && !/\bhow (far|long|much|many)\b|כמה זמן|כמה רחוק/i.test(req) && has('scenario')) hard += 1;
     if (type === 'analysis') {
       if (has('decision')) hard += 1;
       // "If I drive 60 mph for 2.5 hours, how far did I go?" is arithmetic, not a what-if (round 22).
@@ -293,7 +341,7 @@
     // clauses" is not light).
     // ...and only when it asks for one thing: "big idea, slogan, 3 posts and a script" is not a light job.
     // ...and never with strict conditions ("the legal meaning must stay exactly the same", "it HAS to rhyme").
-    const strict = /\bexactly\b|\bmust\b|\bhas to\b|\bdo not\b|\bdon't change\b|\blegal(ly)?\b|\bkeep the (same|meaning|syllables)\b|\bkeep (the|my|his|her|their) (voice|tone|slang|meaning)\b|\bclauses?\b|\brider\b|\bcontract\b|\bbrief\b|סעיף|חוזה|בריף|בדיוק|חייב|חייבת|משפטי(ת)?(?=$|[\s,.;:!?])|אסור|לשמור על/i.test(req);
+    const strict = /\bexactly\b|\brhym\w*|\bmeter\b|\bsyllables?\b|חרוז|משקל|\bmust\b|\bhas to\b|\bdo not\b|\bdon't change\b|\blegal(ly)?\b|\bkeep the (same|meaning|syllables)\b|\bkeep (the|my|his|her|their) (voice|tone|slang|meaning)\b|\bclauses?\b|\brider\b|\bcontract\b|\bbrief\b|סעיף|חוזה|בריף|בדיוק|חייב|חייבת|משפטי(ת)?(?=$|[\s,.;:!?])|אסור|לשמור על/i.test(req);
     // Creative copy (slogans, names, witty lines) is the product itself for many users, not a light job.
     const creative = /\b(slogans?|taglines?|witty|brand names?|naming)\b|סלוגן|שנון|שנונה|שם למותג|שמות למותג|קריאייטיב/i.test(req);
     // A request in parts ("a short paragraph on quicksort, then implement it with tests") is as light as its heaviest
@@ -301,13 +349,13 @@
     const multi = /\b(and then|then|after that|afterwards)\b|(^|\s)(ואז|אחר כך|אחרי זה|ולאחר מכן)(\s|$)/i.test(req);
     const light = !strict && !creative && !multi && hard === 0 && ((reqLen <= 160 && parts <= 1) || RULES.light.test(req.slice(0, 40))) && has('light');
     // A one-line question that asks to make nothing, with no sign of a hard task: a quick question.
-    const QUICK_START = /^\s*(what|who|when|where|which|how|is|are|does|do|did|can|should|what's|how's|מה|מי|מתי|איפה|איך|כמה|האם|איזה|איזו)(\s|$)/i;
+    const QUICK_START = /^\s*(?:ok(?:ay)?,? (?:thanks|thx|cool|great)?,? ?(?:and |so )?|and |so |also )?(what|who|when|where|which|how|is|are|does|do|did|can|should|what's|how's|whats|hows|wheres|whos|whens|whys|מה|מי|מתי|איפה|איך|כמה|האם|איזה|איזו)(\s|$)/i;
     const pasted = t.length - typed.length > 300;
     const quick = reqLen <= (type === 'code' ? 65 : 90) && !pasted && !req.includes('\n') && hard === 0 && nums < 3 && !stakes
       && (type === 'code' || QUICK_START.test(req) || /\?\s*\S{0,12}\s*$/.test(req))
       && !/\b(writ\w*|draf\w*|create|build|design|plan|generate|prepare|implement\w*|make|optimi[sz]e|refactor|convert|debug|add)\b|(^|\s)[וש]?(תכתוב|תכתבי|תכתבו|תבנה|תבני|תבנו|תכין|תכיני|תכינו|תתכנן|תתכנני|תנסח|תנסחי|לכתוב|לנסח|לנתח|לתכנן|לבנות|להכין|לסכם)(\s|$)/i.test(req)
       // A bug that comes and goes, or a choice between two courses of action, is no quick question.
-      && !(type === 'code' && /\b(bug|race|deadlock|crash\w*|leak\w*|hangs?)\b|באג|קורס|נתקע/i.test(req))
+      && !(type === 'code' && /\b(bug|race|deadlock|crash\w*|leak\w*|hangs?|panic\w*|error|exception|traceback|segfault|segmentation|prod|production|going on)\b|באג|קורס|נתקע|שגיאה/i.test(req))
       // Concurrent code is never a quick one-liner, however short the ask ("implement a lock-free MPMC queue in C++").
       && !(type === 'code' && /\b(lock[- ]free|wait[- ]free|thread[- ]safe|concurren\w*|mutex\w*|atomics?|mpmc|spsc)\b/i.test(req))
       && !/(^|\s)ל\S{2,}[^?]{0,80}\sאו\s|מתלבט|מתלבטת|דעתכם|מה לעשות|\bor should\b/i.test(req)
@@ -344,10 +392,16 @@
     }
     if (p) {
       const ruleLevel = level;
-      const ruleHard = ruleLevel === 'hard' && p[0] < th.veto;
+      // Points that only describe a weighty-sounding ask (explain, compare, pros and cons, numbers, many parts) make a task
+      // hard only when the model leans that way too (QA, 26 Dec: "compare Jira, Linear and Asana with pros and cons" and
+      // "explain L1 vs L2" went to deep thinking; 40 testers called them medium).
+      const softOnly = !why.some((w) => !SOFT_POINTS.includes(w) && w !== 'padding ignored');
+      const ruleHard = ruleLevel === 'hard' && p[0] < th.veto && !(softOnly && th.softRule && p[2] < th.softRule);
       // With no sign of a hard task in the rules, the model alone needs more confidence (0.35 -> 0.45): at 0.35 a
       // birthday greeting, a WhatsApp question and a parents' email went to deep thinking (10-agent test, 22 Dec).
-      const modelHard = hard === 0 ? th.hardAlone : th.hard;
+      // One such point and the model leaning a little hard is not enough either (same QA): it needs the model fairly sure.
+      const strongPts = why.some((w) => !SOFT_POINTS.includes(w) && w !== 'padding ignored');
+      const modelHard = hard === 0 ? th.hardAlone : hard === 1 && !strongPts && th.hardOneSoft ? th.hardOneSoft : th.hard;
       if (ruleHard || p[2] >= modelHard) level = 'hard';
       // The model may veto one step, never two: a rule-hard proof the model calls simple is medium (round 22:
       // "prove there are infinitely many primes, short pls" went to Haiku). A rule point blocks "simple" too.
@@ -357,7 +411,7 @@
       if (level === 'hard' && ruleLevel !== 'hard') why.unshift('like hard examples');
       const top = p[2] >= p[0] && p[2] >= p[1];
       // Clearly hard needs more than depth words or digits: a proof or puzzle, three rule points, or the model's top answer.
-      clear = level === 'hard' && ((ruleHard && p[2] >= th.clearRule && (top || puzzle || hard >= 3 || why.includes('design') || why.includes('elusive') || th.clearAny)) || (p[2] >= th.clearModel && (top || th.clearAny)));
+      clear = level === 'hard' && ((ruleHard && (['verse', 'contract review', 'security', 'large refactor', 'big build'].some((w) => why.includes(w)) || (why.includes('long') && why.includes('long or literary')))) || (ruleHard && p[2] >= th.clearRule && (top || puzzle || hard >= 3 || why.includes('design') || why.includes('elusive') || th.clearAny)) || (p[2] >= th.clearModel && (top || th.clearAny)));
     }
     if (stakes && level === 'simple') { level = 'medium'; why.push('high stakes'); }
     return { level, why, points: hard, probs: p, clear, stakes };
@@ -382,10 +436,12 @@
   // top answer); "evaluate this: 2+2=4" and a CSV column count went to deep thinking under balance.
   const top = (p) => p && p[2] >= p[0] && p[2] >= p[1];
   const softMedium = (d, type) => !!d && d.level === 'medium' && !d.stakes && (type === 'analysis'
-    ? d.points <= 1 && !top(d.probs) && (!d.probs || d.probs[2] < 0.4)
+    // 1.0.22: the model leaning hard (0.5 or more) is the sign now; rule points alone no longer count, since the soft
+    // ones (explain, compare, pros and cons) no longer make a task hard either (QA, 26 Dec, tune half).
+    ? !(d.probs && d.probs[2] >= 0.5)
     : d.points <= 1 && (!d.probs || d.probs[2] < 0.5));
 
-  const api = { difficultyThresholds: TH, difficultyOf, softMedium, stakesOf, distressed, coreOf, difficultyRequest: request, difficultyModelInput: modelInput };
+  const api = { difficultyThresholds: TH, difficultyOf, difficultyModelProbs: modelProbs, softMedium, stakesOf, distressed, coreOf, difficultyRequest: request, difficultyModelInput: modelInput };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AIdeal = Object.assign(root.AIdeal || {}, api);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

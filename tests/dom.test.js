@@ -146,7 +146,7 @@ test('switching ignores items that only mention the target in a description', { 
     });
     Object.defineProperty(w.HTMLElement.prototype, 'innerText', { get() { return this.textContent; }, configurable: true });
   });
-  await p.type('rich-textarea [contenteditable]', 'Compare two job offers and tell me which is better');
+  await p.type('rich-textarea [contenteditable]', 'Prove that the square root of 2 is irrational and explain each step');
   const sw = p.button('Switch');
   assert.ok(sw, p.badge().textContent);
   sw.click();
