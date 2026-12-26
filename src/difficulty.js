@@ -175,7 +175,7 @@
       he('תסביר(?:י)? (?:למה|איך)|תנמק|תנמקי|תנמקו|נמק|נמקי|תוכיח|תוכיחי|תוכיחו|הוכיחו|הוכח|הוכיחי|הוכחה|השערות|הראה ש\\S*|תראה ש\\S*')),
     // Math, logic and estimate problems that look short: number theory, named puzzles, induction, termination.
     // Round 22 (15-agent test): "is 561 prime? quick", "simple q: is P = NP" and "show sqrt 2 is irrational" got Haiku.
-    puzzle: rx('\\bprimes?\\b(?! (minister|time|video|day|member|rib))|\\birrational\\b|\\bcarmichael\\b|\\bp ?= ?np\\b|\\bcollatz\\b|\\bhalting problem\\b|\\bmonty hall\\b|\\bknights and knaves\\b|\\begg drop\\b|\\bpirates?\\b[^.?]*\\bcoins?\\b|\\binduction\\b|\\bterminates?\\b|\\b\\d+! (or|vs\\.?|versus)\\b|\\b\\d+\\^\\d{2,}|\\babelian\\b|\\bisomorphi\\w*|\\buniformly continuous\\b|\\bdivisible by\\b|\\blogic (puzzle|game)s?\\b|\\bbat and (a )?ball\\b|\\blily ?pads?\\b|\\bdifferential equations?\\b|\\by\\x27\\x27 ?[+-]|\\bvariation of parameters\\b|\\beigen\\w*|\\blsat\\b|\\briddle\\b|\\brigou?rous(ly)? proof\\b',
+    puzzle: rx('\\bprimes?\\b(?! (minister|time|video|day|member|rib))|\\birrational\\b|\\bcarmichael\\b|\\bp ?= ?np\\b|\\bcollatz\\b|\\bhalting problem\\b|\\bmonty hall\\b|\\bknights and knaves\\b|\\begg drop\\b|\\bpirates?\\b[^.?]*\\bcoins?\\b|\\binduction\\b|\\bterminates?\\b|\\b\\d+! (or|vs\\.?|versus)\\b|\\b\\d+\\^\\d{2,}|\\babelian\\b|\\bisomorphi\\w*|\\buniformly continuous\\b|\\bdivisible by\\b|\\blogic (puzzle|game)s?\\b|\\b(all )?(the )?labels are (all )?wrong\\b|\\bmislabel\\w*|\\bbat and (a )?ball\\b|\\blily ?pads?\\b|\\bdifferential equations?\\b|\\by\\x27\\x27 ?[+-]|\\bvariation of parameters\\b|\\beigen\\w*|\\blsat\\b|\\briddle\\b|\\brigou?rous(ly)? proof\\b',
       he('מספר ראשוני|מספרים ראשוניים|ראשוני\\?|הוא ראשוני|אי רציונלי|אי-רציונלי|אינדוקציה|מתחלק ב\\S*')),
     // Probability and estimates: often a trap, worth more than a light model, not always deep thinking.
     estimate: rx('\\bprobability\\b|\\bodds\\b|\\bexpected (number|value|flips|tosses)\\b|\\bballpark\\b|\\bfermi\\b|\\bestimate (how|the)\\b|\\brough(ly)? (guess|estimate)\\b|\\bhow many \\w+( \\w+)? (fit )?in (a|an|the|chicago|new york|london|tel aviv)\\b|\\bat least one (is a |of them )?(boy|girl)\\b',
@@ -199,7 +199,7 @@
       he('דליפת זיכרון|הזיכרון (?:שלו |שלה )?עולה|רק כש|רק כאשר|רק אחרי|לפעמים|באותו זמן|בו זמנית|לסירוגין|לא עקבי|באופן לא עקבי|במקביל|מדי פעם|יום אחד אחורה|יום אחד קדימה', '')),
     // Finding causes or patterns in data.
     causes: rx("\\bwhy (did|do|does|is|are|might)\\b|\\bwhat (caused|explains)\\b|\\bwhere (are we|do we) los|\\bpatterns?\\b|what's going on",
-      he('מה גרם|איפה אנחנו מפסידים|איפה מפסידים|למה ירד|למה ירדו|למה עלה|למה עלו')),
+      he('מה הסיבה|מה הסיבות|מה גרם|איפה אנחנו מפסידים|איפה מפסידים|למה ירד|למה ירדו|למה עלה|למה עלו')),
     // Checking or judging work, not just shortening it.
     judge: rx("\\bcritique\\b|\\bevaluate\\b|\\bassess\\b|\\bwhat('s| is) (wrong|missing|weak)\\b|\\bweak points\\b|\\bflaws?\\b|\\bis (it|this) (a )?(good|fair|valid)\\b",
       he('ביקורת|תעריך|תעריכי|מה חסר|מה לא בסדר|נקודות חלשות|הוגן')),

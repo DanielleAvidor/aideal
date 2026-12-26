@@ -77,7 +77,7 @@ For scale: a random guess is right 33% of the time, always giving the most commo
 | Set | Right | Hard tasks found | Hard called simple |
 |---|---|---|---|
 | heldout9 (92 labeled) | 68/92 | 9/11 | 0 |
-| heldout7 (56 labeled) | 47/56 | 14/18 | 0 |
+| heldout7 (56 labeled) | 49/56 | 16/18 | 0 |
 
 End to end on heldout9 (Claude, balance): 9 of 92 recommendations too weak (1 of them a hard task), no simple task sent to deep thinking, 15 medium tasks get deep thinking.
 
