@@ -25,6 +25,11 @@
   const SIGN_OFF = /^\s*(thanks|thank you|best|regards|cheers|sincerely|looking forward|let me know|talk soon|bye|תודה|בברכה|להתראות|שלך|נשמח|אשמח לשמוע)\b/i;
   const typedTail = (line) => line.length <= 150 && !SIGN_OFF.test(line) && line.split(/\s+/).length >= 3 && (/\?/.test(line) || /^\s*(ok|okay|pls|please|can you|could you|would you|i need|i want|i'd like|we need|need a|help me|hey|אז|ו?אני צריכ?ה?|צריך|צריכה|תעשה|רוצה|יאללה|אוקיי|טוב אז|אפשר)(\s|,|$)/i.test(line));
 
+  // An ask that opens with a verb of the job, and ask words anywhere in a line written in the user's own voice.
+  const LEAD_ASK = /^\s*(?:please |pls |can you |could you |i need you to |help me )?(?:refactor|rewrite|implement|build|create|design|debug|optimi[sz]e|port|migrate|convert|review|go through|summari[sz]e|analy[sz]e|explain|translate|fix|write|draft|compare|check|find|extract|pull out|list|tell me|help)\b|^\s*ו?(?:תעבור|תעברי|תסכם|תסכמי|תסביר|תסבירי|תתרגם|תתרגמי|תתקן|תתקני|תבדוק|תבדקי|תכתוב|תכתבי|תנסח|תנסחי|תשכתב|תמצא|תמצאי|תוציא|תוציאי|תשווה|תנתח|תנתחי|תעזור|תעזרי|תגיד|תגידי)(?:\s|$)/i;
+  const ASK_WORD = /\b(can you|could you|please|pls|tell me|explain|summari[sz]e|review|go through|help me|what (changed|do|does|should)|how (much|many|do|should))\b|(^|\s)ו?(תעבור|תעברי|תגיד|תגידי|תסביר|תסבירי|תסכם|תסכמי|תבדוק|תבדקי|תכתוב|תנסח|תעזור|תעזרי|תמצא|תוציא|תשווה|תנתח|בבקשה)(\s|$)/i;
+  // A Hebrew request to "you" anywhere in the line ("זה הדוח מהקרן. תסביר לי בפשטות כמה הוא יקבל").
+  const HE_ASK_ANY = /(^|\s)ו?(תעבור|תעברי|תגיד|תגידי|תסביר|תסבירי|תסכם|תסכמי|תבדוק|תבדקי|תכתוב|תכתבי|תנסח|תנסחי|תתרגם|תתרגמי|תעזור|תעזרי|תמצא|תמצאי|תוציא|תוציאי|תשווה|תנתח|תנתחי)(\s|$)/;
   const isAsk = (line) => ASK.test(line);
   const readsAsRequest = (line) => isAsk(line) || /:\s*$/.test(line);
 
@@ -51,9 +56,27 @@
     // this essay…", "our sensors die in 3 months…", "can u group them…"). People who type in English often write a
     // long one-line intro before the paste (24 Dec: those intros were dropped, so the paste alone set the type).
     const voice = useVoice && lines[0].length > 200 && TYPED_VOICE.test(lines[0].slice(0, 300));
-    let first = lines[0].length > 200 && !voice ? '' : voice ? lines[0].slice(0, 200) + ' … ' + lines[0].slice(-150) : lines[0];
+    // A long ask set apart by an empty line, before or after the paste, is typed too: "refactor this module to ports &
+    // adapters, keep behaviour identical … add unit tests" over 400 lines of code, or a two-line ask in Hebrew under a
+    // pasted contract (fresh set, 26 Dec: both were dropped, and the badge waited for a request that was already there).
+    const blockFirst = /^\s*[^\n]+\n\s*\n/.test(t);
+    const blockLast = /\n\s*\n[^\n]+\s*$/.test(t);
+    const longAsk = (l) => l.length <= 600 && !SIGN_OFF.test(l) && l.split(/\s+/).length >= 3 && (isAsk(l) || LEAD_ASK.test(l) || HE_ASK_ANY.test(l)
+      || (TYPED_VOICE.test(l.slice(0, 300)) && (/\?/.test(l) || ASK_WORD.test(l))));
+    const leadAsk = useVoice && lines[0].length > 200 && !voice && blockFirst && longAsk(lines[0]);
+    let first = lines[0].length > 200 && !voice && !leadAsk ? '' : voice || leadAsk ? lines[0].slice(0, 200) + ' … ' + lines[0].slice(-150) : lines[0];
     const tailLine = lines[lines.length - 1];
-    const last = tailLine.length <= 150 && (isAsk(tailLine) || typedTail(tailLine)) && tailLine !== first ? tailLine : '';
+    const longTail = blockLast && t.length - tailLine.length > 300 && longAsk(tailLine);
+    // A short line of plain words under pasted code or rows of data is the ask ("sort by revenue", "refactor this",
+    // "תמיין לפי הכנסות"): code and data don't end that way (QA 20, 26 Dec: 22 of 27 such asks were missed).
+    const dataRows = lines.filter((l) => /^[^\s,]+(,[^,]{0,25}){2,}$|\t.*\t/.test(l)).length >= 3;
+    const codeAbove = lines.slice(0, -1).filter((l) => CODE_LINE.test(l)).length >= 3;
+    const tailWords = tailLine.split(/\s+/).length;
+    const plainTail = tailLine.length <= 80 && (codeAbove || dataRows) && tailWords <= 10
+      && (tailWords >= 2 || /^(optimi[sz]e|refactor|debug|simplify|document|explain|fix|translate|summari[sz]e|ריפקטור|תייעל|תסביר|תתקן|תתרגם|תסכם)$/i.test(tailLine))
+      && /\p{L}{2,}/u.test(tailLine) && !/[()=\[\]<>{}"'`#;:,\t|]|^\s*(\/\/|--|\*)/.test(tailLine) && !CODE_LINE.test(tailLine);
+    const last = ((tailLine.length <= 150 && (isAsk(tailLine) || typedTail(tailLine) || plainTail)) || longTail) && tailLine !== first
+      ? (longTail ? tailLine.slice(0, 250) + ' … ' + tailLine.slice(-150) : tailLine) : '';
     if (last && first && !readsAsRequest(first) && lines.length > 3) first = '';
     const code = lines.filter((l) => CODE_LINE.test(l)).length >= 3;
     // Nothing reads as a request: the user pasted first and hasn't typed the ask yet.

@@ -612,6 +612,16 @@ test('a paste during a switch goes to the box, and focus the menu hands back lat
   assert.equal(d.activeElement, box, 'focus that went to the picker by itself was not given back');
 });
 
+// QA 20 (26 Dec): after an update of the extension, open tabs stopped working with no word until refreshed.
+test('after the extension is updated, an open tab says to refresh instead of going quiet', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, ON, gptSetup);
+  await p.type('#prompt-textarea', ANALYSIS);
+  delete p.w.chrome.runtime.id; // what Chrome does to a content script left behind by an update
+  await p.type('#prompt-textarea', ANALYSIS + ' and more');
+  assert.match(p.badge().textContent, /AIdeal was updated\. Refresh this page/);
+  assert.equal(p.badge().hidden, false);
+});
+
 test('a switch that lands on the wrong option is undone, or the badge says where the picker is', { skip }, async () => {
   const undo = await page('https://chatgpt.com/c/1', GPT, ON, (w) => slowGptSetup(w, { lands: { High: 'Medium' } }));
   await undo.type('#prompt-textarea', ANALYSIS);

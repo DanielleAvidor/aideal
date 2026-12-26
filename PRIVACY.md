@@ -10,7 +10,7 @@ AIdeal פועל רק ב-chatgpt.com, ב-claude.ai וב-gemini.google.com, ורק
 
 ## מה נשמר
 
-במחשב של המשתמש, באחסון המקומי של התוסף: ההגדרות (כלים, תוכניות, העדפה, שפה, והאם ההחלפה האוטומטית מופעלת), סימון "נגמרה המכסה" לכל מודל עם שעת התפוגה שלו (שסימנתם או שנקרא מהודעה של האתר), אפשרויות שתפריט האתר הראה כנעולות עבורכם (נשמרות 3 ימים), התוכנית שזוהתה מתפריט האתר או מהתווית ליד שם החשבון (נשמרת 30 יום), ותיקונים לסוג המשימה (הסוג שנבחר והמילה מהרשימה הקבועה שזוהתה, בלי טקסט ההודעה). תוכן ההודעות לא נשמר.
+במחשב של המשתמש, באחסון המקומי של התוסף: ההגדרות (כלים, תוכניות, העדפה, שפה, והאם ההחלפה האוטומטית מופעלת), סימון "נגמרה המכסה" לכל מודל עם שעת התפוגה שלו (שסימנתם או שנקרא מהודעה של האתר), אפשרויות שתפריט האתר הראה כנעולות עבורכם (נמחקות אחרי 3 ימים), התוכנית שזוהתה מתפריט האתר או מהתווית ליד שם החשבון (נמחקת אחרי 30 יום), ותיקונים לסוג המשימה (הסוג שנבחר והמילה מהרשימה הקבועה שזוהתה, בלי טקסט ההודעה). תוכן ההודעות לא נשמר.
 
 ## מה נשלח
 
@@ -38,7 +38,7 @@ To detect the task type AIdeal uses word lists and a small example-based model t
 
 ## What is stored
 
-On the user's computer, in the extension's local storage: settings (tools, plans, preference, language, and whether automatic switching is on), a "quota ran out" mark per model with its expiry time (set by the user or read from the site's own notice), options the site's menu showed as locked for this account (kept 3 days), the plan read from that menu or from the plan label next to the account name when none is chosen (kept 30 days), and task-type corrections (the chosen type and the matched word from a fixed list, never the message text). Message content is not stored.
+On the user's computer, in the extension's local storage: settings (tools, plans, preference, language, and whether automatic switching is on), a "quota ran out" mark per model with its expiry time (set by the user or read from the site's own notice), options the site's menu showed as locked for this account (deleted after 3 days), the plan read from that menu or from the plan label next to the account name (deleted after 30 days; when the label changes after you picked a plan in the settings, the label is used again), and task-type corrections (the chosen type and the matched word from a fixed list, never the message text). Message content is not stored.
 
 ## What is sent
 

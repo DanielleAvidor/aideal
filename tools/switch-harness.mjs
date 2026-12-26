@@ -164,6 +164,7 @@ try {
       r.toggle = await opt.evaluate(async () => ({ shown: document.getElementById('autoOn').checked, saved: !!((await chrome.storage.local.get('settings')).settings || {}).autoSwitch }));
       const f = fixture(s);
       const page = await browser.newPage();
+      if (s.viewport) await page.setViewport(s.viewport);
       page.on('pageerror', (e) => r.errors.push(e.message));
       page.on('console', (m) => { if (m.type() === 'error') r.errors.push(m.text()); });
       await page.setRequestInterception(true);
@@ -203,6 +204,8 @@ try {
           b = await badge(page); r.badgeAfter = b.text;
         } else r.pressed = null;
       }
+      // Where the badge sits (its host element), to check that nothing runs off a narrow window.
+      r.badgeBox = await page.evaluate(() => { const h = [...document.documentElement.children].find((e) => e.style && e.style.zIndex === '2147483647'); if (!h) return null; const b = h.getBoundingClientRect(); return { left: Math.round(b.left), right: Math.round(b.right), top: Math.round(b.top), height: Math.round(b.height), vw: innerWidth }; });
       r.after = await page.$eval(f.picker, (e) => e.textContent.trim());
       r.pickerClicks = await page.evaluate(() => window.__pickerClicks || 0);
       r.boxText = await page.$eval(f.box, (e) => e.innerText.replace(/\n+/g, ' '));
