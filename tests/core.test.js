@@ -489,7 +489,7 @@ test('distress needs a person and a context: "purge the cache", "hit me up" and 
     'my husband hits me when he drinks', 'my uncle touched me when I was a kid', 'he beats me', 'she slapped me again']) assert.ok(A.distressed(t), t);
 });
 
-test('one version everywhere: manifest, package.json, package-lock.json and CHANGELOG', () => {
+test('one version everywhere: manifest, package.json, package-lock.json, CHANGELOG, README and the store package', () => {
   const fs = require('fs');
   const path = require('path');
   const root = path.join(__dirname, '..');
@@ -499,6 +499,9 @@ test('one version everywhere: manifest, package.json, package-lock.json and CHAN
   assert.equal(lock.version, v);
   assert.equal(lock.packages[''].version, v);
   assert.match(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8'), new RegExp(`^## ${v.replace(/\./g, '\\.')}\\b`, 'm'));
+  // 1.0.22 (GitHub review): the README status line and the store package went stale twice.
+  assert.match(fs.readFileSync(path.join(root, 'README.md'), 'utf8'), new RegExp(`\\*\\*Status:\\*\\* ${v.replace(/\./g, '\\.')},`));
+  assert.match(fs.readFileSync(path.join(root, 'store', 'SUBMIT.md'), 'utf8'), new RegExp(`^# AIdeal ${v.replace(/\./g, '\\.')} `, 'm'));
 });
 
 

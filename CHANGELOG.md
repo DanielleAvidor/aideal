@@ -2,6 +2,38 @@
 
 Each release lists what changed for users first. Before a release, run `docs/LIVE-CHECK.md` and note the result here.
 
+## 1.0.22 (26 Dec 2026)
+
+From a QA round with 40 agents: each wrote 30 cases (10 per site) with the level each mode should pick, and checked
+automatic switching in a real Chrome on sample pages. The rules were chosen on half the cases (a01-a20) and measured
+once on the other half (a21-a40), committed before that run: exact level from the light model, per site and mode,
+59-84% in 1.0.21 and 82-90% now; 6 of 9 cells reach 85% (`npm run eval:qa40`).
+
+- Best fit now gives the level the task needs, on the strongest model at that level (premium models too for a hard
+  task). Before, it took the top-ranked model for the task type, so medium writing, code and analysis went to deep
+  thinking and never stepped down. It is never lower than balance.
+- Fewer medium tasks read as hard: explaining, comparing or listing pros and cons makes a task hard only when the
+  example model leans that way too. Read as hard now: poems or songs with rhyme and meter (written or translated),
+  going through a contract or lease for what could hurt you, translations whose legal meaning must stay exact,
+  security reviews, a letter from a bank or court with "anything to worry about", errors from production, slow
+  queries at scale, logic puzzles and differential equations. A description typed before pasted code counts too.
+- "Summarize in 2 lines: …" and "translate to English: …" with the text on the same line are light jobs again; plain
+  questions ("whats the difference between OKR and KPI") are quick ones; a plain question or a request for one line
+  of text no longer shows "?".
+- A plan set to "Not used", or chosen by hand, holds after the account label is read; the label wins only when it
+  changes (an upgrade or cancellation).
+- Emergencies count as high stakes in more words (heart attack, choking, a head injury, bleach, an allergic reaction,
+  in English and Hebrew); "Sue", "technical debt" and "swim strokes" no longer do.
+- Picture requests are told apart from text about a picture: a film logline, a shot list or alt text gets advice.
+- Quota notices: a "few messages left until 3 PM" notice stays a warning; Hebrew times of day ("9:30 בערב") are read
+  right; a file name in the message box is no notice.
+- Automatic switching: a message sent before the switch is held until it finishes; a stopped switch can run again;
+  one more switch up is allowed when the task turns out harder; a new chat's undo is kept.
+- On a premium option (Pro, Extra High), savings steps down to the regular option at the same level; balance stays.
+- Hidden direction marks in model names are ignored, and 6.10 counts as newer than 6.3.
+- Other measured sets: heldout10 exact level in balance 54% -> 61%, heldout11 66% -> 71%; hard tasks given a weaker
+  model 3 -> 5 of 30 and 12 -> 15 of 53 (`npm run eval:level`).
+
 ## 1.0.21 (25 Dec 2026)
 
 - New wordmark: "AIdeal" is written in a serif face with "AI" in purple, so it reads as "AI + deal" and not "Aldeal". It appears on the settings page, in the README and in the store images. The icon is unchanged.
