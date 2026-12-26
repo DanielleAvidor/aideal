@@ -22,7 +22,7 @@ Every message in every set was written by AI models: separate Claude sessions th
 | heldout8 | 90 | Independent writer; 2 labelers agreed on all 90 | Validation | 79/90 on its first run, 79/90 now |
 | heldout5-7 | 158 | Independent labelers; heldout6 adversarial | Validation; measured in several rounds | 39/48, 38/50, 56/60 |
 | heldout3-4 | 88 | | Guided earlier rounds; regression only | 34/40, 43/48 |
-| Agents set | 600 | 50 Claude sessions wrote, 50 others labeled 3 times | Split by writer: 300 for tuning, 300 held out | 73% on the held-out 300 |
+| Agents set | 600 | 50 Claude sessions wrote, 50 others labeled 3 times | Split by writer: 300 for tuning, 300 held out | 74% on the held-out 300 |
 | QA 40 (qa40) | 1,200 | 40 Claude sessions, each 30 cases with the level each mode should pick | Split by writer: 600 for tuning 1.0.22, 600 held out and committed before their first run | model level, below |
 | Switch scenarios | 600 | Two rounds of 30 agents | Also used to find bugs, so not held out | 82% (ChatGPT 80%, Claude 80%, Gemini 85%) |
 | Adversarial | 98 | Written from the 15-agent red team's findings | Regression guard | 97/98 acceptable level |
@@ -53,6 +53,8 @@ Six of the nine cells reach 85%; Gemini (balance and best fit at 82%, savings at
 The same 600 cases on 1.0.21: 59-84% (best fit 59-63%). Too weak in the held run: 2-15 of 200 per cell, most in
 Claude savings (15). On the tune half, after tuning: 86-91%.
 
+After that run, a 20-agent QA of 1.0.22 found safety misses and new rules firing on ordinary messages ("מחרוזת" read as verse, a policy typo check read as a contract review). Fixing them moved the held half to 81-89% (5 of 9 cells at 85%). That second run is a validation number: the clean one is the first. 1.0.23 is measured on a new set.
+
 ## Model level (is the suggested model strong enough?)
 
 `npm run eval:level` checks the suggested level (light, advanced, deep thinking) against the difficulty each message needs, using rubric labels from three independent labelers (`eval/sets/DIFFICULTY-RUBRIC.md`, `eval/sets/held-rubric-labels.json`). Balance preference:
@@ -75,7 +77,7 @@ For scale: a random guess is right 33% of the time, always giving the most commo
 | Set | Right | Hard tasks found | Hard called simple |
 |---|---|---|---|
 | heldout9 (92 labeled) | 68/92 | 9/11 | 0 |
-| heldout7 (56 labeled) | 48/56 | 15/18 | 0 |
+| heldout7 (56 labeled) | 47/56 | 14/18 | 0 |
 
 End to end on heldout9 (Claude, balance): 9 of 92 recommendations too weak (1 of them a hard task), no simple task sent to deep thinking, 15 medium tasks get deep thinking.
 
@@ -101,7 +103,7 @@ Three rounds of independent agents wrote new messages: distress that should hide
 
 ```
 npm ci
-npm test                                  # 107 tests
+npm test                                  # 111 tests
 npm run eval                              # task type on heldout3-9 (add -- --real for realistic pastes)
 npm run eval:heldout10                    # heldout10 by language, and level with original labels
 npm run eval:level                        # model level on heldout11 and heldout10, rubric labels

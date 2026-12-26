@@ -32,6 +32,23 @@ weaker model rose (see the last line), which fails the release guardrail; the ne
   one more switch up is allowed when the task turns out harder; a new chat's undo is kept.
 - On a premium option (Pro, Extra High), savings steps down to the regular option at the same level; balance stays.
 - Hidden direction marks in model names are ignored, and 6.10 counts as newer than 6.3.
+- After a 20-agent QA of this version (bugs, usability, promises):
+  - High stakes now also for heat stroke, "isn't breathing", "won't wake up", overdoses ("took 30 of her sleeping
+    pills", "לקחתי 20 כדורי אקמול"), drug interactions, a child's dose by age, Hebrew generic drug names, index funds
+    and ETFs in the plural, and a pasted diagnosis or lease with "what does this mean?". "Cancer" at the start of a
+    sentence and "file the appeal" count again; cache eviction is no eviction.
+  - More ways of saying "I want to die" hide the badge; a story about such a character, leaving social media and a
+    resignation letter no longer do.
+  - The new hard rules fire only in context: "מחרוזת" (a string) and "משקל" (weight) are no verse, a plain rhyming poem
+    is not hard, "Sonnet" the model is no sonnet, a policy typo check is no contract review, a bank letter is checked
+    only when pasted or a legal notice, and "exploit my free time" is no security review.
+  - "Summarize this: … should I take it?" keeps its question; a description with commas typed before pasted code
+    counts; prose with commas is no pasted data.
+  - Switching: switching back by hand on a new chat's page holds for that message; a held Enter always gets "press
+    Enter again", and goes through when a menu is open; "Switched" is no longer wiped at once on Google AI Plus; the
+    badge follows a model picked in the site's own menu.
+  - Quota: "12 בלילה", "8 בבוקר" and "יומיים ו-3 שעות" are read right; "limit of 3 images" is a tool limit.
+  - Both models retrained from the repo, so `npm run check:models` passes again.
 - Other measured sets: heldout10 exact level in balance 54% -> 61%, heldout11 66% -> 71%; hard tasks given a weaker
   model 3 -> 5 of 30 and 12 -> 15 of 53 (`npm run eval:level`).
 

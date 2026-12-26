@@ -25,7 +25,7 @@ The lesson I'd bring to any team: my first word lists scored 96% on the messages
 | Question | Answer (1.0.22) |
 |---|---|
 | Does it read the task right? | **78%** on 238 fresh messages, on the first run. A fix round the same day, informed by that result, brought it to 84%, so 84% is a validation number, not a clean one. |
-| Does it pick the right level? | **82-90%** exact, per site and mode, on 600 cases from 20 writers, on the first run (target 85%: met in 6 of 9 cells; 3 are below it: Gemini best fit and balance at 82%, Gemini savings at 84%, Claude savings at 83%). 1.0.21 scored 59-84% on the same cases. |
+| Does it pick the right level? | **82-90%** exact, per site and mode, on 600 cases from 20 writers, on the first run (target 85%: met in 6 of 9 cells; 3 are below it: Gemini best fit and balance at 82%, Gemini savings at 84%, Claude savings at 83%). 1.0.21 scored 59-84% on the same cases. After the safety fixes from a 20-agent QA, a second (no longer clean) run gives 81-89%. |
 | Does it under-power hard tasks? | The suggestion is at least as strong as needed for **90-94%** of badges. The miss that matters: on hard tasks, a weaker model in 15 of 53 (heldout11) and 5 of 30 (heldout10), up from 12 and 3 in 1.0.21. **This fails the release guardrail** (at most 5%), which is why 1.0.22 is not going to the store. |
 | Does it break your chat? | **1,320** automated runs in a real Chrome, on pages that copy each site's picker: the text you typed never changed, and Claude was never clicked. Latest run: all 161 due switches made (1.0.22). |
 | Privacy | One permission (`storage`) and no network code. Tests check that nothing is sent. |
@@ -99,7 +99,7 @@ flowchart LR
 
 ## How each release is checked
 
-1. **Unit and page tests** (`npm test`, 107 tests): the pipeline, plus each site's picker and badge in jsdom. Every bug found by a person or an agent gets a test that fails before the fix.
+1. **Unit and page tests** (`npm test`, 111 tests): the pipeline, plus each site's picker and badge in jsdom. Every bug found by a person or an agent gets a test that fails before the fix.
 2. **Accuracy sets** (`npm run eval`, `npm run eval:level`): labeled message sets, each committed before its first run. Which sets are clean, which are validation and which only guard against regressions is in [docs/MEASUREMENT.md](docs/MEASUREMENT.md).
 3. **Agent rounds**: AI agents act as users and write scenarios that run in a real Chrome against pages copying each site's picker (`tools/switch-harness.mjs`).
 4. **Reviews**: agents read the code looking for bugs, and a separate security and privacy review checks every promise in the privacy policy against the code.

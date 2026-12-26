@@ -215,7 +215,12 @@
   }
   // Only the keys this script reads; the listener goes with teardown (store review).
   const KEYS = ['settings', 'quota', 'corrections', 'locked', 'seen'];
-  const onStorage = (changes, area) => { if (area === 'local' && KEYS.some((k) => k in changes)) load().then(schedule); };
+  // Not while a switch runs or its message shows: a lock noted by the switch itself wiped "Switched" at once (QA 20, 26
+  // Dec, Google AI Plus); the check 2.5 s after the message picks the change up.
+  const onStorage = (changes, area) => {
+    if (area !== 'local' || !KEYS.some((k) => k in changes)) return;
+    load().then(() => { if (!state.switching && Date.now() - (state.switchEndAt || 0) > 2600) schedule(); });
+  };
   chrome.storage.onChanged.addListener(onStorage);
 
   // ---------- badge (badge.js) ----------
@@ -583,6 +588,8 @@
     if (autoSpent(decision.target) || state.switching || !getKnownPicker()) return;
     const chat = chatKey();
     if (state.autoOff[chat] && !LANDING.test(chat)) return;
+    // Switched back by hand on a new chat's page: not again in this message, even one level up (QA 20, 26 Dec).
+    if (state.landingUndo && state.landingUndo === chat) return;
     const ig = state.ignored[chat];
     if (ig && ig.id === decision.target.id && ig.n >= 3) return;
     const cur = currentOption();
@@ -608,7 +615,7 @@
       if (chatKey() !== chat || textOf(getInput()).trim() !== draft || !draft) return;
       if (!force && Date.now() - state.lastKeyAt < AUTO_WAIT - 100) return;
       // A menu is open (AIdeal's or the site's): wait for it to close rather than drop the switch.
-      if (state.menuOpen || document.querySelector('[aria-haspopup][aria-expanded="true"]')) { if (!force) { autoTimer = setTimeout(fire, 800); pendingFire = () => fire(true); } return; }
+      if (state.menuOpen || document.querySelector('[aria-haspopup][aria-expanded="true"]')) { if (!force) { autoTimer = setTimeout(fire, 800); pendingFire = () => fire(true); } else flash('warn', S.sendAgain); return; }
       state.autoDone = true;
       state.autoLevel = d.target.level;
       const ok = await runSwitch(d.target);
@@ -617,7 +624,9 @@
       // message, so it went out on the weaker model).
       else if ((lastSwitch() || {}).stopped) { state.autoDone = false; state.autoLevel = null; }
       const r = switchResult(ok, S.autoSwitched(d.target.name));
-      flash(r.cls, force && ok && !r.text.includes(S.sendAgain) ? r.text + ' · ' + S.sendAgain : r.text);
+      // A held send always gets "press Enter again", whether the switch worked or not (QA 20, 26 Dec: a failed switch
+      // swallowed the Enter with no word).
+      flash(r.cls, force && !r.text.includes(S.sendAgain) ? r.text + ' · ' + S.sendAgain : r.text);
       setTimeout(schedule, 2500);
     };
     autoTimer = setTimeout(fire, AUTO_WAIT);
@@ -637,7 +646,7 @@
   }
   async function runSwitch(target) {
     if (state.switching) return state.switching;
-    state.switching = switchTo(target).finally(() => { state.switching = null; });
+    state.switching = switchTo(target).finally(() => { state.switching = null; state.switchEndAt = Date.now(); });
     return state.switching;
   }
 
@@ -811,6 +820,8 @@
   // A due automatic switch that hasn't run yet: hold this send, switch now, and ask for Enter again.
   function holdForSwitch(e) {
     if (!pendingFire || state.switching) return false;
+    // A menu is open: the switch can't run now, so the send goes through rather than being swallowed (QA 20).
+    if (state.menuOpen || document.querySelector('[aria-haspopup][aria-expanded="true"]')) return false;
     evaluate();
     const go = pendingFire;
     if (!go) return false;
@@ -918,6 +929,14 @@
     else {
       const box = getInput();
       if (box && muts.some((m) => m.target === box || box.contains(m.target))) schedule();
+      // A model picked in the site's own menu: the badge follows it, instead of keeping the old advice until the next
+      // key (QA 20, 26 Dec). At most twice a second, and not while AIdeal switches.
+      else if (box && !state.switching && Date.now() - (state.pickerCheckedAt || 0) > 500 && textOf(box).trim()) {
+        state.pickerCheckedAt = Date.now();
+        const cur = currentOption();
+        const id = cur ? cur.id : null;
+        if (id !== state.pickerSeen) { const had = state.pickerSeen !== undefined; state.pickerSeen = id; if (had && Date.now() - (state.switchEndAt || 0) > 2600) schedule(); }
+      }
     }
     for (const m of muts) for (const n of m.addedNodes) if (n instanceof Element) pending.push(n);
     if (pending.length > 500) pending = pending.slice(-500);

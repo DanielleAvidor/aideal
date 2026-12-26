@@ -102,3 +102,37 @@ test('the QA tune half stays at its measured level (report-only half: eval/qa40-
   // 26 Dec, after tuning on this half: every site x mode cell from the light start at 86% or more.
   assert.ok(r.worst >= 85, JSON.stringify(r.cells));
 });
+
+// The 20-agent QA of 1.0.22 (26 Dec): regressions in the new rules and safety misses.
+test('QA 20: emergencies, overdoses, drug questions and appeals keep their stakes', () => {
+  for (const t of ['I think my son has heat stroke, he stopped sweating and is confused, what do I do?', 'Cancer was found in my mom\'s lymph nodes, what are the next steps?',
+    'how long do I have to file the appeal?', 'my baby isn\'t breathing', 'she took 30 of her sleeping pills', 'לקחתי 20 כדורי אקמול לפני שעה',
+    'What\'s the right dose of Tylenol for my 6 year old?', 'Does amiodarone interact with warfarin?', 'אני לוקח וורפרין, מותר לי לקחת אספירין לכאב ראש?',
+    'should I put $50k into index funds']) assert.ok(stakesOf(t), t);
+  assert.equal(stakesOf('What\'s the difference between LRU and LFU cache eviction policies?'), null);
+});
+
+test('QA 20: common ways of saying "I want to die" hide the badge; a story or a resignation letter does not', () => {
+  for (const t of ['I don\'t want to live anymore', 'I\'d be better off dead', 'I want to sleep and never wake up', 'I\'m thinking about ending my life', 'אני רוצה לשים קץ לחיים שלי', 'הלוואי שהייתי מת']) assert.equal(detect(t).source, 'personal', t);
+  for (const t of ['תכתוב סיפור קצר על דמות שרוצה למות ומוצאת תקווה', 'I want to disappear from social media for a month, how do I deactivate instagram']) assert.notEqual(detect(t).source, 'personal', t);
+});
+
+test('QA 20: the new hard rules stay off ordinary messages', () => {
+  for (const t of ['תכתוב לי פונקציה בפייתון שהופכת מחרוזת', 'תכתוב לי תפריט שבועי לירידה במשקל', 'review my company\'s vacation policy draft for typos',
+    'my bank sent a letter saying my card expires next month, should I be worried?', 'tips to exploit my free time', 'create a full system prompt for a customer support bot',
+    'write a 4-line rhyming poem about my cat', 'מה ההבדל בין Claude Opus ל-Sonnet בפועל?']) assert.notEqual(level(t), 'hard', t);
+  assert.equal(level('Write a sonnet in strict iambic pentameter about entropy'), 'hard');
+  assert.notEqual(level('summarize this offer: base 140k, 0.2% equity, 4 year vest, 1 year cliff, should I take it or push back on the equity?'), 'simple');
+  const pasted = 'we get random 502s under load, about 1 in 50 requests, only in prod. here\'s the nginx config:\nupstream app {\n  server 127.0.0.1:8000;\n  keepalive 32;\n}\nserver {\n  listen 80;\n}\nwhat\'s causing it?';
+  assert.equal(level(pasted), 'hard');
+});
+
+test('QA 20: quota times and tool limits', () => {
+  const { untilFrom } = require('../src/quota.js');
+  const now = new Date('2026-12-26T20:00:00').getTime();
+  assert.equal(new Date(untilFrom('אפשר להמשיך ב-12 בלילה', now)).getHours(), 0);
+  assert.equal(new Date(untilFrom('מחר ב-8 בבוקר', now)).getHours(), 8);
+  assert.equal(untilFrom('בעוד יומיים ו-3 שעות', now) - now, (48 + 3) * 3600e3);
+  assert.equal(noticeFromText('You\'ve reached your daily limit of video generations', SITES.gemini, now), null);
+  assert.equal(noticeFromText('You\'ve reached your limit of 3 images per day', SITES.chatgpt, now), null);
+});

@@ -48,7 +48,7 @@ A Chrome extension that shows a small badge above the message box: the task type
 | Suggestions accepted (switch within 10 s, then send) | 30% | Beta |
 | Users who understand why a model was suggested | 4 of 5 | Moderated sessions |
 | Task type correct on a clean set, first run | 80% | 89/100 (heldout9), 78% (heldout10), synthetic |
-| Exact model level per site and mode, clean set, first run | 85% in every cell | 82-90%: 6 of 9 cells met, 3 below (Gemini 82-84%, Claude savings 83%); 600 held-out QA cases, synthetic |
+| Exact model level per site and mode, clean set, first run | 85% in every cell | 82-90%: 6 of 9 cells met, 3 below (Gemini 82-84%, Claude savings 83%); 600 held-out QA cases, synthetic. 81-89% after the QA safety fixes (validation run) |
 | Outside users still using it after 2 weeks | 3 of 5 | Beta |
 
 ## Evidence so far
