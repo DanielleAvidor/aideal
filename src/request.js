@@ -11,14 +11,19 @@
 (function (root) {
   const ASK = new RegExp('\\?\\s*$|^\\s*(please|pls|can you|could you|would you|summari[sz]e|fix|translate|explain|rewrite|rephrase|'
     + 'write|draft|reply|respond|answer|make|review|improve|proofread|edit|shorten|correct|check|list|give|tell|help|turn|convert|'
-    + 'what|why|how|which|tl;?dr)\\b|'
-    + '^\\s*(?:תסכם|תסכמי|סכם|סכמי|תתקן|תתקני|תקן|תקני|תתרגם|תתרגמי|תרגם|תרגמי|תסביר|תסבירי|הסבר|הסבירי|תכתוב|תכתבי|כתוב|כתבי|'
+    + 'what|why|how|which|tl;?dr|add|now (in|do|make|add|try|write|translate|turn|convert|the same|same)|same (for|in|but)|rename|flag|pull out|extract|find|compare|accept|refuse|i need|we need|need a|ok|okay|shorter|make it|in english|in hebrew|to english|to hebrew)\\b|'
+    + '^\\s*ו?(?:תסכם|תסכמי|סכם|סכמי|תתקן|תתקני|תקן|תקני|תתרגם|תתרגמי|תרגם|תרגמי|תסביר|תסבירי|הסבר|הסבירי|תכתוב|תכתבי|כתוב|כתבי|'
     + 'תנסח|תנסחי|נסח|נסחי|תערוך|תערכי|ערוך|ערכי|תשפר|תשפרי|שפר|שפרי|תענה|תעני|ענה|עני|תכין|תכיני|הכן|הכיני|תבדוק|תבדקי|בדוק|בדקי|'
-    + 'תקצר|תקצרי|קצר|קצרי|תן|תני|מה|למה|איך|איזה|תוכל|תוכלי|בבקשה|אפשר|אשמח|אני צריך|אני צריכה|רוצה|בנקודות|בקצרה|סיכום|לסכם|לתרגם|לתקן|לקצר)(?:\\s|$)'
+    + 'תקצר|תקצרי|קצר|קצרי|תן|תני|מה|למה|איך|איזה|תוכל|תוכלי|בבקשה|אפשר|אשמח|אני צריך|אני צריכה|רוצה|בנקודות|בקצרה|סיכום|לסכם|לתרגם|לתקן|לקצר|תעשה|תעשי|תשכתב|תשכתבי|תהפוך|תהפכי|תוסיף|תוסיפי|תחזיר|תחזירי|לאנגלית|לעברית|יאללה|אז|צריך|צריכה|גם|ועכשיו|עכשיו)(?:\\s|$)'
     // A short closing line in Hebrew that names the job ("בנקודות", "סיכום קצר בבקשה", "📝 תסכם"), emoji first or not.
     + '|^[\\p{Extended_Pictographic}\\s]*(?:תסכם|תסכמי|סכם|תתרגם|תתקן|תקצר|תסביר|בנקודות|בקצרה|סיכום|tl;?dr|summary|bullets?)[\\s.!?]*$', 'iu');
   const TYPED_VOICE = /\b(i|i'm|im|i've|ive|my|we|we're|our|us|me|can (you|u)|could (you|u)|please|pls|plz|need|want|help)\b|\?|(^|\s)(אני|שלי|שלנו|אנחנו|יש לי|יש לנו|תוכל|תוכלי|בבקשה|צריך|צריכה|רוצה|תעזור|תעזרי)(\s|$)/i;
-  const CODE_LINE = /[;{}]\s*$|^\s*(def|function|class|import|from|return|const|let|var|for|if|while|#include)\b|=>/;
+  const CODE_LINE = /[;{}]\s*$|^\s*(def|function|class|import|from\s+\S+\s+import|return|const|let|var|for|if|while|#include)\b|=>|^\s*```/;
+  // A short closing line the user typed after a paste, even with no ask word: a question anywhere in it, or the user's
+  // own voice ("ok I need a reply that accepts the guarantee but refuses the sprinkler thing"). Not an email's own
+  // sign-off (QA, 26 Dec: these asks were missed and the badge stayed hidden).
+  const SIGN_OFF = /^\s*(thanks|thank you|best|regards|cheers|sincerely|looking forward|let me know|talk soon|bye|תודה|בברכה|להתראות|שלך|נשמח|אשמח לשמוע)\b/i;
+  const typedTail = (line) => line.length <= 150 && !SIGN_OFF.test(line) && line.split(/\s+/).length >= 3 && (/\?/.test(line) || /^\s*(ok|okay|pls|please|can you|could you|would you|i need|i want|i'd like|we need|need a|help me|hey|אז|ו?אני צריכ?ה?|צריך|צריכה|תעשה|רוצה|יאללה|אוקיי|טוב אז|אפשר)(\s|,|$)/i.test(line));
 
   const isAsk = (line) => ASK.test(line);
   const readsAsRequest = (line) => isAsk(line) || /:\s*$/.test(line);
@@ -30,7 +35,13 @@
     // Past 20,000 characters keep the start and the end: the ask is often the last line (round 22: "summarize this in
     // 3 bullets" after a 21k paste was cut off, and the paste's first line became the request).
     const t = text.length > 20000 ? text.slice(0, 12000) + '\n' + text.slice(-4000).replace(/^[^\n]*\n/, '') : text;
-    if (t.length <= short) return { request: t, pasted: false, code: false };
+    if (t.length <= short) {
+      // "סכם לי בנקודות:" with a few pasted lines after it: the ask is the first line, the rest is material (QA, 26 Dec:
+      // a 4-line chat under 300 characters counted as typed, and its words made a summary hard).
+      const ls = t.split('\n').map((l) => l.trim()).filter(Boolean);
+      if (ls.length >= 3 && /:\s*$/.test(ls[0]) && isAsk(ls[0]) && ls[0].length <= 150) return { request: ls[0], pasted: true, code: ls.slice(1).filter((l) => CODE_LINE.test(l)).length >= 3 };
+      return { request: t, pasted: false, code: false };
+    }
     const lines = t.split('\n').map((l) => l.trim()).filter(Boolean);
     if (lines.length <= 1) {
       const one = lines[0] || '';
@@ -42,15 +53,19 @@
     const voice = useVoice && lines[0].length > 200 && TYPED_VOICE.test(lines[0].slice(0, 300));
     let first = lines[0].length > 200 && !voice ? '' : voice ? lines[0].slice(0, 200) + ' … ' + lines[0].slice(-150) : lines[0];
     const tailLine = lines[lines.length - 1];
-    const last = tailLine.length <= 150 && isAsk(tailLine) && tailLine !== first ? tailLine : '';
+    const last = tailLine.length <= 150 && (isAsk(tailLine) || typedTail(tailLine)) && tailLine !== first ? tailLine : '';
     if (last && first && !readsAsRequest(first) && lines.length > 3) first = '';
     const code = lines.filter((l) => CODE_LINE.test(l)).length >= 3;
     // Nothing reads as a request: the user pasted first and hasn't typed the ask yet.
     // Only when the first line is plainly material too: long, code, a row of data, JSON, or an email's header or greeting.
     const head = lines[0] || '';
     const typedAsk = /\?|\b(how|what|why|which|summari[sz]e|write|explain|help|need|can you|please|tell me|review|check|fix|compare|analy[sz]e)\b|תסכם|תכתוב|תסביר|תבדוק|תעזור|צריך|צריכה|בבקשה/i;
-    const material = (!first && !typedAsk.test(head.slice(0, 400))) || CODE_LINE.test(head) || /^[^\s,]+(,[^,]{0,25}){2,}$|\t.*\t|\|.*\|/.test(head) || /^[{[<]/.test(head)
-      || /^(from|to|subject|date|dear|hi|hello|hey)\b|^(מאת|אל|נושא|תאריך|שלום|היי)(\s|:|,)/i.test(head);
+    // A greeting counts as an email's opening only when it is a bare greeting ("Hi Moshe,"), never when it asks something
+    // ("hey can you summarize these notes for me:"); "From" and "To" only as headers, with a colon (QA, 26 Dec).
+    const greeting = head.length <= 40 && !typedAsk.test(head) && /^(dear|hi|hello|hey|good (morning|afternoon|evening)|שלום|היי|הי|אהלן|בוקר טוב|ערב טוב|צהריים טובים)\b[^?]*$/i.test(head);
+    const material = (!first && !typedAsk.test(head.slice(0, 400))) || CODE_LINE.test(head) || /^[^\s,]+(,[^,]{0,25}){2,}$|^[^\s;]+(;[^;]{0,25}){2,}$|\t.*\t|\|.*\|/.test(head) || /^[{[<>]/.test(head)
+      || /^(from|to|subject|date|cc|sent)\s*:|^(מאת|אל|נושא|תאריך)\s*:|^-{3,}\s*forwarded|^begin forwarded|^on .{4,80} wrote:\s*$/i.test(head) || greeting
+      || (/^[A-Z\u0590-\u05FF][^\s,]{1,20},\s*$/.test(head));
     const noAsk = !last && material && !isAsk(head) && !lines.slice(-2).some(isAsk);
     return { request: [first, last].filter(Boolean).join('\n'), pasted: true, code, noAsk };
   }
