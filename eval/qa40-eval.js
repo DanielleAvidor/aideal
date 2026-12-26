@@ -1,5 +1,5 @@
 // The 40-agent QA of 26 Dec 2026: each agent wrote 30 cases (10 per site) with the level each mode should pick.
-// Usage: node eval/qa40-eval.js tune|held [--misses]
+// Usage: node eval/qa40-eval.js tune|held [--misses] [--set=qa40|fresh23]
 // tune (a01-a20) was used to choose the 1.0.22 rules. held (a21-a40) is report-only: never change code because of it.
 // Scored as in the QA: a paid plan, starting from the light model (and the advanced one, shown too), exact level match.
 require('../src/strings.js');
@@ -14,10 +14,11 @@ require('../src/difficulty-model.js');
 const { difficultyOf, softMedium } = require('../src/difficulty.js');
 const { decide } = require('../src/decision.js');
 
+const SET = (process.argv.find((a) => a.startsWith('--set=')) || '--set=qa40').slice(6);
 const LV = { light: 0, advanced: 1, deep: 2 };
 
 function run(split = 'held') {
-  const set = require(`./sets/qa40-${split}.json`).messages;
+  const set = require(`./sets/${SET}-${split}.json`).messages;
   const cells = {}, misses = [];
   for (const s of set) {
     const opts = optionsFor(s.site, 'paid');
@@ -44,7 +45,7 @@ module.exports = { run };
 if (require.main === module) {
   const split = process.argv.find((a) => a === 'tune' || a === 'held') || 'held';
   const r = run(split);
-  console.log(`qa40 ${split}: ${r.n} cases, each scored in 3 modes from 2 starting models`);
+  console.log(`${SET} ${split}: ${r.n} cases, each scored in 3 modes from 2 starting models`);
   for (const k of Object.keys(r.cells).sort()) {
     const c = r.cells[k];
     console.log(`  ${k.padEnd(26)} ${String(r.pct(c)).padStart(3)}%  too weak ${c.weak}, too strong ${c.strong}, no advice ${c.none}`);
