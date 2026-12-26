@@ -162,6 +162,13 @@ try {
       await opt.click(`input[name=pref][value=${s.preference || 'balance'}]`);
       await new Promise((x) => setTimeout(x, 400));
       r.toggle = await opt.evaluate(async () => ({ shown: document.getElementById('autoOn').checked, saved: !!((await chrome.storage.local.get('settings')).settings || {}).autoSwitch }));
+      // The click on the settings page can land before the page has drawn its controls (seen when several Chromes run
+      // at once): then the settings are written directly, and the result says so.
+      if (r.toggle.saved !== !!s.autoSwitch) {
+        r.toggleRetried = true;
+        await opt.evaluate(async (s) => { const cur = (await chrome.storage.local.get('settings')).settings || {}; await chrome.storage.local.set({ settings: Object.assign({}, cur, { autoSwitch: !!s.autoSwitch, preference: s.preference || 'balance' }) }); }, s);
+        r.toggle = await opt.evaluate(async () => ({ shown: document.getElementById('autoOn').checked, saved: !!((await chrome.storage.local.get('settings')).settings || {}).autoSwitch }));
+      }
       const f = fixture(s);
       const page = await browser.newPage();
       if (s.viewport) await page.setViewport(s.viewport);
@@ -179,6 +186,14 @@ try {
       for (let k = 0; k < lines.length; k++) {
         if (k) { await page.keyboard.down('Shift'); await page.keyboard.press('Enter'); await page.keyboard.up('Shift'); }
         await page.keyboard.type(lines[k], { delay: 1 });
+      }
+      if (s.trace) {
+        r.trace = [];
+        for (let k = 0; k < 24; k++) {
+          const b0 = await badge(page);
+          r.trace.push([k * 250, b0.text.slice(0, 50), await page.evaluate((sel) => { const a = document.activeElement; return (a ? a.tagName + (a.id ? '#' + a.id : '') + (a.getAttribute('role') ? '[' + a.getAttribute('role') + ']' : '') : '-') + ' | ' + document.querySelector(sel).textContent.trim(); }, f.picker)]);
+          await new Promise((x) => setTimeout(x, 250));
+        }
       }
       if (s.typeDuring || s.pasteDuring) {
         // Wait for the site's menu to open (the switch has started), then keep typing or paste.
