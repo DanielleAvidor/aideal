@@ -1,14 +1,15 @@
-# AIdeal 1.0.22 – Chrome Web Store submission package
+# AIdeal 1.0.23 – Chrome Web Store submission package
 
-**Do not submit 1.0.22.** Version 1.0.17 was submitted on 25 Dec 2026 (unlisted) and is in review. 1.0.22 failed the
-release guardrail (more hard tasks got a too-weak model), so the next store update is 1.0.23. The texts below are kept
-current with the code so they are ready for that submission.
+**Do not submit 1.0.23.** Version 1.0.17 was submitted on 25 Dec 2026 (unlisted) and is in review. 1.0.22 and 1.0.23
+fail the release guardrail (too many hard tasks get a too-weak model: 11 of 97 on the fresh set in 1.0.23, limit 5%), so
+the next store update waits for a version that passes it. The texts below are kept current with the code so they are
+ready for that submission.
 
 Opening the developer account, paying the one-time fee, accepting the developer agreement and pressing Submit are the
 owner's steps.
 
 ## Package
-- Upload: `dist/aideal-v1.zip`, built with `npm run build` (manifest at the root, version 1.0.22).
+- Upload: `dist/aideal-v1.zip`, built with `npm run build` (manifest at the root, version 1.0.23).
 - The store takes the name ("AIdeal"), the summary and the icon from `manifest.json`.
 
 ## Store listing tab

@@ -2,6 +2,36 @@
 
 Each release lists what changed for users first. Before a release, run `docs/LIVE-CHECK.md` and note the result here.
 
+## 1.0.23 (26 Dec 2026)
+
+Measured on a new set: 20 agents wrote 600 cases without seeing the code, all committed before any run. Changes were
+chosen on half of the writers (b01-b10); the other half (b11-b20) is report-only (`npm run eval:fresh23`). On that half,
+hard tasks given less than deep thinking fell from 19 to 11 of 97, and exact level per site and mode is 64-85% (1.0.22:
+63-81%). Both are still short of the release guardrail (at most 5%) and the 85% target, so this version is not for the
+store either.
+
+- Typing or pressing Ctrl+V while an automatic switch runs keeps every character, in order. Before, a site menu that
+  handed focus back to its button after closing could swallow the next letters, and a paste went into the menu.
+- A long ask typed before pasted code, or after a pasted text, is read as the request. Before, it was dropped and the
+  badge waited for an ask that was already there. A short plain ask under pasted code or data ("sort by revenue",
+  "refactor this", "תמיין לפי הכנסות") is read too.
+- Fewer hard tasks get a weaker model: the difficulty model was retrained with the tune halves of the two 26 Dec QA
+  sets. A summary of a paste is hard only for a reason in the ask (a contract to check, why sources disagree).
+- In a narrow window (half a laptop screen, zoom 200%) the badge wraps onto two lines instead of running off the screen.
+- After the extension is updated, a tab that was open says "AIdeal was updated. Refresh this page to keep using it here"
+  instead of going quiet.
+- "Why this suggestion?" says whether the plan was chosen in settings, found on the site or assumed, and keeps model
+  names in order in Hebrew.
+- The settings page shows the plans found right after "Turn on AIdeal", and a hand-picked plan the account label has
+  since replaced shows as Automatic. An old account label no longer beats what the picker and menu show today.
+- A ChatGPT limit on a model ("the Plus plan limit for GPT-6.2 Sol") covers all its levels; "My quota ran out" on Claude
+  marks every Claude model, since they share one limit.
+- Options shown locked, the plan read from the site and quota marks are deleted once they expire (3 days, 30 days, and
+  when the limit resets), as the privacy policy says. The English policy now says when the account label replaces a
+  plan picked by hand.
+- "Best fit" in settings says when it differs from Balance.
+- "לגמור את הכל הכי מהר" in a scheduling question no longer hides the badge as distress.
+
 ## 1.0.22 (26 Dec 2026)
 
 From a QA round with 40 agents: each wrote 30 cases (10 per site) with the level each mode should pick, and checked

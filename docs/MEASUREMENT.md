@@ -14,16 +14,17 @@ Every message in every set was written by AI models: separate Claude sessions th
 
 ## The sets
 
-| Set | Size | Written and labeled by | Status today | Task type (1.0.22) |
+| Set | Size | Written and labeled by | Status today | Task type (1.0.23) |
 |---|---|---|---|---|
 | heldout10 | 238 | 4 Claude sessions; writer + 2 blind labelers | Validation: changed after its first run | 78% first run; 84% now (English 82%, Hebrew 87%) |
 | heldout11 | 240 | Claude sessions; difficulty relabeled by 3 against one rubric | Report-only for model level; difficulty changes in 1.0.19 were chosen after looking at it | used for model level, below |
 | heldout9 | 100 | One Claude session; one labeler | Validation: 89/100 on its first run (22 Dec), later runs are regression checks | 93/100 |
 | heldout8 | 90 | Independent writer; 2 labelers agreed on all 90 | Validation | 79/90 on its first run, 79/90 now |
-| heldout5-7 | 158 | Independent labelers; heldout6 adversarial | Validation; measured in several rounds | 39/48, 38/50, 56/60 |
-| heldout3-4 | 88 | | Guided earlier rounds; regression only | 34/40, 43/48 |
-| Agents set | 600 | 50 Claude sessions wrote, 50 others labeled 3 times | Split by writer: 300 for tuning, 300 held out | 74% on the held-out 300 |
+| heldout5-7 | 158 | Independent labelers; heldout6 adversarial | Validation; measured in several rounds | 39/48, 38/50, 55/60 |
+| heldout3-4 | 88 | | Guided earlier rounds; regression only | 33/40, 43/48 |
+| Agents set | 600 | 50 Claude sessions wrote, 50 others labeled 3 times | Split by writer: 300 for tuning, 300 held out | 75% on the held-out 300 |
 | QA 40 (qa40) | 1,200 | 40 Claude sessions, each 30 cases with the level each mode should pick | Split by writer: 600 for tuning 1.0.22, 600 held out and committed before their first run | model level, below |
+| Fresh 23 (fresh23) | 600 | 20 Claude sessions, each 30 cases with the level each mode should pick, written without seeing any code or other set | Split by writer: 300 for tuning 1.0.23, 300 held out; all committed (f64654e) before any code ran on them | model level, below |
 | Switch scenarios | 600 | Two rounds of 30 agents | Also used to find bugs, so not held out | 82% (ChatGPT 80%, Claude 80%, Gemini 85%) |
 | Adversarial | 98 | Written from the 15-agent red team's findings | Regression guard | 97/98 acceptable level |
 
@@ -53,7 +54,30 @@ Six of the nine cells reach 85%; Gemini (balance and best fit at 82%, savings at
 The same 600 cases on 1.0.21: 59-84% (best fit 59-63%). Too weak in the held run: 2-15 of 200 per cell, most in
 Claude savings (15). On the tune half, after tuning: 86-91%.
 
-After that run, a 20-agent QA of 1.0.22 found safety misses and new rules firing on ordinary messages ("מחרוזת" read as verse, a policy typo check read as a contract review). Fixing them moved the held half to 81-89% (5 of 9 cells at 85%). That second run is a validation number: the clean one is the first. 1.0.23 is measured on a new set.
+After that run, a 20-agent QA of 1.0.22 found safety misses and new rules firing on ordinary messages ("מחרוזת" read as verse, a policy typo check read as a contract review). Fixing them moved the held half to 81-89% (5 of 9 cells at 85%). That second run is a validation number: the clean one is the first. 1.0.23 is measured on a new set, below.
+
+## Model level for 1.0.23: a new set (fresh23)
+
+On 26 Dec, 20 more Claude sessions wrote 600 new cases in the same format, in 20 new fields, without seeing the code,
+the rubric's earlier sets or each other's work. All 600 were committed (f64654e) before any code ran on them. Writers
+b01-b10 (`eval/sets/fresh23-tune.json`) are the tune half; b11-b20 (`eval/sets/fresh23-held.json`) are held out and
+report-only. Changes were chosen on a 2-fold check by writer inside the tune half: hard tasks given less than deep
+thinking 10 to 3 of 100, exact level 78% to 81%.
+
+Exact level on the held half (`npm run eval:fresh23`), paid plan, light start:
+
+| Site | Best fit | Balance | Savings | 1.0.22 (same cases) |
+|---|---|---|---|---|
+| ChatGPT | 75% | 75% | 75% | 75-75% |
+| Claude | 64% | 64% | 67% | 63-67% |
+| Gemini | 84% | 84% | 85% | 81% |
+
+One of nine cells reaches 85%. Hard tasks given less than deep thinking in balance: **11 of 97** (1.0.22: 19). The
+first run of the retrained model gave 12 of 97; the final number comes after two small fixes to reading the request
+(a long ask before code, a short ask under code or data), which were found on the tune half. The gap between the tune
+half (3 of 100 on the 2-fold check) and the held half (11 of 97) says the difficulty model still does not carry well to
+new writers, and that is where the next work goes. Most held misses are a stronger model than needed (Claude: 28 too
+strong, 4 too weak).
 
 ## Model level (is the suggested model strong enough?)
 
@@ -66,11 +90,12 @@ After that run, a 20-agent QA of 1.0.22 found safety misses and new rules firing
 | Within one level | 98% (96%) | 98% (95%) |
 | Weaker than needed | 10% (9%) | 6% (5%) |
 | **Hard tasks given a weaker model** | **15 of 53** (12) | **5 of 30** (3) |
+| Hard tasks given a weaker model, 1.0.23 | 13 of 53 | 3 of 30 |
 | Misses that are one step stronger | 59% (65%) | 79% (78%) |
 
 For scale: a random guess is right 33% of the time, always giving the most common level 45-49%, and the labelers agree with each other on 90-94%. `npm run eval:heldout10` reports 57% exact on heldout10 instead of 61% because it uses the original labels rather than the rubric relabels.
 
-**The trade-off I chose.** The recommendation leans strong on purpose: a weak answer to a hard task costs more than a strong answer to an easy one. Every attempt to cut "stronger than needed" raised "weaker than needed" almost one for one. The number to watch is the hard-task row. 1.0.22 cut "stronger than needed" and paid for it there: 12 to 15 of 53 on heldout11 and 3 to 5 of 30 on heldout10. That is the main open gap, and it fails the release guardrail (at most 5%), so 1.0.22 is not going to the store. 1.0.23 has to fix it and will be measured on a new set written before any tuning.
+**The trade-off I chose.** The recommendation leans strong on purpose: a weak answer to a hard task costs more than a strong answer to an easy one. Every attempt to cut "stronger than needed" raised "weaker than needed" almost one for one. The number to watch is the hard-task row. 1.0.22 cut "stronger than needed" and paid for it there: 12 to 15 of 53 on heldout11 and 3 to 5 of 30 on heldout10. That is the main open gap, and it fails the release guardrail (at most 5%), so 1.0.22 is not going to the store. 1.0.23 retrained the difficulty model on the tune halves of the two QA sets and lowered the bar for "hard" again: 19 to 11 of 97 on the new set's held half, 15 to 13 on heldout11, 5 to 3 on heldout10. Still above 5%, so 1.0.23 is not going to the store either.
 
 ## Difficulty
 
@@ -88,6 +113,7 @@ End to end on heldout9 (Claude, balance): 9 of 92 recommendations too weak (1 of
 - 600 scenarios on 1.0.17: every due switch made, the typed text never changed, Claude never clicked.
 - 360 scenarios on 1.0.21: 160 of 162 due switches made (one missed on ChatGPT, one on Gemini), zero page errors, the typed text never changed, Claude 120 of 120 recommend-only.
 - The same 360 on 1.0.22: all 161 due switches made, zero page errors, the typed text never changed, Claude 120 of 120 recommend-only. In one Gemini run the switch was made but the badge then read "Helium fits" instead of saying it had switched; after the QA fixes, the same 360 again: all 161 made, each with its "switched" message.
+- 1.0.23, with pickers that move focus as the live sites do (into the menu when it opens, back to its button when it closes): 300 standard scenarios, every due automatic switch made with its message (68 of 68), every Switch press moved the picker (43 of 43), the typed text never changed, Claude 88 of 88 recommend-only. 16 more runs typed or pasted (Ctrl+V) while the menu was open: 16 of 16 kept every character in order; on 1.0.22, 2 of 16 did.
 
 ## Safety re-tests
 
