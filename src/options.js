@@ -182,8 +182,11 @@ async function renderPage() {
     const found = document.createElement('span');
     const sp0 = seenPlan(key), rec = seenAll[key] || {};
     const days = Math.max(0, Math.floor((Date.now() - (rec.planAt || Date.now())) / 864e5));
-    // The account label wins over a plan picked by hand (content.js planOf); a menu or picker guess does not.
-    const shown = sp0 && (rec.from === 'account' || !s.plans[key]) ? T.foundOn(nameOf(sp0), days) : s.plans[key] ? T.pickedNote(nameOf(s.plans[key])) : T.notFound;
+    // A plan picked by hand holds while the account label hasn't changed since (sites.js choiceHolds, as in
+    // content.js planOf); otherwise the label wins. A menu or picker guess never beats a pick.
+    const labelPlan = sp0 && rec.from === 'account' ? sp0 : null;
+    const holds = globalThis.AIdeal && globalThis.AIdeal.choiceHolds ? globalThis.AIdeal.choiceHolds(s, key, labelPlan) : !!s.plans[key];
+    const shown = s.plans[key] === 'none' ? T.none : holds ? T.pickedNote(nameOf(s.plans[key])) : sp0 && (labelPlan || !s.plans[key]) ? T.foundOn(nameOf(sp0), days) : s.plans[key] ? T.pickedNote(nameOf(s.plans[key])) : T.notFound;
     found.className = 'found' + (sp0 || s.plans[key] ? ' ok' : '');
     found.textContent = shown;
     label.append(found);
@@ -211,7 +214,15 @@ async function renderPage() {
     sel.addEventListener('change', async () => {
       const cur = await getSettings();
       const plans = Object.assign({}, cur.plans, { [key]: sel.value });
-      await save({ plans });
+      // What the account label said when this was picked: the pick holds until the label changes (choiceHolds).
+      const planBasis = Object.assign({}, cur.planBasis);
+      if (sel.value) planBasis[key] = (rec.from === 'account' && seenPlan(key)) || ''; else delete planBasis[key];
+      await save({ plans, planBasis });
+      // The "Found" / "Picked by hand" line follows the menu at once (QA, 26 Dec: it kept the old plan).
+      const label2 = rec.from === 'account' ? seenPlan(key) : null;
+      const holds2 = globalThis.AIdeal && globalThis.AIdeal.choiceHolds ? globalThis.AIdeal.choiceHolds({ plans, planBasis }, key, label2) : !!sel.value;
+      found.textContent = sel.value === 'none' ? T.none : holds2 ? T.pickedNote(nameOf(sel.value)) : seenPlan(key) ? T.foundOn(nameOf(seenPlan(key)), days) : T.notFound;
+      found.className = 'found' + (sel.value || seenPlan(key) ? ' ok' : '');
       // The note about missing plans goes as soon as the last one is chosen (round 23: it stayed until a reload).
       $('planMissing').hidden = SITES.every(([k]) => plans[k] || seenPlan(k));
     });
@@ -248,7 +259,11 @@ async function renderPage() {
   // Models by the names the badge uses, not internal ids ("think", "xhigh"); bug sweep, 23 Dec.
   const SITE_OPTS = (globalThis.AIdeal && globalThis.AIdeal.SITES) || {};
   // Named as the user's plan names them ("6.2 Sol Light" on Plus), not by the generic list (bug hunt, 24 Dec).
-  const planFor = (site) => (seenAll[site] && seenAll[site].from === 'account' && seenAll[site].plan) || s.plans[site] || (seenAll[site] && seenAll[site].plan) || 'paid';
+  const planFor = (site) => {
+    const label = seenAll[site] && seenAll[site].from === 'account' ? seenPlan(site) : null;
+    if (globalThis.AIdeal && globalThis.AIdeal.choiceHolds && globalThis.AIdeal.choiceHolds(s, site, label) && s.plans[site] !== 'none') return s.plans[site];
+    return label || (s.plans[site] !== 'none' && s.plans[site]) || seenPlan(site) || 'paid';
+  };
   const optName = (site, id) => {
     const list = globalThis.AIdeal && globalThis.AIdeal.optionsFor ? globalThis.AIdeal.optionsFor(site, planFor(site)) : [];
     const o = list.find((x) => x.id === id) || (SITE_OPTS[site] && SITE_OPTS[site].options.find((x) => x.id === id));

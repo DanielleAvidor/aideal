@@ -54,9 +54,15 @@
   const accountSeen = () => !!(state.seen && state.seen.from === 'account' && seenPlan());
   // The account label wins over the plan chosen in settings too: a plan picked once goes out of date when the user
   // upgrades or cancels, and the label is read again every visit (user request, 24 Dec: "it should know by itself").
-  const planOf = () => (accountSeen() ? state.seen.plan : null)
-    || (state.settings && state.settings.plans[siteKey])
-    || [pickerPlan, seenPlan()].filter(Boolean).sort((a, b) => planRank(b) - planRank(a))[0] || 'free';
+  // A plan picked by hand wins while the label hasn't changed since it was picked, and "Not used" always wins
+  // (sites.js choiceHolds; QA, 26 Dec).
+  const planOf = () => {
+    const label = accountSeen() ? state.seen.plan : null;
+    if (A.choiceHolds(state.settings, siteKey, label)) return state.settings.plans[siteKey];
+    return label || (state.settings && state.settings.plans[siteKey])
+      || [pickerPlan, seenPlan()].filter(Boolean).sort((a, b) => planRank(b) - planRank(a))[0] || 'free';
+  };
+  const notUsed = () => !!(state.settings && state.settings.plans && state.settings.plans[siteKey] === 'none');
   // Reads the plan word next to the account name (sites.js accountPlan). Nothing else on the page is read for it.
   function planFromPage() {
     const ap = SITE.accountPlan;
@@ -80,7 +86,7 @@
   }
   let accountCheckedAt = 0, planReadHere = false;
   async function notePlanFromPage() {
-    if (!alive() || Date.now() - accountCheckedAt < 5000) return;
+    if (!alive() || notUsed() || Date.now() - accountCheckedAt < 5000) return;
     accountCheckedAt = Date.now();
     const plan = planFromPage();
     if (!plan || (accountSeen() && state.seen.plan === plan && Date.now() - state.seen.planAt < 864e5)) return;
@@ -106,6 +112,11 @@
   const readPlan = () => notePlanNow().then(() => { planReadHere = accountSeen() || (!SITE.accountPlan && !!pickerPlan && !!seenPlan()); });
   function inferPlan(label) {
     if (!label || (state.settings && state.settings.plans[siteKey]) || pickerPlan) return;
+    // A model the free plan doesn't have ("6.2 Sol Light" on ChatGPT) means a paid plan, whatever the level word says:
+    // "Light" alone reads as Free's Instant, so a Plus account was taken for Free and offered 5.6 Luna (QA, 26 Dec).
+    const named = A.modelInLabel(siteKey, label);
+    const freeModels = A.optionsFor(siteKey, 'free').map((x) => x.model && A.shortModel(x.model)).filter(Boolean);
+    if (named && (SITE.currentModels || []).includes(named) && freeModels.length && !freeModels.some((f) => A.sameModel(named, f))) { pickerPlan = 'paid'; return; }
     // The option the label names, and the smallest plan that has it, when the free plan doesn't (Helium means AI Plus
     // on Gemini, not the paid plan with Neon).
     // A label the free plan's own options can read says nothing about the plan: "Thinking" is Think on Free, and
@@ -825,9 +836,13 @@
       // A re-rendered block may hold a short notice inside it.
       else for (const c of [...n.querySelectorAll('*')].slice(0, 300)) if (readable(c) && (c.textContent || '').trim().length <= 200 && !c.firstElementChild) candidates.push(c);
     }
+    // A file the user attached is the user's own words too: its chip sits in the form ("API limit reached -
+    // screenshot.png" marked the model used up and switched; QA, 26 Dec).
+    const FILE_CHIP = '[data-testid*="attachment" i],[data-testid*="file" i],[class*="attachment" i],[class*="file-" i],[class*="upload" i],[aria-label*="attachment" i],[aria-label*="file" i],[aria-label*="קובץ"],[aria-label*="צירוף"]';
+    const FILE_NAME = /\S\.(png|jpe?g|gif|webp|heic|svg|pdf|docx?|xlsx?|csv|tsv|txt|md|json|pptx?|zip|rtf|odt|mp[34]|mov|wav|py|js|ts|html?)\b/i;
     for (const n of candidates) {
       const text = (n.textContent || '').trim();
-      if (!text) continue;
+      if (!text || FILE_NAME.test(text) || (zone && zone.contains(n) && n.closest(FILE_CHIP))) continue;
       const notice = A.noticeFromText(text, SITE, Date.now());
       // Charge the notice to the model it names next to the limit ("limit for High", "Opus limit"), never to a
       // fallback it mentions ("responses now come from Instant", "עברנו ל-Helium"); else to the one in use.

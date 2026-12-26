@@ -222,7 +222,13 @@
         // ...and for a simple task it doesn't push up either, once the current model meets the type's minimum.
         if (difficulty === 'simple' && idx(target.level) > idx(current.level) && idx(current.level) >= idx(min)) return fits();
       }
-      const atLevel = usable.filter((o) => o.level === current.level).sort(byRank(type, currentId));
+      // On a premium option (Extra High, Pro, Fable) under balance or savings, the regular option at the same level is
+      // enough, and moving there is a step down, never "better" (QA, 26 Dec: premium "fit" every hard task, and Extra
+      // High -> High said "Better" and switched by itself under balance).
+      if (pref !== 'best' && current.premium && !target.premium && target.level === current.level && !stakes) {
+        return { state: 'switch', target, reason: 'step_down', lowQuota };
+      }
+      const atLevel = usable.filter((o) => o.level === current.level && (pref === 'best' || !o.premium || o.id === current.id)).sort(byRank(type, currentId));
       const top2 = atLevel.slice(0, 2).map((o) => o.id);
       const sameAsTarget = current.id === target.id;
       // Two options at a level are not automatically a tie (round 22: Neon "fits" a hard task 25 points below Carbon).

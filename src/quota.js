@@ -37,9 +37,12 @@
     // "7.30pm" as well as "7:30 pm" (10-agent review, 23 Dec: it read as 18:00).
     const m12 = t.match(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)\b/);
     // Hebrew afternoon and evening: "2 בצהריים", "8 בערב".
-    const mhe = text.match(/(?:^|\s)(\d{1,2})(?::(\d{2}))?\s*(בצהריים|אחה"צ|אחר הצהריים|בערב|בלילה)/);
+    // "ב-9:30 בערב" and "ב-2 בצהריים" too: the time-of-day word wins over a 24-hour reading (QA, 26 Dec: 9:30 in the
+    // evening read as 9:30 in the morning).
+    const mhe = text.match(/(?:^|\s|ב-?|ב)(\d{1,2})(?::(\d{2}))?\s*(בצהריים|אחה"צ|אחר הצהריים|בערב|בלילה)/);
     const m24 = t.match(/(?:^|[^\d])(\d{1,2}):(\d{2})(?![\d:])/);
     if (m12) { let h = +m12[1] % 12; if (m12[3] === 'pm') h += 12; at = [h, +(m12[2] || 0)]; }
+    else if (mhe && +mhe[1] <= 12) { let h = +mhe[1]; if (h < 12 && !(mhe[3] === 'בלילה' && h < 5)) h += 12; at = [h % 24, +(mhe[2] || 0)]; }
     else if (m24 && +m24[1] < 24) at = [+m24[1], +m24[2]];
     else if (mhe) { let h = +mhe[1]; if (h < 12 && !(mhe[3] === 'בלילה' && h < 5)) h += 12; at = [h % 24, +(mhe[2] || 0)]; }
     else if (/\bnoon\b|(^|\s)(ב)?צהריים/.test(t)) at = [12, 0];
@@ -48,12 +51,12 @@
     const utc = /\b(utc|gmt|z)\b/.test(t);
     // A duration: "in 3 hours", "in 45 minutes", "בעוד שעתיים".
     // "in 2h" and "in 1 hour 30 minutes" too (bug sweep, 23 Dec).
-    const dur = t.match(/\bin (\d+(?:\.\d+)?|an?|one) ?(hours?|hrs?|h|minutes?|mins?|m|days?|d)\b(?:,? (?:and )?(\d+) ?(minutes?|mins?|m)\b)?/) || text.match(/בעוד (\d+|שעה|שעתיים|יומיים|יום) ?(שעות|דקות|ימים)?(?:\s*ו-?\s*(\d+) ?(דקות))?/);
+    const dur = t.match(/\bin (\d+(?:\.\d+)?|an?|one) ?(hours?|hrs?|h|minutes?|mins?|m|days?|d)\b(?:,? (?:and )?(\d+) ?(minutes?|mins?|m)\b)?/) || text.match(/בעוד (?:כ-?\s*)?(\d+|שעה|שעתיים|יומיים|יום) ?(שעות|דקות|ימים)?(?:\s*ו-?\s*(\d+|חצי) ?(דקות)?)?/);
     if (dur && !at) {
       const n = /^(an?|one|שעה|יום)$/.test(dur[1]) ? 1 : /^(שעתיים|יומיים)$/.test(dur[1]) ? 2 : +dur[1];
       const unit = dur[2] || dur[1];
       const ms = /^(min|m$|דק)/.test(unit) ? 60000 : /^(day|d$|ימ|יום|יומ)/.test(unit) ? DAY : HOUR;
-      const extra = dur[3] ? +dur[3] * 60000 : 0;
+      const extra = dur[3] === 'חצי' ? 30 * 60000 : dur[3] ? +dur[3] * 60000 : 0;
       return Math.min(now + n * ms + extra, now + 8 * DAY);
     }
     let dayShift = null;
@@ -132,7 +135,12 @@
       || (site.currentModels || []).some((m) => text.toLowerCase().includes(m));
     if (FEATURE_LIMIT.test(text) && !MODEL_NAMED) return null;
     // "Almost out of usage. Your limits will reset at 6 PM" is a low quota, not a used-up one.
-    if (site.quotaLow && /\b(almost|nearly|running|approaching)\b/i.test(text) && new RegExp(site.quotaLow, 'i').test(text) && !/\b(you've|you have) (reached|hit)\b|limit reached|הגעת|נגמרה/i.test(text)) return { state: 'low', at: now };
+    // A low-quota notice that also says when the limit resets is still low ("You're close to your limit for Neon. It
+    // resets at 2:00 AM", "You have 5 messages left. Your limit will reset at 2 PM"): it was read as used up, and on
+    // Claude a notice that names no model marked every model (QA, 26 Dec). Only words that say the limit was reached
+    // make it used up.
+    const REACHED = /\b(you've|you have) (reached|hit)\b|\blimit reached\b|\bno more (messages|responses)\b|(?<!(almost|nearly|running) )\bout of (free |extra )?(messages|usage)\b|הגעת (למגבלה|למגבלת|למכסה)|נגמרה (לך )?המכסה/i;
+    if (site.quotaLow && new RegExp(site.quotaLow, 'i').test(text) && !REACHED.test(text)) return { state: 'low', at: now };
     if (OUT && OUT.test(text)) {
       // The reset time is read from the whole notice: it often sits in the sentence that also offers an upgrade
       // ("Upgrade to Plus, or try again after 6:41 PM"), which the match above leaves out (round 23).

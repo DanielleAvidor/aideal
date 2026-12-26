@@ -70,16 +70,35 @@
   const DEVICE = /(טלפון|פלאפון|אייפון|סמסונג|אנדרואיד|וואטסאפ|ווטסאפ|ווצאפ|אינסטגרם|פייסבוק|טיקטוק|iphone|android|samsung|whatsapp|instagram|facebook|tiktok)/i;
   const HOW_TO = /(^|\s)(איך|איפה|מה עושים|למה לא|מה עוד|מה לבדוק)(\s|$)|לא מראה|לא עובד|לא מצליח|\bhow (do|can|to)\b|\bwhere (do|is|are)\b|\bnot (working|showing)\b|\bdoesn't work\b/i;
   // A brief for a campaign or a script mentions a video but asks for text: not a media request (10-agent test).
-  const TEXT_BRIEF = /תסריט|קונספט|קמפיין|סלוגן|פוסטים|קופי|\b(script|concept|campaign|brief|slogan|copy|storyboard)\b/i;
+  const TEXT_BRIEF = /תסריט|קונספט|קמפיין|סלוגן|פוסטים|קופי|לוגליין|טריטמנט|תקציר|תקציב|\b(script|concept|campaign|brief|slogan|copy|storyboard|loglines?|treatments?|synops[ie]s|outlines?|budgets?|shot ?list|pitch|alt text|captions?)\b/i;
   // The example model called legal and privacy questions code ("software that logs keystrokes"). Code needs a sign of code.
   const CODE_HINT = /[{};=<>`]|\(\)|\b(code|function|script|bug|error|python|javascript|typescript|java|sql|query|regex|excel|formula|api|json|html|css|git|docker|bash|terminal|postgres|mysql|pandas|react|node|npm|class|method|variable|compile|deploy|server|database|repo|button|screen|layout|scroll|website|web ?page|navbar|font|mobile)\b|קוד|באג|פונקציה|סקריפט|שאילתה|אקסל|נוסחה|גיט|שרת|פייתון/i;
   const IDEA_ASK = /^\s*(?:ו?(?:תן|תני|תנו|תציע|תציעי|הצע|הציעי)(?: לי| לנו)?\s+(?:\S+\s+)?(?:רעיון|רעיונות|הצעה|המלצה))|^\s*(?:(?:can you |could you |pls |please )?(?:give me|suggest|recommend)\s+(?:an? |some |one |a quick |a good )?(?:idea|ideas|suggestion))/i;
   const MEDIA_KIND = [['video', /סרטון|סרטונים|(^|[^\u0590-\u05FF])[והבכלמש]{0,2}סרט(ים)?(?=$|[^\u0590-\u05FF])|וידאו|אנימציה|video|movie|film|animation/i], ['audio', /לחן|מנגינה|קריינות|melody|voice/i]];
   const LONG_VIDEO = /\d+\s*(דק|דקות|דק׳|דק'|min\b|mins\b|minutes?)|תלת[\s-]?מימד|\b3d\b|סרט (שלם|קצר|מלא)|\b(full|short|whole) (movie|film)\b/i;
   function mediaKind(text) { for (const [k, r] of MEDIA_KIND) if (r.test(text)) return k; return 'image'; }
+  // The ask has to be about the picture itself: a making verb with the media word as its object, a few words away at
+  // most ("create an image of", "תכין לי סרטון"). A media word anywhere plus a loose ask word anywhere was not enough
+  // (QA, 26 Dec: "draw two balls without replacement", "Draw up a contract", "tips for photographing sunsets" and
+  // "create a logline for my film" lost their advice).
+  const MEDIA_NOUN_EN = '(?:videos?|movies?|films?|clips?|animations?|images?|pictures?|photos?|logos?|illustrations?|drawings?|portraits?|icons?|avatars?|wallpapers?|melod(?:y|ies)|songs?|voice-?overs?|gifs?|memes?)';
+  const TEXT_WORD_EN = /^(text|alt|captions?|descriptions?|prompts?|titles?|scripts?|posts?|loglines?|treatments?|synops[ie]s|outlines?|budgets?|names?|ideas?|list|plan|brief|copy|tagline|summary|review|critique|story)$/i;
+  const MEDIA_EN = new RegExp('\\b(generate|create|make|render|design|produce|animate|paint|sketch|draw)\\b((?:\\s+[\\w\'-]+){0,4}?)\\s+' + MEDIA_NOUN_EN + '\\b', 'i');
+  const DRAW_THING = /\b(draw|sketch|paint)\s+(?:me\s+|us\s+)?(?:a|an|the|my|some|our)\s+(?!(?:cards?|balls?|marbles?|lines?|conclusions?|comparisons?|distinctions?|parallels?|samples?|numbers?|graphs?|charts?|diagrams?|tables?|plans?|contracts?|budgets?|lists?|map of the)\b)[a-z]/i;
+  const NOUN_FIRST_EN = /^\s*(?:an?\s+)?(?:image|picture|photo|drawing|illustration|logo|video|gif)\s+of\b/i;
+  const MEDIA_NOUN_HE = '(?:סרטון|סרטונים|וידאו|אנימציה|תמונה|תמונות|לוגו|איור|איורים|לחן|מנגינה|קריינות|ציור)';
+  const MEDIA_HE = new RegExp('(?:^|[^\\u0590-\\u05FF])ו?ש?(?:תיצור|תיצרי|ליצור|צור|צרי|תעשה|תעשי|לעשות|תכין|תכיני|להכין|הכן|תפיק|תפיקי|להפיק|תביא|תביאי|תן|תני|רוצה|רוצים|אפשר|תעצב|תעצבי|לעצב|עצב|עצבי|תייצר|תייצרי|לייצר)((?:\\s+[\\u0590-\\u05FF\'"]+){0,2}?)\\s+' + MEDIA_NOUN_HE + '(?=$|[^\\u0590-\\u05FF])');
+  const DRAW_HE = /(^|[^\u0590-\u05FF])ו?ש?(תצייר|תציירי|לצייר|צייר|ציירי)(?=$|[^\u0590-\u05FF])(?!\s+(?:לי\s+)?(?:גרף|טבלה|תרשים|דיאגרמה|מסקנות))/;
+  function mediaObject(t) {
+    const en = t.match(MEDIA_EN);
+    if (en && !(en[2] || '').trim().split(/\s+/).some((w) => TEXT_WORD_EN.test(w) || /^(up|on|from|out|for|about|in)$/i.test(w))) return true;
+    if (DRAW_THING.test(t) || NOUN_FIRST_EN.test(t) || DRAW_HE.test(t)) return true;
+    const he = t.match(MEDIA_HE);
+    return !!(he && !/(צילום|לצילום|לצלם|מצלמ|טיפים|כיתוב|תיאור|כותרת|רעיונות)/.test(he[1] || ''));
+  }
   function mediaRequest(text) {
     const t = (text || '').slice(0, 400);
-    return MEDIA.test(t) && MEDIA_ASK.test(t) && !TEXT_BRIEF.test(t) && !MEDIA_NOT.test(t);
+    return MEDIA.test(t) && MEDIA_ASK.test(t) && mediaObject(t) && !TEXT_BRIEF.test(t) && !MEDIA_NOT.test(t);
   }
 
   // -> { type, confidence, source: 'words' | 'examples' | 'none' | 'media', keys, askModel }
