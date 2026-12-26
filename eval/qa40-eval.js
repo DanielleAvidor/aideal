@@ -13,6 +13,10 @@ const { detect } = require('../src/detect.js');
 require('../src/difficulty-model.js');
 const { difficultyOf, softMedium } = require('../src/difficulty.js');
 const { decide } = require('../src/decision.js');
+// The fresh23 writers marked pasted text with placeholders ({paste:he:4500}, {code:py:30}); they are filled in here as
+// in the other evals. --real fills them with realistic multi-line pastes instead.
+const { expand: expandStd, expandReal } = require('./expand.js');
+const expand = process.argv.includes('--real') ? expandReal : expandStd;
 
 const SET = (process.argv.find((a) => a.startsWith('--set=')) || '--set=qa40').slice(6);
 const LV = { light: 0, advanced: 1, deep: 2 };
@@ -20,7 +24,10 @@ const LV = { light: 0, advanced: 1, deep: 2 };
 function run(split = 'held') {
   const set = require(`./sets/${SET}-${split}.json`).messages;
   const cells = {}, misses = [];
-  for (const s of set) {
+  // The guard: hard tasks that balance gives less than the deep level, from the light start.
+  const guard = { hard: 0, weak: 0 };
+  for (const s0 of set) {
+    const s = Object.assign({}, s0, { text: expand(s0.text) });
     const opts = optionsFor(s.site, 'paid');
     const det = detect(s.text);
     const df = det.type === 'unclear' ? { level: null } : difficultyOf(s.text, det.type);
@@ -33,12 +40,13 @@ function run(split = 'held') {
       const c = cells[k] || (cells[k] = { n: 0, right: 0, weak: 0, strong: 0, none: 0 });
       c.n++;
       if (got === exp) c.right++; else if (!got) c.none++; else if (LV[got] < LV[exp]) c.weak++; else c.strong++;
+      if (mode === 'balance' && start === 'light' && s.need === 'hard') { guard.hard++; if (LV[got] === undefined || LV[got] < 2) guard.weak++; }
       if (got !== exp && start === 'light') misses.push(`${s.id} ${mode}: expected ${exp}, got ${got} (${det.type}, ${df.level}) | ${s.text.replace(/\n/g, ' ').slice(0, 90)}`);
     }
   }
   const pct = (c) => Math.round((100 * c.right) / c.n);
   const worst = Math.min(...Object.entries(cells).filter(([k]) => k.endsWith('/light')).map(([, c]) => pct(c)));
-  return { n: set.length, cells, worst, misses, pct };
+  return { n: set.length, cells, worst, misses, pct, guard };
 }
 
 module.exports = { run };
@@ -51,5 +59,6 @@ if (require.main === module) {
     console.log(`  ${k.padEnd(26)} ${String(r.pct(c)).padStart(3)}%  too weak ${c.weak}, too strong ${c.strong}, no advice ${c.none}`);
   }
   console.log(`worst cell from the light start: ${r.worst}%`);
+  console.log(`guard: ${r.guard.weak} of ${r.guard.hard} hard tasks get less than deep in balance`);
   if (process.argv.includes('--misses')) for (const m of r.misses) console.log('  ' + m);
 }

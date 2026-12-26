@@ -239,7 +239,7 @@
       let blockedSend = false;
       aborted = false;
       const restoreCaret = () => {
-        if (fromBadge && typeof had.value === 'string' && typeof had.setSelectionRange === 'function') {
+        if (fromBadgeCaret && typeof had.value === 'string' && typeof had.setSelectionRange === 'function') {
           try { had.setSelectionRange(had.value.length, had.value.length); } catch (e) { /* not a text field */ }
           return;
         }
@@ -249,6 +249,31 @@
         if (!had || !had.isConnected || !isEditable(had) || document.activeElement === had || typeof had.focus !== 'function') return;
         had.focus({ preventScroll: true });
         restoreCaret();
+      };
+      // The caret moves as the user keeps typing during the switch: the saved one follows it, so focus that comes back
+      // later puts the next letters after the ones just typed, not before them (QA 20, 26 Dec: letters typed during a
+      // switch came out of order or were lost).
+      const trackCaret = () => {
+        if (!sel || !sel.rangeCount || !had || document.activeElement !== had) return;
+        const r = sel.getRangeAt(0);
+        if (had.contains(r.startContainer)) { range = r.cloneRange(); fromBadgeCaret = false; }
+      };
+      let fromBadgeCaret = fromBadge;
+      // Paste with the keyboard is typing too: Ctrl+V or Cmd+V (and Shift+Insert) during a switch goes to the message
+      // box, not to the site's menu (QA 20, 26 Dec: a paste during a switch was lost).
+      const isPaste = (e) => ((e.ctrlKey || e.metaKey) && !e.altKey && (e.code === 'KeyV' || /^v$/i.test(e.key))) || (e.shiftKey && e.key === 'Insert');
+      // A paste that still lands outside the box (the menu or the picker had focus) is put into the box as plain text.
+      const pasteToBox = (e) => {
+        const t = e.target;
+        if (!had || !had.isConnected || (t instanceof Node && had.contains(t))) return false;
+        if (t instanceof Element && isEditable(t) && !t.closest(MENU_SEL + ',[role="menu"],[role="listbox"]')) return false;
+        const text = e.clipboardData && e.clipboardData.getData('text/plain');
+        if (!text) return false;
+        e.preventDefault(); e.stopImmediatePropagation();
+        backToBox();
+        try { document.execCommand('insertText', false, text); } catch (err) { /* nothing to do */ }
+        trackCaret();
+        return true;
       };
       const onKey = (e) => {
         if (!fromUser(e)) return;
@@ -262,6 +287,7 @@
           e.preventDefault(); e.stopImmediatePropagation(); blockedSend = true; backToBox();
           return;
         }
+        if (isPaste(e)) { aborted = true; backToBox(); return; }
         if (MODIFIERS.test(e.key) || e.ctrlKey || e.metaKey || e.altKey) return;
         // Focus moves before the browser inserts the character, so the keystroke goes into the message box. Closing
         // the site's menu afterwards hands focus to the picker, so the box is given focus again at the end.
@@ -271,8 +297,12 @@
         if (!fromUser(e) || !(e.target instanceof Element) || !e.target.closest(SITE.send.join(','))) return;
         e.preventDefault(); e.stopImmediatePropagation(); blockedSend = true;
       };
+      const onPaste = (e) => { if (pasteToBox(e)) aborted = true; };
       window.addEventListener('keydown', onKey, true);
       window.addEventListener('click', onClick, true);
+      window.addEventListener('paste', onPaste, true);
+      document.addEventListener('selectionchange', trackCaret);
+      if (had && had.addEventListener) had.addEventListener('input', trackCaret);
       try {
         const ok = await switchInner(target, true);
         if (last) { last.blockedSend = blockedSend; last.stopped = aborted; }
@@ -280,6 +310,7 @@
       } finally {
         window.removeEventListener('keydown', onKey, true);
         window.removeEventListener('click', onClick, true);
+        window.removeEventListener('paste', onPaste, true);
         // Only when focus is still in the site's menu or nowhere: if the user clicked or typed elsewhere meanwhile,
         // that is where they are now (round 23).
         const now = document.activeElement;
@@ -291,6 +322,44 @@
           had.focus({ preventScroll: true });
           restoreCaret();
         }
+        // The site's menu can hand focus back to its button a moment after it closed, after AIdeal put focus back in the
+        // box: the next letters then went nowhere (QA 20, 26 Dec). For a short while after the switch, focus that goes to
+        // the picker or the menu by itself goes back to the box, and a key or paste that lands there goes to the box too.
+        // A click or tap anywhere ends this at once: where the user clicks is theirs.
+        if (!userMoved && had && had.isConnected && had !== document.body) guardAfter();
+        else { document.removeEventListener('selectionchange', trackCaret); if (had && had.removeEventListener) had.removeEventListener('input', trackCaret); }
+      }
+      function guardAfter() {
+        const stray = (el) => {
+          if (!el || el === document.body || el === document.documentElement) return true;
+          const pk = getKnownPicker();
+          return !!((pk && (el === pk || pk.contains(el))) || (el.closest && el.closest(MENU_SEL + ',[role="menu"],[role="listbox"]')));
+        };
+        let timer = null;
+        const stop = () => {
+          clearTimeout(timer);
+          window.removeEventListener('focusin', onFocus, true);
+          window.removeEventListener('keydown', onGuardKey, true);
+          window.removeEventListener('paste', onGuardPaste, true);
+          window.removeEventListener('pointerdown', onPointer, true);
+          document.removeEventListener('selectionchange', trackCaret);
+          if (had && had.removeEventListener) had.removeEventListener('input', trackCaret);
+        };
+        const onPointer = (e) => { if (fromUser(e)) stop(); };
+        const onFocus = (e) => { if (stray(e.target)) setTimeout(() => { if (stray(document.activeElement)) backToBox(); }, 0); };
+        const onGuardKey = (e) => {
+          if (!fromUser(e) || !stray(e.target)) return;
+          // Enter on the picker would open its menu again, and in the box it would send: neither is what the user meant.
+          if (isSendKey(e)) { e.preventDefault(); e.stopImmediatePropagation(); backToBox(); return; }
+          if (isPaste(e) || !(MODIFIERS.test(e.key) || e.ctrlKey || e.metaKey || e.altKey)) backToBox();
+        };
+        const onGuardPaste = (e) => { pasteToBox(e); };
+        window.addEventListener('focusin', onFocus, true);
+        window.addEventListener('keydown', onGuardKey, true);
+        window.addEventListener('paste', onGuardPaste, true);
+        window.addEventListener('pointerdown', onPointer, true);
+        timer = setTimeout(stop, 1500);
+        if (stray(document.activeElement)) backToBox();
       }
     }
     async function switchInner(target, mayUndo) {

@@ -5,7 +5,11 @@
 // A scenario: { "id", "site": "chatgpt"|"gemini"|"claude", "plan": "free"|"plus"|"paid"|"pro"|null (null: not chosen,
 //   the account label shows accountPlan), "accountPlan": "Plus"|"Pro"|"Max plan"|..., "preference": "best"|"balance"|"savings",
 //   "autoSwitch": true|false, "start": ChatGPT {"model":"6.2 Sol","at":0} | Gemini "Auto" | Claude "Sonnet 5.6",
-//   "message": "...", "pressSwitch": true|false }
+//   "message": "...", "pressSwitch": true|false,
+//   "typeDuring": "...", "pasteDuring": "...", "typeDelay": 40 }  (typed or pasted as soon as the site's menu opens for the
+//   switch; the result's textOk says whether the box ends with exactly message + typeDuring + pasteDuring)
+// The ChatGPT and Gemini menus move focus like the live ones: into the menu when it opens, back to the picker button
+// when it closes (Radix and Angular Material do this), so typing during a switch meets the same focus moves.
 // Output per scenario: the badge text, the picker label before and after, whether the picker was clicked, errors.
 import puppeteer from 'puppeteer';
 import { execFileSync } from 'node:child_process';
@@ -33,7 +37,7 @@ const CHATGPT_JS = (start, plan) => `(() => {
   const picker = document.querySelector('button[aria-label="Select ChatGPT model"]');
   picker.textContent = label();
   window.__pickerClicks = 0;
-  const close = () => { const m = document.getElementById('pk'); if (m) { m.remove(); picker.textContent = label(); picker.setAttribute('aria-expanded', 'false'); } };
+  const close = () => { const m = document.getElementById('pk'); if (m) { m.remove(); picker.textContent = label(); picker.setAttribute('aria-expanded', 'false'); setTimeout(() => picker.focus(), 0); } };
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   picker.addEventListener('pointerdown', () => {
     window.__pickerClicks++;
@@ -63,7 +67,9 @@ const CHATGPT_JS = (start, plan) => `(() => {
       });
     };
     draw();
+    m.tabIndex = -1;
     document.body.append(m);
+    setTimeout(() => m.focus(), 0);
   });
 })();`;
 const GEMINI_JS = (start, rows) => `(() => {
@@ -72,12 +78,15 @@ const GEMINI_JS = (start, rows) => `(() => {
   window.__pickerClicks = 0;
   picker.addEventListener('pointerdown', () => {
     window.__pickerClicks++;
-    if (document.getElementById('gm')) return document.getElementById('gm').remove();
+    if (document.getElementById('gm')) { document.getElementById('gm').remove(); setTimeout(() => picker.focus(), 0); return; }
     const m = document.createElement('div');
     m.id = 'gm'; m.setAttribute('role', 'menu');
     m.innerHTML = ${JSON.stringify(rows)}.map(([n, d, locked]) => '<div role="menuitemradio"' + (locked ? ' aria-disabled="true"' : '') + '><div>' + n + '</div><div>' + d + '</div>' + (locked ? '<div>Upgrade</div>' : '') + '</div>').join('');
-    m.querySelectorAll('[role=menuitemradio]').forEach((i) => i.addEventListener('click', () => { if (i.getAttribute('aria-disabled')) return; picker.textContent = i.firstChild.textContent; m.remove(); }));
+    m.querySelectorAll('[role=menuitemradio]').forEach((i) => i.addEventListener('click', () => { if (i.getAttribute('aria-disabled')) return; picker.textContent = i.firstChild.textContent; m.remove(); setTimeout(() => picker.focus(), 0); }));
+    m.tabIndex = -1;
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.isConnected) { m.remove(); setTimeout(() => picker.focus(), 0); } });
     document.body.append(m);
+    setTimeout(() => m.focus(), 0);
   });
 })();`;
 const CLAUDE_JS = (start) => `(() => {
@@ -170,7 +179,19 @@ try {
         if (k) { await page.keyboard.down('Shift'); await page.keyboard.press('Enter'); await page.keyboard.up('Shift'); }
         await page.keyboard.type(lines[k], { delay: 1 });
       }
-      await new Promise((x) => setTimeout(x, s.autoSwitch ? 4000 : 1500));
+      if (s.typeDuring || s.pasteDuring) {
+        // Wait for the site's menu to open (the switch has started), then keep typing or paste.
+        const menuSel = s.site === 'gemini' ? '#gm' : '#pk';
+        r.menuSeen = await page.waitForSelector(menuSel, { timeout: 6000 }).then(() => true, () => false);
+        if (s.typeDuring) await page.keyboard.type(s.typeDuring, { delay: s.typeDelay || 40 });
+        if (s.pasteDuring) {
+          await page.evaluate((t) => { window.__clip = t; }, s.pasteDuring);
+          await page.evaluate(() => document.addEventListener('copy', (e) => { e.clipboardData.setData('text/plain', window.__clip); e.preventDefault(); }, { once: true, capture: true }));
+          await page.evaluate(() => document.execCommand('copy'));
+          await page.keyboard.down('Control'); await page.keyboard.press('KeyV', { commands: ['Paste'] }); await page.keyboard.up('Control');
+        }
+      }
+      await new Promise((x) => setTimeout(x, s.waitAfter || (s.autoSwitch ? 4000 : 1500)));
       let b = await badge(page);
       r.badge = b.text;
       if (s.pressSwitch) {
@@ -184,7 +205,8 @@ try {
       }
       r.after = await page.$eval(f.picker, (e) => e.textContent.trim());
       r.pickerClicks = await page.evaluate(() => window.__pickerClicks || 0);
-      r.boxText = await page.$eval(f.box, (e) => e.textContent);
+      r.boxText = await page.$eval(f.box, (e) => e.innerText.replace(/\n+/g, ' '));
+      if (s.typeDuring || s.pasteDuring) r.textOk = r.boxText.replace(/\s+/g, ' ').trim() === (s.message.replace(/\n/g, ' ') + (s.typeDuring || '') + (s.pasteDuring || '')).replace(/\s+/g, ' ').trim();
       r.seen = await opt.evaluate(async (site) => ((await chrome.storage.local.get('seen')).seen || {})[site] || null, s.site);
       await page.close();
     } catch (e) { r.errors.push('harness: ' + e.message); }

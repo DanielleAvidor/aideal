@@ -587,6 +587,31 @@ test('typing during a switch stops it, closes the menu and keeps focus in the bo
   assert.match(p.badge().textContent, /Stopped switching because you kept typing/);
 });
 
+// QA 20 (26 Dec): Ctrl+V during a switch went into the site's menu, and a menu that handed focus back to its button a
+// moment after closing took the next letters with it.
+test('a paste during a switch goes to the box, and focus the menu hands back late returns to the box', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, ON, (w) => slowGptSetup(w, { lateMenu: 100 }));
+  const d = p.d, w = p.w;
+  const box = d.getElementById('prompt-textarea');
+  const picker = d.querySelector('[data-testid=model-switcher-dropdown-button]');
+  // Like Radix: closing the menu gives focus back to its button, a tick later.
+  d.addEventListener('keydown', (e) => { if (e.key === 'Escape') setTimeout(() => picker.focus(), 0); });
+  box.focus();
+  await p.type('#prompt-textarea', ANALYSIS);
+  p.button('Switch').click();
+  await wait(150);
+  picker.focus(); // the menu has focus now, as on the live site
+  const ev = new w.KeyboardEvent('keydown', { key: 'v', code: 'KeyV', ctrlKey: true, bubbles: true, cancelable: true });
+  picker.dispatchEvent(ev);
+  assert.equal(d.activeElement, box, 'Ctrl+V left focus in the menu');
+  await wait(1200);
+  assert.equal(d.activeElement, box, 'focus stayed on the picker after the switch');
+  // A key that still lands on the picker goes to the box.
+  picker.focus();
+  await wait(20);
+  assert.equal(d.activeElement, box, 'focus that went to the picker by itself was not given back');
+});
+
 test('a switch that lands on the wrong option is undone, or the badge says where the picker is', { skip }, async () => {
   const undo = await page('https://chatgpt.com/c/1', GPT, ON, (w) => slowGptSetup(w, { lands: { High: 'Medium' } }));
   await undo.type('#prompt-textarea', ANALYSIS);
