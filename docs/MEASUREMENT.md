@@ -1,6 +1,6 @@
 # How AIdeal is measured
 
-Every number in the README comes from a script in this repo. This page says which set each number comes from, who wrote and labeled that set, and whether anything was tuned on it. All numbers are for 1.0.22 unless a line says otherwise. Rerun them with the commands at the end.
+Every number in the README comes from a script in this repo. This page says which set each number comes from, who wrote and labeled that set, and whether anything was tuned on it. All numbers are for 1.0.22 unless a line says otherwise. 1.0.24 (29 Dec) changed no level numbers: fresh23 held 11 of 97, qa40 held 6 of 180, and a third set, fresh24 (10 more writers, written blind), 9 of 99 on its held half. Rerun them with the commands at the end.
 
 ## The rule I measure by
 

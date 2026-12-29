@@ -1,6 +1,6 @@
 <script>
 const Q=new URLSearchParams(location.search);
-const DATA={settings:Q.get('consent')==='1'?{consent:true,off:false,preference:Q.get('pref')||'balance',plans:{chatgpt:'paid',claude:'paid',gemini:'free'},nano:true}:{}, quota:{}, corrections:{}};
+const DATA={settings:Q.get('consent')==='1'?{consent:true,off:false,preference:Q.get('pref')||'balance',plans:{},nano:true}:{}, quota:{}, corrections:{}, seen:Q.get('consent')==='1'?{chatgpt:{plan:'paid',planAt:Date.now(),from:'account'},claude:{plan:'paid',planAt:Date.now(),from:'account'},gemini:{plan:'paid',planAt:Date.now(),from:'picker'}}:{}};
 window.chrome={runtime:{getManifest:()=>({version:'1.0.0'}),sendMessage:(m,cb)=>cb&&cb({state:'downloadable'}),lastError:undefined},
  storage:{local:{get:async(k)=>{const ks=Array.isArray(k)?k:[k];const o={};ks.forEach(x=>{if(x in DATA)o[x]=JSON.parse(JSON.stringify(DATA[x]))});return o},set:async(o)=>Object.assign(DATA,o),clear:async()=>{for(const k in DATA)delete DATA[k]}},onChanged:{addListener(){}}}};
 </script>

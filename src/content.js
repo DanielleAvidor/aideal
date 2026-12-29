@@ -497,6 +497,7 @@
     // A switch that waits from an earlier run is dropped; this run arms a new one if it still holds (bug hunt, 24 Dec:
     // pausing AIdeal or deleting all data left a pending automatic switch that still fired).
     clearTimeout(autoTimer);
+    pendingFire = null;
     followPath();
     // Settings, billing and pricing pages have no chat: nothing to show there. Checked on each run, since these sites
     // move between pages without reloading (round 23: the manifest's exclude list never applied after the first page).
@@ -516,7 +517,9 @@
     // even on a page and browser set to English (live test, 22 Dec).
     if (!state.settings.lang) {
       // By the main script: a Hebrew phrase quoted in an English message keeps the badge English (QA 25, 29 Dec).
-      const nHe = (text.match(/[\u0590-\u05FF]/g) || []).length, nLat = (text.match(/[A-Za-z]/g) || []).length;
+      // Counted in what the user typed, not in pasted code or text (bug sweep, 29 Dec).
+      const asked = A.typedRequest ? A.typedRequest(text, 600).request : text;
+      const nHe = (asked.match(/[\u0590-\u05FF]/g) || []).length, nLat = (asked.match(/[A-Za-z]/g) || []).length;
       const he = nHe || nLat ? nHe > nLat : A.hebrew();
       if ((S.dir === 'rtl') !== he) Object.assign(S, A.strings(he ? 'he' : 'en'));
     }
@@ -668,7 +671,7 @@
     // switched it on for (30-agent test, 23 Dec: Extra High stayed on for "what's the capital of Australia?").
     const down = LV.indexOf(decision.target.level) < LV.indexOf(cur ? cur.level : '') || decision.reason === 'step_down';
     // A step down to a model that still has quota is no saving but the only way to send at all (QA 25, 29 Dec).
-    if (!cur || (down && state.settings.preference !== 'savings' && decision.reason !== 'quota_fallback')) return;
+    if (!cur || (down && state.settings.preference !== 'savings' && !(decision.reason === 'quota_fallback' && decision.usedUpId === cur.id))) return;
     const id = decision.target.id;
     const draft = textOf(getInput()).trim();
     const fromId = cur.id;
@@ -811,8 +814,10 @@
       && SITE.options.find((o) => (d.usedUpId ? o.id === d.usedUpId : o.name === d.usedUp));
     const cur = named || currentOption();
     if (!cur) return;
-    // Claude's limits are one shared pool: when it is back, it is back for every model (round 23).
-    if (siteKey === 'claude') for (const id of Object.keys(state.quota)) delete state.quota[id];
+    // Claude: all marks go when every model was marked (the shared pool); a mark on one model alone goes on its own
+    // (bug sweep, 29 Dec: "back" for Sonnet cleared "only Opus ran out").
+    const outIds = Object.keys(state.quota).filter((id) => quotaMap()[id] === 'out');
+    if (siteKey === 'claude' && SITE.options.every((o) => outIds.includes(o.id))) for (const id of Object.keys(state.quota)) delete state.quota[id];
     else delete state.quota[cur.id];
     await saveQuota();
     evaluate();

@@ -8,7 +8,7 @@ People on paid AI plans get several models in one picker, and most never touch i
 
 ![AIdeal recommending a stronger model for a hard task on ChatGPT, a lighter one for an easy task on Gemini, and showing where to pick on Claude (real extension code on a sample chat page)](docs/demo.gif)
 
-**Status:** 1.0.23, early beta. Version 1.0.17 was submitted to the Chrome Web Store (unlisted, in review). 1.0.22 and 1.0.23 will not go to the store: they fail my own release guardrail (too many hard tasks get a too-weak model, see below). 1.0.23 cut that miss from 19 to 11 of 97 on a new set written before any tuning, still above the 5% limit. Built from first PRD to store submission between 21 and 25 Dec 2026.
+**Status:** 1.0.24, early beta. Version 1.0.17 is live in the Chrome Web Store, and 1.0.24 is the update I'm submitting. It fixes what 20 simulated users and two bug sweeps found on 29 Dec, including an automatic switch that a fast Enter could skip and confident advice in languages AIdeal doesn't read. It still misses my own release guardrail: on new sets written before any tuning, 11 of 97 and 9 of 99 hard tasks get a too-weak model, above the 5% limit. I'm shipping it because 1.0.17 has more of these misses and the bugs above; the guardrail stays the bar for the next version. Built from first PRD to store submission between 21 and 25 Dec 2026.
 
 **Read next:** [5-minute product summary (English)](docs/PRD-summary-en.md) · [full PRD (Hebrew)](docs/PRD.md) · [how it was measured](docs/MEASUREMENT.md) · [try it](#try-it-5-minutes-no-coding)
 
@@ -22,11 +22,11 @@ The lesson I'd bring to any team: my first word lists scored 96% on the messages
 
 ## Results at a glance
 
-| Question | Answer (1.0.23) |
+| Question | Answer (1.0.24; level numbers unchanged from 1.0.23) |
 |---|---|
 | Does it read the task right? | **78%** on 238 fresh messages, on the first run. A fix round the same day, informed by that result, brought it to 84%, so 84% is a validation number, not a clean one. |
 | Does it pick the right level? | **64-85%** exact, per site and mode, on 300 held-out cases from 10 new writers (fresh23, written blind and committed before any run; target 85%: met in 1 of 9 cells). 1.0.22 scored 63-81% on the same cases. On the older 40-writer set (qa40, no longer clean) it scores 81-89%. Most misses are a stronger model than needed. |
-| Does it under-power hard tasks? | The miss that matters: on hard tasks, a weaker model in **11 of 97** on fresh23's held half (1.0.22: 19), 6 of 180 on qa40 (was 10), 13 of 53 on heldout11 (was 15) and 3 of 30 on heldout10 (was 5). **This still fails the release guardrail** (at most 5%), which is why 1.0.23 is not going to the store. |
+| Does it under-power hard tasks? | The miss that matters: on hard tasks, a weaker model in **11 of 97** on fresh23's held half (1.0.22: 19), 6 of 180 on qa40 (was 10), 13 of 53 on heldout11 (was 15) and 3 of 30 on heldout10 (was 5). On a third fresh set (fresh24, 10 more writers), 9 of 99. **This still fails the release guardrail** (at most 5%); see Status for why 1.0.24 ships anyway. |
 | Does it break your chat? | **1,996** automated runs in a real Chrome, on pages that copy each site's picker and move focus as the live ones do: the text you typed never changed, and Claude was never clicked. 1.0.23 fixed letters lost when you keep typing or press Ctrl+V during an automatic switch (2 of 16 runs kept the text before, 16 of 16 now). |
 | Privacy | One permission (`storage`) and no network code. Tests check that nothing is sent. |
 

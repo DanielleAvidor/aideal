@@ -1,8 +1,8 @@
 # AIdeal: product summary
 
-*One-page English summary of the [full PRD (Hebrew)](PRD.md). Danielle Avidor, product owner. 26 Dec 2026, extension 1.0.23.*
+*One-page English summary of the [full PRD (Hebrew)](PRD.md). Danielle Avidor, product owner. 29 Dec 2026, extension 1.0.24.*
 
-**Release status:** 1.0.23 cut the hard-task miss from 19 to 11 of 97 on a new set written before any tuning, but that is still above the 5% guardrail, so it stays on GitHub and the store keeps 1.0.17 (in review).
+**Release status:** 1.0.17 is live in the Chrome Web Store. 1.0.24 is the update I'm submitting: it fixes the bugs 20 simulated users and two bug sweeps found. The hard-task miss is still 11 of 97 and 9 of 99 on two sets written before any tuning, above the 5% guardrail; I chose to ship because 1.0.17 is worse on both, and the guardrail stays the bar for the next version.
 
 ## Problem
 

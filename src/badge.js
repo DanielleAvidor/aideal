@@ -336,7 +336,7 @@
       if (long) {
         const c = el('button', null, S.close || 'Close');
         c.dataset.k = 'more';
-        c.addEventListener('click', () => { state.flashHold = false; evaluate(); });
+        c.addEventListener('click', () => evaluate());
         badge.append(c);
         if (hadFocus) c.focus();
       }

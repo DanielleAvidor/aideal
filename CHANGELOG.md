@@ -2,6 +2,31 @@
 
 Each release lists what changed for users first. Before a release, run `docs/LIVE-CHECK.md` and note the result here.
 
+## 1.0.24 (29 Dec 2026)
+
+Found by 20 simulated users (one persona each, from a first-time installer to a screen-reader user) and two bug sweeps.
+Level accuracy is unchanged (fresh23 held: 11 of 97 hard tasks under-powered; fresh24 held: 9 of 99), so the release
+guardrail is still missed; the owner chose to ship these fixes over 1.0.17.
+
+- Automatic switching: an Enter pressed right after the last key is now held for the switch too (before, a send within
+  about 250 ms went out on the old model). A pending switch no longer swallows an Enter after the message changed.
+- Russian, Arabic and other languages AIdeal doesn't read get a short note and no advice or switch (a Russian "chest pain"
+  message was sent to the light model).
+- Safety and stakes: "kill my self" with a space and "nobody cares about me" hide the badge; "statute of limitations",
+  "legally", "GDPR", contract redlines and Hebrew contract-risk asks count as legal; money questions without "?" count.
+- Fewer wrong types: kidney function, import duties, a pet python, f(x) and "here's the gist" no longer read as code or a
+  summary; derivations, estimators, redlines and itineraries read as analysis.
+- Fewer wrong levels: pasted code to review or a backtrace is never light; converting pasted code isn't light; a fraction
+  sum is not a word problem; "בית" and "משקל" in a story are no verse; "pricing page" headlines are no design task.
+- Claude: the ⋯ menu asks whether one model or all ran out, a second model can be marked, and "My quota is back" for one
+  model keeps the others. "Where to pick it" names the model and focuses the picker.
+- Badge: menus open downward when there is no room above; "Why this suggestion?" has a Close button that keeps keyboard
+  focus and names a reason at every level; "Press Enter again" stays until you act; a quota fallback reads "Use instead";
+  button borders meet 3:1 contrast; free Gemini says once that its plan has a single model.
+- Plans: a plan picked by hand is dropped once the account label changes, so it can't come back after a downgrade.
+- Settings page: plan menus no longer cut off, Hebrew wording fixed, names isolated in the Hebrew data list, privacy link
+  opens the English part from the English page. Privacy texts synced in both languages (29 Dec).
+
 ## 1.0.23 (26 Dec 2026)
 
 Measured on a new set: 20 agents wrote 600 cases without seeing the code, all committed before any run. Changes were
