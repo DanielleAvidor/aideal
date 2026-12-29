@@ -1,6 +1,7 @@
 // Trains the difficulty model (simple / medium / hard) and writes src/difficulty-model.js.
 // Usage: node tools/train-difficulty.js [--cv]
-// Data: data/training.js with data/training-difficulty.js, data/training2.js, and the labeled sets 3-6.
+// Data: data/training.js with data/training-difficulty.js, data/training2.js, the labeled sets 3-6, and (1.0.23) the tune
+// halves of the 26 Dec QA sets.
 // Held-out set 7 is never used, and training items too similar to it are dropped first.
 const fs = require('fs');
 const path = require('path');
@@ -23,7 +24,9 @@ const HELD = require('../eval/sets/heldout7.js').map((r) => r[1]);
 // Files added after heldout8 (training5, training6) are guarded against every report-only set written since.
 const LATER = [...require('../eval/sets/heldout8.js').map((r) => r[1]), ...require('../eval/sets/heldout9.js').map((r) => r[1]),
   ...require('../eval/sets/heldout10.json').messages.map((m) => m.text), ...require('../eval/sets/heldout11.json').messages.map((m) => m.text),
-  ...require('../eval/sets/agents600.json').filter((m) => m.split === 'held').map((m) => m.text)];
+  ...require('../eval/sets/agents600.json').filter((m) => m.split === 'held').map((m) => m.text),
+  // 1.0.23: the two report-only halves of the QA sets written on 26 Dec.
+  ...require('../eval/sets/qa40-held.json').messages.map((m) => m.text), ...require('../eval/sets/fresh23-held.json').messages.map((m) => m.text)];
 const laterG = LATER.map(grams), laterW = LATER.map(words);
 const heldG = HELD.map(grams), heldW = HELD.map(words);
 // heldout8 and heldout9 need no guard here: every file this model trains on (training, training2, training3 and
@@ -34,6 +37,8 @@ const GUARD = 0.2;
 const tooClose = (t, later = false) => { const g = grams(t), w = words(t); return heldG.some((h) => jaccard(g, h) >= GUARD) || heldW.some((h) => w.size && jaccard(w, h) >= GUARD)
   || (later && (laterG.some((h) => jaccard(g, h) >= GUARD) || laterW.some((h) => w.size && jaccard(w, h) >= GUARD))); };
 
+const NEAR = 0.5;
+const nearCopy = (t) => { const g = grams(t), w = words(t); return [...heldG, ...laterG].some((h) => jaccard(g, h) >= NEAR) || [...heldW, ...laterW].some((h) => w.size && jaccard(w, h) >= NEAR); };
 function dataset() {
   const out = [];
   const T = require('../data/training.js');
@@ -51,9 +56,16 @@ function dataset() {
   // (eval/sets/DIFFICULTY-RUBRIC.md), the higher label where they differ. The old labels came from different writers'
   // own ideas of "hard", and the clean sets disagreed on direction because of it.
   const R = require('../data/difficulty-rubric.json').labels;
-  for (const x of out) if (R[x.text]) x.level = R[x.text];
+  for (const x of out) if (R[x.text] && !x.tune) x.level = R[x.text];
+  // 1.0.23 (26 Dec): the tune halves of the two QA sets, 900 messages from 30 writers labelled against the same rubric,
+  // with their own labels (not relabelled). The held halves (qa40-held, fresh23-held) are never trained on, and training
+  // items too close to them are dropped (LATER). Chosen on a 2-fold check by writer on fresh23-tune: the guard (hard tasks
+  // given less than deep in balance) 10 -> 3 of 100, exact level 78% -> 81%.
+  for (const f of ['../eval/sets/qa40-tune.json', '../eval/sets/fresh23-tune.json']) for (const m of require(f).messages) out.push({ text: m.text, type: null, level: m.need, later: true, tune: true });
   const usable = out.filter((x) => LEVELS.includes(x.level));
-  const kept = usable.filter((x) => !tooClose(x.text, x.later));
+  // The tune halves are checked for near-copies only (0.5): at 0.2 the check dropped 477 of their 900 messages, since 30
+  // writers given the same domains share many words, and the model then did worse on the 2-fold check than without them.
+  const kept = usable.filter((x) => (x.tune ? !nearCopy(x.text) : !tooClose(x.text, x.later)));
   return { kept, dropped: usable.length - kept.length };
 }
 

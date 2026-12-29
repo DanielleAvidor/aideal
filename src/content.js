@@ -56,11 +56,29 @@
   // upgrades or cancels, and the label is read again every visit (user request, 24 Dec: "it should know by itself").
   // A plan picked by hand wins while the label hasn't changed since it was picked, and "Not used" always wins
   // (sites.js choiceHolds; QA, 26 Dec).
+  // An account label read on an earlier visit, with no label on the page now (a collapsed sidebar, a cancelled plan
+  // that shows none): the picker and the menu, which show what the account has today, may replace it (QA 20, 26 Dec:
+  // an old label beat the page for up to 30 days, and every switch failed).
+  let labelCheckAt = 0, labelShown = false;
+  const staleLabel = () => {
+    if (!accountSeen() || !SITE.accountPlan) return false;
+    if (Date.now() - labelCheckAt > 5000) { labelCheckAt = Date.now(); labelShown = !!planFromPage(); }
+    return !labelShown;
+  };
   const planOf = () => {
-    const label = accountSeen() ? state.seen.plan : null;
+    const label = accountSeen() && !(staleLabel() && pickerPlan && pickerPlan !== state.seen.plan) ? state.seen.plan : null;
     if (A.choiceHolds(state.settings, siteKey, label)) return state.settings.plans[siteKey];
     return label || (state.settings && state.settings.plans[siteKey])
       || [pickerPlan, seenPlan()].filter(Boolean).sort((a, b) => planRank(b) - planRank(a))[0] || 'free';
+  };
+  // Where the plan came from, for "Why this suggestion?": picked in settings, read from the site, or only assumed
+  // (QA 20, 26 Dec: it always said "found automatically").
+  const planSource = () => {
+    const label = accountSeen() ? state.seen.plan : null;
+    if (A.choiceHolds(state.settings, siteKey, label)) return 'chosen';
+    if (label) return 'found';
+    if (state.settings && state.settings.plans[siteKey]) return 'chosen';
+    return pickerPlan || seenPlan() ? 'found' : 'assumed';
   };
   const notUsed = () => !!(state.settings && state.settings.plans && state.settings.plans[siteKey] === 'none');
   // Reads the plan word next to the account name (sites.js accountPlan). Nothing else on the page is read for it.
@@ -101,7 +119,7 @@
   async function notePlanNow() {
     if (!alive() || !state.settings || !state.settings.consent || state.settings.off || !active()) return;
     await notePlanFromPage();
-    if (accountSeen() || (state.settings.plans && state.settings.plans[siteKey])) return;
+    if ((accountSeen() && !staleLabel()) || (state.settings.plans && state.settings.plans[siteKey])) return;
     inferPlan(labelOf(findPicker()));
     if (pickerPlan && (!seenPlan() || planRank(pickerPlan) > planRank(seenPlan()))) {
       state.seen = { plan: pickerPlan, planAt: Date.now(), from: 'picker' };
@@ -137,7 +155,7 @@
   // menu names one level at a time, the level slider: Free has two levels, paid plans more (Plus showed five).
   // Only the menu's own labels and controls are read, never message text.
   async function notePlanFromMenu(m, av) {
-    if (!alive() || (state.settings && state.settings.plans[siteKey]) || accountSeen()) return;
+    if (!alive() || (state.settings && state.settings.plans[siteKey]) || (accountSeen() && !staleLabel())) return;
     const free = A.optionsFor(siteKey, 'free').map((o) => o.id);
     // The open rows read as the free plan names them ("Thinking" is Think there), so an earlier guess can't hold
     // itself up by reading the menu its own way.
@@ -198,9 +216,35 @@
       if (mine !== value) return;
     }
   }
+  // Records past the time the privacy policy gives are deleted, for every site, not only skipped: options shown locked
+  // after 3 days, the plan read from the page after 30, and quota marks once they no longer apply (QA 20, 26 Dec: they
+  // stayed in storage, hidden from the settings page's list).
+  let pruned = false;
+  async function prune(d) {
+    if (pruned || !d.settings || !d.settings.consent) return;
+    pruned = true;
+    const now = Date.now();
+    const out = {};
+    if (d.locked) {
+      const n = {};
+      for (const [site, ids] of Object.entries(d.locked)) n[site] = Object.fromEntries(Object.entries(ids || {}).filter(([, until]) => until > now));
+      if (JSON.stringify(n) !== JSON.stringify(d.locked)) out.locked = n;
+    }
+    if (d.seen) {
+      const n = Object.fromEntries(Object.entries(d.seen).filter(([, v]) => v && now - (v.planAt || v.at || 0) < PLAN_DAYS * 864e5));
+      if (Object.keys(n).length !== Object.keys(d.seen).length) out.seen = n;
+    }
+    if (d.quota) {
+      const n = {};
+      for (const [site, recs] of Object.entries(d.quota)) n[site] = Object.fromEntries(Object.entries(recs || {}).filter(([, r]) => A.quotaState(r, now) !== 'unknown'));
+      if (JSON.stringify(n) !== JSON.stringify(d.quota)) out.quota = n;
+    }
+    if (Object.keys(out).length) { Object.assign(d, out); await store.set(out); }
+  }
   async function load() {
     if (!alive()) return teardown();
     const d = await store.get(KEYS);
+    await prune(d);
     state.locked = (d.locked && d.locked[siteKey]) || {};
     state.seen = (d.seen && d.seen[siteKey]) || null;
     state.settings = Object.assign({ consent: false, off: false, preference: 'balance', plans: {}, nano: true }, d.settings);
@@ -553,7 +597,7 @@
     const c = state.classified;
     const type = state.manualType || (c && c.type);
     const quotaNow = Object.entries(quotaMap()).filter(([, v]) => v === 'out' || v === 'low')
-      .map(([id, v]) => { const o = SITE.options.find((x) => x.id === id); return `${o ? o.name : id} ${v === 'out' ? '✗' : '↓'}`; });
+      .map(([id, v]) => { const o = SITE.options.find((x) => x.id === id); return `\u2068${o ? o.name : id}\u2069 ${v === 'out' ? '✗' : '↓'}`; });
     const text = S.whyLine({
       type: (type && S.types[type]) || S.unclearShort || S.unclear,
       diff: S.diffNames[state.difficulty] || S.diffNames.medium,
@@ -561,8 +605,11 @@
       pref: S.prefNames[state.settings.preference] || S.prefNames.balance,
       // Hebrew names for the plans that have one, as on the settings page (bug hunt, 24 Dec: "תוכנית: No Google AI plan").
       plan: ((n) => (S.planHe && S.planHe[n]) || n)((SITE.planNames && SITE.planNames[planOf()]) || planOf()),
+      src: planSource(),
       quota: quotaNow.length ? S.quotaKnown(quotaNow.join(', ')) : S.quotaUnknown,
-    }) + (d && d.target && d.state === 'switch' ? ` → ${d.target.name}` : '');
+      // Model names are isolated so a Hebrew line keeps "6.2 Sol High" in order (QA 20, 26 Dec), and the arrow points
+      // the way the text reads.
+    }) + (d && d.target && d.state === 'switch' ? ` ${S.dir === 'rtl' ? '←' : '→'} \u2068${d.target.name}\u2069` : '');
     flash('muted', text, true);
     // Long enough to read; the next keystroke still brings the badge back (round 22: 9 seconds was too short).
     setTimeout(schedule, 25000);
@@ -722,7 +769,10 @@
   async function markOut() {
     const cur = currentOption();
     if (!cur) return flash('warn', S.pickerNotFound);
-    state.quota[cur.id] = A.markOut(state.quota[cur.id], Date.now(), null);
+    // Claude's limits are one shared pool: used up for one model is used up for all (QA 20, 26 Dec: only the model in
+    // use was marked, and the badge sent the user to another Claude model).
+    const ids = siteKey === 'claude' ? SITE.options.map((o) => o.id) : [cur.id];
+    for (const id of ids) state.quota[id] = A.markOut(state.quota[id], Date.now(), null);
     await saveQuota();
     evaluate();
   }
@@ -909,8 +959,12 @@
       // Claude's limits are one shared pool: a notice that names no model covers them all, also while the picker is
       // on Auto, which names no option (10-agent review, 23 Dec: such notices were dropped).
       const pool = siteKey === 'claude' && notice && !named;
-      if (notice && (opt || pool)) {
-        const ids = pool ? SITE.options.map((o) => o.id) : [opt.id];
+      // ChatGPT: a limit on a model with no level named ("the Plus plan limit for GPT-6.2 Sol") covers every level of
+      // that model, so the badge doesn't send the user up to High of the same model (QA 20, 26 Dec).
+      const modelName = siteKey === 'chatgpt' && notice && !named && A.modelInLabel(siteKey, (first && first[2]) || near[2] || '');
+      const sameModel = modelName ? SITE.options.filter((o) => o.model && A.sameModel(modelName, A.shortModel(o.model))).map((o) => o.id) : [];
+      if (notice && (opt || pool || sameModel.length)) {
+        const ids = pool ? SITE.options.map((o) => o.id) : sameModel.length ? sameModel : [opt.id];
         for (const id of ids) state.quota[id] = Object.assign({}, state.quota[id], { notice });
         saveQuota();
         schedule();
@@ -945,6 +999,9 @@
 
   function teardown() {
     if (state.dead) return;
+    // The extension was updated or reloaded while this tab stayed open: this copy of AIdeal can no longer read its
+    // settings, so it says so once instead of vanishing (QA 20, 26 Dec: open tabs stopped working with no word).
+    const updated = !!document.body && !(globalThis.chrome && chrome.runtime && chrome.runtime.id) && state.settings && state.settings.consent && !state.settings.off;
     state.dead = true;
     observer.disconnect();
     clearTimeout(state.timer);
@@ -957,6 +1014,19 @@
     window.removeEventListener('resize', place);
     window.removeEventListener('scroll', place, true);
     try { chrome.storage.onChanged.removeListener(onStorage); } catch (e) { /* the API is gone after an update */ }
+    if (updated && active()) {
+      closeMenu();
+      const note = document.createElement('span');
+      note.className = 'muted';
+      note.textContent = S.updatedRefresh;
+      const x = document.createElement('button');
+      x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', S.close);
+      x.addEventListener('click', () => host.remove());
+      badge.replaceChildren(note, x);
+      badge.hidden = false;
+      place();
+      return;
+    }
     host.remove();
   }
 

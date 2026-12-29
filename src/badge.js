@@ -48,6 +48,9 @@
         .quiet{display:inline-flex;align-items:center;gap:6px;font-weight:550}
         .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:.7}
         .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+        /* A narrow window (half a laptop screen, zoom 200%): the badge wraps onto two lines instead of running off the
+           screen with its Switch button and menu (QA 20, 26 Dec). */
+        .wrap.narrow .b{flex-wrap:wrap;white-space:normal;border-radius:14px;row-gap:4px;padding-inline:8px}
         [hidden]{display:none!important}
       </style>
       <div class="wrap" id="wrap"><div class="b" id="b"></div><div class="menu" id="menu" role="menu" hidden></div>
@@ -96,8 +99,13 @@
         const box = (input && (input.closest('form') || input.parentElement)) || send;
         const r = box.getBoundingClientRect();
         const a = (send || box).getBoundingClientRect();
-        const w = host.getBoundingClientRect().width || 200;
-        host.style.top = Math.max(4, r.top - 34) + 'px';
+        const avail = Math.max(160, window.innerWidth - 8);
+        host.style.maxWidth = avail + 'px';
+        wrap.classList.remove('narrow');
+        if (badge.scrollWidth > avail - 2) wrap.classList.add('narrow');
+        const hb = host.getBoundingClientRect();
+        const w = hb.width || 200;
+        host.style.top = Math.max(4, r.top - Math.max(34, (hb.height || 28) + 6)) + 'px';
         // Line up with the send button's side of the box: its right edge on left-to-right pages, its left edge on right-to-left ones.
         const sendOnLeft = send ? a.left + a.width / 2 < r.left + r.width / 2 : S.dir === 'rtl';
         const left = sendOnLeft ? (send ? a.left : r.left) : a.right - w;

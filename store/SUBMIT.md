@@ -1,14 +1,15 @@
-# AIdeal 1.0.22 – Chrome Web Store submission package
+# AIdeal 1.0.23 – Chrome Web Store submission package
 
-**Do not submit 1.0.22.** Version 1.0.17 was submitted on 25 Dec 2026 (unlisted) and is in review. 1.0.22 failed the
-release guardrail (more hard tasks got a too-weak model), so the next store update is 1.0.23. The texts below are kept
-current with the code so they are ready for that submission.
+**Do not submit 1.0.23.** Version 1.0.17 was submitted on 25 Dec 2026 (unlisted) and is in review. 1.0.22 and 1.0.23
+fail the release guardrail (too many hard tasks get a too-weak model: 11 of 97 on the fresh set in 1.0.23, limit 5%), so
+the next store update waits for a version that passes it. The texts below are kept current with the code so they are
+ready for that submission.
 
 Opening the developer account, paying the one-time fee, accepting the developer agreement and pressing Submit are the
 owner's steps.
 
 ## Package
-- Upload: `dist/aideal-v1.zip`, built with `npm run build` (manifest at the root, version 1.0.22).
+- Upload: `dist/aideal-v1.zip`, built with `npm run build` (manifest at the root, version 1.0.23).
 - The store takes the name ("AIdeal"), the summary and the icon from `manifest.json`.
 
 ## Store listing tab
@@ -87,7 +88,7 @@ AIdeal הוא פרויקט עצמאי, ואין לו קשר ל-OpenAI, ל-Anthro
 Recommend, before a message is sent, which model and reasoning level to use inside the AI chat the user already has open, based on the task type, the user's plan and the user's preference, and switch to it when the user asks.
 
 **Permission justification, storage:**
-Saves the user's settings (plans, preference, language, automatic switching on or off), "quota ran out" marks with their expiry time (set by the user or read from the site's own limit notice), options the site's model menu shows as locked for this account (kept 3 days), the plan read from that menu or from the plan label next to the account name when none is chosen (kept 30 days), and task-type corrections. Message text is never stored.
+Saves the user's settings (plans, preference, language, automatic switching on or off), "quota ran out" marks with their expiry time (set by the user or read from the site's own limit notice), options the site's model menu shows as locked for this account (kept 3 days), the plan read from that menu or from the plan label next to the account name (deleted after 30 days; when the label changes after you picked a plan in the settings, the label is used again), and task-type corrections. Message text is never stored.
 
 **Permission justification, host permissions (chatgpt.com, claude.ai, gemini.google.com):**
 The content script shows the recommendation badge above the message box, reads the message box and the model picker locally to detect the task and the current model, and on ChatGPT and Gemini switches the model in the site's own picker when the user presses Switch, or by itself if the user turned on automatic switching. It also reads the site's own limit notices, the option names in the open model menu (to know which are locked) and the plan word next to the account name. Nothing is sent anywhere.

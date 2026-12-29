@@ -22,7 +22,7 @@ const T = HE ? {
   pauseLabel: 'להשהות את AIdeal (בלי למחוק נתונים)',
   toolsTitle: 'התוכנית שלך בכל אתר', none: 'לא בשימוש', free: 'חינמי', paid: 'בתשלום', pro: 'בתשלום, התוכנית הגבוהה',
   prefTitle: 'מה חשוב',
-  best: ['הכי מתאים למשימה', 'הרמה שהמשימה צריכה, עם המודל החזק ביותר ברמה הזו. במשימה קשה גם מודל פרימיום.'],
+  best: ['הכי מתאים למשימה', 'הרמה שהמשימה צריכה, עם המודל החזק ביותר ברמה הזו. במשימה קשה גם מודל פרימיום. שונה מאיזון רק כשיש מודל פרימיום בתוכנית (למשל ChatGPT Plus ו-Pro, Claude Max) או כשהמכסה נמוכה.'],
   balance: ['איזון (ברירת מחדל)', 'מודל קל למשימות פשוטות, מודל חזק כשצריך, וחיסכון כשהמכסה נמוכה.'],
   savings: ['חיסכון', 'הרמה הנמוכה ביותר שמספיקה למשימה.'],
   autoLabel: 'להחליף מודל אוטומטית',
@@ -62,7 +62,7 @@ const T = HE ? {
   pauseLabel: 'Pause AIdeal (keeps your data)',
   toolsTitle: 'Your plan on each site', none: 'Not used', free: 'Free', paid: 'Paid', pro: 'Paid, top plan',
   prefTitle: 'What matters',
-  best: ['Best fit for the task', 'The level the task needs, on the strongest model at that level. For a hard task, premium models too.'],
+  best: ['Best fit for the task', 'The level the task needs, on the strongest model at that level. For a hard task, premium models too. It differs from Balance only where your plan has a premium model (for example ChatGPT Plus and Pro, Claude Max) or when quota is low.'],
   balance: ['Balance (default)', 'A light model for simple tasks, a strong one when needed, saving when quota is low.'],
   savings: ['Savings', 'The lowest level that is enough for the task.'],
   autoLabel: 'Switch the model automatically',
@@ -210,7 +210,9 @@ async function renderPage() {
       o.value = ''; o.textContent = sp ? T.unsetSeen() : T.unset;
       sel.prepend(o);
     }
-    sel.value = s.plans[key] || '';
+    // A hand pick the account label has since replaced is not what's in use: the menu shows "Automatic", so picking that
+    // plan again saves it as a new correction (QA 20, 26 Dec: the menu kept the old pick and choosing it did nothing).
+    sel.value = s.plans[key] && (holds || s.plans[key] === 'none') ? s.plans[key] : '';
     sel.addEventListener('change', async () => {
       const cur = await getSettings();
       const plans = Object.assign({}, cur.plans, { [key]: sel.value });
@@ -358,15 +360,26 @@ $('pause').addEventListener('change', async () => { await save({ off: $('pause')
 // re-render then threw keyboard and screen-reader focus out of the list the user was in (round 22).
 // A change from a chat tab (a quota notice, a locked option) re-renders the page, but not while the user is choosing
 // something here: re-rendering would take focus out of the control they are on (round 23). It waits for the blur.
+// 1.0.23 (QA 20, 26 Dec): it waits only while a menu or a text field has focus in a window the user is looking at.
+// After "Turn on AIdeal" focus sits on the Pause checkbox, and coming back from a chat tab fires no blur, so the plans
+// found meanwhile stayed "not found yet" until a click. Other controls keep their focus across the re-render.
+const rerender = async () => {
+  const id = document.activeElement && document.activeElement.id;
+  await render();
+  const el = id && document.getElementById(id);
+  if (el && el !== document.activeElement && !document.hidden) el.focus({ preventScroll: true });
+};
 chrome.storage.onChanged.addListener(() => {
   if (Date.now() - ownWriteAt <= 1000) return;
   const a = document.activeElement;
-  if (a && a !== document.body && /^(SELECT|INPUT|BUTTON|TEXTAREA)$/.test(a.tagName)) {
-    if (!pendingRender) { pendingRender = true; document.addEventListener('focusout', () => setTimeout(() => { if (pendingRender) { pendingRender = false; render(); } }, 0), { once: true }); }
+  const choosing = a && (a.tagName === 'SELECT' || a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && /^(text|search|number|email)$/.test(a.type)));
+  if (choosing && !document.hidden && document.hasFocus()) {
+    if (!pendingRender) { pendingRender = true; document.addEventListener('focusout', () => setTimeout(() => { if (pendingRender) { pendingRender = false; rerender(); } }, 0), { once: true }); }
     return;
   }
-  render();
+  rerender();
 });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && pendingRender) { pendingRender = false; rerender(); } });
 let wipeArmed = false;
 let wipeTimer = null;
 $('wipe').addEventListener('click', async () => {

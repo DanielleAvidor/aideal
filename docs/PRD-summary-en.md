@@ -1,8 +1,8 @@
 # AIdeal: product summary
 
-*One-page English summary of the [full PRD (Hebrew)](PRD.md). Danielle Avidor, product owner. 26 Dec 2026, extension 1.0.22.*
+*One-page English summary of the [full PRD (Hebrew)](PRD.md). Danielle Avidor, product owner. 26 Dec 2026, extension 1.0.23.*
 
-**Release status:** 1.0.22 raised exact-level accuracy but failed the hard-task guardrail, so it stays on GitHub and the next store update waits for 1.0.23, which will be measured on a new scenario set written before any tuning.
+**Release status:** 1.0.23 cut the hard-task miss from 19 to 11 of 97 on a new set written before any tuning, but that is still above the 5% guardrail, so it stays on GitHub and the store keeps 1.0.17 (in review).
 
 ## Problem
 
@@ -44,16 +44,16 @@ A Chrome extension that shows a small badge above the message box: the task type
 | Metric | Target | Status |
 |---|---|---|
 | **North star:** times per week a user is stuck without quota on the model they need | Halve it after 2 weeks | Baseline collected in beta week 1 |
-| **Guardrail:** hard tasks given a weaker model than needed | At most 5% | 5/30 and 15/53 on two synthetic sets (1.0.21: 3 and 12): **failed, and worse than 1.0.21**, so 1.0.22 does not go to the store |
+| **Guardrail:** hard tasks given a weaker model than needed | At most 5% | 11/97 on the new set's held half (1.0.22: 19); 3/30 and 13/53 on two older sets (1.0.22: 5 and 15): **improved, still failed**, so 1.0.23 does not go to the store |
 | Suggestions accepted (switch within 10 s, then send) | 30% | Beta |
 | Users who understand why a model was suggested | 4 of 5 | Moderated sessions |
 | Task type correct on a clean set, first run | 80% | 89/100 (heldout9), 78% (heldout10), synthetic |
-| Exact model level per site and mode, clean set, first run | 85% in every cell | 82-90%: 6 of 9 cells met, 3 below (Gemini 82-84%, Claude savings 83%); 600 held-out QA cases, synthetic. 81-89% after the QA safety fixes (validation run) |
+| Exact model level per site and mode, clean set, first run | 85% in every cell | 64-85% on 300 new held-out cases from 10 new writers: 1 of 9 cells met (1.0.22: 63-81%). On the older qa40 set, now validation only: 81-89% |
 | Outside users still using it after 2 weeks | 3 of 5 | Beta |
 
 ## Evidence so far
 
-- **Validated:** detection on synthetic messages written by separate AI sessions; switching never changed the user's text in 1,680 real-Chrome runs; one real user's four notes, all shipped in 1.0.6.
+- **Validated:** detection on synthetic messages written by separate AI sessions; switching never changed the user's text in 1,996 real-Chrome runs; one real user's four notes, all shipped in 1.0.6.
 - **Not validated:** that real users feel the problem strongly enough to install and keep it. That is the next milestone.
 
 **Stop conditions:** if fewer than 30% of beta users hit a quota wall at least weekly, the focus moves from saving quota to answer quality. If most beta users don't switch models and don't want the suggestion, the idea is re-examined before more building.
