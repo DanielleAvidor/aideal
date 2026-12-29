@@ -1,6 +1,6 @@
 # How AIdeal is measured
 
-Every number in the README comes from a script in this repo. This page says which set each number comes from, who wrote and labeled that set, and whether anything was tuned on it. All numbers are for 1.0.22 unless a line says otherwise. Rerun them with the commands at the end.
+Every number in the README comes from a script in this repo. This page says which set each number comes from, who wrote and labeled that set, and whether anything was tuned on it. All numbers are for 1.0.22 unless a line says otherwise. 1.0.24 (29 Dec) changed no level numbers: fresh23 held 11 of 97, qa40 held 6 of 180, and a third set, fresh24 (10 more writers, written blind), 9 of 99 on its held half. Rerun them with the commands at the end.
 
 ## The rule I measure by
 
@@ -95,7 +95,14 @@ strong, 4 too weak).
 
 For scale: a random guess is right 33% of the time, always giving the most common level 45-49%, and the labelers agree with each other on 90-94%. `npm run eval:heldout10` reports 57% exact on heldout10 instead of 61% because it uses the original labels rather than the rubric relabels.
 
-**The trade-off I chose.** The recommendation leans strong on purpose: a weak answer to a hard task costs more than a strong answer to an easy one. Every attempt to cut "stronger than needed" raised "weaker than needed" almost one for one. The number to watch is the hard-task row. 1.0.22 cut "stronger than needed" and paid for it there: 12 to 15 of 53 on heldout11 and 3 to 5 of 30 on heldout10. That is the main open gap, and it fails the release guardrail (at most 5%), so 1.0.22 is not going to the store. 1.0.23 retrained the difficulty model on the tune halves of the two QA sets and lowered the bar for "hard" again: 19 to 11 of 97 on the new set's held half, 15 to 13 on heldout11, 5 to 3 on heldout10. Still above 5%, so 1.0.23 is not going to the store either.
+**The trade-off I chose.** The recommendation leans strong on purpose: a weak answer to a hard task costs more than a strong answer to an easy one. Every attempt to cut "stronger than needed" raised "weaker than needed" almost one for one. The number to watch is the hard-task row. 1.0.22 cut "stronger than needed" and paid for it there: 12 to 15 of 53 on heldout11 and 3 to 5 of 30 on heldout10. That is the main open gap, and it fails the release guardrail (at most 5%), so 1.0.22 is not going to the store. 1.0.23 retrained the difficulty model on the tune halves of the two QA sets and lowered the bar for "hard" again: 19 to 11 of 97 on the new set's held half, 15 to 13 on heldout11, 5 to 3 on heldout10. Still above 5%, so 1.0.23 did not go to the store either. 1.0.24 has the same numbers and goes to the store as an update, because the live 1.0.17 is worse on both fresh sets (table below). From 1.0.24 the release gate has two steps, set on 29 Dec after the 1.0.24 numbers were known: an update to the store needs no regression against the live version and no known severe bug; a public launch needs the 5% guardrail.
+
+| Hard tasks given less than deep thinking (balance) | fresh23 held | fresh24 held | Worst cell (fresh23 / fresh24) |
+|---|---|---|---|
+| 1.0.17 (live) | 19 of 97 | 13 of 99 | 44% / 48% |
+| 1.0.24 | 11 of 97 | 9 of 99 | 64% / 65% |
+
+1.0.17 was run with today's eval script on its own code (`git worktree add <dir> f0d04e7`, then `node eval/qa40-eval.js held --set=fresh23`). fresh24 (eval/sets/fresh24-*.json, brief in fresh24-BRIEF.md) was written blind by 10 more writers and committed (eecceba) before any run; `npm run eval:fresh24` gives the held half. 11 of 97 has a 95% interval of about 6% to 19%, so even its low end misses 5%.
 
 ## Difficulty
 

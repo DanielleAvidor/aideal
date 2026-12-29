@@ -21,9 +21,9 @@
       <style>
         /* AIdeal look: a small level meter (three bars: light, advanced, deep) colours the badge by the level it recommends. */
         .wrap{position:relative;--bg:#fff;--fg:#0f172a;--line:rgba(15,23,42,.13);--btn:#f1f5f9;--muted:#64748b;--ok:#0f766e;--warn:#b45309;
-          --l1:#0f766e;--l2:#4f46e5;--l3:#9333ea;--off:#cbd5e1;--accent:#4f46e5;--ring:#4f46e5}
+          --l1:#0f766e;--l2:#4f46e5;--l3:#9333ea;--off:#cbd5e1;--accent:#4f46e5;--ring:#4f46e5;--btnline:#94a3b8}
         .wrap.dark{--bg:#1c2130;--fg:#e2e8f0;--line:rgba(226,232,240,.16);--btn:#2a3144;--muted:#94a3b8;--ok:#2dd4bf;--warn:#fbbf24;
-          --l1:#2dd4bf;--l2:#a5b4fc;--l3:#d8b4fe;--off:#475569;--ring:#a5b4fc;--accent:#a5b4fc}
+          --l1:#2dd4bf;--l2:#a5b4fc;--l3:#d8b4fe;--off:#475569;--ring:#a5b4fc;--accent:#a5b4fc;--btnline:#64748b}
         .wrap.lv-light{--accent:var(--l1)}.wrap.lv-advanced{--accent:var(--l2)}.wrap.lv-deep{--accent:var(--l3)}
         .b{direction:${S.dir};display:flex;gap:6px;align-items:center;font:500 12.5px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;
           background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding-block:3px;padding-inline:8px 4px;
@@ -33,16 +33,18 @@
         .mark i{display:block;width:3px;border-radius:2px;background:var(--off)}
         .mark i:nth-child(1){height:5px}.mark i:nth-child(2){height:8.5px}.mark i:nth-child(3){height:12px}
         .mark i.on{background:var(--accent)}
-        button{font:inherit;border:1px solid var(--line);background:var(--btn);border-radius:999px;padding:3px 10px;cursor:pointer;color:inherit}
+        button{font:inherit;border:1px solid var(--btnline);background:var(--btn);border-radius:999px;padding:3px 10px;cursor:pointer;color:inherit}
         button:hover{filter:brightness(.97)}
         button:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
         button.go{background:var(--accent);border-color:transparent;color:#fff;font-weight:600}
         .wrap.dark button.go{color:#0f172a}
         .lvl{color:var(--accent);font-weight:650}
+        .reason::before{content:'· ';color:var(--muted)}
         .ok{color:var(--ok);font-weight:600}.warn{color:var(--warn);font-weight:600}.muted{color:var(--muted);font-weight:450}
         .menu{direction:${S.dir};position:absolute;bottom:115%;${S.dir === 'rtl' ? 'right' : 'left'}:0;background:var(--bg);color:var(--fg);
           border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(15,23,42,.18);padding:4px;display:flex;flex-direction:column;gap:2px;
-          font:500 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;min-width:140px}
+          font:500 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;min-width:140px;max-height:60vh;overflow-y:auto}
+        .menu.down{bottom:auto;top:115%}
         .menu button{border:none;border-radius:8px;text-align:start;background:none;padding:6px 10px}
         .menu button:hover,.menu button:focus-visible{background:var(--btn);filter:none}
         .quiet{display:inline-flex;align-items:center;gap:6px;font-weight:550}
@@ -105,7 +107,9 @@
         if (badge.scrollWidth > avail - 2) wrap.classList.add('narrow');
         const hb = host.getBoundingClientRect();
         const w = hb.width || 200;
-        host.style.top = Math.max(4, r.top - Math.max(34, (hb.height || 28) + 6)) + 'px';
+        // No room above (a box near the top of a zoomed or short window): below the box, never over the text.
+        const above = r.top - Math.max(34, (hb.height || 28) + 6);
+        host.style.top = (above >= 4 || r.bottom + 6 + (hb.height || 28) > window.innerHeight ? Math.max(4, above) : r.bottom + 6) + 'px';
         // Line up with the send button's side of the box: its right edge on left-to-right pages, its left edge on right-to-left ones.
         const sendOnLeft = send ? a.left + a.width / 2 < r.left + r.width / 2 : S.dir === 'rtl';
         const left = sendOnLeft ? (send ? a.left : r.left) : a.right - w;
@@ -149,6 +153,9 @@
         return b;
       }));
       menu.hidden = false;
+      // No room above (a new chat's box near the top, a zoomed half-screen window): open downward (QA 25, 29 Dec).
+      menu.classList.remove('down');
+      if (menu.getBoundingClientRect().top < 4) menu.classList.add('down');
       const btns = [...menu.children];
       if (btns[0]) btns[0].focus();
     }
@@ -219,6 +226,13 @@
       }
       if (!decision || decision.state === 'none') return hide();
       // A picture, video or song request: a quiet note instead of advice, so the badge doesn't look broken.
+      if (decision.state === 'lang' || decision.state === 'single') {
+        setLevel(null);
+        const note = decision.state === 'lang' ? S.langNote : S.singleNote;
+        badge.append(el('span', 'muted', note));
+        announce(note);
+        return place();
+      }
       if (decision.state === 'media') {
         setLevel(null);
         const note = S.mediaNote(S.mediaKinds[decision.media] || S.mediaKinds.image);
@@ -274,17 +288,18 @@
         // complex task"). The level name stays as a tooltip; the meter already shows it.
         const name = decision.target.name || '';
         // A step down says "Enough: Sonnet", not "Better: Sonnet" (round 22: a false claim for a best-fit user).
-        const lead = decision.reason === 'step_down' || decision.reason === 'saves_quota' ? S.enough : S.recommend;
+        const lead = decision.reason === 'step_down' || decision.reason === 'saves_quota' ? S.enough : decision.reason === 'quota_fallback' && S.useInstead ? S.useInstead : S.recommend;
         const sk = String(SITE.name || '').toLowerCase();
         const hint = (S.levelHintSite && S.levelHintSite[sk] && S.levelHintSite[sk][decision.target.level]) || S.levelHint[decision.target.level];
-        const lvlEl = el('span', 'lvl', name ? `${lead(name)} (${hint})` : S.levels[decision.target.level]);
+        // "6.2 Sol Light (light)" says it twice: the level in brackets only when the name doesn't hold it (design review).
+        const lvlEl = el('span', 'lvl', name ? (name.toLowerCase().includes(String(hint).toLowerCase()) ? lead(name) : `${lead(name)} (${hint})`) : S.levels[decision.target.level]);
         lvlEl.title = S.levels[decision.target.level];
         badge.append(lvlEl);
         // The model in use, so the advice reads as a change from something ("instead of Sonnet 5.6").
         const now = currentOption();
         if (name && now && now.name && now.id !== decision.target.id) badge.append(el('span', 'muted', S.instead(now.name)));
         else if (name && decision.estimated) badge.append(el('span', 'muted', S.instead(decision.estimated) + (decision.estimatedAuto ? '' : ' ' + S.estimate)));
-        const reasonEl = el('span', 'muted', reason);
+        const reasonEl = el('span', reason ? 'muted reason' : 'muted', reason);
         // Why a task counts as complex, in a few words (a tooltip and part of the announcement).
         const why = decision.reason === 'hard_task' && state.difficultyWhy && S.why[state.difficultyWhy];
         if (why) { reasonEl.title = why; summary += ', ' + why; }
@@ -302,11 +317,17 @@
       }
       const more = menuButton('⋯', S.more);
       more.dataset.k = 'more';
-      more.addEventListener('click', () => showMenu(more, [[S.whyBtn, explain], actions.isMarked && actions.isMarked() ? [S.quotaBack, actions.quotaBack] : [S.outBtn, markOut], [S.diagBtn, diagnose]]));
+      more.addEventListener('click', () => showMenu(more, [[S.whyBtn, explain], ...(actions.quotaItems ? actions.quotaItems() : [actions.isMarked && actions.isMarked() ? [S.quotaBack, actions.quotaBack] : [S.outBtn, markOut]]), [S.diagBtn, diagnose]]));
       badge.append(more);
       announce(summary);
       place();
       // Keep keyboard focus where it was after a re-render.
+      // The menu stays open over a re-render (typing, Chrome's model, a storage change): its opener is the new button, so
+      // Escape or a pick puts focus back on it instead of on a removed one (bug sweep 2, 29 Dec).
+      if (!menu.hidden && menuOpener && !menuOpener.isConnected) {
+        const opener = [...badge.querySelectorAll('button')].find((b) => b.dataset.k && b.dataset.k === menuOpener.dataset.k);
+        if (opener) { menuOpener = opener; opener.setAttribute('aria-expanded', 'true'); } else closeMenu(false);
+      }
       if (focusKey) {
         const again = [...badge.querySelectorAll('button')].find((b) => b.dataset.k === focusKey);
         if (again) again.focus();
@@ -314,11 +335,21 @@
     }
 
     // long: a few lines of explanation, so the badge wraps instead of running off the page.
+    // A long explanation gets a Close button that takes the keyboard focus, so a keyboard or screen-reader user isn't
+    // dropped to the page and can read it at their pace (QA 25, 29 Dec).
     function flash(cls, text, long) {
+      const hadFocus = !!root.activeElement;
       badge.style.whiteSpace = long ? 'normal' : '';
       badge.style.maxWidth = long ? '460px' : '';
       badge.style.borderRadius = long ? '14px' : '';
       badge.replaceChildren(meter(null), el('span', cls, text));
+      if (long) {
+        const c = el('button', null, S.close || 'Close');
+        c.dataset.k = 'more';
+        c.addEventListener('click', () => evaluate());
+        badge.append(c);
+        if (hadFocus) c.focus();
+      }
       badge.hidden = false;
       announce(text, true);
       place();

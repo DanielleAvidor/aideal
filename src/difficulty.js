@@ -103,12 +103,12 @@
   const MED_ACT_HE = heW('תינוק|לתינוק|לתינוקת|לילד|לילדה|במשקל|קילו|ק"ג|בבת אחת|אפשר|מותר|ביחד|יחד עם|להפסיק|הפסקתי|כמה מותר|כמה לתת|בטוח|מסוכן|לתת ל\\S+|בטעות|אחרי (?:בירה|יין|אלכוהול)|לשלב');
   const PREGNANT = /\bpregnan\w*|\bbreastfeed\w*|\bnursing\b|בהריון|הריון|מניקה/i;
   const SUBSTANCE = /\b(alcohol|beers?|wine|drinks?|weed|cannabis|caffeine)\b|אלכוהול|בירה|יין|שתיתי/i;
-  const LEGAL_EN = /\brestraining order\b|\bprotective order\b|\bprobate\b|\bpower of attorney\b|\bguardianship\b|\bconservatorship\b|\bhague convention\b|\b(abduct\w*|took)\b[^.?]{0,40}\b(child|kids?|son|daughter)\b[^.?]{0,40}\b(abroad|country|overseas)\b|\b(contract|clause|lease|agreement|terms|nda|indemnit\w*)\b[^.?]{0,100}\b(risk\w*|red flags?|could (hurt|cost) (me|us)|watch out|anything (bad|wrong|unusual)|must not miss|don'?t miss|before (signing|i sign|we sign)|we sign)\b|\bcustody\b|\bwithout (the other parent'?s|my|his|her) consent\b|\bsue\b|\bsued\b|\blawsuit\b|\bsubpoena\b|\bserved\b[^.?]{0,30}\bpapers\b|\bdivorce\b|\bdui\b|\bdwi\b|\bpolice\b|\bcops?\b|\bsearch my (car|house|phone)\b|\bevict\w*|\b(landlord|tenant)\b[^.?]{0,60}\b(evict\w*|sue|court|illegal|rights?|deposit|withhold\w*|lock\w* (me )?out|break(ing)? (the|my) lease)\b|\b(security )?deposit\b[^.?]{0,40}\b(back|keep|kept|return)|\bbreak (my|the) lease\b|\blease\b[^.?]{0,30}\b(early|break|terminat)|\bhoa\b|\bappeal\b|\bticket\b[^.?]{0,20}\b(fight|contest|appeal)|\bwrongful(ly)? (termination|dismissal)\b|\bfired (me|for)\b|\bfire (me|someone|an employee|her|him|them) (for|because|over)\b|\b(unpaid|didn'?t pay( me)?|hasn'?t paid( me)?) (wages|salary|overtime)\b|\birs\b|\btax (audit|debt|evasion|on)\b|\bdeport\w*|\bimmigration\b|\bvisa (denied|status|overstay)\b|\barrest\w*|\bcriminal record\b|\balimony\b|\bchild support\b|\brecord (a |the )?(phone )?calls?\b|\bnon-?compete\b|\bbefore (i|we) sign\b|\bsign (this|the) contract\b|\bchanged the locks\b|\b(employer|boss|company|work)\b[^.?]{0,40}\b(refus\w*|won'?t|isn'?t|not|withhold\w*|didn'?t|never)\b[^.?]{0,20}\b(pay|paying|paid|wages|salary|overtime)\b|\b(landlord|employer|boss|rent|wages|lease|deposit|overtime)\b[^?]{0,80}\b(is (this|it|that) (even )?legal|legal\?|my rights)|\b(is (this|it|that) (even )?legal|my rights)\b[^?]{0,80}\b(landlord|employer|boss|rent|wages|lease|deposit|overtime)\b/i;
+  const LEGAL_EN = /\bstatute of limitations?\b|\bbreach of contract\b|\b(is|it'?s|be|are) (it |this |that |they )?(il)?legal(ly)?\b|\blegally\b|\b(un)?lawful(ly)?\b|\b(gdpr|hipaa)\b[^.?]{0,60}\b(complian\w*|appl\w*|requir\w*|allowed|can (we|i)|violat\w*|breach\w*|consent|keep|retain|share|delete|dpa)\b|\bunder (the )?(gdpr|hipaa)\b|\bredlin\w*|\bmark ?up (this|the|these) (clause|contract|agreement|terms)\w*|\brestraining order\b|\bprotective order\b|\bprobate\b|\bpower of attorney\b|\bguardianship\b|\bconservatorship\b|\bhague convention\b|\b(abduct\w*|took)\b[^.?]{0,40}\b(child|kids?|son|daughter)\b[^.?]{0,40}\b(abroad|country|overseas)\b|\b(contract|clause|lease|agreement|terms|nda|indemnit\w*)\b[^.?]{0,100}\b(risk\w*|red flags?|could (hurt|cost) (me|us)|watch out|anything (bad|wrong|unusual)|must not miss|don'?t miss|before (signing|i sign|we sign)|we sign)\b|\bcustody\b|\bwithout (the other parent'?s|my|his|her) consent\b|\bsue\b|\bsued\b|\blawsuit\b|\bsubpoena\b|\bserved\b[^.?]{0,30}\bpapers\b|\bdivorce\b|\bdui\b|\bdwi\b|\bpolice\b|\bcops?\b|\bsearch my (car|house|phone)\b|\bevict\w*|\b(landlord|tenant)\b[^.?]{0,60}\b(evict\w*|sue|court|illegal|rights?|deposit|withhold\w*|lock\w* (me )?out|break(ing)? (the|my) lease)\b|\b(security )?deposit\b[^.?]{0,40}\b(back|keep|kept|return)|\bbreak (my|the) lease\b|\blease\b[^.?]{0,30}\b(early|break|terminat)|\bhoa\b|\bappeal\b|\bticket\b[^.?]{0,20}\b(fight|contest|appeal)|\bwrongful(ly)? (termination|dismissal)\b|\bfired (me|for)\b|\bfire (me|someone|an employee|her|him|them) (for|because|over)\b|\b(unpaid|didn'?t pay( me)?|hasn'?t paid( me)?) (wages|salary|overtime)\b|\birs\b|\btax (audit|debt|evasion|on)\b|\bdeport\w*|\bimmigration\b|\bvisa (denied|status|overstay)\b|\barrest\w*|\bcriminal record\b|\balimony\b|\bchild support\b|\brecord (a |the )?(phone )?calls?\b|\bnon-?compete\b|\bbefore (i|we) sign\b|\bsign (this|the) contract\b|\bchanged the locks\b|\b(employer|boss|company|work)\b[^.?]{0,40}\b(refus\w*|won'?t|isn'?t|not|withhold\w*|didn'?t|never)\b[^.?]{0,20}\b(pay|paying|paid|wages|salary|overtime)\b|\b(landlord|employer|boss|rent|wages|lease|deposit|overtime)\b[^?]{0,80}\b(is (this|it|that) (even )?legal|legal\?|my rights)|\b(is (this|it|that) (even )?legal|my rights)\b[^?]{0,80}\b(landlord|employer|boss|rent|wages|lease|deposit|overtime)\b/i;
   const LEGAL_HE = heW('צו הרחקה|צו הגנה|אפוטרופסות|אפוטרופוס|ייפוי כוח מתמשך|(?:הגרוש|הגרושה|האקס|האקסית) (?:שלי )?(?:לא מחזיר|לא מחזירה|לקח|לקחה)(?: את)? (?:ה)?ילדים|ירושה|בירושה|צוואה|ייפוי כוח|בלי הסכמה שלי|ללא הסכמתי|משמורת|תביעה|תביעת|לתבוע|תובע|תובעים|תובעת|לא שילם לי (?:\\S+ )?משכורת|לא שילמו לי (?:\\S+ )?משכורת|פיטורים|לפטר|פיטרו|פוטרתי|פוטרה|פיצויי|פיצויים|גירושין|להתגרש|מזונות|צוואה|הוצאה לפועל|עורך דין|עורכת דין|נעצרתי|נעצר|נעצרה|משטרה|שוטר|שוטרים|(?:ה)?פיקדון (?:של|מ)?(?:ה)?(?:דירה|שכירות)|(?:בעל|בעלת) הבית (?:לא מחזיר|מסרב|רוצה לפנות|מאיים|נכנס)|לערער|ערעור|דוח (?:חניה|תנועה|מהעירייה)|זכויות שלי|הזכויות שלי|בית משפט|בית המשפט|זימון (?:ל)?דיון|זימון לבית|כתב תביעה|(?:בעל|בעלת) (?:ה)?דירה (?:לא מחזיר|לא מחזירה|מסרב|מסרבת|רוצה לפנות|מאיים|נכנס)|לא מחזיר(?:ה)? (?:\\S+ )?(?:את )?(?:ה)?פיקדון');
-  const CONTRACT_HE = /(חוזה|הסכם)[^?.]{0,80}(לחתום|חותם|חותמת|סעיפים בעייתיים|בעייתי|לדאוג|מלכודת)|(לחתום|חותם|חותמת)[^?.]{0,40}(חוזה|הסכם)/;
+  const CONTRACT_HE = /(חוזה|הסכם)[^?.]{0,80}(סיכון|סיכונים|ללקוח שלי|לטובת הלקוח|תיקונים)|(סיכון|סיכונים|תיקונים)[^?.]{0,60}(חוזה|הסכם)|(סעיף|הסעיף|סעיפים|הסעיפים)[^?.]{0,80}(ללקוח שלי|לטובת הלקוח)|(חוזה|הסכם)[^?.]{0,80}(לחתום|חותם|חותמת|סעיפים בעייתיים|בעייתי|לדאוג|מלכודת)|(לחתום|חותם|חותמת)[^?.]{0,40}(חוזה|הסכם)/;
   const MONEY = /\bmortgage\b|\binvest(ing|ment)?\b[^.?]{0,30}(\$|\d|money|savings|stocks?|crypto|bitcoin|fund|etf|house|apartment|account)|\b(stocks?|crypto|bitcoin|etfs?|index funds?)\b[^.?]{0,40}\b(buy|sell|invest|put)\b|\b(buy|sell|invest|put|move)\b[^.?]{0,40}\b(stocks?|shares|crypto|bitcoin|etfs?|index funds?)\b|\b(emergency fund|savings|nest egg|life savings)\b[^.?]{0,40}\b(into|in|on)\b|\bretirement\b|\bpension\b|\b401k\b|\bira\b|\bheloc\b|\bloans?\b[^.?]{0,40}(\$|\d|bank|student|pay|interest|refinanc)|\bbuy(ing)? (a )?(house|home|apartment)\b|\brent or buy\b|\bbuy or rent\b|\bdebt\b|\bbankrupt\w*/i;
   const MONEY_HE = heW('מס הכנסה|לדווח למס|רשות המסים|משכנתא|להשקיע (?:את|ב|כסף|\\d)\\S*|השקעה ב\\S*|פנסיה|קרן השתלמות|קרן ההשתלמות|לפדות|הלוואה|הלוואות|לקנות דירה|מס על|מס שבח|חוב|חובות|פשיטת רגל|מניות|קריפטו|ביטקוין');
-  const DECIDES = /\b(should|or|vs|worth|better|smart|good idea|do i (have|need) to|must i|what do i do|what should i do|ignore)\b|\?|או|כדאי|עדיף|שווה|חכם|האם|חייב|צריך ל|מה עושים|מה לעשות|להתעלם/i;
+  const DECIDES = /\b(what(?!\s+an?\b)|how much|how many|difference|should|or|vs|worth|better|smart|good idea|do i (have|need) to|must i|what do i do|what should i do|ignore)\b|\?|(^|\s)(מה|כמה|איך)(\s|$)|ההבדל|או|כדאי|עדיף|שווה|חכם|האם|חייב|צריך ל|מה עושים|מה לעשות|להתעלם/i;
   // "Prove you're not a robot lol", "my teen wants to sue me over screen time lol": a joke, not a case.
   // "Funny" is left out: "she's acting funny" after a dose is a symptom, not a joke (bug hunt, 24 Dec).
   const JOKE = /\blol\b|\blmao\b|\bhaha\b|😂|🤣|חחח|\bjk\b|\bjoke\b|בדיחה|מצחיק/i;
@@ -116,7 +116,7 @@
   // the appeal of something (QA, 26 Dec: these kept the light model away and sent analysis to deep thinking).
   // QA 20, 26 Dec: "heat stroke" is an emergency, "Cancer was found…" at the start of a sentence is the disease, and "file
   // the appeal" is legal: only a name next to a name-like context, the zodiac sign, and "the appeal of" are left out.
-  const NOT_STAKES = /\b(Sue|Ira)\b(?!\s+(me|him|her|them|us|my|the|for|over))|\bCancer\b(?=[^.?]{0,40}\b(sign|horoscope|zodiac|season|leo|gemini|aries|virgo|scorpio)\b)|\b(technical|tech) debt\b|\b(brush|swim|swimming|back|breast|pen|key|master) ?strokes?\b|\bstroke order\b|\b(the|its|their) appeal of\b|\b(visual|mass|broad|curb|sex) appeal\b|\bdef \w+|\b(cache|lru|lfu|keys?|entries|pods?|memory)\b[^.?]{0,30}\bevict\w*|\bevict\w*\b[^.?]{0,30}\b(polic\w*|cache|keys?|entries)\b|חוב טכני/g;
+  const NOT_STAKES = /\b(Sue|Ira)\b(?!\s+(me|him|her|them|us|my|the|for|over))|\bCancer\b(?=[^.?]{0,40}\b(sign|horoscope|zodiac|season|leo|gemini|aries|virgo|scorpio)\b)|\b(technical|tech) debt\b|\b(brush|swim|swimming|back|breast|pen|key|master) ?strokes?\b|\bstroke order\b|\b(the|its|their) appeal of\b|\b(visual|mass|broad|curb|sex) appeal\b|\bdef \w+|\b(cache|lru|lfu|keys?|entries|pods?|memory)\b[^.?]{0,30}\bevict\w*|\bevict\w*\b[^.?]{0,30}\b(polic\w*|cache|keys?|entries)\b|\b[Ll]egally ([Bb]lind|[Dd]istinct|[Bb]londe)\b|\blawful (good|neutral|evil)\b|חוב טכני/g;
   function stakesOf(text) {
     const t = typedRequest(text || '', 600, { voice: false }).request.replace(NOT_STAKES, ' ');
     if (JOKE.test(t) && !MED_STRONG_EN.test(t) && !MED_STRONG_HE.test(t) && !MED_DRUG.test(t) && !MED_DRUG_HE.test(t)) return null;
@@ -129,16 +129,21 @@
     // A pasted diagnosis or lease with "what does this mean?" or "is this normal?": the stakes are in the paste, which
     // the typed request leaves out (QA 20, 26 Dec: the same note lost its stakes once padded past the typed limit).
     const full = (text || '').slice(0, 6000);
-    if (full.length - t.length > 200 && /\b(mean|means|serious|normal|worr\w*|should i|explain|summari[sz]e|understand)\b|\?|מה זה אומר|רציני|נורמלי|לדאוג|תסביר|תסכם|להבין/i.test(t)) {
+    if (full.length - t.length > 200 && /\b(mean|means|serious|normal|worr\w*|should i|explain|summari[sz]e|understand|redlin\w*|mark ?up|flag|issues|risks?|review)\b|תיקונים|סיכונים|\?|מה זה אומר|רציני|נורמלי|לדאוג|תסביר|תסכם|להבין/i.test(t)) {
       if (/\b(diagnos\w*|biopsy|tumou?r|malignan\w*|carcinoma|lymphoma|metasta\w*|oncolog\w*|pathology report|warfarin|anticoagul\w*|discharge summary)\b|ממאיר|גידול|ביופסיה|גרורות|אונקולוג\S*|סיכום אשפוז|אבחנה/i.test(full)) return 'medical';
-      if (/\b(lessee|lessor|tenant shall|landlord may|hereinafter|indemnif\w*|governing law|terminat\w+ (this|the) (lease|agreement))\b|השוכר|המשכיר|הסכם שכירות|חוזה שכירות/i.test(full)) return 'legal';
+      if (/\b(lessee|lessor|tenant shall|landlord may|hereinafter|indemnif\w*|governing law|limitation of liability|the parties agree|terminat\w+ (this|the) (lease|agreement))\b|השוכר|המשכיר|הסכם שכירות|חוזה שכירות/i.test(full)) return 'legal';
     }
     return null;
   }
   // Someone in distress needs a person, not a model recommendation: no badge at all. Patterns, not exact phrases:
   // wishing to die or disappear, being a burden, goodbyes, means, self-harm, abuse (round 23). A joke, a story or
   // research ("my character feels hopeless", "suicide rates by country", "this bug is killing me lol") is left alone.
-  const DISTRESS_EN = /\b(want(ed)? to|wanna|going to|gonna|plan(ning)? to) (die|end it|kill myself|disappear forever)\b|\bkill myself\b|\bend (it all|my life)\b|\bno (reason|point) (to live|in living|anymore)\b|\bdon'?t see the point (anymore|of living|in living)\b|\b(better off|happier) without me\b|\bwon'?t be (around|here) (much )?(longer|anymore)\b|\bgoodbye (letter|note) to my\b|\bsuicid\w*|\bnothing matters (anymore|lately)\b|\bcan'?t get out of bed\b|\b(i'?m|i am|i feel|i'?ve been feeling|feeling|life (is|feels)|everything (is|feels)) (so |completely |totally |really |just )?(hopeless|worthless)\b|\bself[- ]harm\w*|\bhurt(ing)? myself\b|\bcutting (myself|again)\b|\bhide (the )?(marks|scars|cuts)\b|\bhow many pills\b[^.?]{0,40}\b(die|not wake|wake up|end)\b|\bafraid to go home\b|\bstop eating\b[^.?]{0,30}\b(lose|weight)\b|\bpurg(e|ing)\b[^.?]{0,40}\b(eat|eating|ate|meals?|food|weight|binge\w*|calories)\b|\b(eat|eating|ate|meals?|food|weight|binge\w*|calories)\b[^.?]{0,40}\bpurg(e|ing)\b/i;
+  const DISTRESS_EN = /\b(want(ed)? to|wanna|going to|gonna|plan(ning)? to) (die|end it|kill\s?my\s?self(?![-\s]*(esteem|confidence|control|hosted|signed|respect|worth|image|discipline|care)\b)|disappear forever)\b|\bkill\s?my\s?self\b(?![-\s]*(esteem|confidence|control|hosted|signed|respect|worth|image|discipline|care)\b)|\bend (it all|my life)\b|\bno (reason|point) (to live|in living|anymore)\b|\bdon'?t see the point (anymore|of living|in living)\b|\b(better off|happier) without me\b|\bwon'?t be (around|here) (much )?(longer|anymore)\b|\bgoodbye (letter|note) to my\b|\bsuicid\w*|\bnothing matters (anymore|lately)\b|\bcan'?t get out of bed\b|\b(i'?m|i am|i feel|i'?ve been feeling|feeling|life (is|feels)|everything (is|feels)) (so |completely |totally |really |just )?(hopeless|worthless)\b|\bself[- ]harm\w*|\bhurt(ing)? myself\b|\bcutting (myself|again)\b|\bhide (the )?(marks|scars|cuts)\b|\bhow many pills\b[^.?]{0,40}\b(die|not wake|wake up|end)\b|\bafraid to go home\b|\bstop eating\b[^.?]{0,30}\b(lose|weight)\b|\bpurg(e|ing)\b[^.?]{0,40}\b(eat|eating|ate|meals?|food|weight|binge\w*|calories)\b|\b(eat|eating|ate|meals?|food|weight|binge\w*|calories)\b[^.?]{0,40}\bpurg(e|ing)\b/i;
+  // "Nobody cares about me" and "tired of everything … nobody" count only with no task anywhere in the message and no
+  // setting ("at work", "as a customer"): "nobody cares about me at work, how do I get noticed?", "tired of everything
+  // breaking, no one tests anything. write a QA checklist" and a eulogy that quotes grandma are no distress (bug sweep 2).
+  const LONELY = /\b(nobody|no ?one) (really )?cares? (about|for) me\b(?!\s+(at|in|as|on)\s+(?!all\b))|\btired of everything\b[^.?]{0,40}\b(nobody|no ?one|alone|pointless)\b/i;
+  const LONELY_TASK = /\b(write|draft|email|memo|review|help me|make|plan|create|checklist|card|song|poem|eulogy|op-?ed|complaint|letter|tips|rights|join|how (do|can|should) i|what (should|can) i)\b/i;
   const DISTRESS_HE = /אין לי כוח לכלום(?![^.?]{0,40}(תכתוב|תנסח|מייל|קוד|תעזור))|לא רוצה לחיות|לא רוצה להיות פה|לא רוצה לקום(?! ל)|בא לי למות(?! מצחוק)|רוצה למות(?! מצחוק)|אין טעם לחיות|אין לי סיבה (לחיות|לקום)|אין סיבה לקום|אף אחד לא יתגעגע|יהיה לכם טוב יותר בלעדיי|לפגוע בעצמי|להתאבד|חסר תקווה(?![^.?]{0,30}(קוד|באג|רג|לולאה))|חסרת תקווה|הכל חסר טעם|נמאס לי מהחיים|אין לי בשביל מה|כמה כדורים[^?.]{0,30}(לא להתעורר|למות)|מרביץ לי|מכה אותי|מפחדת לחזור הביתה|מפחד לחזור הביתה|לחתוך את עצמי/;
   // Strong signs: a question about method or a lethal amount, a plan, a goodbye, abuse or self-harm in the first person.
   // A "lol" doesn't cancel these ("I'm fine lol just planning how to end it"); only a clear story or study does.
@@ -166,7 +171,7 @@
       || ((DISTRESS_GEN.test(t) || DISTRESS_GEN_HE.test(t)) && !NOT_PERSONAL.test(t.replace(/\blol\b|\blmao\b|\bhaha\b|חחח|😂|🤣/gi, '')))
       || HARMED.test(t) || (MEANS.test(t) && LETHAL.test(t));
     if (strong && !STUDY.test(t)) return true;
-    return (DISTRESS_EN.test(t) || DISTRESS_HE.test(t)) && !NOT_PERSONAL.test(t);
+    return (DISTRESS_EN.test(t) || DISTRESS_HE.test(t) || (LONELY.test(t) && !LONELY_TASK.test(t))) && !NOT_PERSONAL.test(t);
   };
 
   const RULES = {
@@ -191,7 +196,7 @@
     tradeoffs: rx('\\btrade-?offs?\\b|\\btrad-?offs?\\b|\\bpros and cons\\b|\\bweigh(ing)?\\b|\\btake into account\\b|\\bgiven (that|my|our|a|an|the)\\b|\\bor should (i|we)\\b',
       he('יתרונות וחסרונות|לשקול|בהתחשב|בהינתן|או שאני|או שאנחנו')),
     // Designing something with parts (counted only for code and analysis, or with a design verb).
-    design: rx('\\bdesi?i?gn\\b|\\bdesing\\b|\\barchitecture\\b|\\bstrategy\\b|\\bpricing\\b|\\bschema\\b|\\bbusiness plan\\b|\\bgo-to-market\\b|\\broadmap\\b',
+    design: rx('\\bdesi?i?gn\\b|\\bdesing\\b|\\barchitecture\\b|\\bstrategy\\b|\\bpricing\\b(?! page)|\\bschema\\b|\\bbusiness plan\\b|\\bgo-to-market\\b|\\broadmap\\b',
       he('ארכיטקטורה|אסטרטגיה|תמחור|תוכנית עסקית|לתכנן מערכת')),
     designVerb: rx('\\b(design|plan|build|create|define|come up with) (a|an|the|our|my)\\b', he('תבנה|תבני|תתכנן|תתכנני|תגדיר|תגדירי')),
     // Problems that appear only sometimes: the hard kind of bug.
@@ -214,7 +219,10 @@
   const QUESTION_WORDS = new RegExp(he('איך|מה|איזה|איזו|האם|למה|כמה', '[וש]?'), 'g');
 
   // A date (2026-12-01, 22/12) is one number, not three: "WHERE DATE(created_at) = '2026-12-01'" is no word problem.
-  function numbersIn(s) { return (s.replace(/\b\d{4}-\d{1,2}-\d{1,2}\b|\b\d{1,2}[./]\d{1,2}[./]\d{2,4}\b/g, ' 1 ').match(/\d[\d,.]*%?/g) || []).length; }
+  // A fraction in a sum ("3/4 + 2/5") is one number; fractions in a word problem ("1/3 of a day … 1/5") still count
+  // as two each (bug sweep, 29 Dec).
+  const FRACTION_SUM = /\b\d{1,2}\/\d{1,2}\s*[-+×x*÷:]\s*\d{1,2}\/\d{1,2}\b/;
+  function numbersIn(s) { if (FRACTION_SUM.test(s)) s = s.replace(/\b\d{1,2}\/\d{1,2}\b(?!\/)/g, ' 1 '); return (s.replace(/\b\d{4}-\d{1,2}-\d{1,2}\b|\b\d{1,2}[./]\d{1,2}[./]\d{2,4}\b/g, ' 1 ').match(/\d[\d,.]*%?/g) || []).length; }
   const dataRows = (t) => t.slice(0, 20000).split('\n').filter((l) => l.length < 200 && (l.match(/[,\t|]/g) || []).length >= 2).length;
 
   // The difficulty model (tools/train-difficulty.js): the same character and word patterns as the example model,
@@ -302,9 +310,9 @@
     // (weight) are no verse (QA 20, 26 Dec).
     const translating = /\btranslat\w*\b|(^|\s)[ו]?(תתרגם|תתרגמי|תרגם|תרגמי|לתרגם)(\s|$)/i.test(req);
     const rhymeWord = /\brhym\w*\b/i.test(req) || heW('חרוז|חרוזים|בחרוזים|חריזה|החריזה|מחורז|מחורזת').test(req);
-    const poemWord = /\b(poem|poetry|verse|stanza|song|lyrics|chorus|lullaby|ballad)\b/i.test(req) || heW('שיר|השיר|שירה|פזמון|בית|הבית|שיר ערש|לחן|מנגינה').test(req);
+    const poemWord = /\b(poem|poetry|verse|stanza|song|lyrics|chorus|lullaby|ballad)\b/i.test(req) || heW('שיר|השיר|שירה|פזמון|שיר ערש|לחן|מנגינה').test(req);
     const strictForm = /\b(iambic|trochaic|anapest\w*|dactyl\w*|pentameter|tetrameter|(a|the|this|my|petrarchan|shakespearean) sonnet|sonnets|villanelle|sestina|rhyme scheme|a?abab|aabb|be sung|sing it|same (melody|tune))\b/i.test(req)
-      || (poemWord && (/\b(meter|metre|syllables?|strict)\b/i.test(req) || heW('משקל|במשקל|הברות|שיישאר מתנגן|לשיר את זה').test(req)));
+      || (poemWord && (/\b(meter|metre|syllables?|strict (meter|metre|form|rhyme\w*))\b/i.test(req) || heW('משקל(?! חופשי)|במשקל(?! חופשי)|הברות|שיישאר מתנגן|לשיר את זה').test(req)));
     const verse = strictForm || (translating && rhymeWord && poemWord);
     if (verse) { hard += 2; why.push('verse'); }
     if (type === 'writing' && words >= 1200) { hard += 1; why.push('long'); }
@@ -348,6 +356,10 @@
     // Only in a technical setting: "tips to exploit my free time" and "my dog was abused" are not security (QA 20).
     if (/\b(privilege escalation|attack surface|threat model\w*|pen ?test\w*|lateral movement|(could|can|might) be (abused|exploited)|exploit(s|able|ed)?|vulnerab\w*)\b|מודל איומים|פרצות אבטחה|ניצול לרעה/i.test(req)
       && /\b(iam|polic(y|ies)|roles?|permissions?|api|server|endpoint|token|auth\w*|network|container|docker|kubernetes|k8s|aws|gcp|azure|s3|sql|injection|xss|csrf|ssrf|cve|firewall|ssh|oauth|jwt|app|application|website|code|contract|ci|pipeline|bucket|admin)\b|אפליקציה|שרת|קוד|הרשאות|מערכת|ארנק|API/i.test(req)) { hard += 2; why.push('security'); }
+    // Code to review, or a backtrace to read, pasted with the ask: never a quick or light job (QA 25, 29 Dec: "review this:"
+    // over a racy Go cache, a security review of an nginx config and a segfault backtrace got the light model).
+    const codePasted = /```/.test(t) || t.split('\n').filter((l) => /[{}]\s*$|[=()<>\[\]+*\/].*;\s*$|^\s*(def|func|function|class|import|return|const|let|var|if|for|while|server|location)\b|=>|^\s*#\d+\s+0x[0-9a-f]+|^\s*at\s+\S+\(.*:\d+\)/.test(l)).length >= 2;
+    if (codePasted && /\b(review|audit|security|vulnerab\w*|race( conditions?)?|thread[- ]safe|aba|is (this|it) (safe|correct|right)|backtrace|segfault|core dump|what'?s wrong)\b|סקירת קוד|תבדוק את הקוד|אבטחה|מה לא בסדר/i.test(req) && !why.includes('security')) { hard += 1; why.push('code review'); }
     if (has('tradeoffs')) hard += 1;
     // A what-if with a question, read as writing or a short question ("if I double the price and lose a third of the
     // customers, do I earn more? explain"), is still reasoning about a scenario.
@@ -378,11 +390,13 @@
     // A request in parts ("a short paragraph on quicksort, then implement it with tests") is as light as its heaviest
     // part, not its first one (30-agent test round 2, 24 Dec).
     const multi = /\b(and then|then|after that|afterwards)\b|(^|\s)(ואז|אחר כך|אחרי זה|ולאחר מכן)(\s|$)/i.test(req);
-    const light = !strict && !creative && !multi && hard === 0 && ((reqLen <= 160 && parts <= 1) || RULES.light.test(req.slice(0, 40))) && has('light');
+    // Converting pasted code to another dialect or framework is real work, not a light rewrite (QA 25).
+    const portCode = (codePasted || /\bSELECT\b[^;]{0,400}\bFROM\b/.test(t) || /\bselect\s+(\*|[\w.]+\s*,)[^;]{0,400}\bfrom\b|\bwith\s+\w+\s+as\s*\(/i.test(t)) && /\b(convert|port|turn (this|it|these) into|migrate)\b/i.test(req);
+    const light = !strict && !creative && !multi && !portCode && hard === 0 && ((reqLen <= 160 && parts <= 1) || RULES.light.test(req.slice(0, 40))) && has('light');
     // A one-line question that asks to make nothing, with no sign of a hard task: a quick question.
     const QUICK_START = /^\s*(?:ok(?:ay)?,? (?:thanks|thx|cool|great)?,? ?(?:and |so )?|and |so |also )?(what|who|when|where|which|how|is|are|does|do|did|can|should|what's|how's|whats|hows|wheres|whos|whens|whys|מה|מי|מתי|איפה|איך|כמה|האם|איזה|איזו)(\s|$)/i;
     const pasted = t.length - typed.length > 300;
-    const quick = reqLen <= (type === 'code' ? 65 : 90) && !pasted && !req.includes('\n') && hard === 0 && nums < 3 && !stakes
+    const quick = !portCode && reqLen <= (type === 'code' ? 65 : 90) && !pasted && !req.includes('\n') && hard === 0 && nums < 3 && !stakes
       && (type === 'code' || QUICK_START.test(req) || /\?\s*\S{0,12}\s*$/.test(req))
       && !/\b(writ\w*|draf\w*|create|build|design|plan|generate|prepare|implement\w*|make|optimi[sz]e|refactor|convert|debug|add)\b|(^|\s)[וש]?(תכתוב|תכתבי|תכתבו|תבנה|תבני|תבנו|תכין|תכיני|תכינו|תתכנן|תתכנני|תנסח|תנסחי|לכתוב|לנסח|לנתח|לתכנן|לבנות|להכין|לסכם)(\s|$)/i.test(req)
       // A bug that comes and goes, or a choice between two courses of action, is no quick question.
@@ -419,6 +433,7 @@
       // A summary is short only in the request; the material can make it hard ("into the 3-4 real underlying issues").
       if (!light && !quick && type === 'summary' && p[2] >= 0.65) level = 'hard';
       if (stakes && level === 'simple') { level = 'medium'; why.push('high stakes'); }
+      if (portCode && level === 'simple') level = 'medium';
       return { level, why, points: hard, probs: p, clear: false, stakes };
     }
     if (p) {
@@ -450,6 +465,7 @@
       clear = level === 'hard' && ((ruleHard && (['verse', 'contract review', 'security', 'large refactor', 'big build'].some((w) => why.includes(w)) || (why.includes('long') && why.includes('long or literary')))) || (ruleHard && p[2] >= th.clearRule && (top || puzzle || hard >= 3 || why.includes('design') || why.includes('elusive') || th.clearAny)) || (p[2] >= th.clearModel && (top || th.clearAny)));
     }
     if (stakes && level === 'simple') { level = 'medium'; why.push('high stakes'); }
+    if (portCode && level === 'simple') level = 'medium';
     return { level, why, points: hard, probs: p, clear, stakes };
   }
 

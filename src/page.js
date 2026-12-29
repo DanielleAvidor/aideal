@@ -528,10 +528,12 @@
     }
 
     const outlined = new WeakMap(); // element -> { style, timer }
-    function highlightPicker() {
+    // focus: keyboard and screen-reader users land on the menu itself, not only a purple outline (QA 25, 29 Dec).
+    function highlightPicker(focus) {
       const p = findPicker();
       if (!p) return false;
       p.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (focus) { try { p.focus({ preventScroll: true }); } catch (e) { /* a picker that takes no focus */ } }
       let rec = outlined.get(p);
       if (rec) clearTimeout(rec.timer);
       else { rec = { style: [p.style.outline, p.style.outlineOffset] }; outlined.set(p, rec); }

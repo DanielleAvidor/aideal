@@ -107,6 +107,19 @@
     if (!alive() || notUsed() || Date.now() - accountCheckedAt < 5000) return;
     accountCheckedAt = Date.now();
     const plan = planFromPage();
+    // The account label moved away from what it said when a plan was picked by hand (an upgrade, a cancellation): the
+    // pick is dropped for good, so it doesn't come back if the label later says the old thing again (QA 25, 29 Dec: a
+    // "Plus" picked on Free returned after a cancellation and sent the user to a model Free doesn't have).
+    const st = state.settings || {};
+    const basis = st.planBasis && Object.prototype.hasOwnProperty.call(st.planBasis, siteKey) ? st.planBasis[siteKey] : undefined;
+    if (plan && st.plans && st.plans[siteKey] && st.plans[siteKey] !== 'none' && basis !== undefined && basis !== plan) {
+      const d = await store.get('settings');
+      if (d.settings && d.settings.consent && d.settings.plans && d.settings.plans[siteKey] === st.plans[siteKey]) {
+        delete d.settings.plans[siteKey];
+        if (d.settings.planBasis) delete d.settings.planBasis[siteKey];
+        await store.set({ settings: d.settings });
+      }
+    }
     if (!plan || (accountSeen() && state.seen.plan === plan && Date.now() - state.seen.planAt < 864e5)) return;
     state.seen = { plan, planAt: Date.now(), from: 'account' };
     await saveSite('seen', state.seen);
@@ -275,7 +288,7 @@
       teardown: () => teardown(), currentOption: () => shownCurrent(), chatKey: () => chatKey(),
       evaluate: (...a) => evaluate(...a), correct: (...a) => correct(...a), onSwitch: (...a) => onSwitch(...a), markOut: (...a) => markOut(...a),
       diagnose: (...a) => diagnose(...a), explain: (...a) => explain(...a),
-      quotaBack: (...a) => quotaBack(...a), isMarked: () => isMarked(),
+      quotaBack: (...a) => quotaBack(...a), isMarked: () => isMarked(), quotaItems: () => quotaItems(),
       // Switching needs the picker found by its own selectors; one found only by its text can just be pointed at.
       // Not from a model newer than any AIdeal knows ("GPT-7 High"): switching would move the user back to an older
       // family. The badge then shows where to switch instead (round 23 review).
@@ -484,6 +497,7 @@
     // A switch that waits from an earlier run is dropped; this run arms a new one if it still holds (bug hunt, 24 Dec:
     // pausing AIdeal or deleting all data left a pending automatic switch that still fired).
     clearTimeout(autoTimer);
+    pendingFire = null;
     followPath();
     // Settings, billing and pricing pages have no chat: nothing to show there. Checked on each run, since these sites
     // move between pages without reloading (round 23: the manifest's exclude list never applied after the first page).
@@ -501,8 +515,12 @@
     }
     // With no language chosen in the settings, the badge follows what the user writes: Hebrew text, Hebrew badge,
     // even on a page and browser set to English (live test, 22 Dec).
+    // Counted in what the user typed, not in pasted code or text (bug sweep, 29 Dec).
+    const asked = A.typedRequest ? A.typedRequest(text, 600).request : text;
     if (!state.settings.lang) {
-      const he = /[\u0590-\u05FF]/.test(text) || A.hebrew();
+      // By the main script: a Hebrew phrase quoted in an English message keeps the badge English (QA 25, 29 Dec).
+      const nHe = (asked.match(/[\u0590-\u05FF]/g) || []).length, nLat = (asked.match(/[A-Za-z]/g) || []).length;
+      const he = nHe || nLat ? nHe > nLat : A.hebrew();
       if ((S.dir === 'rtl') !== he) Object.assign(S, A.strings(he ? 'he' : 'en'));
     }
     const auto = classifyWithCorrections(text);
@@ -513,6 +531,16 @@
     const followUp = (auto.signals || []).includes('needs context');
     // Thanks, a message from someone in distress, or pasted material with no request yet: no badge.
     if ((['chat', 'personal', 'waiting'].includes(auto.source) || followUp) && !state.manualType) { state.lastDecision = null; return hide(); }
+    // Russian, Arabic or any other language AIdeal doesn't read: no advice and no automatic switch, never a confident
+    // guess (QA 25, 29 Dec: "chest pain, left arm numb" in Russian was sent to the light model).
+    // Read in what the user typed, and in its first line or clause: "Translate this into English:" over pasted Russian
+    // is an English request (bug sweep 2, 29 Dec: it got the "only English and Hebrew" note).
+    const OTHER_RE = /[\u0400-\u04FF\u0600-\u06FF\u0750-\u077F\u0370-\u03FF\u0900-\u097F\u0E00-\u0E7F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/g;
+    const nOf = (s, re) => (s.match(re) || []).length;
+    const otherLang = (s) => nOf(s, OTHER_RE) > 3 && nOf(s, OTHER_RE) > nOf(s, /[A-Za-z\u0590-\u05FF]/g);
+    const lead = asked.trim().split(/\n|:\s/)[0];
+    const askedInOurs = lead.length < asked.trim().length && nOf(lead, /[A-Za-z\u0590-\u05FF]/g) >= 12 && !otherLang(lead);
+    if (otherLang(asked) && !askedInOurs && !state.manualType) { state.lastDecision = { state: 'lang' }; return render('unclear', state.lastDecision); }
     if (auto.source === 'media' && !state.manualType) { state.lastDecision = { state: 'media', media: auto.media }; return render('unclear', state.lastDecision); }
     const type = state.manualType || auto.type;
     // Difficulty from fixed rules. Chrome's model, while unmeasured, may only turn "medium" into "hard", and only
@@ -529,8 +557,10 @@
     const notHebrew = !/[\u0590-\u05FF]/.test(text);
     if (notHebrew && (auto.source === 'none' || mayRaise)) scheduleNano(text);
     state.difficulty = difficulty;
+    state.stakes = diff.stakes || null;
     // The first reason the badge has words for: "padding ignored" has none, and lost the hint (bug sweep, 23 Dec).
-    state.difficultyWhy = difficulty === 'hard' ? (diff.why.find((w) => S.why && S.why[w]) || null) : null;
+    // At any level, for "Why this suggestion?"; the badge itself names it only for a complex task (QA 25, 29 Dec).
+    state.difficultyWhy = diff.stakes ? 'high stakes' : (diff.why.find((w) => S.why && S.why[w]) || null);
     const cur = currentOption();
     // The picker shows something AIdeal can't read (ChatGPT's "Auto"): no advice it can't act on, except for a hard
     // or high-stakes task (round 22: a nag on every message with a button that did nothing).
@@ -555,6 +585,9 @@
       soft: difficulty === 'medium' && A.softMedium(diff, type),
       stakes: diff.stakes || null,
     });
+    // A plan with a single model (free Gemini): say so once in this tab, so the badge doesn't look broken, then stay out
+    // of the way (QA 25, 29 Dec: "nothing ever appears and nothing says why").
+    if (decision.state === 'none' && A.optionsFor(siteKey, planOf()).length < 2 && !state.singleSeen && SITE.options.length > 1) decision.state = 'single';
     if (est) { decision.estimated = est.name; decision.estimatedAuto = est.id === 'auto'; }
     state.lastDecision = decision;
     render(type, decision);
@@ -633,6 +666,9 @@
     pendingFire = null;
     if (!state.settings.autoSwitch || !SITE.canSwitch || newerModel() || !decision || decision.state !== 'switch' || !decision.target) return;
     if (autoSpent(decision.target) || state.switching || !getKnownPicker()) return;
+    // A health question may be an emergency: never hold its Enter or move the picker; the badge still advises (review,
+    // 29 Dec: "my dad isn't breathing" waited for a switch to deep thinking).
+    if (state.stakes === 'medical') return;
     const chat = chatKey();
     if (state.autoOff[chat] && !LANDING.test(chat)) return;
     // Switched back by hand on a new chat's page: not again in this message, even one level up (QA 20, 26 Dec).
@@ -644,7 +680,8 @@
     // Savings is the exception: the person asked for the lowest level that is enough, so a step down is what they
     // switched it on for (30-agent test, 23 Dec: Extra High stayed on for "what's the capital of Australia?").
     const down = LV.indexOf(decision.target.level) < LV.indexOf(cur ? cur.level : '') || decision.reason === 'step_down';
-    if (!cur || (down && state.settings.preference !== 'savings')) return;
+    // A step down to a model that still has quota is no saving but the only way to send at all (QA 25, 29 Dec).
+    if (!cur || (down && state.settings.preference !== 'savings' && !(decision.reason === 'quota_fallback' && decision.usedUpId === cur.id))) return;
     const id = decision.target.id;
     const draft = textOf(getInput()).trim();
     const fromId = cur.id;
@@ -674,7 +711,9 @@
       // A held send always gets "press Enter again", whether the switch worked or not (QA 20, 26 Dec: a failed switch
       // swallowed the Enter with no word).
       flash(r.cls, force && !r.text.includes(S.sendAgain) ? r.text + ' · ' + S.sendAgain : r.text);
-      setTimeout(schedule, 2500);
+      // "Press Enter again" stays until the user acts: at 2.5 s a magnifier user missed it (QA 25, 29 Dec). Typing or
+      // sending brings the badge back anyway.
+      setTimeout(schedule, force || r.text.includes(S.sendAgain) ? 60000 : 2500);
     };
     autoTimer = setTimeout(fire, AUTO_WAIT);
     pendingFire = () => fire(true);
@@ -704,7 +743,7 @@
     state.autoDone = true;
     if (state.switching) return;
     if (!canSwitch) {
-      flash('muted', highlightPicker() ? S.whereHint : S.pickerNotFound);
+      flash('muted', highlightPicker(true) ? (target && target.name && S.whereHintName ? S.whereHintName(target.name) : S.whereHint) : S.pickerNotFound);
       setTimeout(schedule, 5000);
       return;
     }
@@ -766,12 +805,12 @@
     setTimeout(schedule, 8000);
   }
 
-  async function markOut() {
+  // all: Claude's session limit is one pool for every model, but a weekly limit can be one model's alone, so on Claude
+  // the menu asks which (QA 25, 29 Dec: one press marked all four models and every message said only "Quota used up").
+  async function markOut(all) {
     const cur = currentOption();
     if (!cur) return flash('warn', S.pickerNotFound);
-    // Claude's limits are one shared pool: used up for one model is used up for all (QA 20, 26 Dec: only the model in
-    // use was marked, and the badge sent the user to another Claude model).
-    const ids = siteKey === 'claude' ? SITE.options.map((o) => o.id) : [cur.id];
+    const ids = siteKey === 'claude' && all === true ? SITE.options.map((o) => o.id) : [cur.id];
     for (const id of ids) state.quota[id] = A.markOut(state.quota[id], Date.now(), null);
     await saveQuota();
     evaluate();
@@ -783,13 +822,31 @@
     // By id: the name can be the menu's own (Hebrew on Gemini), and a lookup by name then cleared nothing (bug sweep, 23 Dec).
     const named = d && d.reason === 'quota_fallback' && (d.usedUpId || d.usedUp)
       && SITE.options.find((o) => (d.usedUpId ? o.id === d.usedUpId : o.name === d.usedUp));
-    const cur = named || currentOption();
+    // Else the one in use if it is marked, else the one model that is (bug sweep 2: with Opus marked and Sonnet fitting on
+    // its own, the menu had no way back for Opus).
+    const inUse = currentOption();
+    const outNow = SITE.options.filter((o) => quotaMap()[o.id] === 'out');
+    const cur = named || (inUse && quotaMap()[inUse.id] === 'out' ? inUse : outNow.length === 1 ? outNow[0] : inUse);
     if (!cur) return;
-    // Claude's limits are one shared pool: when it is back, it is back for every model (round 23).
-    if (siteKey === 'claude') for (const id of Object.keys(state.quota)) delete state.quota[id];
+    // Claude: all marks go when every model was marked (the shared pool); a mark on one model alone goes on its own
+    // (bug sweep, 29 Dec: "back" for Sonnet cleared "only Opus ran out").
+    const outIds = Object.keys(state.quota).filter((id) => quotaMap()[id] === 'out');
+    if (siteKey === 'claude' && SITE.options.every((o) => outIds.includes(o.id))) for (const id of Object.keys(state.quota)) delete state.quota[id];
     else delete state.quota[cur.id];
     await saveQuota();
     evaluate();
+  }
+  // The quota items of the ⋯ menu: "back" for a model marked used up, and "ran out" for the one in use when it isn't
+  // marked yet, so a second model can be marked too (QA 25, 29 Dec).
+  function quotaItems() {
+    const items = [];
+    if (isMarked() || Object.values(quotaMap()).filter((v) => v === 'out').length === 1) items.push([S.quotaBack, quotaBack]);
+    const cur = currentOption();
+    if (!cur || quotaMap()[cur.id] !== 'out') {
+      if (siteKey === 'claude' && cur && S.outOne) items.push([S.outOne(cur.name), () => markOut(false)], [S.outAll, () => markOut(true)]);
+      else items.push([S.outBtn, () => markOut(false)]);
+    }
+    return items;
   }
   const isMarked = () => {
     const d = state.lastDecision;
@@ -799,6 +856,7 @@
 
   // A send counts only once, and only if the message box empties afterwards.
   function onSend() {
+    if (state.lastDecision && state.lastDecision.state === 'single') state.singleSeen = true;
     const now = Date.now();
     if (now - state.lastSendAt < 800) return;
     evaluate(); // the decision as it stood at the moment of sending
@@ -869,7 +927,9 @@
   };
   // A due automatic switch that hasn't run yet: hold this send, switch now, and ask for Enter again.
   function holdForSwitch(e) {
-    if (!pendingFire || state.switching) return false;
+    // An Enter right after the last key, before the 300 ms check ran, had no switch armed yet and went out on the old
+    // model (QA 25, 29 Dec: 5 of 5 sends within 250 ms): the check runs now, then the switch is held as usual.
+    if (state.switching || !state.settings || !state.settings.autoSwitch) return false;
     // A menu is open: the switch can't run now, so the send goes through rather than being swallowed (QA 20).
     if (state.menuOpen || document.querySelector('[aria-haspopup][aria-expanded="true"]')) return false;
     evaluate();

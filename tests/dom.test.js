@@ -912,3 +912,41 @@ test('automatic switching: a pause during the wait cancels the switch', { skip }
   await wait(2600);
   assert.equal(p.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'Instant');
 });
+
+// QA 25 (29 Dec, 20 simulated users).
+test('a fast Enter, before the check ran, is still held for the automatic switch', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, { ...ON, autoSwitch: true }, (w) => { gptSetup(w); w.__aidealTrustSynthetic = true; });
+  const box = p.d.getElementById('prompt-textarea');
+  box.focus();
+  box.textContent = ANALYSIS;
+  box.dispatchEvent(new p.w.Event('input', { bubbles: true }));
+  await wait(100);
+  const ev = userKey(p.w, box, 'Enter');
+  assert.equal(ev.defaultPrevented, true, 'the Enter went out on the old model');
+  await wait(1500);
+  assert.equal(p.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'High');
+});
+
+test('a language AIdeal does not read gets a note, no advice and no switch', { skip }, async () => {
+  const p = await page('https://chatgpt.com/c/1', GPT, { ...ON, autoSwitch: true }, gptSetup);
+  await p.type('#prompt-textarea', 'У меня болит грудь и немеет левая рука, что делать?');
+  await wait(1800);
+  assert.match(p.badge().textContent, /only English and Hebrew/);
+  assert.equal(p.button('Switch'), undefined);
+  assert.equal(p.d.querySelector('[data-testid=model-switcher-dropdown-button]').textContent, 'Instant');
+});
+
+test('Claude: the quota menu asks whether one model or all ran out, and "Where to pick it" names the model', { skip }, async () => {
+  const html = '<body><div class="ProseMirror" contenteditable="true"></div><button aria-label="Send message">s</button><button data-testid="model-selector-dropdown" aria-haspopup="menu">Claude Haiku</button></body>';
+  const p = await page('https://claude.ai/chat/1', html, ON);
+  await p.type('.ProseMirror', ANALYSIS);
+  p.button('⋯').click();
+  await wait(30);
+  const items = [...p.shadow().getElementById('menu').querySelectorAll('button')].map((b) => b.textContent);
+  assert.ok(items.some((t) => /^Only .*Haiku.* ran out$/.test(t)), items.join(' | '));
+  assert.ok(items.includes('All models ran out'), items.join(' | '));
+  p.shadow().getElementById('menu').querySelector('button').dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  p.button('Where to switch').click();
+  await wait(50);
+  assert.match(p.badge().textContent, /^Pick .+ in the highlighted menu/);
+});
