@@ -106,7 +106,9 @@
         if (badge.scrollWidth > avail - 2) wrap.classList.add('narrow');
         const hb = host.getBoundingClientRect();
         const w = hb.width || 200;
-        host.style.top = Math.max(4, r.top - Math.max(34, (hb.height || 28) + 6)) + 'px';
+        // No room above (a box near the top of a zoomed or short window): below the box, never over the text.
+        const above = r.top - Math.max(34, (hb.height || 28) + 6);
+        host.style.top = (above >= 4 || r.bottom + 6 + (hb.height || 28) > window.innerHeight ? Math.max(4, above) : r.bottom + 6) + 'px';
         // Line up with the send button's side of the box: its right edge on left-to-right pages, its left edge on right-to-left ones.
         const sendOnLeft = send ? a.left + a.width / 2 < r.left + r.width / 2 : S.dir === 'rtl';
         const left = sendOnLeft ? (send ? a.left : r.left) : a.right - w;
@@ -318,6 +320,12 @@
       announce(summary);
       place();
       // Keep keyboard focus where it was after a re-render.
+      // The menu stays open over a re-render (typing, Chrome's model, a storage change): its opener is the new button, so
+      // Escape or a pick puts focus back on it instead of on a removed one (bug sweep 2, 29 Dec).
+      if (!menu.hidden && menuOpener && !menuOpener.isConnected) {
+        const opener = [...badge.querySelectorAll('button')].find((b) => b.dataset.k && b.dataset.k === menuOpener.dataset.k);
+        if (opener) { menuOpener = opener; opener.setAttribute('aria-expanded', 'true'); } else closeMenu(false);
+      }
       if (focusKey) {
         const again = [...badge.querySelectorAll('button')].find((b) => b.dataset.k === focusKey);
         if (again) again.focus();

@@ -515,10 +515,10 @@
     }
     // With no language chosen in the settings, the badge follows what the user writes: Hebrew text, Hebrew badge,
     // even on a page and browser set to English (live test, 22 Dec).
+    // Counted in what the user typed, not in pasted code or text (bug sweep, 29 Dec).
+    const asked = A.typedRequest ? A.typedRequest(text, 600).request : text;
     if (!state.settings.lang) {
       // By the main script: a Hebrew phrase quoted in an English message keeps the badge English (QA 25, 29 Dec).
-      // Counted in what the user typed, not in pasted code or text (bug sweep, 29 Dec).
-      const asked = A.typedRequest ? A.typedRequest(text, 600).request : text;
       const nHe = (asked.match(/[\u0590-\u05FF]/g) || []).length, nLat = (asked.match(/[A-Za-z]/g) || []).length;
       const he = nHe || nLat ? nHe > nLat : A.hebrew();
       if ((S.dir === 'rtl') !== he) Object.assign(S, A.strings(he ? 'he' : 'en'));
@@ -533,8 +533,14 @@
     if ((['chat', 'personal', 'waiting'].includes(auto.source) || followUp) && !state.manualType) { state.lastDecision = null; return hide(); }
     // Russian, Arabic or any other language AIdeal doesn't read: no advice and no automatic switch, never a confident
     // guess (QA 25, 29 Dec: "chest pain, left arm numb" in Russian was sent to the light model).
-    const nOther = (text.match(/[\u0400-\u04FF\u0600-\u06FF\u0750-\u077F\u0370-\u03FF\u0900-\u097F\u0E00-\u0E7F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/g) || []).length;
-    if (nOther > 3 && nOther > (text.match(/[A-Za-z\u0590-\u05FF]/g) || []).length && !state.manualType) { state.lastDecision = { state: 'lang' }; return render('unclear', state.lastDecision); }
+    // Read in what the user typed, and in its first line or clause: "Translate this into English:" over pasted Russian
+    // is an English request (bug sweep 2, 29 Dec: it got the "only English and Hebrew" note).
+    const OTHER_RE = /[\u0400-\u04FF\u0600-\u06FF\u0750-\u077F\u0370-\u03FF\u0900-\u097F\u0E00-\u0E7F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/g;
+    const nOf = (s, re) => (s.match(re) || []).length;
+    const otherLang = (s) => nOf(s, OTHER_RE) > 3 && nOf(s, OTHER_RE) > nOf(s, /[A-Za-z\u0590-\u05FF]/g);
+    const lead = asked.trim().split(/\n|:\s/)[0];
+    const askedInOurs = lead.length < asked.trim().length && nOf(lead, /[A-Za-z\u0590-\u05FF]/g) >= 12 && !otherLang(lead);
+    if (otherLang(asked) && !askedInOurs && !state.manualType) { state.lastDecision = { state: 'lang' }; return render('unclear', state.lastDecision); }
     if (auto.source === 'media' && !state.manualType) { state.lastDecision = { state: 'media', media: auto.media }; return render('unclear', state.lastDecision); }
     const type = state.manualType || auto.type;
     // Difficulty from fixed rules. Chrome's model, while unmeasured, may only turn "medium" into "hard", and only
@@ -580,7 +586,7 @@
     });
     // A plan with a single model (free Gemini): say so once in this tab, so the badge doesn't look broken, then stay out
     // of the way (QA 25, 29 Dec: "nothing ever appears and nothing says why").
-    if (decision.state === 'none' && opts.length < 2 && !state.singleSeen && SITE.options.length > 1) decision.state = 'single';
+    if (decision.state === 'none' && A.optionsFor(siteKey, planOf()).length < 2 && !state.singleSeen && SITE.options.length > 1) decision.state = 'single';
     if (est) { decision.estimated = est.name; decision.estimatedAuto = est.id === 'auto'; }
     state.lastDecision = decision;
     render(type, decision);
@@ -812,7 +818,11 @@
     // By id: the name can be the menu's own (Hebrew on Gemini), and a lookup by name then cleared nothing (bug sweep, 23 Dec).
     const named = d && d.reason === 'quota_fallback' && (d.usedUpId || d.usedUp)
       && SITE.options.find((o) => (d.usedUpId ? o.id === d.usedUpId : o.name === d.usedUp));
-    const cur = named || currentOption();
+    // Else the one in use if it is marked, else the one model that is (bug sweep 2: with Opus marked and Sonnet fitting on
+    // its own, the menu had no way back for Opus).
+    const inUse = currentOption();
+    const outNow = SITE.options.filter((o) => quotaMap()[o.id] === 'out');
+    const cur = named || (inUse && quotaMap()[inUse.id] === 'out' ? inUse : outNow.length === 1 ? outNow[0] : inUse);
     if (!cur) return;
     // Claude: all marks go when every model was marked (the shared pool); a mark on one model alone goes on its own
     // (bug sweep, 29 Dec: "back" for Sonnet cleared "only Opus ran out").
@@ -826,7 +836,7 @@
   // marked yet, so a second model can be marked too (QA 25, 29 Dec).
   function quotaItems() {
     const items = [];
-    if (isMarked()) items.push([S.quotaBack, quotaBack]);
+    if (isMarked() || Object.values(quotaMap()).filter((v) => v === 'out').length === 1) items.push([S.quotaBack, quotaBack]);
     const cur = currentOption();
     if (!cur || quotaMap()[cur.id] !== 'out') {
       if (siteKey === 'claude' && cur && S.outOne) items.push([S.outOne(cur.name), () => markOut(false)], [S.outAll, () => markOut(true)]);

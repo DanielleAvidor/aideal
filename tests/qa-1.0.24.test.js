@@ -37,3 +37,11 @@ test('pasted code to review is never a light job', () => {
   assert.notEqual(d.level, 'simple');
   assert.ok(d.why.includes('code review'));
 });
+
+test('second sweep: ordinary words no longer hide the badge or add stakes', () => {
+  assert.equal(A.distressed('nobody cares about me at work, how do I get noticed?'), false);
+  assert.equal(A.distressed('this will kill my self-esteem, help me reply to my boss'), false);
+  assert.equal(A.distressed('nobody cares about me anymore, what is the point'), true);
+  assert.equal(A.stakesOf('write a review of Legally Blonde'), null);
+  assert.equal(kind('summarize the gist of this article in 3 bullets'), 'summary');
+});
