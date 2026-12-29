@@ -11,8 +11,8 @@ const T = HE ? {
   demo: ['ניתוח וחשיבה', 'חשיבה מעמיקה', 'משימה מורכבת', 'להחליף'],
   statusOn: 'פועל', statusPaused: 'מושהה', statusOff: 'עוד לא הופעל',
   toolsHint: 'AIdeal מזהה לבד את התוכנית בכל אתר, מהתווית ליד שם החשבון ומהמודלים שבבורר, ובודק שוב בכל ביקור. אם משהו זוהה לא נכון, אפשר לתקן בתפריט.',
-  unset: 'אוטומטי (מומלץ)', unsetSeen: () => 'אוטומטי (מומלץ)', foundOn: (p, d) => `זוהה: ${p}, ${d === 0 ? 'היום' : d === 1 ? 'אתמול' : `לפני ${d} ימים`}`, notFound: 'עוד לא זוהה. הוא יזוהה כשתפתחו את האתר.', pickedNote: (p) => `נבחר ידנית: ${p}`, planMissing: 'בחלק מהאתרים התוכנית עוד לא זוהתה. היא תזוהה כשתפתחו אותם, ועד אז AIdeal מניח תוכנית חינמית.',
-  seenItem: (site, plan) => `${site}: התוכנית שזוהתה באתר היא ${plan}`, lockedItem: (site, opt) => `${site}, ${opt}: האתר הראה שהאפשרות נעולה`,
+  unset: 'אוטומטי', unsetSeen: () => 'אוטומטי', foundOn: (p, d) => `זוהתה: ${p}, ${d === 0 ? 'היום' : d === 1 ? 'אתמול' : `לפני ${d} ימים`}`, notFound: 'עוד לא זוהתה. היא תזוהה כשתפתחו את האתר ואת תפריט המודלים שלו, ואפשר גם לבחור כאן.', pickedNote: (p) => `נבחר ידנית: ${p}`, planMissing: 'בחלק מהאתרים התוכנית עוד לא זוהתה. היא תזוהה כשתפתחו אותם, ועד אז AIdeal מניח תוכנית חינמית.',
+  seenItem: (site, plan) => `\u2068${site}\u2069: התוכנית שזוהתה באתר היא \u2068${plan}\u2069`, lockedItem: (site, opt) => `\u2068${site}\u2069, \u2068${opt}\u2069: האתר הראה שהאפשרות נעולה`,
   wipeConfirm: 'ללחוץ שוב כדי למחוק הכול', planHe: { 'No Google AI plan': 'בלי מנוי Google AI', 'Free / Go': 'חינמי או Go', Free: 'חינמי' },
   prefHint: 'אפשר לשנות בכל רגע. ההמלצה מתעדכנת מיד.',
   moreTitle: 'מתקדם ופרטיות',
@@ -29,7 +29,7 @@ const T = HE ? {
   autoHint: 'כבוי כברירת מחדל. כשזה דלוק, ב-ChatGPT וב-Gemini AIdeal מחליף בעצמו למודל המומלץ, פעם אחת בכל הודעה, אחרי שמפסיקים להקליד. ב-Claude הוא רק ממליץ.',
   dataTitle: 'מה נשמר במחשב', dataText: 'הגדרות, סימוני "נגמרה המכסה", אפשרויות שהאתר הראה כנעולות, התוכנית שזוהתה באתר ותיקונים לסוג המשימה. בלי תוכן של הודעות.',
   stats: (q, c) => `סימוני מכסה: ${q} · תיקונים: ${c}`,
-  outItem: (site, opt, until) => `${site}, ${opt}: המכסה סומנה כגמורה עד ${until}`,
+  outItem: (site, opt, until) => `\u2068${site}\u2069, \u2068${opt}\u2069: המכסה סומנה כגמורה עד \u2068${until}\u2069`,
   noticeItem: (site, opt, st) => `${site}, ${opt}: האתר הודיע על מכסה ${st === 'out' ? 'שנגמרה' : 'נמוכה'}`,
   corrItem: (word, type, n) => `"${word}" ← ${type} (${n >= 2 ? 'נלמד' : 'תיקון אחד, נלמד אחרי שניים'})`,
   types: { short: 'שאלה קצרה', summary: 'סיכום', writing: 'כתיבה', code: 'קוד', analysis: 'ניתוח וחשיבה' },
@@ -51,7 +51,7 @@ const T = HE ? {
   demo: ['Analysis', 'Deep thinking', 'Complex task', 'Switch'],
   statusOn: 'On', statusPaused: 'Paused', statusOff: 'Not on yet',
   toolsHint: "AIdeal finds your plan on each site by itself, from the label next to your account name and the models in the picker, and checks again on every visit. If something was found wrong, correct it in the menu.",
-  unset: 'Automatic (recommended)', unsetSeen: () => 'Automatic (recommended)', foundOn: (p, d) => `Found: ${p}, ${d === 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`}`, notFound: 'Not found yet. It is found when you open the site.', pickedNote: (p) => `Picked by hand: ${p}`, planMissing: "Some sites have no plan found yet. It is found when you open them; until then AIdeal assumes the free plan.",
+  unset: 'Automatic', unsetSeen: () => 'Automatic', foundOn: (p, d) => `Found: ${p}, ${d === 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`}`, notFound: "Not found yet. It is found when you open the site and its model menu; you can also pick it here.", pickedNote: (p) => `Picked by hand: ${p}`, planMissing: "Some sites have no plan found yet. It is found when you open them; until then AIdeal assumes the free plan.",
   seenItem: (site, plan) => `${site}: plan detected on the site: ${plan}`, lockedItem: (site, opt) => `${site}, ${opt}: the site showed this option as locked`,
   wipeConfirm: 'Click again to delete everything', planHe: {},
   prefHint: 'You can change this any time. The suggestion updates right away.',
@@ -87,6 +87,7 @@ document.documentElement.dir = HE ? 'rtl' : 'ltr';
 document.documentElement.lang = HE ? 'he' : 'en';
 const $ = (id) => document.getElementById(id);
 for (const id of ['tagline', 'consentTitle', 'consentText', 'consentBtn', 'reloadNote', 'pauseLabel', 'toolsTitle', 'toolsHint', 'prefTitle', 'prefHint', 'autoLabel', 'autoHint', 'moreTitle', 'nanoTitle', 'nanoText', 'nanoLabel', 'nanoDownload', 'dataTitle', 'dataText', 'wipe', 'privacy']) $(id).textContent = T[id];
+$('privacy').href = HE ? 'privacy.html' : 'privacy.html#en';
 ['demoType', 'demoLevel', 'demoReason', 'demoBtn'].forEach((id, i) => { $(id).textContent = T.demo[i]; });
 $('steps').replaceChildren(...T.onb.map(([title, text], i) => {
   const item = document.createElement('li');

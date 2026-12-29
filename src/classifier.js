@@ -67,7 +67,7 @@
         'שווה לי', 'לבחור בין', 'דעתך', 'עדיפה', 'עדיף', 'ניתוח מעמיק', 'השלכות', 'תרחישים',
         // Math and statistics: solving an exercise is reasoning, not writing ("תרגיל ברגרסיה, נפתור סעיף סעיף").
         'תרגיל במתמטיקה', 'תרגיל בסטטיסטיקה', 'בכמה דרכים', 'בכמה אופנים', 'קומבינטוריקה', 'צירופים', 'תמורות', 'הראה את החישוב', 'הראה את כל החישוב', 'לפתור', 'נפתור', 'תפתור', 'תפתרי', 'פתור את', 'פתרי את', 'סעיף סעיף', 'רגרסיה',
-        'סטטיסטיקה', 'הסתברות', 'משוואה', 'נגזרת', 'אינטגרל', 'מטריצה', 'מבחן השערות', 'רווח סמך', 'סטיית תקן'],
+        'סטטיסטיקה', 'הסתברות', 'משוואה', 'נגזרת', 'אינטגרל', 'מטריצה', 'מבחן השערות', 'רווח סמך', 'סטיית תקן', 'קמורה', 'קעורה', 'תציע תיקונים', 'הצע תיקונים', 'מסלול טיול'],
       en: ['analyze', 'analyse', 'compare', 'plan', 'prove that', 'weighings', 'fake coin', 'riddle', 'prove it', 'proof', 'show that', 'demonstrate that', 'pros and cons', 'trade-off', 'tradeoff', 'evaluate',
         'should i', 'what would you', 'which is better',
         'would you pick', 'would you choose', 'which of these', 'which one should', 'strategy', 'step by step',
@@ -75,7 +75,9 @@
         'how should i', 'what should i', 'think it through', 'think through', 'implications', 'effects', 'logically', 'argument',
         'is it worth', 'worth it', 'choose between', 'help me choose', 'would you recommend', 'why did',
         'solve', 'equation', 'regression', 'probability', 'statistics', 'derivative', 'integral', 'matrix', 'hypothesis test',
-        'confidence interval', 'standard deviation', 'variance'],
+        'confidence interval', 'standard deviation', 'variance',
+        // QA 25 (29 Dec): derivations, estimators, contract markup and trip plans were read as writing, code or nothing.
+        'derive', 'derivation', 'estimator', 'mle', 'posterior', 'unbiased', 'eigenvalues', 'integration by parts', 'redline', 'redlines', 'mark up this', 'mark up the', 'flag any issues', 'review this for risks', 'itinerary'],
     },
   };
 
@@ -115,7 +117,7 @@
   // Typos and spelling, which the code list would read as a bug ("שגיאה").
   const SPELLING = /(?<=(תקן|תקני|תתקן|תתקני)\s+(לי\s+)?(את\s+)?)ה?שגיאות(?!\s+(ב|של\s+)?(קוד|סקריפט|פונקציה|שאילתה))(\s+(כתיב|הקלדה|ניסוח))?|שגיאות\s+(כתיב|הקלדה|ניסוח)/g;
   const NO_SUMMARY = /\b(don'?t|do not|not|no|without)( just| only| need( a)?| want( a)?)? (summari[sz]e|a summary|summary)\b|(אל|לא|בלי)\s+(רק\s+)?(תסכם|תסכמי|לסכם|סיכום)|לא\s+(צריך|צריכה|רוצה)\s+(רק\s+)?סיכום/gi;
-  const NOT_TASK = /קוד\s+(הנחה|קופון|לבוש|גישה|כניסה)|(promo|discount|coupon|zip|dress|area|postal)\s+code|שרת\s+ה|\bpolish (language|people|food|city|cities|history)|(משימת|פעילות|שיעור)\s+סיכום/gi;
+  const NOT_TASK = /קוד\s+(הנחה|קופון|לבוש|גישה|כניסה)|(promo|discount|coupon|zip|dress|area|postal)\s+code|\b(kidney|liver|lung|thyroid|renal|heart|brain|cognitive|immune|bowel|sexual|executive|motor|body|bodily|organ)\s+function(s|ing)?\b|\bfunction(s)?\s+tests?\b|\bimport\s+(dut(y|ies)|tax(es)?|fees?|rules|licen[cs]es?|restrictions|ban|quotas?|tariffs?|of)\b|\b(customs|duty)\b[^.?]{0,20}\bimport\b|\bmy\s+(pet\s+|ball\s+|baby\s+)?python\b(?!\s+(code|script|program|app|project|file|env|version|install))|\bmonty python\b|\bfunction\b(?=[^.?\n]{0,30}\b(f|g)\s*\(\s*x\s*\))|\b(f|g)\s*\(\s*x\s*\)[^.?\n]{0,20}\bfunction\b|הפונקציה\s+f|פונקציה\s+f|פונקציית\s+(צפיפות|התפלגות|ייצור)|\b(summari[sz]e the gist|here'?s the gist|the gist (is|of it)|gist:)|שרת\s+ה|\bpolish (language|people|food|city|cities|history)|(משימת|פעילות|שיעור)\s+סיכום/gi;
   // In sales and marketing an SQL is a sales-qualified lead, not a database query (10-agent test, 22 Dec).
   const SALES_SQL = /\bmqls?\b|\bleads?\b|לידים|ליד(\s|$)|\bfunnel\b|משפך/i;
   const REASONING_ASK = /^\s*\S{2,30}\s+או\s+\S{2,30}\s+(?:ל|עבור\s|בשביל\s)\S|\bworth\b|שווה ל|\bunder (the )?(gdpr|ccpa|hipaa|law|act|section|article)\b|לפי (חוק|תיקון|סעיף|תקנות|פקודת)|^\s*(if|suppose|אם|נניח)\s|\bexplain\b|תסביר|\bwhy\b|\bwhat would happen\b|\bwhat if\b|\bany idea\b|\bfor me\b|\bshould (i|we)\b|\bsecond-order\b|\bvalid\b|(^|\s)ו?למה(\s|$)|מתאים לי|כדאי לי|עדיף לי|בשבילי|מתלבט|מתלבטת|דעתכם|מה לעשות|(^|\s)ל\S{2,}[^?]{0,80}\sאו\s+ל?\S{2,}/i;
@@ -170,7 +172,7 @@
   const BACKTICK_SPAN = /`[^`\n]{1,200}`/g;
   const CODE_CHARS = /[(){}=;<>[\]]/;
   const FILE_NAME = /^`[\w./-]+\.(js|ts|py|json|css|html|sh|sql|java|go|rb|cpp?)`$/;
-  const INLINE_OTHER = /\^\(|\(\?[=!:]|\b[A-Z]{3,}\s+(JOIN|FROM|WHERE)\b|=\s*[A-Z]+\(/;
+  const INLINE_OTHER = /\(\?[=!:]|\b[A-Z]{3,}\s+(JOIN|FROM|WHERE)\b|=\s*[A-Z]+\(/;
   function inlineCode(t) {
     for (const m of t.match(BACKTICK_SPAN) || []) if (CODE_CHARS.test(m) || FILE_NAME.test(m)) return true;
     return INLINE_OTHER.test(t);

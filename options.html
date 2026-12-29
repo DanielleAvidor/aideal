@@ -23,7 +23,7 @@
     .langs{display:flex;gap:4px;margin-inline-start:8px}
     .langs button{font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line, #d0d5dd);background:transparent;color:inherit;cursor:pointer}
     .langs button[aria-pressed="true"]{background:var(--accent, #4f46e5);border-color:var(--accent, #4f46e5);color:#fff}
-    .pill{margin-inline-start:auto;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--muted)}
+    .pill{white-space:nowrap;margin-inline-start:auto;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--muted)}
     .pill.on{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
     .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:14px 0}
     .hero{background:linear-gradient(135deg,color-mix(in srgb,var(--l2) 10%,var(--card)),var(--card) 60%);border-color:color-mix(in srgb,var(--l2) 30%,var(--line))}
@@ -55,7 +55,7 @@
     .hint{margin:0 0 6px;color:var(--muted);font-size:14px}
     #tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
     #tools label{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600}
-    select{font:inherit;font-weight:400;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:inherit}
+    select{width:100%;max-width:100%;font:inherit;font-weight:400;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:inherit}
     #prefs{display:grid;gap:10px}
     #prefs label{display:grid;grid-template-columns:22px 1fr;gap:4px 10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
     #prefs label:has(input:checked){border-color:var(--l2);box-shadow:0 0 0 1px var(--l2) inset}

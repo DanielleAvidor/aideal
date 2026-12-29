@@ -1,16 +1,16 @@
 # AIdeal – מדיניות פרטיות
 
-עדכון אחרון: 24 בדצמבר 2026.
+עדכון אחרון: 29 בדצמבר 2026.
 
 ## מה התוסף קורא
 
-AIdeal פועל רק ב-chatgpt.com, ב-claude.ai וב-gemini.google.com, ורק אחרי אישור בדף ההגדרות. הוא קורא את הטקסט שמוקלד בתיבת ההודעה ואת התווית של בורר המודלים, כדי לזהות את סוג המשימה ולהמליץ על מודל. הוא גם קורא הודעות קצרות שהאתר עצמו מציג (התראות וחלונות, ואזור תיבת ההודעה) כדי לזהות הודעה על מכסה שנגמרה או נמוכה. כשתפריט המודלים של האתר פתוח, הוא קורא את שמות האפשרויות בו כדי לדעת אילו מהן נעולות עבורכם ובאיזו תוכנית אתם, אם לא בחרתם תוכנית בהגדרות. לאותה מטרה הוא קורא בכל ביקור את שם התוכנית שהאתר מציג ליד שם החשבון (למשל "Plus" או "Pro"), ומשתמש רק במילה הזו; היא גוברת גם על תוכנית שבחרתם. הוא לא נועד לקרוא את השיחות עצמן, ומדלג על אזורי השיחה, על חיפוש ועל רשימות שיחות; הזיהוי של אזורים אלה תלוי במבנה העמוד של האתר. הקריאה נעשית בזיכרון של הדפדפן בלבד.
+AIdeal פועל רק ב-chatgpt.com, ב-claude.ai וב-gemini.google.com, ורק אחרי אישור בדף ההגדרות. הוא קורא את הטקסט שמוקלד בתיבת ההודעה ואת התווית של בורר המודלים, כדי לזהות את סוג המשימה ולהמליץ על מודל. הוא גם קורא הודעות קצרות שהאתר עצמו מציג (התראות וחלונות, ואזור תיבת ההודעה) כדי לזהות הודעה על מכסה שנגמרה או נמוכה. כשתפריט המודלים של האתר פתוח, הוא קורא את שמות האפשרויות בו כדי לדעת אילו מהן נעולות עבורכם ובאיזו תוכנית אתם, אם לא בחרתם תוכנית בהגדרות. לאותה מטרה הוא קורא בכל ביקור את שם התוכנית שהאתר מציג ליד שם החשבון (למשל "Plus" או "Pro"), ומשתמש רק במילה הזו. תוכנית שבחרתם בהגדרות נשארת בתוקף עד שהתווית משתנה. הוא לא נועד לקרוא את השיחות עצמן, ומדלג על אזורי השיחה, על חיפוש ועל רשימות שיחות; הזיהוי של אזורים אלה תלוי במבנה העמוד של האתר. הקריאה נעשית בזיכרון של הדפדפן בלבד.
 
 כדי לזהות את סוג המשימה AIdeal משתמש ברשימות מילים ובמודל דוגמאות קטן שמגיעים עם התוסף. אם המודל המובנה של Chrome (Gemini Nano) כבר נמצא במחשב והאפשרות לא כובתה, הטקסט של ההודעה מועבר גם אליו. המודל הזה רץ במחשב עצמו, כחלק מ-Chrome, והטקסט לא יוצא מהמחשב. אם המודל עוד לא במחשב, יש בדף ההגדרות כפתור שמבקש מ-Chrome להוריד אותו מ-Google; ההורדה קורית רק אחרי לחיצה.
 
 ## מה נשמר
 
-במחשב של המשתמש, באחסון המקומי של התוסף: ההגדרות (כלים, תוכניות, העדפה, שפה, והאם ההחלפה האוטומטית מופעלת), סימון "נגמרה המכסה" לכל מודל עם שעת התפוגה שלו (שסימנתם או שנקרא מהודעה של האתר), אפשרויות שתפריט האתר הראה כנעולות עבורכם (נמחקות אחרי 3 ימים), התוכנית שזוהתה מתפריט האתר או מהתווית ליד שם החשבון (נמחקת אחרי 30 יום), ותיקונים לסוג המשימה (הסוג שנבחר והמילה מהרשימה הקבועה שזוהתה, בלי טקסט ההודעה). תוכן ההודעות לא נשמר.
+במחשב של המשתמש, באחסון המקומי של התוסף: ההגדרות (כלים, תוכניות, העדפה, שפה, והאם ההחלפה האוטומטית מופעלת), סימון "נגמרה המכסה" לכל מודל עם שעת התפוגה שלו (שסימנתם או שנקרא מהודעה של האתר), אפשרויות שתפריט האתר הראה כנעולות עבורכם (נמחקות אחרי 3 ימים), התוכנית שזוהתה מתפריט האתר או מהתווית ליד שם החשבון (נמחקת אחרי 30 יום; כשהתווית משתנה אחרי שבחרתם תוכנית בהגדרות, הבחירה נמחקת והתווית קובעת), ותיקונים לסוג המשימה (הסוג שנבחר והמילה מהרשימה הקבועה שזוהתה, בלי טקסט ההודעה). תוכן ההודעות לא נשמר.
 
 ## מה נשלח
 
@@ -28,7 +28,7 @@ AIdeal פועל רק ב-chatgpt.com, ב-claude.ai וב-gemini.google.com, ורק
 
 # AIdeal – Privacy policy
 
-Last updated: December 24, 2026.
+Last updated: December 29, 2026.
 
 ## What the extension reads
 
@@ -38,7 +38,7 @@ To detect the task type AIdeal uses word lists and a small example-based model t
 
 ## What is stored
 
-On the user's computer, in the extension's local storage: settings (tools, plans, preference, language, and whether automatic switching is on), a "quota ran out" mark per model with its expiry time (set by the user or read from the site's own notice), options the site's menu showed as locked for this account (deleted after 3 days), the plan read from that menu or from the plan label next to the account name (deleted after 30 days; when the label changes after you picked a plan in the settings, the label is used again), and task-type corrections (the chosen type and the matched word from a fixed list, never the message text). Message content is not stored.
+On the user's computer, in the extension's local storage: settings (tools, plans, preference, language, and whether automatic switching is on), a "quota ran out" mark per model with its expiry time (set by the user or read from the site's own notice), options the site's menu showed as locked for this account (deleted after 3 days), the plan read from that menu or from the plan label next to the account name (deleted after 30 days; when the label changes after you picked a plan in the settings, the pick is removed and the label is used), and task-type corrections (the chosen type and the matched word from a fixed list, never the message text). Message content is not stored.
 
 ## What is sent
 
