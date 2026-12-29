@@ -2,7 +2,7 @@
 
 *One-page English summary of the [full PRD (Hebrew)](PRD.md). Danielle Avidor, product owner. 29 Dec 2026, extension 1.0.24.*
 
-**Release status:** 1.0.17 is live in the Chrome Web Store. 1.0.24 is the update I'm submitting: it fixes the bugs 20 simulated users and two bug sweeps found. The hard-task miss is still 11 of 97 and 9 of 99 on two sets written before any tuning, above the 5% guardrail; I chose to ship because 1.0.17 is worse on both, and the guardrail stays the bar for the next version.
+**Release status:** 1.0.17 is live in the Chrome Web Store. 1.0.24 is the update I'm submitting: it fixes the bugs 20 simulated users and two bug sweeps found. The hard-task miss is still 11 of 97 and 9 of 99 on two sets written before any tuning, above the 5% guardrail; I chose to ship because 1.0.17 is worse on both (19 of 97, 13 of 99). From 1.0.24 the release gate has two steps, set on 29 Dec after the 1.0.24 numbers were known: an update to the store needs no regression against the live version and no known severe bug; a public launch needs the 5% guardrail.
 
 ## Problem
 
@@ -21,7 +21,7 @@ A Chrome extension that shows a small badge above the message box: the task type
 ## Principles
 
 1. **Inside the tool already chosen.** It never suggests moving to another company.
-2. **Suggest, don't decide.** The badge never blocks sending. Automatic switching exists only as an opt-in setting, and never on Claude, whose terms forbid automation.
+2. **Suggest, don't decide.** The badge never blocks sending. Automatic switching exists only as an opt-in setting, and never on Claude, as a conservative reading of Anthropic's consumer terms on automation.
 3. **Explain in a word or two.**
 4. **Private by default.** One permission (`storage`), no network code.
 5. **Honest about estimates.** Quota is shown as an estimate; an unclear task gets "?" instead of a guess.
@@ -44,7 +44,7 @@ A Chrome extension that shows a small badge above the message box: the task type
 | Metric | Target | Status |
 |---|---|---|
 | **North star:** times per week a user is stuck without quota on the model they need | Halve it after 2 weeks | Baseline collected in beta week 1 |
-| **Guardrail:** hard tasks given a weaker model than needed | At most 5% | 11/97 on the new set's held half (1.0.22: 19); 3/30 and 13/53 on two older sets (1.0.22: 5 and 15): **improved, still failed**, so 1.0.23 does not go to the store |
+| **Guardrail:** hard tasks given a weaker model than needed | At most 5% | 11/97 on the new set's held half (1.0.22: 19); 3/30 and 13/53 on two older sets (1.0.22: 5 and 15): **improved, still failed**. 1.0.24 (same 11/97, 9/99 on fresh24) goes to the store as an update because the live 1.0.17 is worse (19/97, 13/99); the 5% bar now gates the public launch |
 | Suggestions accepted (switch within 10 s, then send) | 30% | Beta |
 | Users who understand why a model was suggested | 4 of 5 | Moderated sessions |
 | Task type correct on a clean set, first run | 80% | 89/100 (heldout9), 78% (heldout10), synthetic |

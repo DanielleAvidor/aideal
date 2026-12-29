@@ -1,0 +1,3605 @@
+{
+ "note": "Fresh set for 1.0.24, writers d01-d10 (29 Dec 2026), written blind before any code ran on it, with real pastes. May be used to choose rules.",
+ "messages": [
+  {
+   "id": "d01-c01",
+   "site": "chatgpt",
+   "text": "how many sq meters is 2,450 sq ft",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-step unit conversion"
+  },
+  {
+   "id": "d01-c02",
+   "site": "chatgpt",
+   "text": "מה ההבדל בין ממ\"ד לממ\"ק? לקוח שאל אותי ואני רוצה לענות לו במשפט שניים",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short factual definition"
+  },
+  {
+   "id": "d01-c03",
+   "site": "chatgpt",
+   "text": "need an email to the Hendersons. they want the wall between kitchen and dining gone completely (17ft opening). its load bearing and the master bath is right above, so it needs a steel beam - about 9k extra, plus either a 10 inch dropped soffit in the dining or a flush beam which is another 4k on top. options are: keep a 4ft return each side and do a 9ft opening with no beam upgrade, go with the soffit, or pay for the flush beam. be warm but i dont want to cave, i honestly think the 9ft opening is better for the space and their budget is already tight",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "delicate client email with several options and a firm stance"
+  },
+  {
+   "id": "d01-c04",
+   "site": "chatgpt",
+   "text": "ok so client budget is hard capped at 950k all in. that has to cover construction + my fee (12% of construction) + permits/fees (3.5% of construction) + 8% contingency on construction. current estimate from the QS:\n\nSitework / excavation      42,000\nFoundation                 58,000\nFraming                   121,000\nRoofing (asphalt shingle)  31,000\nWindows & ext doors        64,000\nExterior cladding          48,000\nMEP                        96,000\nInsulation & drywall       52,000\nInterior finishes          88,000\nKitchen                    61,000\nBaths (3)                  45,000\nLandscaping                24,000\n\nnow they want to add a partial basement (QS says +95k, and it also adds +12k to foundation and +6k to sitework on top of that) and switch to standing seam metal roof (+22k over asphalt). they will NOT give up the kitchen budget or the 3rd bath. landscaping can be phased to year 2. what can actually fit, what do we have to cut and by how much, and is basement + metal roof even possible under the cap? show the math",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "budget decision with many interacting percentages and constraints"
+  },
+  {
+   "id": "d01-c05",
+   "site": "chatgpt",
+   "text": "תסכם לי את זה לרשימת משימות לפי אחראי ותאריך יעד, שלא יפול כלום בין הכסאות\n\nסיכום ישיבת תיאום - בית משפחת לוי, 22.12\nנוכחים: נועה (אדריכלית), אבי (קבלן ראשי), רמי (קונסטרוקטור), שירן (יועצת חשמל), משפחת לוי\n- רמי: הקורה מעל הסלון תוגדל ל-60 ס\"מ. יעביר פרט מעודכן עד 29.12. אבי מבקש לא לצקת לפני שמקבל.\n- אבי: יציקת תקרה ב' נדחית ל-5.1 בגלל הקורה. צריך אישור מפקח לפני (אבי מתאם).\n- שירן: חסרות נקודות חשמל באי במטבח. נועה תעדכן תוכנית מטבח, שירן תוציא תוכנית חשמל רביזיה ג' תוך שבוע מקבלת התוכנית.\n- משפחת לוי: רוצים להחליף את האריחים בחדרי הרחצה. נועה תשלח 3 חלופות עד סוף השבוע. החלטה של הלקוחות עד 8.1 אחרת יש עיכוב בהזמנה.\n- אבי: אלומיניום - הספק צריך מידות סופיות של הפתחים, יימדדו אחרי יציקה ב'.\n- נועה: לבדוק מול העירייה אם הגדלת הפרגולה דורשת הקלה.\n- נושא פתוח: מיקום יחידת מיזוג על הגג - לא הוחלט, יעלה בישיבה הבאה 12.1",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "summary that must catch owners, dates and dependencies"
+  },
+  {
+   "id": "d01-c06",
+   "site": "chatgpt",
+   "text": "תתרגם לאנגלית בשביל הלקוח: \"השרטוטים המעודכנים מצורפים. שימו לב שהזזנו את חלון המטבח 40 ס\"מ שמאלה בעקבות הערת הקונסטרוקטור. נשמח לאישורכם עד יום חמישי.\"",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "plain short translation"
+  },
+  {
+   "id": "d01-c07",
+   "site": "chatgpt",
+   "text": "תעזור לי עם מדרגות. גובה מרצפה גמורה לרצפה גמורה 3.24 מ'. לפי התקנות רום עד 17.5 ס\"מ, שלח לפחות 27, ו2ר+ש בין 62 ל64. רוחב מהלך 1.0 מ', פודסט לפחות ברוחב המהלך. יש לי חלל של 4.15 מ' אורך על 2.20 רוחב בלבד. אפשר U עם פודסט אחד או L. התקרה מעל עבה 30 ס\"מ וצריך ראש פנוי 2.05 לפחות לאורך כל המהלך. מה החלוקה הכי טובה (כמה רומים, כמה בכל מהלך, מידות) והאם זה בכלל נכנס? אם לא מה הכי קטן שצריך לשנות",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step geometry with several code constraints and headroom check"
+  },
+  {
+   "id": "d01-c08",
+   "site": "chatgpt",
+   "text": "excel - col B is area in m2, col C price per m2, i want D to be the total incl 17% vat. formula pls",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line formula"
+  },
+  {
+   "id": "d01-c09",
+   "site": "chatgpt",
+   "text": "write a python script that reads rooms.csv (columns: floor, room, length_m, width_m, finish) and prints total area per floor and per finish type, plus an estimated cost using a dict of finish prices per m2 that i can edit at the top. print it as a neat table, and warn if a finish in the csv isnt in the price dict",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "normal script with a few parts"
+  },
+  {
+   "id": "d01-c10",
+   "site": "chatgpt",
+   "text": "my client's lawyer sent back their version of our agreement, these are the sections they changed. am i getting screwed anywhere? 2 person practice, residential only\n\n7.3 Architect's Responsibility for Construction Cost. The Architect shall design the Project so that the Construction Cost does not exceed the Owner's Budget of $1,150,000. If the lowest bona fide bid exceeds the Owner's Budget by more than 5%, the Architect shall, without additional compensation, modify the Construction Documents as necessary to bring the Construction Cost within the Owner's Budget.\n\n7.4 Standard of Care. The Architect warrants that the Construction Documents shall be free from errors and omissions, fit for the Owner's intended purpose, and shall comply with all applicable codes, laws and regulations in effect at the time of construction.\n\n7.5 Indemnification. The Architect shall defend, indemnify and hold harmless the Owner, its family members, agents and contractors from and against any and all claims, damages, losses and expenses, including attorneys' fees, arising out of or resulting from the performance of the Architect's services.\n\n7.6 Ownership of Documents. Upon payment of the first installment, all drawings, specifications, models and electronic files prepared by the Architect shall become the sole property of the Owner, who may use them for any purpose including future additions or other projects, without further compensation to the Architect.\n\n7.7 Construction Phase. The Architect shall visit the site as often as necessary to ensure the Contractor's work conforms to the Contract Documents and shall reject non-conforming work.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review that must not miss liability traps"
+  },
+  {
+   "id": "d01-a01",
+   "site": "claude",
+   "text": "r value vs u value whats the diff and which one do i want low",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "common definition"
+  },
+  {
+   "id": "d01-a02",
+   "site": "claude",
+   "text": "I need to send a brief to our freelance 3D visualizer for the Lakeview house exterior renders. 2 storey, flat roof, board-formed concrete ground floor, charred timber cladding upstairs, big corner glazing facing west, mature eucalyptus on the north side. want a dusk shot from the garden and a daytime shot from the street. clients want it to feel warm, lived in, not cold showroom modern. write the brief - camera views, lighting/mood, materials, entourage, deliverables (4k, 2 rounds of revisions), deadline jan 20",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "structured professional brief with several sections"
+  },
+  {
+   "id": "d01-a03",
+   "site": "claude",
+   "text": "trying to see if this program can even fit before i start sketching. lot info from the zoning report:\n\nLot: 18.0 m wide x 32.0 m deep (576 m2), street on the north side\nFront setback 5.0 m, rear 6.0 m, sides 3.0 m each\nMax building coverage 40% of lot area\nMax FAR 0.75 (basement not counted if >= 50% below grade)\nMax height 9.5 m, max 2 storeys above grade\n2 parking spaces on lot, min 2.5x5.0 each, allowed in the front setback only\nPools and decks not allowed within 1.5 m of any lot line\nMin 30% of lot must stay permeable\n\nclient program: approx 260 m2 gross above grade, single-storey master suite of 55 m2 on ground, pool 4x10 m in the rear garden with 1.5 m deck all around (pool + deck count as impermeable), 3 m wide paved driveway from street to parking. they imagine the house as one long bar along the lot.\n\ndoes it fit? what are the binding constraints, and what would you change to make it work. give me max footprint, max gross area and a rough block layout with dimensions",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "many interacting zoning numbers and layout tradeoffs"
+  },
+  {
+   "id": "d01-a04",
+   "site": "claude",
+   "text": "תנסח הודעה קצרה לקבלן שהפגישה באתר עוברת מיום שלישי ליום רביעי ב10, ושיביא איתו את החשמלאי",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short message with obvious content"
+  },
+  {
+   "id": "d01-a05",
+   "site": "claude",
+   "text": "תכתוב לי מכתב מקדים קצר למשרד אדריכלות שמתמחה בבתים פרטיים. אני אדריכלית עם 4 שנות ניסיון, עבדתי על 12 וילות, חזקה בריוויט ולומיון, ליוויתי פרויקטים מהיתר ועד פיקוח עליון. אני מתה על העבודה שלהם עם חומרים טבעיים. שיהיה אישי ולא גנרי, בלי קלישאות",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "solid personal cover letter"
+  },
+  {
+   "id": "d01-a06",
+   "site": "claude",
+   "text": "this script submits render jobs to our farm and then downloads the finished frames into the project folder. MOST of the time its fine but every few days a frame is missing, or two views end up with the same filename and one overwrites the other. sometimes the whole thing just hangs. can't reproduce locally. what's going on\n\n```js\nconst fs = require('fs/promises');\nconst path = require('path');\nconst farm = require('./farmClient');\n\nlet completed = 0;\n\nasync function renderView(view, outDir) {\n  const job = await farm.submit({ scene: view.scene, camera: view.camera });\n  let status = await farm.status(job.id);\n  while (status.state !== 'done') {\n    await new Promise(r => setTimeout(r, 2000));\n    status = await farm.status(job.id);\n  }\n  const buf = await farm.download(job.id);\n  const name = `${view.project}_${Date.now()}.png`;\n  await fs.writeFile(path.join(outDir, name), buf);\n  completed++;\n  return name;\n}\n\nasync function renderAll(views, outDir) {\n  const names = [];\n  views.forEach(async (v) => {\n    const n = await renderView(v, outDir);\n    names.push(n);\n  });\n  while (completed < views.length) {\n    await new Promise(r => setTimeout(r, 1000));\n  }\n  await fs.writeFile(path.join(outDir, 'manifest.json'), JSON.stringify(names));\n  completed = 0;\n  return names;\n}\n\nmodule.exports = { renderAll };\n```\n\nwe call renderAll from two different watchers at the same time btw",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent concurrency bugs with several causes"
+  },
+  {
+   "id": "d01-a07",
+   "site": "claude",
+   "text": "client sent this, can you turn it into a room program table (room, approx m2, must/nice to have, notes) so i can bring it to the next meeting. dont invent rooms they didnt ask for\n\n\"Hi! So we talked a lot at home and here's where we landed. We definitely need 4 bedrooms - ours, one for each kid (they're 7 and 10 so the rooms should grow with them, maybe 12-14 m2 each?) and a guest room that can double as Dan's office since he works from home 3 days a week. Our bedroom should have its own bathroom with a double sink, a walk-in closet would be a dream but not a deal breaker. Kitchen open to the living room, big island, I'd love a pantry. We cook a lot so a proper laundry/mudroom near the back door matters more than a fancy entry. The kids can share a bathroom. Living room doesn't need to be huge, maybe 30m2, but the dining table has to seat 10 for holidays. A covered patio is a must (we live outside half the year). If budget allows, a small gym or yoga corner, and Dan keeps asking about a wine fridge wall lol. Parking for two cars, doesn't have to be a closed garage. Oh and my mom visits for weeks at a time so the guest room should ideally be on the ground floor with a bathroom nearby.\nThanks!! Maya\"",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "structuring a brief while catching every detail and priority"
+  },
+  {
+   "id": "d01-a08",
+   "site": "claude",
+   "text": "ok now same thing for the upstairs bathrooms",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "context-less follow-up"
+  },
+  {
+   "id": "d01-a09",
+   "site": "claude",
+   "text": "write a short story, around 1500-2000 words, told by an old house that's about to be demolished so my clients can build their new home on the lot. the house remembers the family that lived in it for 50 years. literary, quiet, a bit sad but hopeful at the end, not cheesy. its going in the little booklet we give clients at the groundbreaking",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "long literary creative writing"
+  },
+  {
+   "id": "d01-a10",
+   "site": "claude",
+   "text": "my clients keep asking why im pushing an air to water heat pump with underfloor heating instead of just a gas boiler and radiators. explain it in plain language for a non technical couple - how it works, why its more upfront, running costs, comfort, and the downsides honestly. a few paragraphs i can paste into an email",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "explaining a concept well for lay readers"
+  },
+  {
+   "id": "d01-g01",
+   "site": "gemini",
+   "text": "min clear opening width for a wheelchair accessible door? US",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "single fact"
+  },
+  {
+   "id": "d01-g02",
+   "site": "gemini",
+   "text": "תכין לי טבלה של לוח זמנים ריאלי לבית פרטי 240 מ\"ר בשתי קומות, מתכנון ראשוני ועד טופס 4. כולל היתר, מכרז קבלנים, שלד, גמרים. כמה חודשים בערך כל שלב ומה בדרך כלל מעכב",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "standard project plan with typical durations"
+  },
+  {
+   "id": "d01-g03",
+   "site": "gemini",
+   "text": "need the fastest sequence for this build, weeks numbered from 1. constraints:\n- excavation 2 wks, needs the excavator which is only free from week 3\n- foundation 3 wks after excavation, then 1 wk curing before anything sits on it\n- foundation inspection must pass before framing. inspector only comes in even weeks and you have to book the week before\n- framing 5 wks, needs the crane in its first and last week. crane is booked by another site weeks 10-12\n- windows ordered week 1, 14 week lead time, installed only after framing is done (1 wk)\n- roofing 2 wks after framing, can overlap with windows\n- rough plumbing and rough electrical 2 wks each after roof is on. same crew boss so they can overlap only if electrical starts at least 1 wk after plumbing\n- insulation 1 wk, after both rough-ins AND windows\n\nwhats the earliest week insulation can finish? give me the week by week schedule",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "scheduling with interacting constraints"
+  },
+  {
+   "id": "d01-g04",
+   "site": "gemini",
+   "text": "summarize this in 3 bullets for my team\n\nStarting July 1, all new single-family homes and additions over 500 sq ft submitted for permit in the county will need to meet the updated residential energy requirements. The biggest change is airtightness: homes must now test at or below 3.0 air changes per hour at 50 pascals (ACH50) in a blower-door test before final inspection, down from 5.0. Builders who fail will have to seal and retest, and the county says it will not issue certificates of occupancy until a passing report is on file. The update also requires all new homes to be \"EV-ready\", meaning a dedicated 40-amp circuit and a junction box in the garage or near the parking space, though installing a charger is optional. Attic insulation minimums rise to R-49 in most of the county. Projects with a permit application submitted before July 1 are grandfathered under the old rules. Officials estimate the changes will add $2,500 to $6,000 to the cost of a typical new home, but say lower energy bills should pay that back in about seven years. Several local builders said they are worried about finding enough certified blower-door testers in time.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "summarizing plain text"
+  },
+  {
+   "id": "d01-g05",
+   "site": "gemini",
+   "text": "need a simple postgres schema for my practice: clients, projects (a client can have several), each project has phases (concept, permit, CDs, construction admin) with a fee per phase, invoices against phases, and change orders that can adjust a phase fee. tables with keys + a query for total invoiced vs total fee (incl change orders) per project",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "standard schema plus one query"
+  },
+  {
+   "id": "d01-g06",
+   "site": "gemini",
+   "text": "לקוחות מתלבטים ואני צריכה לתת להם המלצה מנומקת עם מספרים. מגרש 500 מ\"ר, זכויות: 180 מ\"ר עיקרי + 30 מ\"ר שירות מעל הקרקע (כולל ממ\"ד 12 מ\"ר), מרתף עד 100 מ\"ר לא נספר בזכויות.\nאופציה 1: בלי מרתף, 210 מ\"ר, עלות בנייה 9,500 ש\"ח למ\"ר.\nאופציה 2: אותו דבר + מרתף 100 מ\"ר, מרתף עולה 12,000 למ\"ר כולל איטום ודיפון.\nאופציה 3: בלי מרתף אבל להוסיף 25 מ\"ר בהקלה, היטל השבחה בערך 50% מעליית השווי, שמאי אמר שמ\"ר בשכונה שווה 22,000.\nעל כל אופציה להוסיף 12% לפיתוח, אגרות ותכנון. התקציב שלהם 2.9 מיליון כולל הכל. 3 ילדים ואחד בדרך, שניהם עובדים מהבית. תחשב עלות כל אופציה, כמה נשאר מהתקציב, ומה הכי הגיוני להם",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "money decision with several numbers and family constraints"
+  },
+  {
+   "id": "d01-g07",
+   "site": "gemini",
+   "text": "חידה אמיתית מהלקוחות 😅 קומה עם 5 חדרי שינה: 1 ו2 פונים לגינה, 3 ו4 לרחוב, 5 בעליית גג. 1 צמוד ל2, 2 צמוד ל3, 3 צמוד ל4. ב1 וב4 יש מקלחת צמודה.\nההורים רוצים חדר עם מקלחת שפונה לגינה. סבתא לא יכולה לעלות לעליית גג ורוצה מקלחת צמודה. התינוק חייב להיות צמוד להורים. הנער בן 16 לא מוכן להיות צמוד לתינוק ורוצה לפנות לרחוב. הבת בת 12 רוצה חדר שלא צמוד לאף אחד מהאחים שלה.\nכמה פתרונות יש ומה הם? ואם אין פתרון איזה אילוץ הכי קל לשבור",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "constraint logic puzzle with no clean solution"
+  },
+  {
+   "id": "d01-g08",
+   "site": "gemini",
+   "text": "got 3 bids for the Rosen house. which one would you go with and why, and what should i ask each of them before we sign\n\n| | Bid A - Carmel Build | Bid B - North & Sons | Bid C - Shahar Const. |\n|---|---|---|---|\n| Total | $612,000 | $574,500 | $648,000 |\n| Duration | 11 months | 13 months | 10 months |\n| Allowances | kitchen $35k, tile $8k | kitchen $25k, tile $5k | kitchen $40k, tile $10k |\n| Excludes | landscaping, permits | landscaping, permits, temp power, dumpster | landscaping |\n| Payment | 10% deposit, monthly progress | 25% deposit, then milestones | 5% deposit, monthly progress |\n| Warranty | 2 yrs | 1 yr | 2 yrs + 10 yr structural |\n| References | 3, all ok | 2, one didn't call back | 4, all ok |\n| Notes | did the Klein house w/ us, some delays | vague on window spec | wants to use own window supplier |",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "typical bid comparison and recommendation"
+  },
+  {
+   "id": "d01-g09",
+   "site": "gemini",
+   "text": "house near tel aviv, lat ~32N. south facing window 2.4m tall, sill at 0.9m above floor so head at 3.3m. i want a horizontal overhang at 3.5m height that fully shades the glass at solar noon on june 21 but still lets noon sun hit the whole glass on dec 21. is that even possible? if yes what range of overhang depth works, if no whats the best compromise and would a louvered overhang solve it",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step solar trig with conflicting constraints"
+  },
+  {
+   "id": "d01-g10",
+   "site": "gemini",
+   "text": "שיפוע גג של 30 מעלות כמה זה באחוזים",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-step conversion"
+  },
+  {
+   "id": "d02-c01",
+   "site": "chatgpt",
+   "text": "useMemo vs useCallback whats the diff, short answer pls",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "common React concept, short explanation"
+  },
+  {
+   "id": "d02-c02",
+   "site": "chatgpt",
+   "text": "איך ממרכזים div באמצע המסך גם לרוחב וגם לגובה עם flex",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "basic CSS snippet"
+  },
+  {
+   "id": "d02-c03",
+   "site": "chatgpt",
+   "text": "can u convert this to a function component w hooks, keep behaviour the same\n\nclass UserCard extends React.Component {\n  state = { user: null, loading: true, error: null }\n\n  componentDidMount() {\n    this.load()\n  }\n\n  componentDidUpdate(prevProps) {\n    if (prevProps.userId !== this.props.userId) this.load()\n  }\n\n  async load() {\n    this.setState({ loading: true })\n    try {\n      const res = await fetch(`/api/users/${this.props.userId}`)\n      const user = await res.json()\n      this.setState({ user, loading: false })\n    } catch (e) {\n      this.setState({ error: e, loading: false })\n    }\n  }\n\n  render() {\n    const { user, loading, error } = this.state\n    if (loading) return <Spinner />\n    if (error) return <p className='err'>{error.message}</p>\n    return <div className='card'><h3>{user.name}</h3><p>{user.email}</p></div>\n  }\n}",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "normal refactor of a component with lifecycle and async; needs care with deps and stale responses"
+  },
+  {
+   "id": "d02-c04",
+   "site": "chatgpt",
+   "text": "our dashboard SPA gets slower the longer ppl use it, heap snapshot shows Detached HTMLDivElement count going up every time you navigate between /reports and /overview. chart component below, cant see whats leaking. also it only seems to happen in the prod build not dev??\n\nconst cache = new Map()\n\nexport function ChartPanel({ id, data }) {\n  const ref = useRef(null)\n  const [width, setWidth] = useState(0)\n\n  useEffect(() => {\n    const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width))\n    ro.observe(ref.current)\n    window.addEventListener('resize', () => setWidth(ref.current.offsetWidth))\n    return () => ro.disconnect()\n  }, [])\n\n  useEffect(() => {\n    if (!cache.has(id)) cache.set(id, { el: ref.current, chart: createChart(ref.current) })\n    cache.get(id).chart.update(data, width)\n  }, [id, data, width])\n\n  return <div ref={ref} className='chart' />\n}",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "memory leak with several interacting causes plus a dev/prod difference to explain"
+  },
+  {
+   "id": "d02-c05",
+   "site": "chatgpt",
+   "text": "תכתוב לי regex שבודק מספר נייד ישראלי 05X-XXXXXXX עם או בלי מקף",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line regex"
+  },
+  {
+   "id": "d02-c06",
+   "site": "chatgpt",
+   "text": "need a useLocalStorage<T> hook in typescript. requirements: works with next ssr (no window on server), syncs between tabs via the storage event, if the json in storage is broken fall back to the default instead of crashing, setter should accept a value or an updater fn like useState",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "normal hook with several requirements"
+  },
+  {
+   "id": "d02-c07",
+   "site": "chatgpt",
+   "text": "אנחנו 4 צוותים על אותה אפליקציית Next.js ענקית (בערך 300 אלף שורות), כל deploy לוקח 40 דקות וכל צוות חוסם את השני. שוקלים micro frontends עם module federation או לעבור ל monorepo עם nx/turborepo ו deploy נפרד לכל אזור. יש design system משותף, auth משותף, וחשוב לנו SEO בדפי מוצר. מה היית ממליץ ולמה, ומה הסיכונים בכל כיוון",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "architecture decision with many tradeoffs and constraints"
+  },
+  {
+   "id": "d02-c08",
+   "site": "chatgpt",
+   "text": "can you review this modal for accessibility issues? screen reader users complained about it\n\nfunction Modal({ open, onClose, title, children }) {\n  if (!open) return null\n  return (\n    <div className='overlay' onClick={onClose}>\n      <div className='modal' onClick={e => e.stopPropagation()}>\n        <div className='modal-header'>\n          <span className='title'>{title}</span>\n          <div className='close' onClick={onClose}>✕</div>\n        </div>\n        {children}\n      </div>\n    </div>\n  )\n}",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "a11y code review of a short component: role, labelling, focus trap, Escape, focus return"
+  },
+  {
+   "id": "d02-c09",
+   "site": "chatgpt",
+   "text": "18px in rem? base is 16",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-step conversion"
+  },
+  {
+   "id": "d02-c10",
+   "site": "chatgpt",
+   "text": "typescript question. i need a type Paths<T> that gives all dot paths of a nested object, arrays should become `items.${number}.name`, optional props included. then get<T, P extends Paths<T>>(obj: T, path: P) whose return type is the exact type at that path (incl undefined if any segment on the way is optional). our config type is ~6 levels deep and my attempt hits 'Type instantiation is excessively deep and possibly infinite' so it needs a depth limit",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "tricky recursive type-level programming with edge cases and compiler limits"
+  },
+  {
+   "id": "d02-a01",
+   "site": "claude",
+   "text": "מה ההבדל בין aria-label ל aria-labelledby, מתי משתמשים בכל אחד",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short definition question"
+  },
+  {
+   "id": "d02-a02",
+   "site": "claude",
+   "text": "dropdown menu shows BEHIND the next card even tho it has z-index 9999. what am i missing\n\n.card {\n  position: relative;\n  transform: translateY(0);\n  transition: transform .2s;\n}\n.card:hover { transform: translateY(-2px); }\n.dropdown {\n  position: absolute;\n  top: 100%;\n  left: 0;\n  z-index: 9999;\n}\n\n<div class=\"grid\">\n  <div class=\"card\">... <div class=\"dropdown\">...</div></div>\n  <div class=\"card\">...</div>\n</div>",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "stacking context created by transform; needs a correct explanation and a fix that keeps the hover effect"
+  },
+  {
+   "id": "d02-a03",
+   "site": "claude",
+   "text": "weird one. we have a tiny custom store and occasionally (maybe 1 in 50 page loads, mostly on slow android phones) the header cart badge and the cart drawer show different counts for a moment, and once the drawer stayed wrong until the next update. react 18, we use startTransition when adding items. store:\n\nlet state = { items: [] }\nconst listeners = new Set()\nexport const store = {\n  get: () => state,\n  set(fn) { state = fn(state); listeners.forEach(l => l()) },\n  subscribe(l) { listeners.add(l); return () => listeners.delete(l) }\n}\n\nexport function useCart(selector) {\n  const [val, setVal] = useState(() => selector(store.get()))\n  useEffect(() => store.subscribe(() => setVal(selector(store.get()))), [selector])\n  return val\n}\n\n// usage\nconst count = useCart(s => s.items.length)\n\nwhats going on and how do i fix it properly",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent concurrency bug: tearing, missed updates between render and subscribe, resubscribing selector"
+  },
+  {
+   "id": "d02-a04",
+   "site": "claude",
+   "text": "commit msg for this pls: fixed focus ring not visible on buttons in safari, added :focus-visible fallback",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short text with obvious content"
+  },
+  {
+   "id": "d02-a05",
+   "site": "claude",
+   "text": "תכתוב לי פסקת פרופיל לקורות חיים באנגלית, 4-5 שורות. פרונטאנד 4 שנים, React + TypeScript, הובלתי מעבר מ CRA ל Next.js, שיפרתי LCP מ 4.1 ל 1.9 שניות בדף הבית, בניתי design system של 40 קומפוננטות שמשמש 3 צוותים. המטרה תפקיד senior בחברת מוצר",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "solid CV section written in English from Hebrew notes"
+  },
+  {
+   "id": "d02-a06",
+   "site": "claude",
+   "text": "designing the frontend for a field inspection app: inspectors fill long forms with photos on tablets, often zero signal for hours. needs to be an offline-first PWA, optimistic UI, sync when back online, two inspectors can edit the same site report, and the app is often open in 2 tabs. thinking IndexedDB + service worker background sync + react query. how would you structure storage, the sync queue and conflict resolution? and what breaks on ios safari?",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "system design with sync, conflicts, multi-tab and platform limits"
+  },
+  {
+   "id": "d02-a07",
+   "site": "claude",
+   "text": "eslint says React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array. what does that mean, can i just ignore it",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "explaining a very common lint warning"
+  },
+  {
+   "id": "d02-a08",
+   "site": "claude",
+   "text": "help me write an email to our PM. they want the checkout redesign shipped on the 15th but the accessibility audit found 11 issues, 3 are blockers (keyboard trap in the address autocomplete, form errors not announced, contrast on the main CTA). i dont want to sound like im blocking, propose we fix the 3 blockers first and either push 1 week or ship behind a flag. keep it short-ish",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "polite but delicate pushback email"
+  },
+  {
+   "id": "d02-a09",
+   "site": "claude",
+   "text": "צריך לבנות רשימה ממוינת עם drag and drop בלי ספרייה (אסור לנו להוסיף dependencies), הרשימה עם virtualization דרך react-window כי יש 3000 פריטים. דרישות: גרירה עם עכבר ומגע, מקלדת (space להרים, חיצים להזיז, escape לבטל), הכרזות ל screen reader דרך aria-live, auto scroll כשמתקרבים לקצה. תן ארכיטקטורה וקוד TS מלא",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "complete complex component where virtualization, input modes and a11y interact"
+  },
+  {
+   "id": "d02-a10",
+   "site": "claude",
+   "text": "tests fail with: Cannot find module '@/components/Button' from 'src/pages/Home.test.tsx'\nbut the app itself runs fine with vite\n\n// vite.config.ts\nresolve: { alias: { '@': path.resolve(__dirname, 'src') } }\n\n// tsconfig.json\n\"compilerOptions\": { \"baseUrl\": \".\", \"paths\": { \"@/*\": [\"src/*\"] } }\n\n// jest.config.js\nmodule.exports = { preset: 'ts-jest', testEnvironment: 'jsdom' }",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "common error: jest needs moduleNameMapper for the alias"
+  },
+  {
+   "id": "d02-g01",
+   "site": "gemini",
+   "text": "does safari support gap in flexbox now or do i still need the margin hacks",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "browser support fact"
+  },
+  {
+   "id": "d02-g02",
+   "site": "gemini",
+   "text": "תתרגם לעברית את הסטרינגים, תשאיר את המפתחות ואת {{count}} כמו שהם\n\n{\n  \"cart.title\": \"Your cart\",\n  \"cart.empty\": \"Your cart is empty\",\n  \"cart.items\": \"{{count}} items\",\n  \"checkout.button\": \"Proceed to checkout\",\n  \"checkout.promo\": \"Have a promo code?\",\n  \"errors.network\": \"Something went wrong. Please try again.\"\n}",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "simple translation of short UI strings"
+  },
+  {
+   "id": "d02-g03",
+   "site": "gemini",
+   "text": "tailwind vs css modules vs vanilla-extract for a new design system? team of 6, next.js app router with server components, need theming (light/dark + 2 brands), want good DX. pros cons and what would u pick",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "typical pros/cons comparison with a few constraints"
+  },
+  {
+   "id": "d02-g04",
+   "site": "gemini",
+   "text": "ran an a/b test on the new signup page. control: 48,210 visitors 1,352 signups. variant: 47,880 visitors 1,489 signups. i checked the results every morning and stopped on day 9 when it hit p<0.05. is this legit? whats the actual uplift with a confidence interval, and how much does checking every day inflate the false positive rate",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step statistics plus the subtle optional-stopping issue"
+  },
+  {
+   "id": "d02-g05",
+   "site": "gemini",
+   "text": "תסביר לי את ההבדל בין CSR, SSR, SSG ו ISR בנקסט, ומתי כל אחד מתאים. יש לנו חנות עם 20 אלף מוצרים שהמחירים משתנים כל שעה",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "explaining concepts well and applying them to a concrete case"
+  },
+  {
+   "id": "d02-g06",
+   "site": "gemini",
+   "text": "ok now do the same for the footer",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "context-less follow-up"
+  },
+  {
+   "id": "d02-g07",
+   "site": "gemini",
+   "text": "need a full WCAG 2.2 review of our autocomplete before the audit next week, dont want to miss anything\n\n<label>City</label>\n<input id=\"city\" type=\"text\" onkeyup=\"search(this.value)\" autocomplete=\"off\">\n<ul id=\"results\" class=\"suggestions\">\n  <li onclick=\"pick('Tel Aviv')\">Tel Aviv</li>\n  <li onclick=\"pick('Haifa')\" class=\"active\">Haifa</li>\n  <li onclick=\"pick('Jerusalem')\">Jerusalem</li>\n</ul>\n<div class=\"hint\" style=\"color:#999\">Start typing to search</div>\n\n.suggestions li.active { background: #eef; }\n.suggestions li:focus { outline: none; }",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "exhaustive compliance review of a combobox; many subtle ARIA and WCAG criteria must not be missed"
+  },
+  {
+   "id": "d02-g08",
+   "site": "gemini",
+   "text": "תכתוב לי סקריפט node שעובר על כל קבצי ה tsx בתיקיית src, מוצא מפתחות תרגום שנקראים עם t('...') ומדפיס את אלה שלא קיימים בקובץ locales/he.json. המפתחות שם מקוננים, כלומר cart.title זה {\"cart\":{\"title\":...}}",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "normal script with a few parts (file walk, extraction, nested key lookup)"
+  },
+  {
+   "id": "d02-g09",
+   "site": "gemini",
+   "text": "getting this in prod only: Warning: Text content did not match. Server: \"12/28/2026\" Client: \"28.12.2026\". component:\n\nexport default function OrderRow({ order }) {\n  const id = 'row-' + Math.random().toString(36).slice(2)\n  return (\n    <tr aria-describedby={id}>\n      <td>{order.number}</td>\n      <td>{new Date(order.createdAt).toLocaleDateString()}</td>\n      <td id={id}>{order.status}</td>\n    </tr>\n  )\n}\n\nhow do i fix it without just suppressing the warning",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "hydration mismatch with two causes (locale/timezone and random id); needs proper fixes"
+  },
+  {
+   "id": "d02-g10",
+   "site": "gemini",
+   "text": "צריך לכתוב פונקציה ב TS שמחשבת מיקום ל tooltip/popover בלי floating-ui. דרישות: placement מועדף (top/bottom/start/end), flip אם אין מקום, shift כדי לא לצאת מה viewport, חץ שנשאר מכוון לאלמנט גם אחרי shift, עובד בתוך כמה scroll containers מקוננים וגם ב RTL (start/end מתהפכים). תסביר את המתמטיקה ותן קוד",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "geometry algorithm with many interacting edge cases (flip, shift, arrow, nested scroll, RTL)"
+  },
+  {
+   "id": "d03-c01",
+   "site": "chatgpt",
+   "text": "whats the difference between a s17 and a s47 enquiry? new to childrens services and everyone uses them like i should already know",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "A definition of two standard terms."
+  },
+  {
+   "id": "d03-c02",
+   "site": "chatgpt",
+   "text": "תעזרי לי לנסח מייל למחנכת של הבן שלי. הוא בכיתה י, לא צירפו אותו לטיול השנתי בגלל ״בעיות משמעת״ ואף אחד לא דיבר איתנו לפני. אני כועסת אבל לא רוצה לשרוף את הקשר איתה, היא בסדר בדרך כלל. רוצה לבקש פגישה ולהבין מה הקריטריונים",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "A delicate email whose tone has to be firm without burning the relationship."
+  },
+  {
+   "id": "d03-c03",
+   "site": "chatgpt",
+   "text": "client is single mum 2 kids (7 and 15), on universal credit. works 22h/wk at £12.60, private rent £850 pcm but LHA for 2 bed is £725, childcare £380/mth for the 7yo. shes been offered 30h/wk same rate. will she actually be better off after the 55% taper, work allowance and 85% childcare costs? council tax reduction in our borough tapers separately at 20% on top. walk me through the monthly numbers before and after, she has to decide by friday",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "Several interacting benefit rules and tapers; easy to get the net figure wrong."
+  },
+  {
+   "id": "d03-c04",
+   "site": "chatgpt",
+   "text": "מה בעצם צריך ממני פה? תסכמי בקצרה\n\nהורים יקרים,\nבין התאריכים 18-20.1.27 תתקיים הסדנה השנתית של שכבת י׳ באכסניית ״נוף גליל״. היציאה ביום א׳ בשעה 7:30 מחניון בית הספר, החזרה ביום ג׳ בסביבות 17:00.\nעלות הסדנה 640 ש״ח, מתוכם 420 ש״ח כבר נגבו בתשלומי סל ההורים. את היתרה (220 ש״ח) יש להעביר עד 5.1 דרך מערכת התשלומים.\nיש להחזיר למחנכ/ת עד 8.1 את טופס ההצהרה על בריאות חתום ע״י הורה + צילום תעודת זהות של התלמיד/ה (ספח לא נדרש).\nתלמידים הנוטלים תרופות קבועות - נא לעדכן את האחות בכתב.\nלאור הנחיות פיקוד העורף ייתכנו שינויים במסלול, נעדכן.\nטלפונים ניידים - מותרים בשעות הערב בלבד.\nבברכה,\nצוות שכבת י׳",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "Pulling the to-dos out of a short plain school notice."
+  },
+  {
+   "id": "d03-c05",
+   "site": "chatgpt",
+   "text": "i have a google sheet with my caseload. col A client name, B allocated worker, C risk (low/med/high), D date of last home visit. want: 1) a column that says OVERDUE if high risk and more than 10 days since visit, or med and more than 20, or low and more than 42 2) a small summary table on another tab with how many overdue per worker. its sheets not excel",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "A few-part spreadsheet solution with nested conditions and a cross-tab summary."
+  },
+  {
+   "id": "d03-c06",
+   "site": "chatgpt",
+   "text": "צריכה עזרה לסדר את השבוע הבא (4-8.1) כי אני מתפוצצת. אני עובדת א,ג,ה 8-16 ו-ב,ד 12-20. הגרוש לוקח את הילדים ב,ד בערב מ-17 ומחזיר ל-8 בבוקר לבית ספר, אבל הוא לא מסיע לחוגים. עומרי (15) אימון כדורגל ב,ד 17:00-18:30 ברעננה (20 דק נסיעה), נגה (11) טיפול רגשי ג 16:00 בכפר סבא וחוג ציור ה 16:30. יש קארפול עם משפחת לוי (יכולים רק א,ג) ומשפחת כהן (רק ב, ורק עד 17:30). אמא שלי יכולה לעזור רק ביום ה ואין לה רכב. נגה לא יכולה להישאר לבד יותר משעה. תבני לי טבלה מי מסיע את מי ומתי, ותגידי לי אם משהו לא מסתדר",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "Scheduling with many interacting constraints and real gaps to detect."
+  },
+  {
+   "id": "d03-c07",
+   "site": "chatgpt",
+   "text": "translate to arabic pls: Your appointment with the family support worker has moved to Thursday 9 January at 10:30. Please bring your ID and the letter from the housing office. If you cant come, call us on the usual number.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "Plain short translation."
+  },
+  {
+   "id": "d03-c08",
+   "site": "chatgpt",
+   "text": "can you turn these into a proper case note (date, who present, observations, analysis, actions). keep everything, dont add stuff that isnt there\n\nhv 27/12 1400ish. mum (K) + Jayden 4 + baby Mia 7wks. dad not there, mum says at his mums but his trainers by the door?? flat cold, heating off, mum says meter ran out sun, topped up today. mia in moses basket, clean, feeding ok per mum, red book seen weight on track per HV 19/12. jayden v chatty, showed me his room, bed no sheet, said 'daddy shouted at mummy at christmas'. mum upset when i asked, said it was just an argument about money, no hitting. mum looks tired, says sleeping 3-4 hrs. asked about mood she said 'fine' then cried a bit. no food in fridge except milk and yoghurts, cupboard had pasta + tins. gave foodbank voucher. agreed GP appt for mum re mood, she'll ring tmrw. need to check with nursery re jayden attendance + any disclosures. discuss w manager re dad/DA.",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "Restructuring notes into a professional record without losing or inventing facts."
+  },
+  {
+   "id": "d03-c09",
+   "site": "chatgpt",
+   "text": "client (private tenant in england, assured periodic, moved in march 2023) got this through the door on 10 dec. is it valid and what can she do? shes on UC housing element and LHA wont cover it\n\n---\nNOTICE PROPOSING A NEW RENT\nTo: Ms D. Okafor, Flat 3, 41 Harlow Road\nFrom: Brightwater Lettings on behalf of the landlord\nYour landlord proposes to charge a new rent of £1,150 per calendar month (currently £925) starting on 1 January 2027.\nThis increase reflects current market conditions and recent works carried out to the property (new boiler, June 2026).\nIf you accept the new rent, you need not do anything. If you do not agree, you may refer this notice to the First-tier Tribunal before the new rent starts.\nLast rent increase: 1 April 2026.\nSigned: Brightwater Lettings, 2 December 2026\n---\n\nalso the boiler was only replaced because environmental health served an improvement notice",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "Legal validity check with dates, notice periods and recent law changes; must not miss a defect."
+  },
+  {
+   "id": "d03-c10",
+   "site": "chatgpt",
+   "text": "ok do the same but shorter",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "Context-less follow-up."
+  },
+  {
+   "id": "d03-a01",
+   "site": "claude",
+   "text": "אני עו״סית עם 6 שנות ניסיון במחלקה לשירותים חברתיים, 4 מהן בצוות נוער בסיכון ו-2 באלימות במשפחה. רוצה להגיש מועמדות לתפקיד רכזת תחום ילד ונוער בעירייה אחרת. תכתבי לי מכתב מקדים, לא ארוך, שידגיש ניהול והדרכה (הדרכתי 3 סטודנטיות) ועבודה עם בתי ספר. בלי קלישאות בבקשה",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "A solid tailored cover letter."
+  },
+  {
+   "id": "d03-a02",
+   "site": "claude",
+   "text": "our team (12 social workers, county council) wants a tool to track family support plans instead of the shared excel. requirements: works on phones during home visits incl. no signal, parents can see their own plan and tick off actions, health visitors from the NHS trust need read access to some fields only, everything has to be auditable and we're under UK GDPR, budget tiny, IT will only support Microsoft 365 stuff. what architecture would you go for? compare power apps + sharepoint vs dataverse vs a small custom web app, be honest about tradeoffs like offline sync conflicts and per-user licensing",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "System design with access control, offline sync, compliance and licensing tradeoffs."
+  },
+  {
+   "id": "d03-a03",
+   "site": "claude",
+   "text": "can you explain the 4 attachment styles to a first year student on placement with me, with a realistic example of how each might show up in a kid we'd see on a home visit? keep it practical not textbooky",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "Explaining a concept well with apt practical examples."
+  },
+  {
+   "id": "d03-a04",
+   "site": "claude",
+   "text": "my daughter (15) wrote this for history and asked me to 'check it'. i dont want to rewrite it for her, just tell me whats weak and give her 3-4 concrete things she can fix herself\n\nThe Suffragettes and Votes for Women\n\nThe Suffragettes were a group of women who wanted the vote in the early 1900s. They were led by Emmeline Pankhurst and they did lots of things like smashing windows and chaining themselves to railings. Some people think they helped women get the vote but other people think they didnt. In my opinion they helped a lot because they got loads of attention in the newspapers. Emily Davison died at the Derby in 1913 which was really sad and showed how much they cared. Then the war started and women worked in factories which also helped. In 1918 some women got the vote and in 1928 all women got it. The Suffragists were also important but they were more peaceful so people didnt notice them as much. Overall I think the Suffragettes were the most important reason women got the vote because without them nobody would have cared.",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "Useful essay feedback that spots the real weaknesses in argument and evidence."
+  },
+  {
+   "id": "d03-a05",
+   "site": "claude",
+   "text": "הבת שלי בכיתה יא קיבלה שאלה ושתינו תקועות: בקופסה 3 מטבעות, אחד הוגן, אחד עם עץ בשני הצדדים, ואחד שנופל על עץ בהסתברות 0.8. בוחרים מטבע באקראי ומטילים אותו 3 פעמים, יוצא עץ, עץ, פלי. מה ההסתברות שזה המטבע ההוגן? ואם מטילים אותו פעם רביעית, מה ההסתברות לעץ? היא קיבלה 1/3 ואני בטוחה שזה לא נכון, תסבירי איפה הטעות",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "Multi-step Bayesian probability with a trap and a follow-up prediction."
+  },
+  {
+   "id": "d03-a06",
+   "site": "claude",
+   "text": "תכתבי הודעה קצרה לקבוצת הוואטסאפ של ההורים: אני יכולה להסיע לאימון ביום שלישי הקרוב, יש לי 3 מקומות, מי צריך שיכתוב לי בפרטי",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "A short message with obvious content."
+  },
+  {
+   "id": "d03-a07",
+   "site": "claude",
+   "text": "need a python script: two csv exports from our system. visits.csv has client_id, visit_date (dd/mm/yyyy), worker. referrals.csv has client_id, referral_date, status. i want one output csv with every OPEN referral, the date of last visit for that client (blank if never), days since last visit, and the worker who did it. sorted by days since visit, longest first, never-visited at the top. i have pandas installed",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "A normal data script with a join, a group-by and some edge cases."
+  },
+  {
+   "id": "d03-a08",
+   "site": "claude",
+   "text": "this runs on a time trigger every 10 min. most days fine but maybe once or twice a week a worker gets the same reminder 2 or even 3 times. column F definitely says YES afterwards and no one edits the sheet by hand at that time. also sometimes someone who added a visit for tomorrow afternoon never gets a reminder at all. whats going on?\n\nfunction sendReminders() {\n  var sheet = SpreadsheetApp.getActive().getSheetByName('Visits');\n  var data = sheet.getDataRange().getValues();\n  var today = new Date();\n  for (var i = 1; i < data.length; i++) {\n    var row = data[i];\n    var visitDate = new Date(row[3]);\n    var sent = row[5];\n    var daysUntil = Math.floor((visitDate - today) / 86400000);\n    if (daysUntil <= 1 && daysUntil >= 0 && sent !== 'YES') {\n      MailApp.sendEmail(row[4], 'Reminder: home visit tomorrow',\n        'Hi ' + row[2] + ', reminder of your visit to ' + row[1] + ' on ' + visitDate.toDateString());\n      sheet.getRange(i + 1, 6).setValue('YES');\n    }\n  }\n}",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "Intermittent duplicate sends from overlapping runs plus a date-window bug."
+  },
+  {
+   "id": "d03-a09",
+   "site": "claude",
+   "text": "my son is 37.9, how much is that in fahrenheit? the school nurse uses F",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "A one-step unit conversion."
+  },
+  {
+   "id": "d03-a10",
+   "site": "claude",
+   "text": "I run a training day for foster carers in Feb. Can you write a short story, around 2000 words, from the point of view of a 13 year old boy on his first night in a new foster placement. No happy ending tied up with a bow, no trauma porn either. I want carers to feel the small stuff: the smell of the house, not knowing if hes allowed to open the fridge, the toothbrush thing. literary but it has to work read aloud in about 12 minutes",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "Long literary fiction with a demanding voice and tone balance."
+  },
+  {
+   "id": "d03-g01",
+   "site": "gemini",
+   "text": "כמה ימי מחלה צוברים בשנה במשרה מלאה בישראל?",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "A single well-known fact."
+  },
+  {
+   "id": "d03-g02",
+   "site": "gemini",
+   "text": "my son has gcse mocks in 7 weeks (starting 16 feb). subjects: maths (higher), english lang + lit, combined science, history, spanish, computer science. he does football tue/thu evenings and works saturday mornings. weakest in spanish and the chemistry part of science. can you make a realistic weekly revision plan he might actually stick to? hes 15 and gives up if its too much",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "A standard study plan with a few constraints."
+  },
+  {
+   "id": "d03-g03",
+   "site": "gemini",
+   "text": "כתבתי את השיר הזה לבת שלי ליום הולדת 16, ובמסיבה יהיו גם הדודים מאנגליה שלא מבינים עברית. אפשר לתרגם לאנגלית כך שיישאר מחורז ובאותו קצב בערך? לא מילה במילה, שיהיה יפה כשמקריאים\n\nבבוקר הבית מתעורר לאט,\nהקפה עוד חם על אדן החלון,\nואת אורזת את התיק בשקט,\nואני מחפשת את המשפט האחרון.\n\nשש עשרה שנים חלפו כמו רוח,\nמיד קטנה ליד שכבר לא צריכה,\nוגם כשהדלת נטרקת בכוח\nאני יודעת שתחזרי הביתה.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "Poetry translation that must keep rhyme and meter."
+  },
+  {
+   "id": "d03-g04",
+   "site": "gemini",
+   "text": "can u give me the short version, is he in trouble\n\nDear Parent/Carer,\nI am writing to let you know that Ethan has been late to registration on 6 occasions this half term (dates attached). Persistent lateness after registration closes is recorded as an unauthorised absence. As part of our attendance policy, we would like to invite you to an attendance support meeting with myself and Mr Hollis (Head of Year 10) on Wednesday 14 January at 8:40am. If this time is not convenient, please contact the attendance office to rearrange. Please also ensure that Ethan signs in at Student Reception whenever he arrives after 8:35.\nKind regards,\nMrs P. Grant\nAttendance Officer",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "Summarizing a short plain email."
+  },
+  {
+   "id": "d03-g05",
+   "site": "gemini",
+   "text": "מתלבטת אם להעביר את הבת שלי (כיתה ט) מבית ספר ממלכתי רגיל לבית ספר דמוקרטי ליד. היא חכמה אבל משתעממת, יש לה קצת חרדה חברתית, ויש לה 2 חברות טובות בבית הספר הנוכחי. הדמוקרטי עולה 1,400 ש״ח בחודש ו-25 דקות נסיעה. תני לי יתרונות וחסרונות ומה כדאי לשאול בסיור",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "A typical pros and cons comparison tailored to the child."
+  },
+  {
+   "id": "d03-g06",
+   "site": "gemini",
+   "text": "client has these debts and £210/month spare after essentials (we did the budget together). council tax arrears £1,140 (liability order granted, bailiffs mentioned), rent arrears £960 (housing assoc, on a pay £20 extra a week agreement), energy arrears £680 on a prepay meter recovering £8/wk, credit card £3,200 at 29.9%, catalogue £740 at 39%, payday loan £400 due next week that keeps rolling over, UC advance deducted £62/mo. she wants to throw everything at the cards first because they have the highest interest. how should she prioritise and what should the monthly split actually be? also is a DRO an option, she rents, no car, no assets",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "Debt prioritisation where legal consequences outrank interest, plus numbers and eligibility rules."
+  },
+  {
+   "id": "d03-g07",
+   "site": "gemini",
+   "text": "sheets formula to count how many rows in column C say Closed",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "A one-line formula."
+  },
+  {
+   "id": "d03-g08",
+   "site": "gemini",
+   "text": "pls pull out all the actions from this: who, what, by when, as a table. flag anything with no deadline\n\nChild in Need review - L.M. (age 14) - 16/12/26\nPresent: SW (Ana Ruiz), mum, L., school DSL (Mr Okeke), CAMHS worker (Priya), youth worker (Dan). Apologies: GP.\nSchool: attendance up from 71% to 84% since Oct. Two fixed-term exclusions this term (vaping, fight 3/12). L says the fight was because of comments about mum online. DSL to look at an online safety session + refer to school counsellor, by 10/1.\nCAMHS: L has had 4 of 6 sessions, engages 'when she wants to'. Priya to request 4 more sessions, decision at panel 9/1. Mum asked about ADHD assessment - Priya says needs GP referral first.\nMum: struggling with L staying out late at weekends, twice not home till after midnight. Agreed curfew 10.30 Fri/Sat, mum to ring SW if L not home by 11.30, not police unless missing overnight. Dan to look into a place at the Friday evening youth club.\nHousing: family still in temp accommodation, bidding. Ana to chase housing officer re medical priority letter, before Xmas.\nNext review: 3/3/27. Plan to stay CIN.",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "Summary that must catch every action, owner and date, including implied ones."
+  },
+  {
+   "id": "d03-g09",
+   "site": "gemini",
+   "text": "manager says team north is worse because our re-referral rate is higher. here are the numbers for cases closed jan-jun 2026 and whether they were re-referred within 12 months. is she right? is the difference real or just case mix / chance? explain it so i can push back in the meeting\n\ncategory | North closed | North re-ref | South closed | South re-ref\nneglect | 120 | 30 | 50 | 12\ndomestic abuse | 54 | 8 | 78 | 8\nother | 40 | 3 | 60 | 3\ntotal | 214 | 41 | 188 | 23",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "Stratified rates, case-mix confounding and significance testing on small counts."
+  },
+  {
+   "id": "d03-g10",
+   "site": "gemini",
+   "text": "משפט קצר ומצחיק לכרטיס ליום הולדת 16 לבן שלי, הוא חולה על כדורגל ושונא לקום בבוקר",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "A short greeting line."
+  },
+  {
+   "id": "d04-c01",
+   "site": "chatgpt",
+   "text": "whats the irs standard mileage rate for 2026? client wants to know for business miles",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "single fact lookup"
+  },
+  {
+   "id": "d04-c02",
+   "site": "chatgpt",
+   "text": "תתרגם לאנגלית בבקשה:\nשלום רב, מצורפים הדוחות הכספיים המבוקרים לשנת 2025. נשמח לקבל את הערותיכם עד יום חמישי. בברכה, משרד רו\"ח לוי ושות'",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short plain translation"
+  },
+  {
+   "id": "d04-c03",
+   "site": "chatgpt",
+   "text": "xlookup formula - lookup invoice number from D2 in column A of the 'AP' sheet and return vendor name from col B, show \"not found\" if missing",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line standard formula"
+  },
+  {
+   "id": "d04-c04",
+   "site": "chatgpt",
+   "text": "write a short email to a client reminding them we still need their 1099-INT/DIV from schwab and their property tax bill before we can start the return. friendly, not pushy",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short email with obvious content"
+  },
+  {
+   "id": "d04-c05",
+   "site": "chatgpt",
+   "text": "can you check this payroll register for errors before i submit, something feels off\n\nEmployee | Gross | Fed WH | SS (6.2%) | Medicare (1.45%) | Net\nD. Morales | 3,250.00 | 312.00 | 201.50 | 47.13 | 2,689.37\nK. Patel | 4,100.00 | 455.00 | 254.20 | 59.45 | 3,331.35\nR. Chen | 2,875.00 | 248.00 | 178.25 | 41.69 | 2,407.06\nT. Okafor | 5,600.00 | 690.00 | 374.20 | 81.20 | 4,454.60\nL. Brandt | 3,980.00 | 401.00 | 246.76 | 57.71 | 3,274.53\n\nall biweekly, no pre-tax deductions this period",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "must recompute each row to catch the transposed SS amount (347.20 vs 374.20)"
+  },
+  {
+   "id": "d04-c06",
+   "site": "chatgpt",
+   "text": "תסביר לי את ההבדל בין מע\"מ עסקאות למע\"מ תשומות, ומה עושים כשלקוח ביטל עסקה אחרי שכבר דיווחנו עליה בדוח התקופתי? צריך להוציא חשבונית זיכוי?",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "explain a concept plus a practical follow-up correctly"
+  },
+  {
+   "id": "d04-c07",
+   "site": "chatgpt",
+   "text": "need a vba macro: loop thru every sheet in the workbook except 'Summary', copy any row where column F says Unreconciled into Summary (append at the bottom), put the source sheet name in col A. headers are row 1 on every sheet",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "normal script with a few parts"
+  },
+  {
+   "id": "d04-c08",
+   "site": "chatgpt",
+   "text": "S corp client, one owner, net ordinary income before officer comp ~ $310k (2026). she's single, lives in a state with 5% flat income tax, no other income. trying to figure out the salary level that minimizes total fed + state + payroll tax but still defensible as reasonable comp (industry data says $95-140k for her role). also need to factor QBI - it's an SSTB (consulting) so the phase-out matters, and she wants to max a solo 401k. walk me through the numbers and give me a recommended salary",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "optimization with many interacting tax rules and numbers"
+  },
+  {
+   "id": "d04-c09",
+   "site": "chatgpt",
+   "text": "לקוח עצמאי, יועץ הנדסי, הכנסה חייבת צפויה ב2026 בערך 480 אלף ש\"ח. נשוי, אשתו שכירה, 2 ילדים מתחת לגיל 5. שואל אם להפקיד מקסימום לקרן השתלמות ולפנסיה או לשקול לעבור לחברה בע\"מ ולמשוך משכורת+דיבידנד. תעשה לי השוואה מספרית של שתי האפשרויות כולל ביטוח לאומי, מס חברות 23%, מס יסף ומס דיבידנד, ותגיד מה עדיף ומאיזה רף הכנסה זה משתנה",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-variable tax comparison with a breakeven point"
+  },
+  {
+   "id": "d04-c10",
+   "site": "chatgpt",
+   "text": "client sold a rental house in nov 2026 for $612k, selling costs $34k. bought 2012 for $280k (land 60k), lived in it as primary residence 2012-2018, rented it out 2018-2023, moved back in 2023 until sale. total depreciation taken $52,400. has $18k suspended passive losses on it. MFJ. how much of the gain is excludable under 121, how much is unrecaptured 1250, and what happens to the suspended losses? show the math",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "nonqualified-use proration, recapture and passive losses interact; easy to get wrong"
+  },
+  {
+   "id": "d04-a01",
+   "site": "claude",
+   "text": "cash vs accrual basis, explain in like 2 sentences for a client who has no idea",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "basic definition"
+  },
+  {
+   "id": "d04-a02",
+   "site": "claude",
+   "text": "מתי הדדליין להגשת טופס 126 השנתי לשנת 2026?",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "single fact"
+  },
+  {
+   "id": "d04-a03",
+   "site": "claude",
+   "text": "help me reply to this, he's a good client and i dont want to lose him but the increase stays\n\n---\nHi Dana,\nI just got your engagement letter for next year and honestly I'm pretty surprised. Going from $4,800 to $6,200 is almost a 30% jump and nobody even called me to talk about it first. I've been with your firm for 9 years and always paid on time. My business hasn't gotten more complicated, if anything I closed the second location. If this is how it's going to be I might need to look at other options.\nMark\n---\n\nreason for the increase: he added payroll for 6 employees in march that we now handle (quarterly 941s + state), plus his books came in late 3 quarters out of 4 and we had to do rush cleanup",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "delicate client email that must hold firm without losing the client"
+  },
+  {
+   "id": "d04-a04",
+   "site": "claude",
+   "text": "write me a sql query on our exported tables: invoices(id, customer_id, invoice_date, due_date, amount, status) and payments(invoice_id, amount, paid_date). i need AR aging as of 2026-12-31 per customer with buckets current, 1-30, 31-60, 61-90, 90+ days past due, only open balance (amount minus payments made on or before 12/31), skip voided invoices",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "SQL with joins, aggregation and bucketing"
+  },
+  {
+   "id": "d04-a05",
+   "site": "claude",
+   "text": "we're signing an engagement with a new audit client, they sent back our letter with changes. can u review their version of the liability section and tell me everything that's a problem for us\n\n7. Limitation of Liability and Indemnification\n7.1 The Firm's aggregate liability to the Company for any claim arising out of or relating to this engagement shall not exceed three (3) times the fees paid hereunder, except in the case of the Firm's negligence, willful misconduct or fraud.\n7.2 The Company shall indemnify the Firm against third-party claims arising from knowing misrepresentations by Company management, provided such misrepresentations are established by final judgment.\n7.3 The Firm shall indemnify, defend and hold harmless the Company and its affiliates, officers and directors from any losses arising from the Firm's performance of the Services.\n7.4 Any claim against the Firm must be brought within six (6) years of the date of the audit report.\n7.5 The Firm waives any right to require mediation prior to litigation.\n7.6 This Section 7 shall survive termination and shall be governed by the laws of the State of Delaware, notwithstanding Section 12 (Governing Law).",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review that must not miss anything (cap carve-out swallows the cap, one-way indemnity, etc.)"
+  },
+  {
+   "id": "d04-a06",
+   "site": "claude",
+   "text": "doing tests of controls on AP approvals. population 4,200 invoices, we want 95% confidence, tolerable deviation rate 5%, expected deviation 1%. whats the sample size? and if we test it and find 2 deviations, what's the upper deviation limit and do we conclude the control is effective? pls show how you get it not just the table lookup",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "statistical sampling math with a derivation"
+  },
+  {
+   "id": "d04-a07",
+   "site": "claude",
+   "text": "תשפר לי את החלק הזה בקורות חיים, אני מגישה למשרה של חשבת בחברת הייטק\n\nניסיון:\n2021-היום - מנהלת חשבונות סוג 3 במשרד רו\"ח קטן. אחראית על הנה\"ח של כ-35 לקוחות, דוחות מע\"מ וניכויים, התאמות בנקים, הכנת חומר לרו\"ח לדוחות שנתיים. עבדתי עם חשבשבת ופריוריטי.\n2018-2021 - פקידת חשבונות בחברת שיווק. הקלדת חשבוניות, גביה מלקוחות, טיפול בספקים.\nהשכלה: תואר ראשון בכלכלה וחשבונאות, מכללת ספיר, 2020",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "CV rewrite tailored to a target role"
+  },
+  {
+   "id": "d04-a08",
+   "site": "claude",
+   "text": "shortcut to paste values only in excel on mac",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "single fact"
+  },
+  {
+   "id": "d04-a09",
+   "site": "claude",
+   "text": "this reconciliation script works most days but every couple weeks the total for a client comes out a few cents off vs the bank statement and if i rerun it its fine. whats going on\n\nimport threading\nfrom decimal import Decimal\n\ntotals = {}\n\ndef process_file(client_id, rows):\n    for r in rows:\n        amt = float(r['amount'])\n        if client_id not in totals:\n            totals[client_id] = 0.0\n        totals[client_id] += amt\n\ndef run(batches):\n    threads = []\n    for client_id, rows in batches:\n        t = threading.Thread(target=process_file, args=(client_id, rows))\n        threads.append(t)\n        t.start()\n    for t in threads:\n        t.join()\n    return {k: round(v, 2) for k, v in totals.items()}\n\n# batches comes from splitting each bank export into chunks of 500 rows,\n# so one client can have several batches",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent race condition plus float rounding"
+  },
+  {
+   "id": "d04-a10",
+   "site": "claude",
+   "text": "תכין לי צ'קליסט לסגירת חודש למשרד שלנו, כ-40 לקוחות הנה\"ח. מי עושה מה ועד איזה יום עבודה בחודש. יש לנו 2 מנהלות חשבונות, חשבת שכר אחת, 2 רו\"ח ומזכירה",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "practical planning with roles and deadlines"
+  },
+  {
+   "id": "d04-g01",
+   "site": "gemini",
+   "text": "do i need to send a 1099-nec to an llc thats taxed as an s corp? its for contractor work",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "common rule, short answer"
+  },
+  {
+   "id": "d04-g02",
+   "site": "gemini",
+   "text": "נוסחה באקסל שמוציאה את המע\"מ מתוך סכום כולל מע\"מ שנמצא בתא C2 (מע\"מ 18%)",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line formula"
+  },
+  {
+   "id": "d04-g03",
+   "site": "gemini",
+   "text": "תסכם לי בכמה שורות מה הלקוח צריך לעשות\n\nמאת: רשות המסים - פקיד שומה תל אביב 4\nהנדון: דרישה להמצאת מסמכים\nבהמשך לבדיקת הדוח השנתי לשנת המס 2024, הנך נדרש להמציא למשרדנו את המסמכים הבאים תוך 30 יום ממועד מכתב זה: 1. אישורי ניכוי מס במקור מכל מקבלי התשלום. 2. פירוט הוצאות רכב לרבות חשבוניות דלק וקבלות ביטוח. 3. הסכם השכירות של משרד העסק ואסמכתאות תשלום. 4. דפי בנק של חשבון העסק לחודשים 1-12/2024. במידה והמסמכים לא יומצאו במועד, תיערך שומה לפי מיטב השפיטה בהתאם לסעיף 145 לפקודה. לבירורים ניתן לפנות למפקחת המטפלת בימים א'-ה' בשעות 8:30-12:30.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "summarize a short plain letter"
+  },
+  {
+   "id": "d04-g04",
+   "site": "gemini",
+   "text": "תכתוב מייל ללקוח שחייב לנו שכר טרחה של 3 חודשים (סה\"כ 7,500 ש\"ח). הוא לקוח ותיק ואני לא רוצה לפגוע ביחסים, אבל צריך שישלם. תציע לו אפשרות לפרוס ל-3 תשלומים",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "polite but delicate collection email"
+  },
+  {
+   "id": "d04-g05",
+   "site": "gemini",
+   "text": "thinking of moving our firm off quickbooks desktop. ~60 small biz clients, heavy use of class tracking and we do payroll for about 15 of them. QBO vs Xero - pros and cons for our situation? also what breaks in the migration",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "typical comparison tied to their setup"
+  },
+  {
+   "id": "d04-g06",
+   "site": "gemini",
+   "text": "year end adjusting entries - can you give me the AJEs for this, small client, calendar year\n\nAccount | Debit | Credit\nCash | 48,210 |\nAccounts Receivable | 31,500 |\nPrepaid Insurance | 14,400 |\nEquipment | 92,000 |\nAccum. Depreciation | | 27,600\nAccounts Payable | | 12,850\nUnearned Revenue | | 18,000\nCommon Stock | | 50,000\nRetained Earnings | | 27,260\nService Revenue | | 236,400\nWages Expense | 142,000 |\nRent Expense | 36,000 |\nUtilities Expense | 8,000 |\nTotal | 372,110 | 372,110\n\nnotes: insurance policy bought sept 1 for 12 months, paid in full. equipment straight line 10 yrs no salvage. 1/3 of unearned revenue earned by 12/31. wages for dec 29-31 unpaid, $1,850",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "several standard entries with small calculations"
+  },
+  {
+   "id": "d04-g07",
+   "site": "gemini",
+   "text": "small client (14 employees) based in NJ is going hybrid/remote. after jan 1: 3 people live in PA and come to the NJ office 2 days a week, 2 live in NY and work fully remote, 1 moved to DE and comes in once a month, rest are NJ residents in office. need to figure out for each group: which state(s) to withhold for, NJ/PA reciprocity, does NY convenience rule apply or not, SUI state under the localization tests, and whether the employer now needs to register in NY, DE, PA. also the PA people - any local EIT? please be specific per group",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "many interacting multi-state payroll rules per group"
+  },
+  {
+   "id": "d04-g08",
+   "site": "gemini",
+   "text": "צריך לשבץ 5 עובדי ביקורת ל-7 תיקים ברבעון הראשון. התיקים (שעות נדרשות): א 320, ב 180, ג 240, ד 150, ה 400, ו 120, ז 200. העובדים: יוסי, אורנה, דני, שירן, מיכל. כל אחד זמין 450 שעות ברבעון חוץ ממיכל שזמינה 300 (חוזרת מחופשת לידה באמצע פברואר). חייב בכיר בכל תיק ורק יוסי ואורנה בכירים. יוסי לא יכול על תיק ה (ניגוד עניינים). תיקים א ו-ה חייבים להסתיים עד 31.3 בגלל דיווח לבנק, ג ו-ז אפשר לדחות לאפריל. מקסימום 3 תיקים לעובד. תציע שיבוץ שעובד ותגיד אם זה בכלל אפשרי",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "constraint scheduling with capacity and conflicts"
+  },
+  {
+   "id": "d04-g09",
+   "site": "gemini",
+   "text": "asc 842 question. client signed a 5 yr office lease starting jan 1 2026, payments monthly in advance, $8,000/mo year 1, goes up 3% each year. first 3 months rent free. got a $24k TI allowance from the landlord paid at commencement. initial direct costs $6,500. IBR 6.5%. operating lease. need the initial lease liability, ROU asset, the straight-line lease cost per month, and the liability balance at 12/31/2026",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step present value math with incentives and escalations"
+  },
+  {
+   "id": "d04-g10",
+   "site": "gemini",
+   "text": "need help with year end allocations for an LLC client, here's the distribution section of their op agreement:\n\n5.2 Distributions of Distributable Cash shall be made in the following order of priority:\n(a) First, 100% to the Class A Members pro rata until each has received an amount equal to its Unreturned Capital Contribution;\n(b) Second, 100% to the Class A Members until each has received a cumulative, non-compounded return of 8% per annum on its Unreturned Capital Contribution;\n(c) Third, 100% to the Manager until the Manager has received 20% of all amounts distributed under (b) and this (c);\n(d) Thereafter, 80% to the Class A Members pro rata and 20% to the Manager.\n\nfacts: class A contributed $1.5M total on 1/1/2024 (investor 1 $1M, investor 2 $500k). no distributions in 2024 or 2025. property sold in 2026 and $2.31M of distributable cash went out on 12/31/2026. how much goes to each investor and the manager? and is the 8% on the full 3 years since nothing was returned before?",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "waterfall with catch-up, multi-step and easy to misapply"
+  },
+  {
+   "id": "d05-c01",
+   "site": "chatgpt",
+   "text": "whats the formula to go from mg to molar if i know the MW",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line textbook formula, any light model nails it"
+  },
+  {
+   "id": "d05-c02",
+   "site": "chatgpt",
+   "text": "מה ההבדל בין SD ל-SEM? בשתי שורות בבקשה",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short definition of a very standard stats term"
+  },
+  {
+   "id": "d05-c03",
+   "site": "chatgpt",
+   "text": "my PI sent this and i havent finished the draft. help me write a reply thats honest but doesnt sound like im panicking\n\n----\nHi,\n\nI hope the imaging is going well. I'm just following up on the manuscript - two weeks ago you said a full draft of the results and discussion would be with me by last Friday. The co-authors in Leuven are waiting on it and I would really like us to submit before the special issue closes in March.\n\nCan you send me whatever you have by Wednesday, even if it is rough and half the figures are missing? If something is blocking you, come and talk to me rather than disappearing.\n\nBest,\nMiriam",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "delicate email to a supervisor, tone and commitments matter"
+  },
+  {
+   "id": "d05-c04",
+   "site": "chatgpt",
+   "text": "i need to decide how many mice per group. the effect i care about is a 25% drop in dendritic spine density, sd in my pilot was around 18% of the mean, i can only image 2 animals a week and perfusions have to be at p60 exactly. i have 3 genotypes x 2 treatments and the facility caps me at 60 cages. whats the smallest n that still gives me 80% power, and how do i split the cohorts so that batch isnt confounded with genotype",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "power calc plus confound-free cohort scheduling under several hard limits"
+  },
+  {
+   "id": "d05-c05",
+   "site": "chatgpt",
+   "text": "turn these notes into a methods paragraph for a paper, past tense, passive, no bullets: cells HEK293T, transfected with lipofectamine 3000 24h after plating, 500ng plasmid per well of a 12 well plate, harvested 48h post transfection in RIPA + protease inhibitors, protein quantified by BCA, 20ug loaded per lane on a 10% gel, transfer to PVDF 90min at 100V",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "rewrite into publication-style methods, keeping every detail correct"
+  },
+  {
+   "id": "d05-c06",
+   "site": "chatgpt",
+   "text": "summarize this abstract in 2 sentences for a lab meeting slide\n\nMicroglia continuously survey the healthy brain, yet their contribution to synaptic remodelling after sensory deprivation remains unclear. Here we combined chronic two-photon imaging with conditional depletion of CX3CR1-positive cells to follow dendritic spines in layer 2/3 of mouse barrel cortex during 7 days of whisker trimming. Spine elimination rose from 9.2% to 17.4% in control animals but was unchanged in depleted animals, while spine formation was unaffected in both groups. Blocking complement C1q reproduced the depletion phenotype. These results indicate that deprivation-induced spine loss, but not spine gain, requires complement-dependent microglial pruning, and suggest that the two processes are regulated independently.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "plain summarization of a short clear text, length does not raise it"
+  },
+  {
+   "id": "d05-c07",
+   "site": "chatgpt",
+   "text": "יש לי ניסוי עם 3 כלובים לכל טיפול, 4 עכברים בכל כלוב, ובכל עכבר מדדתי 3 חתכים. חבר במעבדה אומר שה-n שלי הוא 36 ואני חושב שזה 9. איך אני בונה את המודל נכון ב-R, מה עושים עם ההשוואות המרובות בין 4 הטיפולים, ואיך מדווחים את זה בלי שהרפרי יתלונן על pseudoreplication",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "nested design, correct random effects and multiplicity - easy to get wrong"
+  },
+  {
+   "id": "d05-c08",
+   "site": "chatgpt",
+   "text": "my qpcr melt curve has 2 peaks for one primer pair, what does that usually mean",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "explaining a very common bench artifact"
+  },
+  {
+   "id": "d05-c09",
+   "site": "chatgpt",
+   "text": "אני צריכה לכתוב סקירת ספרות על התפקיד של מיקרוגליה בגיזום סינפסות בהיפוקמפוס. תעזור לי לבנות מבנה לסקירה ואיזה מונחי חיפוש להריץ בפאבמד, אני מתחילה מאפס",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "structured review outline plus a sensible search strategy"
+  },
+  {
+   "id": "d05-c10",
+   "site": "chatgpt",
+   "text": "this script gives me a different number of significant genes every time i run it, sometimes 412 sometimes 450, and maybe once in 5 runs it dies on the lmer line with a convergence error. the count matrix never changes\n\nlibrary(DESeq2); library(lme4); library(BiocParallel)\ncounts <- as.matrix(read.csv(\"counts.csv\", row.names = 1))\nmeta <- read.csv(\"meta.csv\", row.names = 1)\ndds <- DESeqDataSetFromMatrix(counts, meta, ~ batch + condition)\ndds <- dds[rowSums(counts(dds)) > 10, ]\nidx <- sample(1:ncol(dds), 24)\ndds <- dds[, idx]\ndds <- DESeq(dds, parallel = TRUE, BPPARAM = MulticoreParam(8))\nres <- results(dds, contrast = c(\"condition\", \"trt\", \"ctrl\"))\nsum(res$padj < 0.05, na.rm = TRUE)\nlong <- reshape2::melt(assay(vst(dds)))\nfit <- lmer(value ~ condition + (1 | mouse), data = long)",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "run-to-run nondeterminism and an only-sometimes failure, needs careful tracing"
+  },
+  {
+   "id": "d05-a01",
+   "site": "claude",
+   "text": "תתרגם לאנגלית מדעית: \"רמות הביטוי של הגן עלו פי שניים לאחר 24 שעות של טיפול\"",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one short plain sentence to translate"
+  },
+  {
+   "id": "d05-a02",
+   "site": "claude",
+   "text": "explain in plain words why my reviewer says i should model my counts with a negative binomial instead of poisson, and how i justify the switch in the paper in 2-3 sentences",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "needs a correct explanation of overdispersion plus usable paper wording"
+  },
+  {
+   "id": "d05-a03",
+   "site": "claude",
+   "text": "reviewer 2 came back with this. help me build a point by point response plan - what i can answer with data i already have, what genuinely needs a new experiment, and where i should push back\n\n1. The authors claim microglial dependence but CX3CR1-CreER also targets some perivascular macrophages. Without an independent depletion strategy the central claim is not supported.\n2. Fig 3B: n is stated as 6 mice but the scatter shows 18 points. If sections were treated as independent replicates the statistics must be redone with mouse as the unit.\n3. The C1q blocking experiment was done at a single concentration and with a single timepoint. A dose response is needed.\n4. The discussion asserts that formation and elimination are independently regulated, but no experiment manipulates formation. This should be toned down or supported.\n5. Minor: scale bars missing in Fig 1C-E, and the methods do not state whether the imaging analysis was blinded.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "rebuttal strategy across five coupled critiques, must not miss or mishandle any"
+  },
+  {
+   "id": "d05-a04",
+   "site": "claude",
+   "text": "how long should i fix mouse brain slices in 4% pfa before immunostaining",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "standard protocol fact"
+  },
+  {
+   "id": "d05-a05",
+   "site": "claude",
+   "text": "תכתוב מייל למנחה שלי. אני רוצה לבקש להציג פוסטר בכנס SfN ושהמעבדה תממן את הטיסה, אבל לפני חודש הוא אמר שהתקציב לחוץ ושאני צריכה קודם לסיים את הניסויים של הפרק השני. תשמור על טון מכבד אבל בלי להתנצל יותר מדי",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "asking for money against a stated no, tone has to be judged"
+  },
+  {
+   "id": "d05-a06",
+   "site": "claude",
+   "text": "help me lay out a 96 well plate. 4 cell lines x 3 drug concentrations + vehicle, 3 technical replicates each, i also need 8 wells for the standard curve, the outer wells evaporate so i dont want to use them, and the reader only takes 2 plates a day so my 2 timepoints have to go on different days. how do i arrange it so plate and day dont get confounded with cell line",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "combinatorial layout under capacity limits plus avoiding confounding"
+  },
+  {
+   "id": "d05-a07",
+   "site": "claude",
+   "text": "turn this into a checklist i can print and tick off at the bench\n\nWestern blot day 2: block membrane 1h RT in 5% milk/TBST. Primary antibody diluted 1:1000 in 5% BSA/TBST, overnight at 4C with rocking. Next morning wash 3x10min TBST. Secondary HRP 1:5000 in 5% milk/TBST, 1h RT. Wash 3x10min TBST then 1x5min TBS. Mix ECL 1:1, 2min on membrane, image. Strip only if reprobing for a different size target.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "mechanical reformatting of a short protocol into steps"
+  },
+  {
+   "id": "d05-a08",
+   "site": "claude",
+   "text": "write a figure legend for figure 2. panel a is representative confocal images of GFAP staining in 3 groups, panel b is quantification of astrocyte density, n=6 mice per group, one way anova with tukey, scale bar 50um, error bars are sem",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "journal-style legend that has to carry every stat and scale detail"
+  },
+  {
+   "id": "d05-a09",
+   "site": "claude",
+   "text": "בדיקת המיקופלזמה שלי היא ברגישות 95% וסגוליות 98%. בערך 3% מהתרביות במעבדה נגועות. בדקתי 12 תרביות ואחת יצאה חיובית. מה ההסתברות שהיא באמת נגועה, ומה ההסתברות שלפחות אחת מ-11 השליליות בכל זאת נגועה? תראה לי את החישוב",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "two-part Bayes plus a compound probability, light models slip on the second half"
+  },
+  {
+   "id": "d05-a10",
+   "site": "claude",
+   "text": "i have to present my 3 year plan to the thesis committee next month. help me structure a 10 slide talk - aims, whats done, whats left, and where i expect trouble",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "ordinary structured plan for a talk, no deep reasoning needed"
+  },
+  {
+   "id": "d05-g01",
+   "site": "gemini",
+   "text": "ok now the same thing for the second primer pair",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "context-less follow-up, rubric says label simple"
+  },
+  {
+   "id": "d05-g02",
+   "site": "gemini",
+   "text": "תסביר לי מה זה p value כאילו אני מסבירה לאמא שלי, משפט אחד",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-sentence lay explanation of a basic term"
+  },
+  {
+   "id": "d05-g03",
+   "site": "gemini",
+   "text": "write a cover letter for a postdoc application. im finishing a phd on gut microbiome - immune interactions in zebrafish, the lab im applying to does single cell immunology in mice, i have 2 first author papers and one under review, and i need to explain why switching model organism is a strength not a gap",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "a solid academic letter with a specific argument to make"
+  },
+  {
+   "id": "d05-g04",
+   "site": "gemini",
+   "text": "the tech transfer office wants me to sign this before they ship the mouse line. is there anything here that could bite me later? i want to use the line in my thesis and also in a collaboration with a biotech company next year\n\n3.2 RECIPIENT shall use the MATERIAL solely for non-commercial academic research in the laboratory of the RECIPIENT SCIENTIST and shall not transfer the MATERIAL or any PROGENY, UNMODIFIED DERIVATIVES or MODIFICATIONS to any third party without the prior written consent of PROVIDER.\n3.3 RECIPIENT shall provide PROVIDER with a copy of any manuscript describing results obtained with the MATERIAL at least sixty (60) days prior to submission, and shall delay submission for up to an additional ninety (90) days at PROVIDER's request to permit the filing of patent applications.\n3.4 PROVIDER shall have a non-exclusive, royalty-free licence to any INVENTION arising from RECIPIENT's use of the MATERIAL, and a right of first negotiation for an exclusive licence for a period of six (6) months following disclosure.\n3.5 RECIPIENT shall acknowledge PROVIDER in all publications and shall include PROVIDER SCIENTIST as a co-author on any publication in which the MATERIAL is used.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review where a missed clause has real consequences for thesis and IP"
+  },
+  {
+   "id": "d05-g05",
+   "site": "gemini",
+   "text": "יש לי סטוק של 2 מולר NaCl, אני צריכה 10 מל של 50 מילימולר. כמה סטוק לקחת",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-step dilution calculation"
+  },
+  {
+   "id": "d05-g06",
+   "site": "gemini",
+   "text": "can you work out the fold changes from this, reference gene is ACTB and the control group is untreated. also tell me if anything looks off\n\nsample\tgroup\tgene\tCt1\tCt2\tCt3\nS1\tuntreated\tACTB\t18.2\t18.3\t18.1\nS1\tuntreated\tIL6\t26.4\t26.6\t26.5\nS2\tuntreated\tACTB\t18.4\t18.5\t18.3\nS2\tuntreated\tIL6\t26.1\t26.3\t26.2\nS3\tLPS 4h\tACTB\t18.3\t18.2\t18.4\nS3\tLPS 4h\tIL6\t22.8\t22.9\t24.9\nS4\tLPS 4h\tACTB\t18.6\t18.5\t18.7\nS4\tLPS 4h\tIL6\t23.1\t23.0\t23.2\nNTC\t-\tIL6\t34.8\t35.1\tundetermined",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "multi-step ddCt arithmetic plus spotting the outlier replicate and the NTC"
+  },
+  {
+   "id": "d05-g07",
+   "site": "gemini",
+   "text": "נשארו לי 8 חודשים עד הגשת התזה. צריך להספיק: ניסוי התנהגות שדורש 6 שבועות אימון ועוד שבועיים בדיקות, הזדווגות של הקו הטרנסגני שלוקחת בערך 10 שבועות עד שיש גור בגיל המתאים, כנס בסוף מרץ שצריך להגיש אליו תקציר כבר בפברואר, והמנחה בשבתון מאפריל עד יוני וכמעט לא זמין. תבנה לי לוח זמנים שבאמת עובד ותגיד לי על מה לוותר",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "scheduling with chained lead times, a fixed deadline and an absent supervisor"
+  },
+  {
+   "id": "d05-g08",
+   "site": "gemini",
+   "text": "תסכמי לי את הפסקה הזאת מהמאמר, אבל תשאירי את כל המספרים ואת כל שמות החלבונים, אני צריכה את זה לטבלה בסקירה\n\nIn the hippocampus, CA1 synapse density declined by 23% between P14 and P28 in wild-type mice, whereas C1q-deficient animals showed no significant change (4% decline, p = 0.41). Loss of CR3 (Itgam) produced an intermediate phenotype, with a 12% decline that was significant against age-matched controls (p = 0.03) but smaller than wild-type. TREM2 knockouts were indistinguishable from wild-type at P28, although engulfment assays showed a 2.1-fold reduction in internalised PSD95 puncta per microglial cell at P16. Pharmacological blockade of CSF1R from P10 reduced microglial numbers by 87% and abolished the decline entirely, while a later blockade starting at P21 had no effect, suggesting a closing window rather than a continuous requirement.",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "summary that must preserve specific numbers, genes and the window claim"
+  },
+  {
+   "id": "d05-g09",
+   "site": "gemini",
+   "text": "this works fine on 20 fcs files but when i run the full 300 the csv sometimes has fewer rows than files, and every now and then one row has nan for the median. no error is printed\n\nfrom concurrent.futures import ThreadPoolExecutor\nimport FlowCal, pandas as pd, glob\n\nfiles = glob.glob(\"data/*.fcs\")\nresults = []\n\ndef process(f):\n    s = FlowCal.io.FCSData(f)\n    s = FlowCal.transform.to_rfi(s)\n    g = FlowCal.gate.density2d(s, channels=['FSC-A','SSC-A'], gate_fraction=0.5)\n    results.append({'file': f,\n                    'median': FlowCal.stats.median(g, channels='FITC-A'),\n                    'n': len(g)})\n\nwith ThreadPoolExecutor(max_workers=12) as ex:\n    ex.map(process, files)\n\ndf = pd.DataFrame(results)\ndf.to_csv(\"summary.csv\", index=False)",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "silently swallowed exceptions plus an unsafe shared list under threads"
+  },
+  {
+   "id": "d05-g10",
+   "site": "gemini",
+   "text": "write a quick email to the lab manager, the -80 alarm was going off at 3am, i moved the boxes from shelf 2 into the spare freezer in the corridor and the temp was -62 when i left",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short email with obvious content, facts already given"
+  },
+  {
+   "id": "d06-c01",
+   "site": "chatgpt",
+   "text": "תכתוב לי תשובה קצרה ונחמדה ללקוחה ששואלת איפה ההזמנה שלה. מספר הזמנה 4471, יצאה אתמול בדואר רשום, לוקח בד״כ 5-7 ימי עסקים. מספר מעקב RR123456789IL",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short customer reply with all facts given"
+  },
+  {
+   "id": "d06-c02",
+   "site": "chatgpt",
+   "text": "google sheets formula for profit margin % , sale price in col B cost in C, want it to show blank if B is empty",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line spreadsheet formula"
+  },
+  {
+   "id": "d06-c03",
+   "site": "chatgpt",
+   "text": "i sell handmade ceramic mugs on etsy (speckled glaze, 12oz, dishwasher safe, each one slightly different). write me a listing: seo title under 140 chars, description, and the 13 tags (max 20 chars each)",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "full SEO listing with several constraints"
+  },
+  {
+   "id": "d06-c04",
+   "site": "chatgpt",
+   "text": "trying to decide on a free shipping threshold. avg order is $38, median $31. shipping costs me avg $7.90 per order (goes up to ~$11 for orders over 2lb, roughly orders above $60). right now i charge $5.95 flat shipping and about 18% of orders already hit $50+. gross margin on products is ~55%. if i set free shipping at $45 vs $50 vs $65 what happens to my profit per order? assume maybe 30% of people within $10 under the threshold add something to reach it. which threshold makes the most sense",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "money decision with many interacting numbers and assumptions"
+  },
+  {
+   "id": "d06-c05",
+   "site": "chatgpt",
+   "text": "customer sent this, how do i answer without giving a full refund (our policy is 30 days, this is day 47) but i dont want a 1 star review. maybe offer store credit?\n\n---\nHi,\nI ordered the linen duvet cover (queen, sage) back in October and I've only used it twice. After the first wash it shrank so much it doesn't fit my comforter anymore. I followed the care label exactly, cold wash and line dry. For $140 I expected way better quality. I want a full refund, and honestly I'm pretty disappointed, I've recommended your shop to 3 friends. Please let me know how you'll fix this.\nDana\n---",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "polite but delicate customer-service email"
+  },
+  {
+   "id": "d06-c06",
+   "site": "chatgpt",
+   "text": "translate to spanish for my shipping confirmation email: Great news! Your order is on its way. You can track your package using the link below. Questions? Just reply to this email.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "plain short translation"
+  },
+  {
+   "id": "d06-c07",
+   "site": "chatgpt",
+   "text": "אני צריכה לתכנן הזמנה מהספק בסין לקראת פסח. 3 מוצרים: מגש הגשה (נמכר 120 בחודש, בפסח קופץ פי 2.5), סט קערות (80 בחודש, פי 1.8), מפיות בד (200 בחודש, פי 3). זמן אספקה 55 יום כולל ים ומכס, MOQ של 300 יח׳ לכל מוצר. עלויות 18, 32, 4 דולר ליחידה. במלאי עכשיו: 150, 60, 400. תקציב 14,000 דולר להזמנה הזאת. היום 29.12, פסח מתחיל ב-21 באפריל והביקוש המוגבר מתחיל בערך 3 שבועות לפני. כמה להזמין מכל אחד כדי לא להיתקע בלי מלאי ולא לשבת על עודפים?",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "inventory planning with lead time, MOQ, budget and seasonality constraints"
+  },
+  {
+   "id": "d06-c08",
+   "site": "chatgpt",
+   "text": "shopify dawn theme - want an 'only X left!' badge on the product page when inventory is under 5. problem is the product has size variants so it needs to update when the customer picks a different size. where do i put this and what code",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "theme snippet plus variant-change JS, a few parts"
+  },
+  {
+   "id": "d06-c09",
+   "site": "chatgpt",
+   "text": "what does RTO mean in ecommerce shipping",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "definition"
+  },
+  {
+   "id": "d06-c10",
+   "site": "chatgpt",
+   "text": "last 30 days meta ads. my margins before ad spend: candles 62%, diffusers 48%, gift sets 40%. shipping is free over $50 and costs me ~$8. which campaigns are actually profitable and where should i move budget? total budget stays $3k/mo\n\ncampaign | product | spend | purchases | revenue | AOV\nBroad - Candles | candles | $820 | 41 | $1,722 | $42\nLAL 1% Purchasers | gift sets | $640 | 22 | $1,980 | $90\nRetargeting 7d | mixed | $310 | 29 | $1,595 | $55\nInterest - Aromatherapy | diffusers | $590 | 14 | $1,036 | $74\nAdv+ Shopping | mixed | $640 | 30 | $1,860 | $62\n\nalso is retargeting really that good or is it just taking credit for people who'd buy anyway",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "per-campaign profit with margins, shipping and attribution reasoning, then budget reallocation"
+  },
+  {
+   "id": "d06-a01",
+   "site": "claude",
+   "text": "צריך לכתוב דף מדיניות החזרות וביטולים לאתר שלי (תכשיטי כסף בעבודת יד). לפי חוק הגנת הצרכן: 14 יום מקבלת המוצר, דמי ביטול 5% או 100 ש״ח הנמוך מביניהם, מוצרים שהותאמו אישית (חריטה) לא ניתנים להחזרה. משלוח החזרה על הלקוח אלא אם המוצר פגום. תכתוב בצורה ברורה ולא מאיימת",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "structured policy page from given rules, tone matters"
+  },
+  {
+   "id": "d06-a02",
+   "site": "claude",
+   "text": "make this sound less harsh for my faq: 'We do NOT accept returns on sale items. No exceptions. Don't ask.'",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-sentence tone rewrite"
+  },
+  {
+   "id": "d06-a03",
+   "site": "claude",
+   "text": "about to sign with a 3pl warehouse, this is the main section. im a small shop (~400 orders/mo). anything here that could bite me? and what's missing that should be there?\n\n7. Fees and Payment. Client shall pay all fees per Schedule B within 15 days of invoice. Late balances accrue 1.5% monthly. Provider may revise Schedule B upon 15 days written notice.\n8. Minimums. Client guarantees a monthly minimum of $1,500 in fulfillment fees. Shortfall will be invoiced at month end.\n9. Liability. Provider's liability for lost or damaged inventory is limited to the lesser of Client's documented cost or $0.50 per pound. Provider is not liable for shrinkage below 2% annually.\n10. Lien. Provider shall have a warehouseman's lien on all Client goods for any unpaid amounts, including amounts not yet due.\n11. Term. This Agreement renews automatically for successive 12 month terms unless either party gives 90 days notice prior to renewal.\n12. Termination. Upon termination Client shall remove all inventory within 10 days; storage after that period is charged at 3x standard rate. Provider may withhold release of goods until all invoices are paid in full.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review that must catch interacting risks and missing clauses"
+  },
+  {
+   "id": "d06-a04",
+   "site": "claude",
+   "text": "my inventory sync is off and i cant figure out why. most days it's fine but on busy days (esp during the black friday sale) the numbers in my db dont match shopify, sometimes MORE stock in db than real, sometimes less. i also see the same order id 2-3 times in orders_log once in a while. this is the webhook handler:\n\napp.post('/webhooks/orders-create', async (req, res) => {\n  const order = req.body;\n  for (const item of order.line_items) {\n    const row = await db.query('SELECT qty FROM stock WHERE sku = $1', [item.sku]);\n    const newQty = row.rows[0].qty - item.quantity;\n    await db.query('UPDATE stock SET qty = $1 WHERE sku = $2', [newQty, item.sku]);\n  }\n  await db.query('INSERT INTO orders_log (shopify_id, created_at) VALUES ($1, now())', [order.id]);\n  res.sendStatus(200);\n});",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent race condition plus webhook retries/duplicates under load"
+  },
+  {
+   "id": "d06-a05",
+   "site": "claude",
+   "text": "כמה זה 2.3 פאונד בקילו? צריך לרשום משקל חבילה",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "unit conversion"
+  },
+  {
+   "id": "d06-a06",
+   "site": "claude",
+   "text": "postgres. tables: orders(id, customer_id, created_at, total), customers(id, email, created_at). i want for each month in 2026: number of customers who ordered, how many of them were repeat (had an order in any earlier month), and the repeat rate %",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "SQL query with a few parts (CTE, earlier-order check, grouping)"
+  },
+  {
+   "id": "d06-a07",
+   "site": "claude",
+   "text": "הנה ביקורות מהחודשיים האחרונים על הכרית האורתופדית שלנו. תסכם לי מה הבעיות שחוזרות על עצמן ומה אנשים אוהבים, עם כמה מזכירים כל דבר\n\n⭐⭐⭐⭐⭐ נוחה ברמות, סוף סוף בלי כאבי צוואר בבוקר\n⭐⭐ הגיעה עם ריח כימי חזק, היה צריך לאוורר 3 ימים\n⭐⭐⭐ טובה אבל גבוהה מדי בשבילי, אני ישנה על הבטן\n⭐⭐⭐⭐ איכות טובה, המשלוח לקח 9 ימים במקום 3 כמו שכתוב\n⭐ הציפה נקרעה בכביסה הראשונה\n⭐⭐⭐⭐⭐ קניתי לבן הזוג ועכשיו גם לעצמי\n⭐⭐ ריח מוזר כשפתחתי, וקשה מדי\n⭐⭐⭐⭐ שווה את המחיר, רק חבל שאין מידה קטנה יותר\n⭐⭐⭐ המשלוח איחר בשבוע, שירות הלקוחות לא ענה בוואטסאפ\n⭐⭐⭐⭐⭐ עזרה לי עם כאבים בגב העליון",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "summary that must group themes and count mentions accurately"
+  },
+  {
+   "id": "d06-a08",
+   "site": "claude",
+   "text": "usps priority mail medium flat rate box inside dimensions?",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "single fact lookup"
+  },
+  {
+   "id": "d06-a09",
+   "site": "claude",
+   "text": "i sell on shopify, amazon (FBM), etsy and at 2 weekend markets. inventory is in my garage, ~300 SKUs, lots of one-of-a-kind vintage items (qty 1). overselling a qty-1 item across channels happens like twice a week and its killing my amazon metrics. how should i set up the system to stop this? looked at some sync apps but they poll every 15 min. budget is small, i can code a bit (python). want to understand the tradeoffs not just 'buy app X'",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-channel inventory architecture with latency/cost tradeoffs"
+  },
+  {
+   "id": "d06-a10",
+   "site": "claude",
+   "text": "תן 5 רעיונות לשם לחנות אונליין של נרות ריחניים בעבודת יד, משהו קצר שעובד גם באנגלית",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short brainstorm list"
+  },
+  {
+   "id": "d06-g01",
+   "site": "gemini",
+   "text": "how to say 'temporarily out of stock, back in about 2 weeks' in german for an etsy listing",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short phrase translation"
+  },
+  {
+   "id": "d06-g02",
+   "site": "gemini",
+   "text": "שוקל לעבור למרכז לוגיסטי במקום לארוז לבד. נתונים: 650 הזמנות בחודש בממוצע, אבל בנובמבר-דצמבר 1,400. היום אני אורז לבד + עובדת בחצי משרה (5,200 ש״ח בחודש), שכירות מחסן 3,800, חומרי אריזה 2.1 ש״ח להזמנה, משלוח 19 ש״ח להזמנה. המרכז הלוגיסטי: 1,500 ש״ח קבוע, 6.5 ש״ח ליקוט ואריזה, 14 ש״ח משלוח (מחיר מוזל), אחסון 45 ש״ח למשטח לחודש ויש לי 12 משטחים (בעונה 20). חוזה לשנה. אם אעבור אני משחרר בערך 60 שעות בחודש שלי. שווה? ומאיזו כמות הזמנות זה מתחיל להשתלם",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "cost comparison with seasonality, fixed/variable costs and break-even"
+  },
+  {
+   "id": "d06-g03",
+   "site": "gemini",
+   "text": "need 3 versions of facebook ad copy for our winter sale (25% off kids snow boots, ends jan 10). target is moms 28-45. primary text under 125 chars, headline under 40. one should be urgency, one benefit-focused, one social proof (we have 2,300+ 5-star reviews)",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "ad copy variants with angles and character limits"
+  },
+  {
+   "id": "d06-g04",
+   "site": "gemini",
+   "text": "תעזור לי לנסח מייל לספק שלנו בטורקיה. כבר פעם שנייה ברצף שהמשלוח מאחר בשלושה שבועות, ובמשלוח האחרון כ-8% מהמגבות הגיעו עם תפרים פגומים. אני לא רוצה לשבור את הקשר, הם הספק הכי טוב שהיה לנו במחיר, אבל אני צריכה שיבינו שזה רציני ולבקש זיכוי על הפגומות. באנגלית",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "firm but relationship-preserving supplier email"
+  },
+  {
+   "id": "d06-g05",
+   "site": "gemini",
+   "text": "tldr this pls, does it affect me? i ship like 20 packages a week mostly under 1lb\n\nDear Valued Customer,\n\nEffective January 18, 2027, we are updating our Ground Advantage rates and surcharges. Key changes include:\n- A general rate increase averaging 5.9% across all zones.\n- Packages over 1 cubic foot will be priced by dimensional weight using a divisor of 139.\n- The Non-Standard Length fee for packages longer than 22 inches will increase from $4.00 to $4.50.\n- Packages weighing under 4 oz will continue to be priced at the 4 oz rate.\n\nCommercial Plus pricing tiers will remain unchanged. For full rate tables, please visit our website.\n\nThank you for shipping with us.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "summarize a short plain notice and apply it to one obvious case"
+  },
+  {
+   "id": "d06-g06",
+   "site": "gemini",
+   "text": "before black friday i want to be sure no combination of our discounts sells something under cost. rules:\n\n- sitewide sale: 20% off everything except new arrivals\n- code WELCOME10: 10% off first order, applies after other discounts\n- bundle: buy 3 tees get the cheapest free\n- loyalty: $15 off orders over $75 (applied to subtotal after percentage discounts)\n- free shipping over $60 (shipping costs us $7.50)\n- WELCOME10 can't combine with loyalty, everything else stacks\n\ntees: price $28, cost $9.40\nhoodies: price $64, cost $24\ncaps: price $22, cost $6.10 (new arrival)\n\nwhats the worst case order for us in terms of margin? is there any cart where we lose money",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "search over stacking rules and thresholds for worst-case margin"
+  },
+  {
+   "id": "d06-g07",
+   "site": "gemini",
+   "text": "amazon FBA vs FBM for me? i sell cast iron cookware accessories, ~40 SKUs, items are heavy (2-6 lb) but small, about 250 orders a month on amazon right now, i ship from home. whats the real difference in fees and work and which makes more sense",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "typical pros/cons comparison applied to their situation"
+  },
+  {
+   "id": "d06-g08",
+   "site": "gemini",
+   "text": "מה ההבדל בין מק״ט לברקוד? אני צריך את שניהם בשביל להעלות מוצרים לשופיפיי?",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "basic definition question"
+  },
+  {
+   "id": "d06-g09",
+   "site": "gemini",
+   "text": "rewrite this product description to be under 120 words and more punchy, but DONT drop any of the specs\n\nOur Alpine Trail Daypack is the perfect companion for anyone who loves spending time outdoors, whether you are going on a short hike in the hills near your home or exploring a new city on vacation with your family and friends. It is made from 420D recycled ripstop nylon which is water resistant and also very durable, so you do not have to worry about light rain. The capacity is 22 liters, which is enough for a jacket, water, snacks and a small laptop up to 14 inches in the padded sleeve. It weighs only 680 grams. There are two side mesh pockets for bottles, a front stretch pocket, and a hidden anti-theft pocket on the back panel for your passport or phone. The shoulder straps are padded and adjustable and there is a removable sternum strap. Available in three colors: moss green, slate grey and burnt orange. It comes with a lifetime warranty against manufacturing defects.",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "tight edit under a word limit while keeping every spec"
+  },
+  {
+   "id": "d06-g10",
+   "site": "gemini",
+   "text": "צריכה עזרה לבנות לוח משמרות לשבוע של מבצע סוף שנה (א׳-ה׳). יש 3 עובדים: רוני יכול רק בבקרים (8-14), מאיה רק א׳ ג׳ ה׳ אבל כל היום, אלון כל יום חוץ מד׳ ומקסימום 30 שעות בשבוע. צפי הזמנות: א׳ 220, ב׳ 180, ג׳ 260, ד׳ 300, ה׳ 150. כל עובד אורז בערך 25 הזמנות בשעה. ההזמנות נכנסות בערך 40% עד 14:00 ו-60% אחרי, השליח אוסף ב-12 וב-17, וכל מה שנכנס אחרי 14:00 צריך לצאת באיסוף של 12 למחרת. שעת עבודה עולה לי 45 ש״ח. תבני לוח שעומד בכל זה במינימום שעות",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "constrained shift scheduling and optimization"
+  },
+  {
+   "id": "d07-c01",
+   "site": "chatgpt",
+   "text": "whats the actual difference between model.eval() and torch.no_grad(), do i need both for inference",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "common PyTorch concept with a well-known short answer"
+  },
+  {
+   "id": "d07-c02",
+   "site": "chatgpt",
+   "text": "תכתוב לי Dataset בpytorch שקורא תמונות מתיקייה ואת הלייבלים מקובץ csv (עמודות filename,label), עם augmentations רק לטריין, ו-collate_fn שעושה padding לתמונות בגדלים שונים לגודל הכי גדול בבאץ'",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "normal multi-part code: dataset, transforms split and custom padding collate"
+  },
+  {
+   "id": "d07-c03",
+   "site": "chatgpt",
+   "text": "loss goes nan after a few thousand steps but ONLY on the 4-gpu ddp runs, single gpu is fine for 20k+ steps. bf16 isnt an option on these cards (v100) so fp16 + GradScaler. any idea?\n\n```\nscaler = torch.cuda.amp.GradScaler()\nfor step, batch in enumerate(loader):\n    with torch.cuda.amp.autocast():\n        out = model(**batch)\n        loss = out.loss / accum_steps\n    scaler.scale(loss).backward()\n    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)\n    if (step + 1) % accum_steps == 0:\n        scaler.step(optimizer)\n        optimizer.zero_grad(set_to_none=True)\n    scaler.update()\n    if step % 100 == 0 and dist.get_rank() == 0:\n        log(step, loss.item() * accum_steps, scaler.get_scale())\n```\nscale in the logs drops from 65536 to like 1 right before it dies",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent multi-GPU NaN with several interacting AMP/accumulation bugs (clip before unscale, update every microstep)"
+  },
+  {
+   "id": "d07-c04",
+   "site": "chatgpt",
+   "text": "תתרגם לאנגלית בבקשה: המודל אומן על 80% מהנתונים ונבדק על 20% הנותרים. הדיוק על סט הבדיקה היה 91.3%, שיפור של 2.1 נקודות לעומת הגרסה הקודמת.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "plain two-sentence translation"
+  },
+  {
+   "id": "d07-c05",
+   "site": "chatgpt",
+   "text": "need a sql query (bigquery) that builds a training table: one row per user per week, features = number of sessions and total purchase amount in the previous 28 days, label = whether they churned i.e. no session in the next 30 days. table is events(user_id, event_ts, event_type, amount). make sure no future data leaks into the features",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "SQL with a few parts (weekly spine, windowed features, forward label) and leakage care"
+  },
+  {
+   "id": "d07-c06",
+   "site": "chatgpt",
+   "text": "we need to serve a fine tuned 8B llama-style model internally. ~150 req/s peak, avg 600 input tokens / 250 output, p95 time to first token under 500ms, budget roughly $25k/month on aws. compare vllm vs tgi vs tensorrt-llm, fp8 vs awq int4, how many and which gpus (L40S vs H100), and how to autoscale without cold starts killing the slo. give me a recommendation with the math",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "serving architecture with throughput/latency/cost math and many interacting tradeoffs"
+  },
+  {
+   "id": "d07-c07",
+   "site": "chatgpt",
+   "text": "lr was 3e-4 at batch 256, if i go to batch 1024 with linear scaling whats the new lr",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-step calculation (x4 -> 1.2e-3)"
+  },
+  {
+   "id": "d07-c08",
+   "site": "chatgpt",
+   "text": "can you turn this into 3-4 sentences for the weekly update, mention anything that got worse\n\nbenchmark | v12 (prod) | v13 (candidate)\nsquad_f1 | 88.4 | 89.1\nmmlu_5shot | 61.2 | 62.0\ngsm8k | 54.7 | 51.9\nhumaneval_pass1 | 32.3 | 35.6\ntoxicity_rate | 0.8% | 1.4%\nlatency_p95_ms | 212 | 238\nmodel_size | 7.1B | 7.1B",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "summary that must catch the specific regressions, incl. lower-is-better rows"
+  },
+  {
+   "id": "d07-c09",
+   "site": "chatgpt",
+   "text": "יש לי שני מודלים, הרצתי כל אחד עם 3 seeds על אותו test set של 2000 דוגמאות. A: 71.2, 70.8, 71.9. B: 72.0, 71.1, 72.6. המנהל שואל אם B באמת יותר טוב או שזה רעש. איך בודקים את זה כמו שצריך (גם השונות בין seeds וגם רעש הדגימה של הטסט), ומה התשובה עם המספרים האלה? יש לי גם את הפרדיקציות פר דוגמה אם צריך",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "rigorous significance reasoning combining seed variance and paired sampling noise, with numbers"
+  },
+  {
+   "id": "d07-c10",
+   "site": "chatgpt",
+   "text": "RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu! what does this mean",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "explaining a very common error"
+  },
+  {
+   "id": "d07-a01",
+   "site": "claude",
+   "text": "training hangs at random epoch boundaries, no error, gpu util drops to 0 and it just sits there. happens maybe 1 in 4 runs, never in the first epoch. num_workers=8, persistent_workers=True. if I set num_workers=0 it never hangs but is 5x slower\n\nclass ShardDataset(Dataset):\n    def __init__(self, path):\n        self.f = h5py.File(path, 'r')\n        self.x = self.f['images']\n        self.y = self.f['labels'][:]\n    def __len__(self):\n        return len(self.y)\n    def __getitem__(self, i):\n        img = torch.from_numpy(self.x[i]).float() / 255\n        return img, int(self.y[i])\n\nloader = DataLoader(ds, batch_size=256, shuffle=True, num_workers=8,\n                    persistent_workers=True, pin_memory=True)\n\nlast lines of py-spy dump on main proc:\n  _poll (multiprocessing/connection.py:257)\n  _try_get_data (torch/utils/data/dataloader.py:1133)\n  __next__ (torch/utils/data/dataloader.py:631)",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent multiprocessing hang (h5py handle opened before fork) needing careful diagnosis"
+  },
+  {
+   "id": "d07-a02",
+   "site": "claude",
+   "text": "מה זה label smoothing, במשפט או שניים",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short definition"
+  },
+  {
+   "id": "d07-a03",
+   "site": "claude",
+   "text": "rewrite these cv bullets so they sound stronger for senior MLE roles, dont make stuff up\n\n- worked on recommendation model for the home feed\n- helped move training from on-prem to GCP\n- made the eval pipeline faster\n- did some work on model monitoring and alerts\n\nfor context: the eval thing went from ~6h to 40min, the feed model was a two-tower retrieval model, ~120M daily users",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "solid CV rewrite that uses the given facts without inventing new ones"
+  },
+  {
+   "id": "d07-a04",
+   "site": "claude",
+   "text": "i have a ~400 line single gpu training script (plain pytorch, custom loop, no lightning). need it converted to FSDP on 2 nodes x 8 A100s: full sharding, bf16 mixed precision, activation checkpointing on the transformer blocks, sharded checkpoints that can resume mid-epoch with the exact same data order, and wandb logging only from rank 0. the model is a 3B decoder. write the whole thing, i'll paste my current script in pieces if you need it but start with the structure",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "large distributed-training refactor with exact resumable data order, easy to get subtly wrong"
+  },
+  {
+   "id": "d07-a05",
+   "site": "claude",
+   "text": "regex to grab step and loss from log lines like: step 1200 | loss 2.3410 | lr 3.0e-04 | 812 tok/s",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line regex"
+  },
+  {
+   "id": "d07-a06",
+   "site": "claude",
+   "text": "תעזור לי לכתוב מייל למנהלת שלי. הבטחתי שהאימון של המודל החדש ייגמר עד יום חמישי, אבל הקלאסטר היה תפוס חצי שבוע בגלל צוות אחר ועכשיו זה יהיה רק ביום שלישי הבא. אני לא רוצה להישמע כאילו אני מתרץ או מאשים את הצוות השני, ואני רוצה להציע שבינתיים אריץ eval על הצ'קפוינט הקיים כדי שיהיו לה מספרים ראשוניים",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "polite but delicate work email with tone constraints"
+  },
+  {
+   "id": "d07-a07",
+   "site": "claude",
+   "text": "will this fit: 13B dense transformer, full finetune with AdamW, bf16 mixed precision (fp32 master weights + adam states), ZeRO-3 over 8x A100 80GB, seq len 4096, hidden 5120, 40 layers, activation checkpointing every layer. whats the max micro batch per gpu i can use before OOM? show the memory breakdown, i dont trust the deepspeed estimator",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step memory arithmetic (sharded states, checkpointed activations, temp buffers) to a numeric answer"
+  },
+  {
+   "id": "d07-a08",
+   "site": "claude",
+   "text": "my val loss keeps going up after epoch 6 but val accuracy is still going up too, how is that possible? should i early stop on loss or accuracy",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "explaining overconfidence/calibration well plus a practical recommendation"
+  },
+  {
+   "id": "d07-a09",
+   "site": "claude",
+   "text": "now do the same for the test split",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "context-less follow-up"
+  },
+  {
+   "id": "d07-a10",
+   "site": "claude",
+   "text": "תעבור לי על הסעיף הזה מהחוזה עם ספק הדאטה. אנחנו רוצים לאמן עליו מודל שנמכור כ-API וגם אולי לשחרר את המשקולות בהמשך. יש פה משהו שיכול לדפוק אותנו?\n\n7. License Grant and Restrictions.\n7.1 Subject to Customer's timely payment of all Fees, Provider grants Customer a non-exclusive, non-transferable, non-sublicensable license during the Term to use the Dataset solely for Customer's internal research and development purposes.\n7.2 Customer shall not (a) distribute, disclose or make available the Dataset or any portion thereof to any third party; (b) use the Dataset to develop any product or service that competes with Provider's offerings; (c) attempt to re-identify any individual from the Dataset.\n7.3 Any models, weights or derivative works trained in whole or in part on the Dataset (\"Derived Materials\") shall be deemed Confidential Information of Provider for the purposes of Section 11.\n7.4 Upon expiration or termination of this Agreement, Customer shall promptly delete all copies of the Dataset and certify such deletion in writing within thirty (30) days.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review against commercial API and weight release plans; must catch internal-use, derived-materials and termination traps"
+  },
+  {
+   "id": "d07-g01",
+   "site": "gemini",
+   "text": "כמה פרמטרים יש ב nn.Linear(768, 3072) כולל bias",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-step calculation (768*3072+3072)"
+  },
+  {
+   "id": "d07-g02",
+   "site": "gemini",
+   "text": "write a python script that loads a huggingface text classification model from a local folder, runs it on a csv (columns 'text', 'label'), prints per-class precision/recall/f1 and a confusion matrix, and saves the misclassified rows to errors.csv. batch it on gpu if available",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "normal script with several parts"
+  },
+  {
+   "id": "d07-g03",
+   "site": "gemini",
+   "text": "val accuracy logged during training is ~2 pts higher than when i load the checkpoint and run my standalone eval script on the same val set. same checkpoint, same tokenizer. what am i missing\n\n# inside train loop (every 1000 steps)\nmodel.eval()\nwith torch.no_grad():\n    for b in val_loader:   # shuffle=True, drop_last=True, batch_size=64\n        logits = model(b['input_ids'].cuda(), b['attention_mask'].cuda())\n        correct += (logits.argmax(-1).cpu() == b['labels']).sum().item()\n        total += len(b['labels'])\nmodel.train()\n\n# standalone eval.py\nmodel = Classifier.from_pretrained(ckpt)\ntok = AutoTokenizer.from_pretrained(ckpt)\nloader = DataLoader(val_ds, batch_size=1, shuffle=False)\nfor b in loader:\n    logits = model(b['input_ids'], b['attention_mask'])\n    ...\n\n# model forward\ndef forward(self, ids, mask):\n    h = self.encoder(ids, attention_mask=mask).last_hidden_state\n    return self.head(h.mean(dim=1))",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "discrepancy with several interacting causes (no eval() in script, unmasked mean pooling vs batch padding, drop_last)"
+  },
+  {
+   "id": "d07-g04",
+   "site": "gemini",
+   "text": "summarize this in 2 sentences for our team slack\n\nWe study the effect of data repetition on large language model pretraining under a fixed compute budget. Training models from 125M to 2.7B parameters on up to 16 epochs of a deduplicated web corpus, we find that up to four epochs of repetition yields loss nearly identical to training on unique data, while further repetition gives rapidly diminishing returns and, beyond 16 epochs, slightly harms downstream accuracy. We further show that mixing in a small fraction of code data mitigates this degradation. Our results suggest practitioners facing data constraints can safely repeat data for a few epochs, and we release our training configurations to support replication.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short summary of plain text"
+  },
+  {
+   "id": "d07-g05",
+   "site": "gemini",
+   "text": "מה ההבדל בין LoRA ל-QLoRA ומתי עדיף כל אחד? יש לי כרטיס אחד של 24GB ואני רוצה לעשות fine tune למודל 8B על בערך 20 אלף דוגמאות",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "explaining a concept well and applying it to the user's hardware"
+  },
+  {
+   "id": "d07-g06",
+   "site": "gemini",
+   "text": "help me plan the GPU schedule for this weekend. 16 A100s total, available fri 18:00 to mon 08:00 (62h).\njobs:\nA: needs 8 gpus, 20h, must finish before B can start (B finetunes A's ckpt)\nB: 4 gpus, 10h\nC: 8 gpus, 30h, can be split in 2 halves with a checkpoint in between\nD: 4 gpus, 24h\nE: 2 gpus, 40h\nF: 16 gpus, 6h, has to run sunday between 10:00 and 22:00 because thats when the infra team is on call\ncan everything fit? if not what should i drop or shorten, and give me the actual timeline",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "constrained scheduling with dependencies, a full-cluster window and a concrete timeline"
+  },
+  {
+   "id": "d07-g07",
+   "site": "gemini",
+   "text": "פקודה של nvidia-smi שמראה רק את הזיכרון בשימוש של כל GPU ומתעדכנת כל שנייה",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line command"
+  },
+  {
+   "id": "d07-g08",
+   "site": "gemini",
+   "text": "i have two parquet files, train_features.parquet and prod_features_dec.parquet, same 30 numeric columns + 'label' (train only). write pandas code that computes PSI per feature with 10 quantile bins from train, flags features with PSI > 0.2, and plots the 5 worst ones side by side. handle nans and the case where a bin is empty",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "data-analysis script with a few parts and edge cases"
+  },
+  {
+   "id": "d07-g09",
+   "site": "gemini",
+   "text": "אני עושה dedup לדאטה עם MinHash LSH, 128 permutations. אני רוצה שזוגות עם Jaccard 0.8 ומעלה ייתפסו כמעט תמיד, ושזוגות מתחת ל-0.5 כמעט לא יהיו candidates כי זה מפוצץ את ה-compute. איזו חלוקה ל-bands ו-rows (b*r=128) הכי מתאימה? ומה ההסתברות בפועל לתפוס זוג עם 0.8 ומה ההסתברות שזוג עם 0.5 יהיה candidate? תראה חישוב",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step probability (1-(1-s^r)^b) comparing several band/row splits"
+  },
+  {
+   "id": "d07-g10",
+   "site": "gemini",
+   "text": "turn my notes into the 'Intended use', 'Limitations' and 'Evaluation' sections of a model card. keep it factual\n\nnotes:\n- distilbert fine tuned on 41k support tickets (en only) jan 2025-jun 2026\n- 14 intent classes, 'other' bucket is ~18% of data\n- macro f1 0.83 on held out, worst class 'billing_dispute' 0.61\n- tickets under 5 words do much worse, ~0.55 acc\n- meant for routing tickets to queues, a human still reviews before refund actions\n- NOT tested on chat transcripts or non-english\n- retrained monthly, drift dashboard in grafana",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "structured technical writing that must place every specific detail correctly"
+  },
+  {
+   "id": "d08-c01",
+   "site": "chatgpt",
+   "text": "whats the derivative of sin(x)cos(x)",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-step product rule"
+  },
+  {
+   "id": "d08-c02",
+   "site": "chatgpt",
+   "text": "מתי הייתה המהפכה הצרפתית ומה היו הסיבות העיקריות בקצרה",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "basic history fact plus short standard list of causes"
+  },
+  {
+   "id": "d08-c03",
+   "site": "chatgpt",
+   "text": "my teacher wrote \"analysis is surface level, go deeper\" on this paragraph from my gatsby essay. can u help me make the analysis deeper but keep my thesis and my quotes, dont make it sound like a robot wrote it\n\nIn The Great Gatsby, Fitzgerald uses the green light to show Gatsby's dream. Gatsby reaches toward the light in chapter 1 which shows he wants Daisy. The light is green which is the color of money and also hope. At the end Nick says \"Gatsby believed in the green light, the orgastic future that year by year recedes before us.\" This shows that the dream is impossible. In conclusion the green light is an important symbol because it shows Gatsby's dream and that the American Dream cannot be reached.",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "literary analysis rewrite that must keep the student's thesis, quotes and voice"
+  },
+  {
+   "id": "d08-c04",
+   "site": "chatgpt",
+   "text": "math competition practice q, i keep getting different answers: how many 5-digit numbers have digit sum exactly 20 and no two adjacent digits equal? (first digit cant be 0 obviously)",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "constrained counting problem, easy to miscount without careful casework or DP"
+  },
+  {
+   "id": "d08-c05",
+   "site": "chatgpt",
+   "text": "אני עובד במשמרות בסופר ויש לי בגרויות בינואר. תכתוב לי הודעה למנהלת (קוראים לה אורית) שאני צריך לרדת ל2 משמרות בשבוע עד אמצע פברואר, בלי שזה יישמע כאילו לא אכפת לי מהעבודה. היא קצת לחוצה כי חסרים עובדים",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "polite but delicate message to a stressed manager"
+  },
+  {
+   "id": "d08-c06",
+   "site": "chatgpt",
+   "text": "72 km/h to m/s",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "unit conversion"
+  },
+  {
+   "id": "d08-c07",
+   "site": "chatgpt",
+   "text": "ok i got into 3 schools and my parents and i are fighting about it. heres the numbers per year:\n\nschool | cost of attendance | grant aid | merit | loans offered\nState U (in state) | 31,400 | 6,000 | 4,000 (need 3.0 gpa to keep) | 5,500 fed\nNortheastern-ish private | 78,900 | 41,000 | 0 | 5,500 fed + 12,000 parent plus\nLiberal arts college | 72,300 | 38,500 | 10,000 (only year 1, not renewable) | 5,500 fed\n\nmy parents can do 15k a year max. i want to do engineering, state U has an ok program, the private one has co-op where you get paid like 20k for each of 2 co-ops (but its a 5 year program then). liberal arts has a 3+2 engineering thing with another school, the 2 years at the other school arent covered by their aid. fed loans ~6.5% and parent plus ~9%. which one actually costs least over the whole degree and whats the debt at graduation for each? and which would you pick",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-year cost comparison with interacting conditions (non-renewable merit, 5-year co-op income, 3+2 gap, loan rates)"
+  },
+  {
+   "id": "d08-c08",
+   "site": "chatgpt",
+   "text": "explain why the founders created the electoral college instead of a popular vote, i need it for an apush essay so like the actual reasons (small states, slavery, distrust of the people etc) not just a definition",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "explain a historical concept well with several specific causes"
+  },
+  {
+   "id": "d08-c09",
+   "site": "chatgpt",
+   "text": "תתרגם לאנגלית: אני רוצה לעבוד בקיץ בבית קפה כי אני אוהב לעבוד עם אנשים ואני לומד מהר",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "plain one-sentence translation"
+  },
+  {
+   "id": "d08-c10",
+   "site": "chatgpt",
+   "text": "תעזור לי לבנות לוח זמנים ל3 שבועות הקרובים (מ4.1 עד 24.1). אילוצים:\n- בגרות מתמטיקה 5 יח ב-22.1 בבוקר, בגרות אנגלית מודול G ב-14.1\n- עבודה: שלישי וחמישי 16:00-21:00, שישי 8:00-14:00. בשבוע שלפני מתמטיקה אני יכול להחליף רק משמרת אחת\n- בית ספר א-ה עד 14:30, ביום רביעי עד 16:00\n- אימון כדורסל שני ורביעי 18:00-19:30, אסור לי לפספס יותר מ2 אימונים\n- צריך לסיים את חיבור הקבלה לטכניון עד 18.1 (בערך 6 שעות עבודה)\n- שבת אני לא לומד אחרי 18:00\n- אני צריך לפחות 12 שעות חזרה על אנגלית ו30 על מתמטיקה, ומתמטיקה יותר טוב לי בבוקר\nתגיד לי גם אם זה בכלל אפשרי",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "scheduling with many interacting constraints and a feasibility check"
+  },
+  {
+   "id": "d08-a01",
+   "site": "claude",
+   "text": "what does juxtaposition mean? give an example from a poem",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "definition with a common example"
+  },
+  {
+   "id": "d08-a02",
+   "site": "claude",
+   "text": "my counselor says my common app essay is \"generic\" but didnt say why. can you be honest and tell me whats generic about it and how to fix it, dont rewrite the whole thing\n\nEver since I was young, I have always been passionate about helping others. When I started working at Rosie's Diner at 15, I didn't know it would change my life. At first, I was just a busser, cleaning tables and refilling ketchup bottles. But one day an old man named Mr. Alvarez came in alone and ordered just coffee. He came every Tuesday at 6:40, always the corner booth, always black coffee and a sugar packet he never opened. One Tuesday he didn't come, and the next week he told me his wife had passed away. I sat with him on my break and we talked for twenty minutes. I realized that sometimes people just need someone to listen. This experience taught me the importance of empathy and hard work. Now I want to study nursing so I can help people every day. I know that in college I will continue to grow as a leader and make a difference in my community.",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "specific, honest essay critique that must spot cliches vs the strong concrete details"
+  },
+  {
+   "id": "d08-a03",
+   "site": "claude",
+   "text": "כתבתי שיר לשיעור ספרות והמורה לאנגלית רוצה שאתרגם אותו לאנגלית לפרויקט. תתרגם אבל תשמור על החריזה (AABB) ועל קצב דומה, לא תרגום מילה במילה\n\nבבוקר העיר עוד ישנה,\nואני כבר רץ לתחנה,\nהתיק כבד והלב קל,\nובראש רק \"מה אם אכשל\".\nאבל מבעד לחלון הישן\nהשמש אומרת: אני עדיין כאן,\nואם היא לא מפחדת מהיום\nגם אני אולי אעז לחלום.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "poetry translation that must keep rhyme scheme and meter"
+  },
+  {
+   "id": "d08-a04",
+   "site": "claude",
+   "text": "מה ההבדל בין תנע לאנרגיה קינטית? ולמה בהתנגשות לא אלסטית התנע נשמר אבל האנרגיה הקינטית לא? המורה הסבירה ולא הבנתי",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "explain a physics concept clearly with intuition"
+  },
+  {
+   "id": "d08-a05",
+   "site": "claude",
+   "text": "is it its or it's in \"the company and its employees\"",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "basic grammar question"
+  },
+  {
+   "id": "d08-a06",
+   "site": "claude",
+   "text": "olympiad prep. prove that for positive reals a,b,c with abc=1:\na/(b+1) + b/(c+1) + c/(a+1) >= 3/2\nI tried AM-GM directly and it didnt work. need a full rigorous proof",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "rigorous olympiad inequality proof"
+  },
+  {
+   "id": "d08-a07",
+   "site": "claude",
+   "text": "can u write me a cover letter for a summer job at the town pool snack bar + front desk. im 16, no real job experience but i babysit my neighbors kids every week for 2 years, im on the swim team, and i did the cash box at our school bake sale. keep it short, they said \"a few paragraphs\"",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "cover letter that turns thin experience into relevant strengths"
+  },
+  {
+   "id": "d08-a08",
+   "site": "claude",
+   "text": "תסכם לי את זה ב3 נקודות למבחן בהיסטוריה\n\nבנובמבר 1917 פרסם שר החוץ הבריטי ארתור ג'יימס בלפור מכתב קצר ללורד רוטשילד, שבו הודיע כי ממשלת בריטניה רואה בעין יפה הקמת בית לאומי לעם היהודי בארץ ישראל ותעשה כמיטב יכולתה להקל על השגת מטרה זו. במכתב נקבע גם כי לא ייעשה דבר שעלול לפגוע בזכויות האזרחיות והדתיות של העדות הלא-יהודיות בארץ. להצהרה היו כמה מניעים: בריטניה רצתה לזכות בתמיכת יהודי ארצות הברית ורוסיה במלחמת העולם הראשונה, היא ראתה חשיבות אסטרטגית בשליטה באזור הסמוך לתעלת סואץ, וגם הייתה השפעה לפעילותו של חיים ויצמן. ההצהרה שולבה מאוחר יותר בכתב המנדט שאישר חבר הלאומים ב-1922, וכך קיבלה תוקף בינלאומי.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "summarize a short plain text"
+  },
+  {
+   "id": "d08-a09",
+   "site": "claude",
+   "text": "im 17 and got offered a tutoring job at a learning center, they want me to sign this before i start. my mom says just sign it but some of it seems weird? is there anything i should worry about\n\n4. Compensation. Tutor will be paid $16.00 per completed session hour. Sessions cancelled by the student less than 2 hours before start time are not compensated. Time spent on lesson preparation, travel between locations, and mandatory monthly training is not compensated.\n5. Independent Contractor. Tutor is an independent contractor and not an employee of BrightPath Learning LLC. Tutor is responsible for all taxes.\n6. Non-Solicitation. For 24 months after the end of this agreement, Tutor shall not provide tutoring services, paid or unpaid, to any current or former BrightPath student or their siblings, nor work for any tutoring business within 25 miles.\n7. Materials. All lesson plans, worksheets and materials created by Tutor during the term of this agreement, whether or not created for BrightPath, are the exclusive property of BrightPath.\n8. Liquidated Damages. Breach of Section 6 will result in a penalty of $2,500 per student.\n9. Termination. BrightPath may terminate at any time. Tutor must give 30 days written notice; failure to do so forfeits the final pay period.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review for a minor with misclassification, unpaid training, overbroad noncompete and forfeiture issues that must not be missed"
+  },
+  {
+   "id": "d08-a10",
+   "site": "claude",
+   "text": "make me a 2 week review plan for ap physics 1 final. units: kinematics, forces, circular motion, energy, momentum, rotation, SHM, waves. i have about 1.5 hrs on weekdays and 3 on weekends, rotation is my worst",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "standard study plan with a few preferences"
+  },
+  {
+   "id": "d08-g01",
+   "site": "gemini",
+   "text": "who was president during the louisiana purchase",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "single history fact"
+  },
+  {
+   "id": "d08-g02",
+   "site": "gemini",
+   "text": "stats class bonus q: you roll a fair die until you get two 6s in a row. whats the expected number of rolls? and is it the same if you stop at a 6 followed by a 5? my friend says yes bc same probability",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "expected-value pattern problem with a counterintuitive second part"
+  },
+  {
+   "id": "d08-g03",
+   "site": "gemini",
+   "text": "תעשה לי טבלה שמשווה בין הגורמים למלחמת העולם הראשונה לגורמים למלחמת העולם השנייה (לאומיות, בריתות, כלכלה, אידיאולוגיה וכו) לבגרות בהיסטוריה, עם דוגמה לכל אחד",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "typical structured comparison with specific examples"
+  },
+  {
+   "id": "d08-g04",
+   "site": "gemini",
+   "text": "solve 2(x-3) = 5x + 9 pls show steps",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "basic linear equation"
+  },
+  {
+   "id": "d08-g05",
+   "site": "gemini",
+   "text": "physics lab hooke's law. find the spring constant from my data, the % error compared to the box value of 25 N/m, and tell me if the data looks linear or if something is off\n\nmass (g) | stretch (cm)\n0 | 0.0\n50 | 1.9\n100 | 4.1\n150 | 5.8\n200 | 8.0\n250 | 9.9\n300 | 13.6",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "small data analysis with unit conversion, fit and spotting the outlier"
+  },
+  {
+   "id": "d08-g06",
+   "site": "gemini",
+   "text": "שאלה מבגרות 5 יח שאני תקוע בה:\nנתונה הפונקציה f(x)=x*e^(-ax) כאשר a פרמטר.\nמצא עבור אילו ערכים של a הישר y=1 חותך את גרף הפונקציה בדיוק בשתי נקודות. צריך להתייחס גם ל a שלילי ול a=0",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "parameter analysis across sign cases, easy to miss a case"
+  },
+  {
+   "id": "d08-g07",
+   "site": "gemini",
+   "text": "אני מרוויח 38 שקל לשעה וקיבלתי העלאה של 15%, כמה זה עכשיו",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-step percentage"
+  },
+  {
+   "id": "d08-g08",
+   "site": "gemini",
+   "text": "for my creative writing class i need a short story around 1500 words. magical realism, a girl who works the night shift at a 24h laundromat, the narrator is unreliable and the reader should only figure out the twist at the end. literary not cheesy, my teacher loves Kelly Link",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "long literary fiction with an unreliable narrator and planted twist"
+  },
+  {
+   "id": "d08-g09",
+   "site": "gemini",
+   "text": "help me reply to this from my manager, i cant work sat the 14th bc its my SAT and i already told them in november. i dont want to sound annoyed or flaky\n\n\"Hi all, March schedule is posted. A few of you have Saturday doubles because Kenny is out. If you can't make your shift you need to find your own cover and let me know by Friday, otherwise it counts as a no-show. Three no-shows and we'll have to talk. Thanks, Dana\"",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "delicate reply to a manager that must reference the earlier notice tactfully"
+  },
+  {
+   "id": "d08-g10",
+   "site": "gemini",
+   "text": "ok now do the next one the same way",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "context-less follow-up"
+  },
+  {
+   "id": "d09-c01",
+   "site": "chatgpt",
+   "text": "whats the max daily dose of paracetamol for an adult, and does it change if they drink regularly",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "standard dosing fact"
+  },
+  {
+   "id": "d09-c02",
+   "site": "chatgpt",
+   "text": "תרגם לאנגלית בבקשה, זה למכתב הפניה:\nמטופל בן 52 עם כאבי ראש חוזרים מזה שבועיים, בעיקר בבוקר, ללא חום, ללא הקאות, ללא חסר נוירולוגי בבדיקה. לחץ דם 148/92. מבקש הערכה נוירולוגית.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "plain translation of a short clinical paragraph"
+  },
+  {
+   "id": "d09-c03",
+   "site": "chatgpt",
+   "text": "can you write a letter to a patient newly diagnosed with type 2 diabetes. plain language, around 6th grade reading level. hba1c was 7.9, starting metformin 500 once daily with dinner, going up to twice daily after 2 weeks if ok. mention the GI side effects and that they usually settle, when to call us, and that we'll recheck bloods in 3 months. warm but not patronising, max one page",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "patient letter with several specific points and tone/reading-level constraints"
+  },
+  {
+   "id": "d09-c04",
+   "site": "chatgpt",
+   "text": "need a sanity check on anticoag. 81F, new AF found on ecg, CHA2DS2-VASc i make 5. weight 57kg, creat 1.4 mg/dl, eGFR ~32. on verapamil for rate control and fluoxetine. had an upper GI bleed 5 months ago (duodenal ulcer, treated, on PPI, H pylori eradicated). 2 falls this year, lives alone. daughter worried about bleeding. which DOAC and what dose, or is there a case for not anticoagulating / LAAO referral? walk me through the dose-reduction criteria and the interactions please",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "many interacting clinical constraints (renal, weight, age, interactions, bleed history)"
+  },
+  {
+   "id": "d09-c05",
+   "site": "chatgpt",
+   "text": "pls make this referral letter more professional and concise, keep all the clinical info, its going to cardiology\n\nDear colleague,\nI am writing about Mr. D. Levi, 64 y/o man who I have been seeing for a while now. He came in last week complaining of getting short of breath when he walks up the hill to the shops which is new for him in the last 2 months or so, he used to do it fine. He also has some ankle swelling in the evenings. He has a background of HTN (on amlodipine 10 and ramipril 5), T2DM on metformin 1g bd, ex smoker 30 pack years quit 2015. On exam his BP was 152/88, HR 92 irregular?, some bibasal crackles, mild pitting oedema to the mid shin both sides. ECG done in clinic shows AF rate about 95 which is new, previous ECG 2023 was sinus. I sent bloods, NT-proBNP came back 1840. Echo has not been done yet, waiting list here is long. I started bisoprolol 2.5 and furosemide 40 mane and he feels a bit better. I have not started anticoagulation yet as I wanted your opinion first about the whole picture but CHA2DS2-VASc is 3. I would be grateful if you could see him and arrange echo and advise on anticoag and further management.\nThanks very much\nDr. R. Amir",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "editing a clinical letter while keeping every detail"
+  },
+  {
+   "id": "d09-c06",
+   "site": "chatgpt",
+   "text": "hba1c 7.5% in mmol/mol?",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-step unit conversion"
+  },
+  {
+   "id": "d09-c07",
+   "site": "chatgpt",
+   "text": "אני צריך לבנות סידור למבצע חיסוני שפעת במרפאה לשבועיים הקרובים (א-ה, 8:00-14:00). יש 3 אחיות: רונית עובדת רק א,ג,ה; מיכל לא יכולה בימי ב בבוקר עד 11; סיגל 50% משרה כלומר מקסימום 5 משמרות של 3 שעות בשבועיים. כל אחות מחסנת 12 מטופלים בשעה, צריך לחסן בסביבות 1,100 מטופלים בסה״כ, מתוכם כ-350 מעל גיל 75 שצריכים לבוא רק בבקרים (עד 11) כי ההסעות של העירייה מגיעות רק אז. וחייבת להיות לפחות אחות אחת שנשארת לטיפולים הרגילים כל הזמן. תבנה לי סידור משמרות (חלוקה ל-8-11 ו-11-14) ותגיד אם זה בכלל אפשרי ואם לא כמה שעות חסרות",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "constraint scheduling with capacity math and feasibility check"
+  },
+  {
+   "id": "d09-c08",
+   "site": "chatgpt",
+   "text": "here's our no-show data for the last 6 months, what patterns do you see and what would you change? we're thinking of overbooking\n\nday | slot | booked | no-show | rate\nSun | 08-10 | 412 | 37 | 9.0%\nSun | 10-13 | 538 | 59 | 11.0%\nSun | 15-18 | 301 | 54 | 17.9%\nMon | 08-10 | 398 | 31 | 7.8%\nMon | 10-13 | 521 | 47 | 9.0%\nTue | 08-10 | 405 | 35 | 8.6%\nTue | 10-13 | 517 | 52 | 10.1%\nTue | 15-18 | 288 | 61 | 21.2%\nWed | 08-10 | 410 | 30 | 7.3%\nWed | 10-13 | 530 | 49 | 9.2%\nThu | 08-10 | 401 | 44 | 11.0%\nThu | 10-13 | 509 | 71 | 13.9%\nThu | 15-18 | 276 | 66 | 23.9%\n\nalso fyi same-day bookings have ~3% no show, ones booked >3 weeks ahead ~19%",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "reading a small table and giving sensible practical recommendations"
+  },
+  {
+   "id": "d09-c09",
+   "site": "chatgpt",
+   "text": "תנסח הודעת וואטסאפ קצרה לצוות: המרפאה סגורה ביום שישי 1.1 בגלל עבודות חשמל, מי שיש לו תורים שיעביר ליום חמישי או ראשון",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short message with obvious content"
+  },
+  {
+   "id": "d09-c10",
+   "site": "chatgpt",
+   "text": "CME question i keep getting wrong. outpatient, low clinical probability of PE, prevalence in this group ~6%. D-dimer sens 97% spec 42%. if d-dimer positive -> CTPA, sens 83% spec 96%. assume the tests are independent given disease status. 1) probability of PE after +ddimer and negative CTPA? 2) is that under a 2% testing threshold? 3) out of 1000 such patients how many CTPAs and how many missed PEs overall (counting the ddimer false negatives too)? 4) the answer key says the independence assumption overestimates the reassurance - why?",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step Bayesian calculation plus a subtle conceptual question"
+  },
+  {
+   "id": "d09-a01",
+   "site": "claude",
+   "text": "E11.9 vs E11.65 - when do i use which",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "coding definition lookup"
+  },
+  {
+   "id": "d09-a02",
+   "site": "claude",
+   "text": "אני מתמחה ברפואת משפחה, יש לי שלב ב׳ בעוד 6 שבועות. אני עובד 4 ימים בשבוע + 2 תורנויות בחודש, יש לי בערך שעתיים ביום חול ו-5 שעות בשישי. תכין לי תוכנית לימוד לפי שבועות שמכסה את הנושאים העיקריים (קרדיו, אנדו, ילדים, נשים, פסיכיאטריה, גריאטריה, זיהומיות, EBM) עם זמן לחזרות ומבחנים לדוגמה בסוף",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "study plan with a few time constraints"
+  },
+  {
+   "id": "d09-a03",
+   "site": "claude",
+   "text": "signing this locum agreement on thursday. anything in here that could bite me?\n\n4. Term and Termination\n4.1 This Agreement commences on 1 February 2027 and continues for 12 months unless terminated earlier under this clause.\n4.2 The Practice may terminate this Agreement on 14 days' written notice for any reason. The Locum may terminate on 90 days' written notice.\n4.3 Upon termination for any reason, the Locum shall not provide general practice services within a 15 km radius of any premises operated by the Practice or its affiliates for a period of 24 months.\n\n6. Fees\n6.1 The Locum shall be paid 62% of billings actually collected by the Practice in respect of services personally rendered by the Locum, payable within 60 days of the end of each calendar month.\n6.2 Billings rejected, reversed or written off for any reason, including after termination, shall be deducted from future payments or repaid by the Locum on demand.\n\n8. Insurance and Indemnity\n8.1 The Locum shall maintain professional indemnity insurance at the Locum's own cost.\n8.2 The Locum indemnifies the Practice, its directors and employees against all claims, losses and costs arising from or in connection with the services, howsoever caused.\n\n11. Records\n11.1 All patient records, including the Locum's personal notes, are the property of the Practice. The Locum shall have no right of access after termination.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review where missing a one-sided clause costs the user"
+  },
+  {
+   "id": "d09-a04",
+   "site": "claude",
+   "text": "make this friendlier for an sms to patients, keep it short: \"Your test results are back. Book an appointment to discuss.\"",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "simple rewrite of one line"
+  },
+  {
+   "id": "d09-a05",
+   "site": "claude",
+   "text": "patient 58, T2DM on metformin, BMI 36, HFpEF (EF 55%, admitted once last year), eGFR 52, hba1c 8.1. explain how the current guidelines would choose between adding an SGLT2i vs a GLP-1 RA vs both, and what i should actually prioritise here",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "explaining a standard guideline choice well for one case"
+  },
+  {
+   "id": "d09-a06",
+   "site": "claude",
+   "text": "our appointment reminder job sometimes sends patients the same SMS 2 or 3 times, maybe once or twice a week, can't reproduce locally. runs via cron every 5 min on 2 app servers (we added the second one in nov). whats going on and how do i fix it properly\n\n```python\ndef send_due_reminders():\n    now = datetime.utcnow()\n    rows = db.execute(\n        \"SELECT id, phone, appt_time FROM reminders \"\n        \"WHERE sent = 0 AND appt_time BETWEEN ? AND ?\",\n        (now + timedelta(hours=23), now + timedelta(hours=25)),\n    ).fetchall()\n    for r in rows:\n        try:\n            sms.send(r.phone, format_msg(r.appt_time))\n        except sms.RateLimited:\n            time.sleep(30)\n            sms.send(r.phone, format_msg(r.appt_time))\n        db.execute(\"UPDATE reminders SET sent = 1 WHERE id = ?\", (r.id,))\n    db.commit()\n```",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent duplicate-send bug with concurrency and retry causes"
+  },
+  {
+   "id": "d09-a07",
+   "site": "claude",
+   "text": "קיבלתי את המייל הזה ממטופלת, תעזור לי לנסח תשובה מנומסת אבל לא מתנצלת יותר מדי, ולהזמין אותה לשיחה\n\nשלום ד״ר,\nאני מאוד מאוכזבת מהיחס שקיבלתי בביקור ביום שני. חיכיתי 50 דקות אחרי השעה של התור, ובסוף הביקור לקח 6 דקות ואתה בקושי הסתכלת עליי, רק על המחשב. ביקשתי הפניה ל-MRI לגב ואמרת שזה לא נחוץ בלי להסביר למה. אני סובלת מכאבים כבר חודשיים ואני מרגישה שלא לוקחים אותי ברצינות. אני שוקלת לעבור רופא ולהגיש תלונה לקופה.\nבתודה, מ. כהן",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "delicate reply to a patient complaint"
+  },
+  {
+   "id": "d09-a08",
+   "site": "claude",
+   "text": "מה ההבדל בין Td ל-Tdap ומתי נותנים כל אחד",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "basic vaccine fact"
+  },
+  {
+   "id": "d09-a09",
+   "site": "claude",
+   "text": "we're a 6-doctor practice, ~11k patients. want to set up remote BP monitoring for about 400 uncontrolled hypertensives: patients get bluetooth cuffs, readings go somewhere, nurse reviews, alerts for very high readings. our EMR has an HL7 FHIR API but read-only for us, writes need a vendor contract. nurse time is maybe 6 hrs/week total. patients are mixed - lots of elderly without smartphones. need it compliant with patient privacy law. how would you architect this, what are the tradeoffs between buying a platform vs a lightweight in-house thing, and how do i keep alert volume manageable for 6 hrs/week?",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "system design with integration, staffing and privacy tradeoffs"
+  },
+  {
+   "id": "d09-a10",
+   "site": "claude",
+   "text": "pull out every medication change and every follow-up action i need to do from this discharge letter, as a checklist\n\nDISCHARGE SUMMARY\nPatient: [initials] 77F\nAdmitted 14/12/26 - Discharged 21/12/26\nDiagnosis: Community acquired pneumonia (RLL), complicated by AKI (peak creat 2.1, baseline 1.0) and delirium.\nCourse: Treated with IV ceftriaxone + clarithromycin, switched to oral amoxicillin-clavulanate day 4. Ramipril and furosemide held on admission due to AKI. Creat 1.3 on discharge. Delirium resolved by day 5. Found to have Hb 9.8 (baseline 12.1), ferritin 18 - iron deficiency, GI investigation not done during admission.\nMedications on discharge:\n- Amoxicillin-clavulanate 875/125 bd - complete 3 more days\n- Ferrous sulfate 200 mg once daily (NEW)\n- Furosemide 20 mg mane (REDUCED from 40)\n- Ramipril - WITHHELD, GP to consider restarting when creatinine stable\n- Atorvastatin 40 mg nocte - unchanged\n- Zopiclone - STOPPED (delirium)\nFollow up: GP review 1 week, repeat U&E and FBC. CXR in 6 weeks to confirm resolution. Please refer for OGD/colonoscopy for IDA. Outpatient echo requested by team - GP to chase if no appointment within 6 weeks.",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "extraction that must catch every specific item"
+  },
+  {
+   "id": "d09-g01",
+   "site": "gemini",
+   "text": "normal ferritin range for women",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "reference range fact"
+  },
+  {
+   "id": "d09-g02",
+   "site": "gemini",
+   "text": "מטופל בן 84, נפילה שנייה החודש, לחץ דם בשכיבה 138/74 ובעמידה 108/60. eGFR 34. דמנציה קלה, גר עם אשתו. תרופות: אמלודיפין 10, ראמיפריל 10, פורוסמיד 40, דוקסזוסין 4 (בגלל הפרוסטטה), טמסולוזין 0.4, מטפורמין 1000 פעמיים ביום (A1c 6.4), גליקלזיד 60, אטורבסטטין 80, אספירין 100, אומפרזול 40 כבר 6 שנים, דונפזיל 10, זופיקלון 7.5 בלילה, אוקסיבוטינין 5 פעמיים ביום. תעזור לי לבנות תוכנית דפרסקרייבינג - מה להפסיק או להוריד, באיזה סדר, באיזה קצב, ומה לנטר. יש פה כמה דברים שמתנגשים",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "polypharmacy plan with many interacting drugs, renal and fall constraints"
+  },
+  {
+   "id": "d09-g03",
+   "site": "gemini",
+   "text": "help me write a cover letter for a salaried GP post at a rural practice in the north. i'm 6 years post-CCT, interested in minor surgery and teaching (GP trainer since 2024), did 2 yrs in an urban deprived practice. they want someone to lead their diabetes clinic. dont make it cheesy",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "tailored cover letter"
+  },
+  {
+   "id": "d09-g04",
+   "site": "gemini",
+   "text": "and one more like that but for asthma",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "context-less follow-up"
+  },
+  {
+   "id": "d09-g05",
+   "site": "gemini",
+   "text": "need a sql query (postgres) for patients with diabetes who havent had an hba1c in the last 6 months AND dont have an upcoming appointment. tables:\n\npatients(id, name, dob, active bool)\ndiagnoses(patient_id, icd10, recorded_at)\nlab_results(patient_id, test_code, value, taken_at)  -- hba1c test_code = 'HBA1C'\nappointments(patient_id, starts_at, status)  -- status in ('booked','cancelled','dna','done')\n\ndiabetes = any icd10 starting with E10 or E11. only active patients. sort by last hba1c date oldest first, nulls first",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "SQL query with several joins and conditions"
+  },
+  {
+   "id": "d09-g06",
+   "site": "gemini",
+   "text": "write a short story, around 1500 words, literary not sentimental, about a family doctor on her last day before retirement seeing her final list of patients. one of them is the son of her very first patient. third person, present tense, quiet ending",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "long literary creative writing"
+  },
+  {
+   "id": "d09-g07",
+   "site": "gemini",
+   "text": "סירופ אמוקסיצילין 250 מ״ג ב-5 מ״ל, כמה מ״ל זה 400 מ״ג",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-step dose calculation"
+  },
+  {
+   "id": "d09-g08",
+   "site": "gemini",
+   "text": "תסביר לסטודנטית שאני מדריך את ההבדל בין NNT, ARR ו-RRR, עם דוגמה מספרית מסטטינים במניעה ראשונית, ולמה חברות תרופות אוהבות לצטט RRR",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "explaining a concept well with a worked example"
+  },
+  {
+   "id": "d09-g09",
+   "site": "gemini",
+   "text": "האחות הראשית שלנו פורשת אחרי 31 שנה. כתבתי לה שיר בעברית, אבל חצי מהצוות דובר אנגלית. תתרגם לאנגלית כך שיישאר בחרוזים ובאותו קצב, ושלא ייצא מתורגם\n\nשלושים ואחת שנה בחדר הקטן,\nעם מזרק ביד וחיוך מוכן,\nידעת כל ילד, כל סבתא, כל שם,\nולכל בכי היה אצלך מקום חם.\n\nכשהמחשב קרס והתור עבר את הדלת,\nאת לא אמרת ״אין״, רק ״רגע, אני כבר מטפלת״,\nועכשיו כשאת הולכת לנוח סוף סוף,\nנשאיר לך תמיד כיסא ליד החלון ותה חם בכוס.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "poetry translation keeping rhyme and meter"
+  },
+  {
+   "id": "d09-g10",
+   "site": "gemini",
+   "text": "summarise this in 3 short bullets for our waiting room newsletter, plain english\n\nVitamin D is made in the skin when it is exposed to sunlight, and is also found in a small number of foods such as oily fish, egg yolks and fortified cereals. It helps the body absorb calcium and phosphate, which are needed for healthy bones, teeth and muscles. During the autumn and winter months, people living at northern latitudes may not get enough vitamin D from sunlight alone. For this reason, health authorities commonly advise that adults and children over the age of one consider taking a daily supplement containing 10 micrograms (400 IU) of vitamin D during these months. Some groups are advised to take a supplement all year round, including people who are rarely outdoors, those living in care homes, and people who usually wear clothes that cover most of their skin. People with darker skin may also not make enough vitamin D from sunlight and should consider a supplement throughout the year. Taking too much vitamin D over a long period can cause calcium to build up in the body, which can weaken bones and damage the kidneys and heart. Most adults should not take more than 100 micrograms (4,000 IU) a day.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "plain summary of plain text"
+  },
+  {
+   "id": "d10-c01",
+   "site": "chatgpt",
+   "text": "whats the difference between FOB and CIF, quick version. who pays the freight and insurance",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "standard incoterms definition"
+  },
+  {
+   "id": "d10-c02",
+   "site": "chatgpt",
+   "text": "כמה משטחי יורו נכנסים במכולה 40 פיט רגילה? ובמכולה 20?",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "common logistics fact"
+  },
+  {
+   "id": "d10-c03",
+   "site": "chatgpt",
+   "text": "need a postgres query: on time delivery % per carrier per month for the last 6 months, skip cancelled shipments. on time = delivered on or before the promised date (any time that day counts)\n\nshipments(id, order_id, carrier_id, status, shipped_at timestamptz, promised_date date, delivered_at timestamptz)\ncarriers(id, name, mode)\nstatus values: 'created','in_transit','delivered','cancelled','lost'\n\nalso want total shipment count per carrier/month and number of lost ones as separate columns. lost should count as not on time",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "SQL with several parts, date/timezone care, conditional aggregates"
+  },
+  {
+   "id": "d10-c04",
+   "site": "chatgpt",
+   "text": "annual demand 48,000 units, ordering cost $220 per order, holding cost 22% of unit price per year. price breaks: under 2000 units $14.50, 2000-4999 $13.90, 5000+ $13.40. daily demand avg 190 sd 45 (250 working days), lead time avg 9 days sd 2 days, target 97.5% cycle service level. what order quantity and reorder point should we use, and is going up to the 5000 break actually worth it once you count total cost",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "EOQ with quantity discounts plus safety stock with variable lead time, multi-step numbers"
+  },
+  {
+   "id": "d10-c05",
+   "site": "chatgpt",
+   "text": "write a short polite email to our supplier asking for their 2027 price list and current lead times on the items we usually order. 3-4 lines max",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short email with obvious content"
+  },
+  {
+   "id": "d10-c06",
+   "site": "chatgpt",
+   "text": "תעזור לי לנסח מייל לספק (חברת קרטונים שאנחנו עובדים איתם כבר 6 שנים). בשלושה חודשים האחרונים 5 מתוך 11 משלוחים הגיעו באיחור של 2-4 ימים, ופעם אחת זה עצר לנו קו ייצור. אני לא רוצה לשרוף את הקשר, הם טובים במחיר, אבל הם צריכים להבין שאם זה ממשיך נפעיל את סעיף הקנס בחוזה ונתחיל להכניס ספק שני. בלי להישמע מאיים מדי",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "delicate business email balancing firmness and relationship"
+  },
+  {
+   "id": "d10-c07",
+   "site": "chatgpt",
+   "text": "we're overselling maybe 3-4 times a week, always on flash sale days. two orders both get the last unit. tests pass and i cant reproduce it locally. postgres 15, gunicorn with 8 workers, default isolation level. this is the reservation code:\n\ndef reserve_stock(session, sku, wh_id, qty, order_id):\n    inv = session.query(Inventory).filter_by(sku=sku, warehouse_id=wh_id).one()\n    available = inv.on_hand - inv.reserved\n    if available < qty:\n        raise OutOfStock(sku)\n    inv.reserved = inv.reserved + qty\n    session.add(Reservation(order_id=order_id, sku=sku,\n                            warehouse_id=wh_id, qty=qty))\n    session.commit()\n    return True\n\nwhats going on and whats the cleanest fix that wont kill throughput on hot skus",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent concurrency bug with throughput tradeoffs in the fix"
+  },
+  {
+   "id": "d10-c08",
+   "site": "chatgpt",
+   "text": "excel formula to get the iso week number from a date in A2",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line formula"
+  },
+  {
+   "id": "d10-c09",
+   "site": "chatgpt",
+   "text": "can you explain when i should use holt-winters vs croston for demand forecasting? about 30% of our SKUs are spare parts with lots of zero months, the rest is normal seasonal stuff. and how do i decide which sku goes where",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "explaining forecasting concepts well with a practical classification rule"
+  },
+  {
+   "id": "d10-c10",
+   "site": "chatgpt",
+   "text": "יש לי מחסן אחד (M) ו-6 לקוחות להיום, 2 משאיות, כל אחת לוקחת עד 10 משטחים. מרחקים בק״מ:\nM-A 12, M-B 18, M-C 25, M-D 9, M-E 30, M-F 22\nA-B 8, A-C 15, A-D 10, A-E 22, A-F 14\nB-C 9, B-D 17, B-E 14, B-F 11\nC-D 24, C-E 10, C-F 7\nD-E 28, D-F 20\nE-F 9\nמשטחים: A 3, B 4, C 2, D 3, E 4, F 3\nמשאיות יוצאות ב-7:00, מהירות ממוצעת 50 קמ״ש, 20 דקות פריקה אצל כל לקוח. E חייב לקבל עד 8:30. תמצא לי את החלוקה והמסלולים עם הכי פחות ק״מ סה״כ שעומדים בכל התנאים",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "vehicle routing with capacity and a time window, combinatorial optimization"
+  },
+  {
+   "id": "d10-a01",
+   "site": "claude",
+   "text": "how many lbs is 18 metric tonnes? and how many US short tons",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "unit conversion"
+  },
+  {
+   "id": "d10-a02",
+   "site": "claude",
+   "text": "can you pull out what actually changed and what we need to do from this? need it for my boss in bullet points\n\nHi Dana,\nFollowing up on Tuesday's call. As discussed, effective Feb 1 the MOQ on the PX-200 series goes from 500 to 800 units per SKU, but we'll honor 500 for any PO placed before Jan 20. Pricing on PX-210 and PX-240 increases 4.5% from Mar 1; PX-220 stays flat through Q2. Lead time goes back to 6 weeks from the current 9 once the new line is commissioned, expected mid-Feb but I'd plan on end of Feb to be safe. We'll also need your 2027 rolling forecast by Jan 15 to lock capacity, without it we can only guarantee 70% of last year's volumes. Payment terms stay net 45. Our new logistics contact is Marco Bellini (replacing Ana), copied here.\nOne more thing, the resin surcharge (currently 2.1%) will be reviewed monthly from now on rather than quarterly.\nBest,\nTom",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "summary that must catch every date, number and action"
+  },
+  {
+   "id": "d10-a03",
+   "site": "claude",
+   "text": "we're the buyer. supplier sent this draft for a 3 year supply agreement on our main packaging. review these clauses, tell me what's risky for us, how they interact with each other, and suggest redlines\n\n7.2 Price Adjustment. Supplier may adjust Prices once per calendar quarter upon 30 days' written notice to reflect changes in raw material, energy or labor costs. Buyer may dispute such adjustment within 10 days of notice; absent timely dispute, the adjustment shall be deemed accepted.\n9.1 Minimum Purchase. Buyer shall purchase not less than 85% of the Annual Forecast. Any shortfall shall be invoiced at the then-current Price multiplied by the shortfall quantity.\n11.3 Force Majeure. Neither party shall be liable for delays caused by events beyond its reasonable control, including without limitation supply shortages, labor disputes, and carrier delays. If a Force Majeure event continues for more than 120 days, either party may terminate.\n12.1 Limitation of Liability. In no event shall Supplier's aggregate liability exceed the amounts paid by Buyer in the three (3) months preceding the claim. Supplier shall not be liable for any indirect, consequential, or lost-profit damages, including line-down costs.\n14.2 Exclusivity. During the Term Buyer shall source all requirements for the Products exclusively from Supplier.\n16.4 Term. This Agreement renews automatically for successive two-year terms unless either party gives notice of non-renewal at least 180 days prior to expiry.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review where interacting clauses must not be missed"
+  },
+  {
+   "id": "d10-a04",
+   "site": "claude",
+   "text": "מה זה cross docking? בשתי שורות",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short definition"
+  },
+  {
+   "id": "d10-a05",
+   "site": "claude",
+   "text": "write python that reads shipments.csv (columns: shipment_id, origin, destination, ship_date, delivery_date, carrier) and gives avg and p90 transit days per lane (origin-destination) and also per carrier. skip rows with missing delivery_date, dates are dd/mm/yyyy. write results to lanes_report.csv and carriers_report.csv. pandas is fine",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "normal data script with a few parts"
+  },
+  {
+   "id": "d10-a06",
+   "site": "claude",
+   "text": "we have one DC in Dallas serving the whole US. thinking about opening a second one, either Reno NV or Harrisburg PA. numbers:\n- ~1.1M parcels/yr. 38% go to west coast states, 41% northeast/mid-atlantic, rest central/south\n- avg parcel cost from dallas today: west $11.40, NE $10.90, central $8.20\n- a second DC would bring its served region down to ~$7.60 avg\n- new DC fixed cost ~$2.3M/yr\n- current inventory $14M, holding cost 24%/yr, safety stock is about 30% of that. splitting into 2 nodes should follow roughly the square root law for safety stock\n- 2-day delivery coverage goes from 42% to ~78% with Reno or ~81% with Harrisburg\nwhich option if any, and what assumptions would flip the answer",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "network design decision with many interacting costs and tradeoffs"
+  },
+  {
+   "id": "d10-a07",
+   "site": "claude",
+   "text": "צריך לתכנן ספירת מלאי שנתית במחסן. בערך 4,000 מיקומים, 3 ימים (חמישי עד שבת), 12 עובדים ועוד 2 ראשי צוות. ביום חמישי המחסן לא מפסיק לגמרי לעבוד, יש עדיין ליקוטים בבוקר. תבנה לי תוכנית: חלוקה לאזורים, ספירה עיוורת וספירה חוזרת, איך מטפלים בפערים, ומה נסגר מתי",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "practical operational plan with a few constraints"
+  },
+  {
+   "id": "d10-a08",
+   "site": "claude",
+   "text": "טוב עכשיו תעשה אותו דבר רק לנתיב של רוטרדם",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "context-less follow-up, labeled simple per rubric"
+  },
+  {
+   "id": "d10-a09",
+   "site": "claude",
+   "text": "every week we place 4 POs. each one independently goes to supplier A, B or C with probability 0.5 / 0.3 / 0.2. on-time rates are A 92%, B 85%, C 78%. production stops if 2 or more of the week's POs are late. whats the probability of a stop in a given week, and expected number of stop weeks in a 50 week year? and given a stop happened, whats the probability at least one of the late POs was from C",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step probability with mixture, binomial and conditional parts"
+  },
+  {
+   "id": "d10-a10",
+   "site": "claude",
+   "text": "למה total_value יוצא לי בערך כפול ממה שיש בפועל במערכת?\n\nSELECT o.customer_id,\n       SUM(o.order_total) AS total_value,\n       COUNT(s.id) AS shipments\nFROM orders o\nLEFT JOIN shipments s ON s.order_id = o.id\nWHERE o.created_at >= '2026-10-01'\nGROUP BY o.customer_id;\n\nובנוסף אני צריך באותה שאילתה גם ממוצע ימים מההזמנה עד המשלוח הראשון לכל לקוח (בשיפמנטס יש shipped_at)",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "diagnose join fan-out and rewrite query with pre-aggregation"
+  },
+  {
+   "id": "d10-g01",
+   "site": "gemini",
+   "text": "designing an inventory availability (ATP) service. 5 warehouses, shopify + amazon + 2 B2B portals, ~40k SKUs, peaks around 300 orders/min on product drops. right now each channel polls the WMS every 15 min and we oversell constantly. need near real time available-to-promise across all channels, reservation holds that expire, and per-channel safety buffers. what architecture would you go with? event driven vs central db, how do we handle consistency, and what happens when the WMS and our numbers disagree",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "system architecture with consistency and scale tradeoffs"
+  },
+  {
+   "id": "d10-g02",
+   "site": "gemini",
+   "text": "תתרגם לאנגלית בבקשה, זה לספק:\nשלום ג׳ייסון, בהמשך לשיחה שלנו, נבקש לדחות את המשלוח של הזמנה 4471 בשבוע אחד, ל-14 בינואר. כל שאר התנאים נשארים ללא שינוי. תודה רבה",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "plain short translation"
+  },
+  {
+   "id": "d10-g03",
+   "site": "gemini",
+   "text": "we're an ecommerce brand doing about 800 orders a day, growing maybe 40% a year. compare going with a 3PL vs keeping our own warehouse. pros and cons, costs to think about, and at what point does each make sense",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "typical pros/cons comparison"
+  },
+  {
+   "id": "d10-g04",
+   "site": "gemini",
+   "text": "help me plan purchases for jan-apr.\ndemand: jan 1200, feb 1500, mar 2100, apr 1800 units\nsupplier price per unit: jan $20, feb $20, mar $22.50, apr $22.50 (announced increase)\nsupplier can ship max 1800/month\nour storage max is 2500 units at end of any month\nholding cost $0.60/unit/month on end-of-month stock\nstarting stock 300, need at least 400 left at end of april, no backorders\nhow much should we order each month to minimize total cost, and how much does the price increase cost us compared to no increase",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "constrained multi-period cost optimization"
+  },
+  {
+   "id": "d10-g05",
+   "site": "gemini",
+   "text": "איזה מוביל הכי זול למשלוח של 1,200 ק״ג?\n\nמוביל | מחיר לק״ג | מינימום למשלוח\nצפון הובלות | 0.85 ₪ | 900 ₪\nאקספרס דרום | 0.78 ₪ | 1,100 ₪\nמרכז לוגיסטיקה | 0.92 ₪ | 600 ₪",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-step comparison with minimum charges"
+  },
+  {
+   "id": "d10-g06",
+   "site": "gemini",
+   "text": "last 12 months units for SKU 88-114:\njan 420, feb 380, mar 455, apr 470, may 510, jun 495, jul 530, aug 560, sep 540, oct 590, nov 640, dec 615\n\nforecast next jan with a 3 month moving average and with a weighted MA (0.5/0.3/0.2, most recent first). then check which one tracked better over jul-dec using MAPE. theres obviously an upward trend so also tell me if neither is right for this sku and what to use instead",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "several routine forecast calculations plus method advice"
+  },
+  {
+   "id": "d10-g07",
+   "site": "gemini",
+   "text": "הספק העיקרי שלנו (רכיבי אלומיניום) מבקש העלאת מחיר מ-1.2. מחיר נוכחי 42 ₪ ליחידה, אנחנו קונים בין 130 ל-160 אלף יחידות בשנה, תלוי בשנה. הוא נתן 3 אופציות:\n1. העלאה של 8% ותנאי תשלום שוטף+60 במקום שוטף+30\n2. העלאה של 5.5% אבל התחייבות ל-150 אלף יחידות בשנה, כל יחידה שלא נקנתה מתחת להתחייבות משולמת בחצי מחיר\n3. העלאה של 6.5% עם הצמדה למחיר LME כל רבעון, תקרה של פלוס מינוס 4%\nעלות ההון שלנו 9% בשנה. מה הכי משתלם, באיזה תרחישים זה מתהפך, ומה כדאי להציע לו בחזרה במשא ומתן",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "negotiation decision with interacting money terms and scenarios"
+  },
+  {
+   "id": "d10-g08",
+   "site": "gemini",
+   "text": "write me a cv summary + experience bullets for a supply chain manager role. 7 yrs total: 3 yrs inventory analyst at a food distributor (cut dead stock 18%, built ABC/XYZ classification), then 4 yrs at a 3PL, started as logistics coordinator, became team lead, managed 9 people, onboarded 4 new clients, led the Manhattan WMS rollout. i know SQL, power bi, sap mm. applying to a mid size electronics manufacturer",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "solid targeted CV content"
+  },
+  {
+   "id": "d10-g09",
+   "site": "gemini",
+   "text": "regex for shipping container numbers like MSCU1234567",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line regex"
+  },
+  {
+   "id": "d10-g10",
+   "site": "gemini",
+   "text": "our nightly inventory snapshot job sometimes shows negative on_hand for a few SKUs, maybe twice a month, never the same SKUs. the numbers stay off until the sunday full reconciliation fixes them. job runs 02:00 server time and reads movements since the last snapshot. from the last bad run:\n\n2026-12-14 02:00:03 INFO snapshot start window_from=2026-12-13T02:00:00 window_to=2026-12-14T02:00:00\n2026-12-14 02:00:41 INFO movements loaded count=48211\n2026-12-14 02:03:12 WARN sku=TB-4410 wh=EIL on_hand=-6 prev=4 in=0 out=10\n2026-12-14 02:03:12 WARN sku=CR-0921 wh=ASH on_hand=-2 prev=0 in=0 out=2\n2026-12-14 02:05:55 INFO snapshot committed rows=40118\n\nWMS records for TB-4410 that night:\n2026-12-13 23:58:51.884 RECEIPT TB-4410 EIL qty=+12 posted_at=2026-12-14 02:00:00.412\n2026-12-14 00:12:07.301 PICK    TB-4410 EIL qty=-10 posted_at=2026-12-14 00:12:07.305\n\nWMS stores movement time and posted_at separately, our query filters on movement time. receipts get posted in batches by the dock scanners. whats happening and how do we fix it properly",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent data timing bug across event vs posting time"
+  }
+ ]
+}

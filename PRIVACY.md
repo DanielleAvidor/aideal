@@ -10,7 +10,7 @@ AIdeal פועל רק ב-chatgpt.com, ב-claude.ai וב-gemini.google.com, ורק
 
 ## מה נשמר
 
-במחשב של המשתמש, באחסון המקומי של התוסף: ההגדרות (כלים, תוכניות, העדפה, שפה, והאם ההחלפה האוטומטית מופעלת), סימון "נגמרה המכסה" לכל מודל עם שעת התפוגה שלו (שסימנתם או שנקרא מהודעה של האתר), אפשרויות שתפריט האתר הראה כנעולות עבורכם (נמחקות אחרי 3 ימים), התוכנית שזוהתה מתפריט האתר או מהתווית ליד שם החשבון (נמחקת אחרי 30 יום; כשהתווית משתנה אחרי שבחרתם תוכנית בהגדרות, הבחירה נמחקת והתווית קובעת), ותיקונים לסוג המשימה (הסוג שנבחר והמילה מהרשימה הקבועה שזוהתה, בלי טקסט ההודעה). תוכן ההודעות לא נשמר.
+במחשב של המשתמש, באחסון המקומי של התוסף: ההגדרות (כלים, תוכניות, העדפה, שפה, והאם ההחלפה האוטומטית מופעלת), סימון "נגמרה המכסה" לכל מודל עם שעת התפוגה שלו (שסימנתם או שנקרא מהודעה של האתר), אפשרויות שתפריט האתר הראה כנעולות עבורכם (נמחקות אחרי 3 ימים), התוכנית שזוהתה מתפריט האתר או מהתווית ליד שם החשבון (נמחקת אחרי 30 יום; כשהתווית משתנה אחרי שבחרתם תוכנית בהגדרות, הבחירה נמחקת והתווית קובעת), ותיקונים לסוג המשימה (הסוג שנבחר והמילה מהרשימה הקבועה שזוהתה, בלי טקסט ההודעה). תוכן ההודעות לא נשמר. "בדיקת העמוד" בתפריט של התג מעתיקה ללוח דוח קצר על מה ש-AIdeal מצא בעמוד (תוויות והגדרות, אף פעם לא טקסט ההודעה); הוא לא נשלח לשום מקום אלא אם מדביקים אותו.
 
 ## מה נשלח
 
@@ -38,7 +38,7 @@ To detect the task type AIdeal uses word lists and a small example-based model t
 
 ## What is stored
 
-On the user's computer, in the extension's local storage: settings (tools, plans, preference, language, and whether automatic switching is on), a "quota ran out" mark per model with its expiry time (set by the user or read from the site's own notice), options the site's menu showed as locked for this account (deleted after 3 days), the plan read from that menu or from the plan label next to the account name (deleted after 30 days; when the label changes after you picked a plan in the settings, the pick is removed and the label is used), and task-type corrections (the chosen type and the matched word from a fixed list, never the message text). Message content is not stored.
+On the user's computer, in the extension's local storage: settings (tools, plans, preference, language, and whether automatic switching is on), a "quota ran out" mark per model with its expiry time (set by the user or read from the site's own notice), options the site's menu showed as locked for this account (deleted after 3 days), the plan read from that menu or from the plan label next to the account name (deleted after 30 days; when the label changes after you picked a plan in the settings, the pick is removed and the label is used), and task-type corrections (the chosen type and the matched word from a fixed list, never the message text). Message content is not stored. The "Check this page" item in the badge menu copies a short report of what AIdeal found on the page (labels and settings, never the message text) to your clipboard; it goes nowhere unless you paste it.
 
 ## What is sent
 

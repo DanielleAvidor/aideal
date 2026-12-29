@@ -39,6 +39,7 @@
         button.go{background:var(--accent);border-color:transparent;color:#fff;font-weight:600}
         .wrap.dark button.go{color:#0f172a}
         .lvl{color:var(--accent);font-weight:650}
+        .reason::before{content:'· ';color:var(--muted)}
         .ok{color:var(--ok);font-weight:600}.warn{color:var(--warn);font-weight:600}.muted{color:var(--muted);font-weight:450}
         .menu{direction:${S.dir};position:absolute;bottom:115%;${S.dir === 'rtl' ? 'right' : 'left'}:0;background:var(--bg);color:var(--fg);
           border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(15,23,42,.18);padding:4px;display:flex;flex-direction:column;gap:2px;
@@ -290,14 +291,15 @@
         const lead = decision.reason === 'step_down' || decision.reason === 'saves_quota' ? S.enough : decision.reason === 'quota_fallback' && S.useInstead ? S.useInstead : S.recommend;
         const sk = String(SITE.name || '').toLowerCase();
         const hint = (S.levelHintSite && S.levelHintSite[sk] && S.levelHintSite[sk][decision.target.level]) || S.levelHint[decision.target.level];
-        const lvlEl = el('span', 'lvl', name ? `${lead(name)} (${hint})` : S.levels[decision.target.level]);
+        // "6.2 Sol Light (light)" says it twice: the level in brackets only when the name doesn't hold it (design review).
+        const lvlEl = el('span', 'lvl', name ? (name.toLowerCase().includes(String(hint).toLowerCase()) ? lead(name) : `${lead(name)} (${hint})`) : S.levels[decision.target.level]);
         lvlEl.title = S.levels[decision.target.level];
         badge.append(lvlEl);
         // The model in use, so the advice reads as a change from something ("instead of Sonnet 5.6").
         const now = currentOption();
         if (name && now && now.name && now.id !== decision.target.id) badge.append(el('span', 'muted', S.instead(now.name)));
         else if (name && decision.estimated) badge.append(el('span', 'muted', S.instead(decision.estimated) + (decision.estimatedAuto ? '' : ' ' + S.estimate)));
-        const reasonEl = el('span', 'muted', reason);
+        const reasonEl = el('span', reason ? 'muted reason' : 'muted', reason);
         // Why a task counts as complex, in a few words (a tooltip and part of the announcement).
         const why = decision.reason === 'hard_task' && state.difficultyWhy && S.why[state.difficultyWhy];
         if (why) { reasonEl.title = why; summary += ', ' + why; }

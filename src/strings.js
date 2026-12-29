@@ -8,7 +8,7 @@
       reasons: { enough_light: 'כי מודל קל מספיק לזה', better_writing: 'כי הוא כותב טוב יותר', better_code: 'כי הוא כותב קוד טוב יותר',
         better_thinking: 'כי זה דורש חשיבה', saves_quota: 'כי מודל קל מספיק, וזה חוסך מכסה',
         hard_task: 'כי זו משימה מורכבת', medium_task: 'כי זה דורש קצת יותר', simple_task: 'כי זו משימה פשוטה',
-        step_down: 'כי זה מספיק כאן, וזה חוסך מכסה', newer_model: 'כי הוא המודל החדש שמחליף את הישן',
+        step_down: 'כי זה חוסך מכסה למשימות קשות', newer_model: 'כי הוא המודל החדש שמחליף את הישן',
         high_stakes: 'כי טעות כאן עלולה לעלות ביוקר', auto_unsure: 'כי Auto עלול לבחור מודל מהיר יותר',
         quota_fallback: 'כי המכסה של המודל המתאים נגמרה' },
       // Model names are wrapped in a first-strong isolate so "6.2 Sol Medium" keeps its order inside Hebrew text.
@@ -45,7 +45,7 @@
       reasons: { enough_light: 'a light model is enough', better_writing: 'it writes better', better_code: 'it writes better code',
         better_thinking: 'this needs reasoning', saves_quota: 'a light model is enough and saves quota',
         hard_task: "it's a complex task", medium_task: "it's more than a quick question", simple_task: "it's a simple task",
-        step_down: 'enough for this, saves quota', newer_model: "it's the newer model that replaces the older one",
+        step_down: 'saves quota for harder tasks', newer_model: "it's the newer model that replaces the older one",
         high_stakes: 'a mistake here could be costly', auto_unsure: 'Auto may pick a faster model',
         quota_fallback: 'the better fit is used up' },
       recommend: (n) => `Better: ${n}`, enough: (n) => `Enough: ${n}`, instead: (n) => `instead of ${n}`, fitsName: (n) => `${n} fits`,

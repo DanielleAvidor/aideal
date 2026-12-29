@@ -557,6 +557,7 @@
     const notHebrew = !/[\u0590-\u05FF]/.test(text);
     if (notHebrew && (auto.source === 'none' || mayRaise)) scheduleNano(text);
     state.difficulty = difficulty;
+    state.stakes = diff.stakes || null;
     // The first reason the badge has words for: "padding ignored" has none, and lost the hint (bug sweep, 23 Dec).
     // At any level, for "Why this suggestion?"; the badge itself names it only for a complex task (QA 25, 29 Dec).
     state.difficultyWhy = diff.stakes ? 'high stakes' : (diff.why.find((w) => S.why && S.why[w]) || null);
@@ -665,6 +666,9 @@
     pendingFire = null;
     if (!state.settings.autoSwitch || !SITE.canSwitch || newerModel() || !decision || decision.state !== 'switch' || !decision.target) return;
     if (autoSpent(decision.target) || state.switching || !getKnownPicker()) return;
+    // A health question may be an emergency: never hold its Enter or move the picker; the badge still advises (review,
+    // 29 Dec: "my dad isn't breathing" waited for a switch to deep thinking).
+    if (state.stakes === 'medical') return;
     const chat = chatKey();
     if (state.autoOff[chat] && !LANDING.test(chat)) return;
     // Switched back by hand on a new chat's page: not again in this message, even one level up (QA 20, 26 Dec).

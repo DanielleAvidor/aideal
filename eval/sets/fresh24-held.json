@@ -1,0 +1,3605 @@
+{
+ "note": "Fresh set for 1.0.24, writers d11-d20 (29 Dec 2026), written blind before any code ran on it, with real pastes. Report-only: never tune on it.",
+ "messages": [
+  {
+   "id": "d11-c01",
+   "site": "chatgpt",
+   "text": "whats the relative minor of Eb major again? blanking",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-fact music theory lookup"
+  },
+  {
+   "id": "d11-c02",
+   "site": "chatgpt",
+   "text": "תכין לי מערך שיעור של 45 דק לגיטרה לילד בן 10, הוא בחודש השני, יודע אקורדים G C D Em אבל המעברים איטיים ומשתעמם מהר. רוצה חימום, משהו עם שיר שהוא מכיר, ומשימה לבית",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "structured lesson plan tailored to a specific student, no deep reasoning"
+  },
+  {
+   "id": "d11-c03",
+   "site": "chatgpt",
+   "text": "im the bandleader (5 piece wedding/corporate band), venue sent this. anything in here that screws us? sign by friday\n\n---\nPERFORMANCE AGREEMENT\n3. Fee. Client shall pay Artist a total fee of $4,800. A non-refundable deposit of 25% is due upon signing; the balance is payable within 30 days following the Event.\n4. Performance. Artist shall perform three (3) sets of 45 minutes between 7:00pm and 11:30pm. Client may request additional time at Artist's standard overtime rate, which shall not exceed $150 per half hour.\n5. Cancellation. Client may cancel this Agreement at any time by written notice. If Client cancels fewer than 14 days before the Event, Client's sole liability shall be forfeiture of the deposit. If Artist cancels for any reason, Artist shall refund all sums paid and shall be liable for any costs incurred by Client in securing a replacement act.\n7. Exclusivity. Artist agrees not to perform at any public or private event within a 50-mile radius of the Venue for 60 days before and after the Event.\n8. Equipment. Artist is responsible for all sound equipment. Venue power is provided on a best-efforts basis. Venue is not responsible for loss or damage to Artist's equipment from any cause.\n9. Recording. Client may photograph, record and stream the performance and use such materials for any purpose without further compensation.\n11. Force Majeure. Either party may cancel without liability in the event of weather, illness, or circumstances beyond its reasonable control, as determined by Client.\n12. Meals. Client will provide a meal for Artist at Client's discretion.\n---",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review where missing a one-sided clause costs money; many traps"
+  },
+  {
+   "id": "d11-c04",
+   "site": "chatgpt",
+   "text": "תתרגם לאנגלית לאינסטגרם: הערב אנחנו בלבונטין 7! פותחים דלתות ב-21:00, יהיה גם קצת חומר חדש מהאלבום שיוצא באביב. בואו מוקדם 🎷",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "plain short caption translation"
+  },
+  {
+   "id": "d11-c05",
+   "site": "chatgpt",
+   "text": "need to email a parent. her son (13) has missed 3 of the last 5 lessons, cancels same day by text, and when he does come he clearly hasnt touched the sax all week. I like the kid and dont want to lose them but my policy is 24h notice or the lesson is charged and ive been letting it slide. want to bring that up without sounding like im just after money, and maybe suggest we talk about whether the time slot still works for them",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "polite but delicate email balancing policy and relationship"
+  },
+  {
+   "id": "d11-c06",
+   "site": "chatgpt",
+   "text": "can you build me a single html file ear training thing for my students. intervals (m2 up to octave), plays two notes with web audio (piano-ish sound not just a beep if possible), student picks the interval from buttons, levels (level 1 only P4 P5 P8, level 2 adds 3rds and 6ths, level 3 everything + descending), keeps score and streak in localStorage per student name, and a 'replay' button. no frameworks, has to work on a phone",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "complete working app with audio synthesis, levels, persistence and mobile quirks"
+  },
+  {
+   "id": "d11-c07",
+   "site": "chatgpt",
+   "text": "6/8 - is that 6 beats or 2? and which ones get the accent. student asked and i explained it badly lol",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "basic meter definition"
+  },
+  {
+   "id": "d11-c08",
+   "site": "chatgpt",
+   "text": "transpose this from G to Bb for our singer, keep the slash chords right. also would capo 3 with the same shapes work for the acoustic guy?\n\n[Intro] G  D/F#  Em7  Cadd9\n[Verse] G  D/F#  Em7  C\n        Am7  G/B  C  D\n[Pre]   Em  Bm/D  C  G/B\n        Am7  D7sus4  D7\n[Chorus] C  G/B  Am7  G\n         C  G/B  D/F#  Em\n         C  D  Bm7  Em7\n         Cmaj7  D  G\n[Bridge] Eb  F  G  (x2)\n         Ab  Bb  C  D",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "mechanical but error-prone transposition with slash and borrowed chords, correct enharmonics"
+  },
+  {
+   "id": "d11-c09",
+   "site": "chatgpt",
+   "text": "כתבתי שיר בעברית ומישהי מהלייבל רוצה גרסה באנגלית. צריך שזה ישב על אותה מנגינה, אותו מספר הברות פחות או יותר ושהחריזה תישאר (אבאב). הנה הבית הראשון והפזמון:\n\nעל המרפסת שלך עוד דולק האור\nואני ברחוב עם מעיל של חורף\nאמרת שתחכי עד שאחזור\nאבל הלילה כבר מרגיש כמו סוף\n\nפזמון:\nתשאירי את הדלת קצת פתוחה\nגם אם אני מגיע מאוחר\nכל מה שרציתי זה מנוחה\nבבית שלך ולא במקום אחר",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "singable translation keeping rhyme scheme and syllable count"
+  },
+  {
+   "id": "d11-c10",
+   "site": "chatgpt",
+   "text": "תכתוב פוסט קצר לקבוצת מוזיקאים בפייסבוק שאני מחפש מתופף להרכב קאברים (רוק/פופ, אירועים), חזרות פעם בשבוע ברמת גן, יש גיגים בתשלום",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short post with obvious content"
+  },
+  {
+   "id": "d11-a01",
+   "site": "claude",
+   "text": "can you explain the neapolitan 6th to an adult student who knows basic triads and roman numerals but not much else? why it sounds the way it does, where it usually goes, and 2-3 examples from pop or film music if you know solid ones (dont make any up)",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "explaining a concept well for a level, with accurate real examples"
+  },
+  {
+   "id": "d11-a02",
+   "site": "claude",
+   "text": "my practice metronome page drifts / sometimes plays 2 clicks almost together, mostly after i switch tabs and come back, or on my students' older androids. cant reproduce reliably on my laptop. what's wrong?\n\n```js\nconst ctx = new AudioContext();\nlet bpm = 90, beat = 0, timer = null;\nlet nextTime = 0;\n\nfunction click(time, accent) {\n  const osc = ctx.createOscillator();\n  const g = ctx.createGain();\n  osc.frequency.value = accent ? 1500 : 1000;\n  g.gain.setValueAtTime(1, time);\n  g.gain.exponentialRampToValueAtTime(0.001, time + 0.05);\n  osc.connect(g).connect(ctx.destination);\n  osc.start(time);\n  osc.stop(time + 0.05);\n}\n\nfunction tick() {\n  const now = ctx.currentTime;\n  if (nextTime < now) nextTime = now;\n  click(nextTime, beat % 4 === 0);\n  beat++;\n  nextTime += 60 / bpm;\n  timer = setTimeout(tick, (nextTime - ctx.currentTime) * 1000);\n}\n\ndocument.getElementById('start').onclick = () => {\n  ctx.resume();\n  beat = 0;\n  tick();\n};\ndocument.getElementById('stop').onclick = () => clearTimeout(timer);\ndocument.getElementById('bpm').oninput = e => { bpm = +e.target.value; };\n```",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent timing bug: timer throttling, double loops on restart, scheduling design"
+  },
+  {
+   "id": "d11-a03",
+   "site": "claude",
+   "text": "rhythm section — which instruments are actually in it? bass drums and... keys and guitar too or no",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "simple definition question"
+  },
+  {
+   "id": "d11-a04",
+   "site": "claude",
+   "text": "צריך עזרה להחליט. אני מורה לפסנתר עם 18 תלמידים פרטיים, 45 דק, 160 ש״ח לשיעור, בערך 40 שבועות בשנה (חלק מבטלים, נגיד 10% ביטולים לא בתשלום). קיבלתי הצעה מקונסרבטוריון: 0.5 משרה, 14 שעות שבועיות, 9,200 ברוטו לחודש, 10 חודשים + קרן השתלמות ופנסיה, אבל השעות הן א-ה 14:00-17:00 + שעתיים ביום שישי בבוקר וזה בדיוק השעות שהכי הרבה תלמידים פרטיים שלי באים בהן. אני יכול להזיז אולי 8 תלמידים לערבים (17-20), את השאר אאבד כנראה. בנוסף אני מנגן בחתונות בערך 3 פעמים בחודש ב-1,200 לערב, וזה לפעמים ביום ה בערב. אני עוסק מורשה. מה יוצא כלכלית יותר ומה אני לא לוקח בחשבון?",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "money decision with many interacting numbers, schedule clashes and tax/benefit effects"
+  },
+  {
+   "id": "d11-a05",
+   "site": "claude",
+   "text": "תעזור לי לבנות קורות חיים למשרת מורה לכינור בבית ספר למוזיקה. רקע: תואר ראשון בביצוע מהאקדמיה בירושלים 2019, מנגנת בתזמורת קאמרית (מחליפה קבועה) מ-2020, מלמדת פרטי 6 שנים כ-20 תלמידים גילאי 6-16, הכנתי 4 תלמידים לבחינות קבלה לתיכון אמנויות (3 התקבלו), הסמכת סוזוקי ספרים 1-4, מנהלת הרכב כלי קשת של ילדים במתנ״ס. רוצה שזה ייראה מקצועי ולא ארוך מעמוד",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "solid one-page CV from given details"
+  },
+  {
+   "id": "d11-a06",
+   "site": "claude",
+   "text": "what's this mom actually asking for, tldr 2 lines\n\nHi! Hope you had a great holiday. So Maya has been really enjoying the lessons, honestly more than I expected, she even played for her grandparents over the break which was so sweet. We were thinking though, with her school schedule changing in January (she's starting robotics club on Tuesdays which runs until 5:30), would there be any chance of moving her to Wednesdays or Thursdays? Same time is fine, or a bit later. Also my sister's son (he's 8) wants to start piano too, do you have room for one more and would you do a sibling/family discount if they're back to back? No rush on any of this, just let me know when you're back. Thanks!! Dana",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short summary of a plain email"
+  },
+  {
+   "id": "d11-a07",
+   "site": "claude",
+   "text": "writing lyrics for a melody i already have. verse is 4 lines, syllables 8-6-8-6, stresses on even syllables (iambic basically), rhyme ABAB. chorus 4 lines 7-7-7-5, AABB, last line of chorus is the hook and has to be the same every time but the line before it should change each chorus so it lands differently. need verse1, chorus, verse2, chorus, bridge (free meter, 4 lines), last chorus. theme: an old piano being sold after my teacher died, told from the piano's side, no cheesy 'keys of my heart' stuff",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "literary lyrics under strict syllable, stress and rhyme constraints"
+  },
+  {
+   "id": "d11-a08",
+   "site": "claude",
+   "text": "i want to move my lesson tracking off a spreadsheet into postgres. need tables for students (some are kids w/ parent contact), lessons (recurring weekly slot but individual dates can be moved or cancelled), makeup lessons that link back to the cancelled one, packages (10-lesson prepaid) and payments. give me the CREATE TABLEs and a short explanation",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "standard database schema with a few relations"
+  },
+  {
+   "id": "d11-a09",
+   "site": "claude",
+   "text": "מה ההבדל בין מינור טבעי למינור הרמוני, במשפט או שניים",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short definition"
+  },
+  {
+   "id": "d11-a10",
+   "site": "claude",
+   "text": "second verse feels clunky and too many words to sing, can you tighten it? keep the rhymes (or close) and same story. first verse for context\n\nV1:\nkitchen light at 2am\nyour coffee going cold\nyou said we'd fix it in the spring\nbut spring got sold\n\nV2:\nand now i'm standing in the hallway with the boxes that you packed and never came back for\nthe radio is playing something that we used to dance to when we didn't care what for\nand i keep telling all our friends that it was mutual and nobody was wrong\nbut i still hum the bassline of your favorite song",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "editing lyrics to fit verse 1 while keeping meaning and rhyme"
+  },
+  {
+   "id": "d11-g01",
+   "site": "gemini",
+   "text": "92 bpm, how many ms is one 8th note? for delay pedal",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-step calculation"
+  },
+  {
+   "id": "d11-g02",
+   "site": "gemini",
+   "text": "harmonize this soprano line in 4 parts (SATB) in D major, one chord per note, give roman numerals and the actual notes for each voice. rules: no parallel 5ths/8ves, leading tone resolves up, cadence at the end has to be authentic, use at least one secondary dominant. soprano: D5 C#5 B4 A4 B4 G4 F#4 E4 D4",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "constraint-heavy voice leading that regular models usually break"
+  },
+  {
+   "id": "d11-g03",
+   "site": "gemini",
+   "text": "יש לי תלמידה בת 17 שנבחנת לאקדמיה במרץ (פסנתר קלאסי). דרישות: באך פרלוד ופוגה, סונטה שלמה (בחרנו היידן), יצירה רומנטית, אטיד, ותיאוריה + פיתוח שמיעה. יש 10 שבועות, היא מתרגלת שעתיים ביום, שיעור פעם בשבוע. תבנה לי תוכנית שבועית עד הבחינה כולל מתי לנגן מול קהל",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "study plan with known requirements and timeline"
+  },
+  {
+   "id": "d11-g04",
+   "site": "gemini",
+   "text": "jazz piano reel for insta, give me like 8 hashtags that arent the super generic ones",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "quick list of hashtags"
+  },
+  {
+   "id": "d11-g05",
+   "site": "gemini",
+   "text": "festival sent the artist agreement for our set in august. my main worry is the recording stuff - can they put our set on youtube / sell it / use it in ads forever? and does this stop me from releasing my own live recording of the same show? anything else bad?\n\n12.1 Festival and its designees shall have the right to record, film, photograph and broadcast the Performance in whole or in part, live or deferred, in all media now known or hereafter devised, throughout the universe, in perpetuity.\n12.2 Artist hereby assigns to Festival all right, title and interest, including copyright, in any recordings made pursuant to 12.1. Nothing herein transfers ownership of the underlying musical compositions.\n12.3 Festival shall pay Artist a fee of 10% of net receipts actually received by Festival from the commercial exploitation of any audio-only recording of the Performance released as a standalone product.\n12.4 Artist shall not make or authorize any audio or audiovisual recording of the Performance, save for personal archival use, without Festival's prior written consent.\n12.5 Artist grants Festival the right to use Artist's name, likeness and biographical material in connection with the Festival and its future editions and sponsors.\n14.2 Artist shall indemnify Festival against all claims arising from Artist's performance, including claims of copyright infringement relating to cover songs performed.\n15. Artist shall not perform within 100 km of the Festival site between 1 June and 31 August without Festival's consent.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "rights/IP contract review where clauses interact (assignment, royalty gaps, radius, indemnity)"
+  },
+  {
+   "id": "d11-g06",
+   "site": "gemini",
+   "text": "here's my student numbers this year. which instrument is growing/shrinking, what's my avg monthly revenue per active student, and in which months did I lose the most? (new = joined that month, left = quit that month, revenue in ₪)\n\nmonth,piano_active,guitar_active,voice_active,new,left,revenue\nJan,14,9,5,2,1,21400\nFeb,15,9,6,2,0,22800\nMar,15,10,6,1,0,23500\nApr,13,10,6,0,2,22100\nMay,13,11,7,2,0,23900\nJun,12,11,7,1,2,23000\nJul,10,8,4,0,8,16800\nAug,9,6,4,0,3,14200\nSep,12,10,5,8,0,20900\nOct,13,11,6,3,0,23600\nNov,13,12,6,1,0,24700\nDec,12,12,7,1,1,24500",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "small table analysis with a few computed metrics"
+  },
+  {
+   "id": "d11-g07",
+   "site": "gemini",
+   "text": "תנסח הודעת וואטסאפ קצרה להורים: השיעור של יום חמישי מבוטל כי אני חולה, נשלים בשבוע הבא, אפשר לתאם איתי מועד",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short message with obvious content"
+  },
+  {
+   "id": "d11-g08",
+   "site": "gemini",
+   "text": "אני רוצה לבנות מערכת לבית הספר למוזיקה שלי (5 מורים, ~200 תלמידים, 2 סניפים). צריך: הרשמה ותשלום חודשי בהוראת קבע/אשראי, יומן שיעורים עם החלפות ושיעורי השלמה, אזור לתלמיד עם תווים והקלטות וידאו של שיעורים (המורים מעלים מהטלפון), תזכורות בוואטסאפ, ודוחות שכר למורים לפי שעות. תקציב קטן, יש לי מפתח פרילנסר אחד לחצי שנה. לבנות מאפס, להשתמש במערכת מדף + אינטגרציות, או משהו באמצע? איזה ארכיטקטורה וסטאק, ומה הסיכונים (פרטיות של קטינים בווידאו, אחסון, עלויות)?",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "architecture and build-vs-buy decision with budget, privacy and integration tradeoffs"
+  },
+  {
+   "id": "d11-g09",
+   "site": "gemini",
+   "text": "student's parents asking me which digital piano to buy, budget around $600-700. comparing yamaha p-145, roland fp-30x and kawai es120. pros and cons for a 9 yr old beginner who'll probably stick with it, mostly playing at home w/ headphones sometimes",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "typical product pros/cons comparison"
+  },
+  {
+   "id": "d11-g10",
+   "site": "gemini",
+   "text": "help me order my end of year recital. 9 students, one piano. rules:\n- start with the youngest beginners (Noa 6, Itai 7)\n- siblings Ella & Tom: their solos can't be back to back (parents filming both)\n- Daniel has to be done by 19:15, his bus\n- the 3 duets need the bench moved + second stool, i want them grouped so we only set up once\n- end with Shira (most advanced)\n- no two Chopin pieces in a row (Yael, Ben and Shira all play Chopin)\n- 2 min changeover between performers, 4 min before and after the duet block\nstart 18:30. solo durations: Noa 2, Itai 2, Ella 3, Tom 3, Daniel 4, Yael 5, Ben 4, Shira 7, Maya 3; duets: Ella+Maya 3, Tom+Itai 2, Ben+Yael 4\ngive me the order with times and check every rule",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "ordering with several interacting constraints and a timed deadline"
+  },
+  {
+   "id": "d12-c01",
+   "site": "chatgpt",
+   "text": "what port does rdp use by default",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "single well-known fact"
+  },
+  {
+   "id": "d12-c02",
+   "site": "chatgpt",
+   "text": "מה ההבדל בין IDS ל IPS במשפט אחד",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-sentence definition of a common concept"
+  },
+  {
+   "id": "d12-c03",
+   "site": "chatgpt",
+   "text": "finance got this and wants to pay today. spf and dkim both say pass so its legit right?? did this actually come from acme supply? explain like im not a mail person\n\nReturn-Path: <billing@acme-supp1y.com>\nReceived: from mail.acme-supp1y.com (mail.acme-supp1y.com [185.234.72.19])\n        by mx1.ourco.com with ESMTPS id 4f9a2c1e;\n        Mon, 28 Dec 2026 08:14:22 +0000\nAuthentication-Results: mx1.ourco.com;\n        spf=pass (sender IP is 185.234.72.19) smtp.mailfrom=acme-supp1y.com;\n        dkim=pass header.d=acme-supp1y.com;\n        dmarc=fail action=none header.from=acmesupply.com\nFrom: \"Acme Supply Billing\" <billing@acmesupply.com>\nReply-To: ap-desk@acme-supp1y.com\nTo: ap@ourco.com\nSubject: URGENT - Updated bank details for invoice INV-20931\nDate: Mon, 28 Dec 2026 10:14:09 +0200\nX-Mailer: Microsoft Outlook 16.0",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "must explain SPF/DKIM vs DMARC alignment and spot the lookalike domain clearly for a non-expert"
+  },
+  {
+   "id": "d12-c04",
+   "site": "chatgpt",
+   "text": "need a splunk search: index=wineventlog, find source IPs with 10+ failed logons (4625) in 5 min and then a successful logon (4624) for any of the same accounts within 10 min after. table ip, accounts, fail count, first success time",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "multi-part correlation query with time windows, more than a one-liner"
+  },
+  {
+   "id": "d12-c05",
+   "site": "chatgpt",
+   "text": "help me build a timeline. 3 sources, clocks are a mess: VPN is UTC, the DC logs are in israel time (UTC+2), and the fileserver clock was ~7 min SLOW (confirmed by ntp drift alert). question: was the vpn login the entry point, or was jmizrahi's account already being used inside before the vpn session? and what order did the hosts get touched\n\nVPN (fortigate):\n2026-12-27 22:41:05 user=jmizrahi src=91.204.14.77 action=tunnel-up assigned=10.8.0.23\n2026-12-27 23:58:40 user=jmizrahi src=91.204.14.77 action=tunnel-down\n\nDC01 security log:\n2026-12-28 00:35:12 4624 type=3 acct=jmizrahi src=10.8.0.23\n2026-12-28 00:36:02 4769 acct=jmizrahi svc=MSSQLSvc/sql02 enc=0x17\n2026-12-28 00:31:47 4624 type=3 acct=jmizrahi src=10.1.4.56\n2026-12-28 00:52:30 4672 acct=svc_sql src=10.1.4.56\n2026-12-28 01:14:09 4624 type=10 acct=svc_sql src=10.8.0.23 dst=FS01\n\nFS01 (smb audit):\n2026-12-27 23:03:55 open \\\\FS01\\finance\\payroll_2026.xlsx user=jmizrahi src=10.1.4.56\n2026-12-27 23:09:30 open \\\\FS01\\hr\\contracts\\ user=svc_sql src=10.8.0.23\n2026-12-27 23:19:12 bulk read 2.1GB user=svc_sql src=10.8.0.23\n\n10.1.4.56 is jmizrahi's office desktop, jmizrahi was on vacation all week",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-source timeline with two different clock offsets; easy to mis-order events and reach the wrong conclusion"
+  },
+  {
+   "id": "d12-c06",
+   "site": "chatgpt",
+   "text": "צריך להחליט עד סוף השבוע. תקציב אבטחה פנוי: 180 אלף שקל לשנה.\nאופציה א: EDR מנוהל - 120 אלף לשנה. לפי הספק מוריד סיכוי לאירוע כופרה מוצלח בכ-60%.\nאופציה ב: ביטוח סייבר - פרמיה 95 אלף לשנה, השתתפות עצמית 250 אלף, מכסה 70% מהנזק שמעל ההשתתפות העצמית, תקרה 1.5 מיליון. אבל המבטח דורש EDR כתנאי לכיסוי מלא, בלי EDR הכיסוי יורד ל-40%.\nהערכה שלנו: סיכוי 18% לאירוע כופרה בשנה, נזק ממוצע לאירוע 2.4 מיליון.\nאי אפשר לקחת את שניהם במלואם עם התקציב. יש גם אופציה לביטוח עם תקרה של מיליון בפרמיה של 60 אלף (אותם תנאים).\nמה הכי משתלם? תראה חישוב",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "expected-loss decision with deductible, caps, conditional coverage and budget constraint interacting"
+  },
+  {
+   "id": "d12-c07",
+   "site": "chatgpt",
+   "text": "תכתוב לי סעיף BYOD למדיניות אבטחת מידע של חברה של 40 עובדים. מה מותר ומה אסור בטלפונים פרטיים שמחוברים למייל של העבודה, MDM, מה קורה כשעובד עוזב. בעברית, בשפה של מדיניות אבל שאנשים יבינו",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "a structured policy section with several required parts, standard but needs a capable model"
+  },
+  {
+   "id": "d12-c08",
+   "site": "chatgpt",
+   "text": "threat model request. we're a multi tenant saas (b2b), customers login via their own SSO (saml + oidc), we let customers register outbound webhooks to any url, and the new feature lets tenant admins upload small javascript 'transform' scripts that run on our side on their data before export. shared postgres with tenant_id column, workers on k8s. give me a STRIDE-ish threat model focused on cross-tenant risk, rank the top risks, and for each say what control you'd pick and what it costs us in complexity/latency. we cant afford a separate cluster per tenant",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "architecture threat model with SSRF, sandbox escape and tenant isolation tradeoffs under a cost constraint"
+  },
+  {
+   "id": "d12-c09",
+   "site": "chatgpt",
+   "text": "regex to grab ipv4 addresses out of a log line",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line standard regex"
+  },
+  {
+   "id": "d12-c10",
+   "site": "chatgpt",
+   "text": "נפלנו לכופרה. יום ראשון 02:00, בערך 60% מהשרתים מוצפנים כולל ה-ERP. גיבוי אחרון נקי (כנראה) מיום חמישי, אופליין. יש גם עותק immutable מלפני שבועיים. התוקף טוען שהוציא 40GB כולל נתוני לקוחות, חלק מהלקוחות באירופה. משכורות צריכות לצאת ביום שלישי. חברת הביטוח דורשת שחברת IR מאושרת שלהם תתחיל לפני כל שחזור, והם זמינים רק מיום שני בבוקר. המנכ\"ל רוצה לשחזר מהגיבוי עכשיו. אנחנו גם צריכים לדווח לרשות להגנת הפרטיות ויש את ה-72 שעות של GDPR.\nתן לי סדר פעולות ל-72 השעות הקרובות, מה עושים קודם ולמה, ואיך לשלם משכורות בלי להפר את תנאי הביטוח",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "incident response sequencing under conflicting legal, insurance, business and forensic constraints"
+  },
+  {
+   "id": "d12-a01",
+   "site": "claude",
+   "text": "whats the difference between hashing and encryption, keep it short",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short explanation of a basic concept"
+  },
+  {
+   "id": "d12-a02",
+   "site": "claude",
+   "text": "junior dev wrote this internal tool, going to prod next week. what are the security problems and how to fix each\n\nfrom flask import Flask, request\nimport sqlite3, os\n\napp = Flask(__name__)\napp.secret_key = 'dev123'\n\n@app.route('/user')\ndef user():\n    uid = request.args.get('id')\n    con = sqlite3.connect('app.db')\n    row = con.execute(f'SELECT name, email FROM users WHERE id = {uid}').fetchone()\n    return f'<h1>Hello {row[0]}</h1><p>{row[1]}</p>'\n\n@app.route('/download')\ndef download():\n    fn = request.args.get('file')\n    return open(os.path.join('/srv/files', fn)).read()\n\n@app.route('/ping')\ndef ping():\n    host = request.args.get('host')\n    return os.popen('ping -c 1 ' + host).read()\n\nif __name__ == '__main__':\n    app.run(host='0.0.0.0', debug=True)",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "short code review with several classic vulns and fixes, needs a capable but not reasoning model"
+  },
+  {
+   "id": "d12-a03",
+   "site": "claude",
+   "text": "we added refresh token rotation + reuse detection last sprint. since then ~2% of mobile users get kicked out randomly, support says mostly right after the app comes back from background. logs full of 'refresh reuse' warnings but secteam says theres no actual attack. what is going on and how do we fix it WITHOUT dropping reuse detection\n\n@app.post('/auth/refresh')\ndef refresh():\n    rt = request.json['refresh_token']\n    rec = db.get_refresh(rt)\n    if rec is None:\n        abort(401)\n    if rec.used:\n        # reuse = possible theft, kill the whole family\n        db.revoke_family(rec.family_id)\n        log.warning('refresh reuse family=%s', rec.family_id)\n        abort(401)\n    db.mark_used(rt)\n    new_rt = db.issue_refresh(rec.user_id, family_id=rec.family_id)\n    return {'access_token': make_jwt(rec.user_id, ttl=300),\n            'refresh_token': new_rt}\n\nclient side the app has an axios interceptor that calls /auth/refresh on any 401",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent concurrency bug (parallel refreshes, non-atomic check) whose fix must keep the security property"
+  },
+  {
+   "id": "d12-a04",
+   "site": "claude",
+   "text": "תתרגם לאנגלית: \"שימו לב: לעולם לא נבקש מכם את הסיסמה שלכם במייל, בוואטסאפ או בטלפון. אם קיבלתם פנייה כזו, אל תענו ודווחו מיד לצוות אבטחת המידע.\"",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "plain short translation"
+  },
+  {
+   "id": "d12-a05",
+   "site": "claude",
+   "text": "תעזור לי לנסח מייל לסמנכ\"ל הכספים. אתמול מהחשבון שלו/שלה נלחץ לינק פישינג והוזנה סיסמה, ראינו התחברות מרומניה חצי שעה אחרי. כבר נעלנו את החשבון. צריך: איפוס MFA, פגישה של 20 דק היום, ולא למחוק שום מייל מהשבוע. בלי להאשים ובלי להפחיד, אבל שיהיה ברור שזה רציני. יש רגישות לזה שאנשי IT 'מלמדים' אותם",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "delicate email to a senior exec with several concrete asks and tone constraints"
+  },
+  {
+   "id": "d12-a06",
+   "site": "claude",
+   "text": "base rate question for our alerting. 3 detectors, assume independent given the session class:\nA: TPR 0.95, FPR 0.01\nB: TPR 0.90, FPR 0.03\nC: TPR 0.80, FPR 0.005\nmalicious sessions are about 1 in 20,000. we do ~3M sessions a day. current rule: alert if at least 2 of 3 fire.\n1) P(actually malicious | alert)?\n2) how many false alerts per day?\n3) would 'A AND C' be a better rule? compare precision and how many real attacks per day we miss",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step Bayesian probability with 2-of-3 voting; arithmetic slips are common"
+  },
+  {
+   "id": "d12-a07",
+   "site": "claude",
+   "text": "ok next one",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "context-less continuation"
+  },
+  {
+   "id": "d12-a08",
+   "site": "claude",
+   "text": "turn this into 5 bullets for the board. they only care about: what data, how many customers, do we have to notify anyone, what it cost so far, is it over\n\nIncident IR-2026-114 - interim report (v3)\nOn 9 Dec 2026 at 14:20 the SOC received an EDR alert for credential dumping on build server BLD-07. Investigation found that an attacker had used a leaked personal access token belonging to a contractor, committed to a public GitHub repo on 21 Nov. The token had read access to 14 internal repositories and to the CI secrets store. Using CI secrets, the attacker accessed the staging database snapshot bucket (s3://stg-snapshots) on 2 Dec and 6 Dec. The snapshot from 30 Nov contained a copy of production customer data that had not been masked, contrary to policy: names, email addresses, phone numbers and hashed passwords (bcrypt, cost 12) for 38,412 customers, of which 2,907 are EU residents. No payment data is stored in that database. Dwell time: 18 days. Containment completed 10 Dec 03:00 (token revoked, CI secrets rotated, bucket policy fixed). Legal counsel advises GDPR notification to the lead supervisory authority is required; the 72h clock started 10 Dec 11:00 when the data exposure was confirmed, notification filed 12 Dec. Customer notification letters are drafted, pending approval. External IR firm costs to date: $86,000; internal overtime est. $22,000; credit monitoring offer est. $40,000 if approved. Remaining work: forensic review of 3 other repos, masking pipeline fix (ETA 15 Jan).",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "summary that must pick out specific numbers, dates and the still-open items correctly"
+  },
+  {
+   "id": "d12-a09",
+   "site": "claude",
+   "text": "we're about to sign with a vendor that will hold our customers PII, some of them are EU. this is the security section of their DPA. what is bad for us here, what should i push back on and what should i ask for instead. please dont miss anything, legal is out till jan\n\n9.1 Vendor shall notify Customer of any Security Incident without undue delay and in any event within seventy-two (72) hours after Vendor confirms such Security Incident.\n9.2 \"Security Incident\" means a confirmed unauthorized access to Customer Data resulting in its disclosure to a third party. Unsuccessful attempts, and access by Vendor personnel or Subprocessors, are not Security Incidents.\n9.3 Vendor may engage Subprocessors. A current list is available on Vendor's website and may be updated from time to time. Customer's continued use of the Services constitutes consent to any new Subprocessor.\n9.4 Vendor's aggregate liability for all claims arising from Security Incidents shall not exceed the fees paid by Customer in the three (3) months preceding the claim.\n9.5 Customer may audit Vendor no more than once every twenty-four (24) months, at Customer's expense, upon ninety (90) days' written notice. Any audit is limited to a review of Vendor's most recent SOC 2 Type I report.\n9.6 Customer Data may be processed in any country where Vendor or its Subprocessors operate.\n9.7 Upon termination Vendor will delete Customer Data within 180 days, except where retention is required by law or for Vendor's legitimate business purposes.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review where many subtle gaps (definitions, transfers, audit, liability) must all be caught"
+  },
+  {
+   "id": "d12-a10",
+   "site": "claude",
+   "text": "תסביר לי kerberoasting כמו שצריך - איך זה עובד, למה חשבונות שירות בסיכון, ואיך מזהים את זה בלוגים של ה-DC (איזה event ids ומה לחפש בהם). אני אנליסט SOC חדש",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "explaining a concept well plus concrete detection guidance"
+  },
+  {
+   "id": "d12-g01",
+   "site": "gemini",
+   "text": "what does CVE stand for",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "single fact"
+  },
+  {
+   "id": "d12-g02",
+   "site": "gemini",
+   "text": "תכתוב הודעה קצרה לצוות שמחר ב9 בבוקר כולם חייבים להחליף סיסמה, מי שלא יחליף עד 12 החשבון יינעל",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short message with obvious content"
+  },
+  {
+   "id": "d12-g03",
+   "site": "gemini",
+   "text": "plan a 2 hour ransomware tabletop exercise for our leadership team (ceo, cfo, legal, it lead, comms). want 3-4 injects that escalate, what questions to ask at each stage and what we should come out with at the end. company is ~300 ppl, mostly cloud, one on-prem factory",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "a structured plan with escalating scenario, standard planning task"
+  },
+  {
+   "id": "d12-g04",
+   "site": "gemini",
+   "text": "need to design our log pipeline / SIEM backend for next year. numbers: ~40k EPS average, peaks 120k during patch nights, avg event ~800 bytes. need 90 days hot searchable and 13 months total retention, regulator wants the archive tamper-proof. budget about $25k/month all in, team is 2 engineers who also do other stuff. compare splunk cloud vs self hosted elastic vs something like a security data lake (s3/parquet + query engine) and tell me what you'd actually pick and how to size it",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "architecture choice with volume math, cost, retention, compliance and staffing tradeoffs"
+  },
+  {
+   "id": "d12-g05",
+   "site": "gemini",
+   "text": "failed login counts from last week. which of these look like password spraying, which like brute force on one account, and which are probably just a user forgetting their password? explain why\n\nuser          sun  mon  tue  wed  thu  src_ips  top_src          success_after\na.cohen         2    0    1    0    0     1     10.1.4.22        yes\nsvc_backup      0    0  412    0    0     1     45.83.12.9       no\nd.levi          1    0    0    1    1     2     10.1.4.31        yes\nm.peretz        0    0    1    0    0     1     185.220.101.4    no\nr.azulay        0    0    1    0    0     1     185.220.101.4    no\nt.biton         0    0    1    0    0     1     185.220.101.4    yes\ny.katz          0    0    1    0    0     1     185.220.101.4    no\nhelpdesk01      0   38   0    0    0     3     10.1.9.5         yes\no.shapira       0    0    2    0    0     1     185.220.101.4    no\nadministrator   0    0    1   97    0     4     194.26.29.113    no",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "small data analysis needing pattern recognition across columns and flagging the one successful spray"
+  },
+  {
+   "id": "d12-g06",
+   "site": "gemini",
+   "text": "is Pa$$w0rd2024! a strong password? our policy checker says yes lol",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "obvious short judgment with a common explanation"
+  },
+  {
+   "id": "d12-g07",
+   "site": "gemini",
+   "text": "אני צריך לבנות סידור משמרות שבועי ל-SOC. 8 אנליסטים, משמרות של 8 שעות: בוקר 07-15, ערב 15-23, לילה 23-07.\nדרישות: בוקר - 3 אנשים בימים א-ה, 2 בשישי ושבת. ערב - 2 כל יום. לילה - 1 כל יום.\nאילוצים: כל אחד מקסימום 5 משמרות בשבוע. דנה לא עושה לילות. יוסי מקסימום 3 משמרות (חצי משרה). אבי ומיכל שומרי שבת - לא עובדים משישי 15:00 עד מוצ\"ש. אסור משמרת בוקר מיד אחרי לילה, ואסור שתי משמרות באותו יום. לפחות אחד מבין רון/נועה (הבכירים) בכל משמרת ערב.\nתבנה לי סידור, ואם זה לא אפשרי תגיד מה השינוי הכי קטן שיפתור",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "constraint scheduling where capacity is tight or infeasible; needs careful counting"
+  },
+  {
+   "id": "d12-g08",
+   "site": "gemini",
+   "text": "תכתוב לי פסקת פתיחה לקורות חיים + 4 בולטים של הישגים, אני מגיש לתפקיד SOC Tier 2. 3 שנים Tier 1 בחברת MSSP, עבדתי עם Sentinel ו-CrowdStrike, כתבתי בערך 30 חוקי זיהוי ב-KQL, הורדתי false positives בכ-35% בלקוח גדול, יש לי Security+ ואני באמצע BTL1. באנגלית בבקשה, ההסבר שלי בעברית",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "solid CV content written in English from Hebrew notes"
+  },
+  {
+   "id": "d12-g09",
+   "site": "gemini",
+   "text": "can 10.0.5.20 (dmz web box) reach postgres on 10.0.10.5:5432? dev swears rule 4 allows it. also go through the whole thing and list every rule that is shadowed or redundant, im cleaning this up. eth2 = dmz 10.0.5.0/24, eth3 = db net 10.0.10.0/24, eth4 = mgmt 10.0.20.0/24\n\n*filter\n:FORWARD DROP [0:0]\n:LOG_ACCEPT - [0:0]\n-A LOG_ACCEPT -j LOG --log-prefix \"fw-accept \"\n-A LOG_ACCEPT -j ACCEPT\n1 -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\n2 -A FORWARD -i eth2 -s 10.0.5.0/24 -d 10.0.10.0/24 -p tcp --dport 443 -j ACCEPT\n3 -A FORWARD -i eth2 -s 10.0.5.0/24 -d 10.0.10.0/24 -j DROP\n4 -A FORWARD -i eth2 -s 10.0.5.16/28 -d 10.0.10.5 -p tcp --dport 5432 -j ACCEPT\n5 -A FORWARD -i eth2 -o eth3 -p tcp -m multiport --dports 22,5432 -j LOG_ACCEPT\n6 -A FORWARD -s 10.0.0.0/8 -d 10.0.10.5 -p tcp --dport 5432 -j ACCEPT\n7 -A FORWARD -i eth4 -s 10.0.20.0/24 -d 10.0.10.0/24 -p tcp --dport 22 -j ACCEPT\n8 -A FORWARD -i eth4 -s 10.0.20.0/24 -d 10.0.10.0/24 -p tcp --dport 22 -m limit --limit 5/min -j ACCEPT\n9 -A FORWARD -i eth4 -s 10.0.20.0/24 -j ACCEPT\n10 -A FORWARD -d 10.0.10.5 -p udp --dport 5432 -j ACCEPT\n11 -A FORWARD -i eth3 -o eth2 -m conntrack --ctstate NEW -j DROP\n12 -A FORWARD -i eth2 -s 10.0.5.0/24 -d 10.0.10.0/24 -p icmp -j ACCEPT\nCOMMIT",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "rule-order tracing and shadow analysis across all rules; easy to miss one"
+  },
+  {
+   "id": "d12-g10",
+   "site": "gemini",
+   "text": "what does this mean: curl: (60) SSL certificate problem: unable to get local issuer certificate",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "explaining a common error"
+  },
+  {
+   "id": "d13-c01",
+   "site": "chatgpt",
+   "text": "how many ppl fit at a 60 inch round table",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "single fact lookup"
+  },
+  {
+   "id": "d13-c02",
+   "site": "chatgpt",
+   "text": "buying our first house, price 485k, putting 15% down so loan is ~412k. lender options:\n1) 30yr fixed 6.375% 0 points\n2) 30yr fixed 6.0% with 1.25 points\n3) 7/1 ARM 5.625%, caps 5/1/5, margin 2.75\nwe'll probably move in 5-8 yrs once we have kids. which one makes sense and whats the break even on the points? also is it worth throwing another 24k in to get to 20% down and kill the PMI (quoted $168/mo) or keep that cash",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step money decision with points break-even, ARM risk and PMI tradeoff"
+  },
+  {
+   "id": "d13-c03",
+   "site": "chatgpt",
+   "text": "צריך לכתוב לדודה שלי מייל עדין. החלטנו שהחתונה בלי ילדים (חוץ מהאחיינים של עידו שהם ילדי הפרחים) והיא כבר אמרה לאמא שלי שהיא מביאה את שלושת הילדים שלה. אני לא רוצה שהיא תיפגע ולא שזה ייראה כאילו אנחנו מפלים, תעזור לי לנסח",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "delicate family email needing tact"
+  },
+  {
+   "id": "d13-c04",
+   "site": "chatgpt",
+   "text": "תתרגם לאנגלית בשביל האתר של החתונה: \"אנחנו כל כך שמחים שתהיו איתנו ביום המיוחד שלנו. קבלת פנים בשעה 19:00, חופה ב-20:00. חניה חינם במקום. נשמח אם תאשרו הגעה עד ה-15 באוגוסט.\"",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "plain short translation"
+  },
+  {
+   "id": "d13-c05",
+   "site": "chatgpt",
+   "text": "ok help me w seating for the family tables. 6 tables of 10 = 60 ppl, dad side 28, mom side 32. table 1-2 are by the dance floor, table 6 by the exit.\nrules:\n- my parents are divorced, mom and dad cant be at the same table\n- mom's sister ronit refuses to sit with dad's wife tali\n- grandma (mom's mom) has to be at table 6 near the exit and with at least one of my parents\n- uncle moshe (dad side) + his 4 kids together, his ex liat (also dad side) NOT at his table\n- cousins noa & itay together\n- dad side and mom side can mix but ideally each table mostly one side\ngive me who goes where by group, or tell me if its impossible",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "constraint satisfaction seating problem"
+  },
+  {
+   "id": "d13-c06",
+   "site": "chatgpt",
+   "text": "can you pull out whats actually included vs what will cost extra, and anything sketchy? venue is in sonoma, like 55 miles from her studio\n\nHi Maya & Josh!\nSo excited to work with you. Per our call, here's the quote for Saturday Sept 11 2027:\n- Gold package: 8 hrs coverage, 2 photographers, online gallery, 60 page album - $5,800\n- Engagement session (1hr, local) - included if booked by Jan 31\n- Travel within 40 miles included, $1.10/mile beyond\n- Parent albums (30 pages) - $650 each\n- Overtime $400/hr billed in 30 min increments\n- Raw files not provided, edited images delivered in 10-12 weeks\n- 35% non-refundable retainer to hold the date, balance due 30 days before\n- Prices valid until Dec 31, after that 2027 rates apply (+8%)\n- Hot meal for both photographers required at reception\nLet me know!\nSandra",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "summary that must catch specific costs and red flags"
+  },
+  {
+   "id": "d13-c07",
+   "site": "chatgpt",
+   "text": "excel formula to count how many said yes in D2:D240, some typed Yes some yes",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line COUNTIF"
+  },
+  {
+   "id": "d13-c08",
+   "site": "chatgpt",
+   "text": "need a python script that reads guests.csv (columns: name, side, rsvp, meal, plus_one, dietary) and prints for each side: how many said yes, how many of each meal, and a list of everyone with something in dietary. plus_one is 'Y' or empty, if Y it counts as one more person with meal 'TBD'",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "normal script with a few parts"
+  },
+  {
+   "id": "d13-c09",
+   "site": "chatgpt",
+   "text": "יש לנו אישור עקרוני למשכנתא של 1.2 מיליון ל-25 שנה. הבנק הציע תמהיל: שליש פריים (פריים היום 5.5% ואנחנו פריים מינוס 0.6), שליש קל\"צ 4.9%, שליש משתנה כל 5 צמודה 3.6%. תחשב החזר חודשי התחלתי ובערך כמה נחזיר בסה\"כ לבנק אם האינפלציה 3% בממוצע והפריים יורד ל-4.75 בעוד שנתיים. ותגיד אם שווה להעביר את הצמוד לקל\"צ",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-track mortgage math with indexation and rate scenarios"
+  },
+  {
+   "id": "d13-c10",
+   "site": "chatgpt",
+   "text": "shorter pls and less cheesy",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "context-less follow-up"
+  },
+  {
+   "id": "d13-a01",
+   "site": "claude",
+   "text": "we're signing on a new build condo next week, first time buyers. this is the part our realtor said is 'standard'. can you go through it and tell us everything that could bite us?\n\n7. CLOSING DATE. Seller estimates Substantial Completion on or about June 30, 2027. Seller may extend the Closing Date one or more times by written notice to Buyer, provided that if Closing has not occurred by December 31, 2028 (the \"Outside Date\"), Buyer's sole remedy shall be the return of the Deposit without interest.\n8. DEPOSIT. Buyer shall pay a deposit equal to 10% of the Purchase Price within 5 days of execution and an additional 5% upon Seller's notice that framing is complete. Deposits shall be held by Seller's counsel and may be used by Seller for construction costs as permitted by law.\n9. CHANGES. Seller reserves the right to make changes to the plans, specifications, materials and finishes, including substitution of items of equal or better quality as determined by Seller in its sole discretion. Square footage is approximate and variations of up to 5% shall not entitle Buyer to any adjustment.\n11. FINANCING. This Agreement is not contingent upon Buyer obtaining financing. Buyer's failure to close for any reason shall be a default.\n14. WALKTHROUGH. Items noted at the pre-closing inspection shall be completed within a reasonable time after Closing and shall not be a basis for delaying Closing or any holdback of funds.\n17. HOA. Buyer acknowledges the initial HOA budget is an estimate and Seller makes no representation as to future assessments.\n22. DEFAULT. In the event of Buyer default, Seller shall retain all Deposits as liquidated damages.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review that must not miss risks"
+  },
+  {
+   "id": "d13-a02",
+   "site": "claude",
+   "text": "my grandma wrote this for the wedding toast but half of josh's family doesnt speak hebrew. can you translate it to english so it still rhymes and has the same rhythm? she wants to read the english version herself so it has to sound natural\n\nביום שמש בהיר נפגשו שני לבבות,\nהוא הביא לה פרחים, היא צחקה בלי סיבות.\nעברו שנים, עברו ימים,\nוהם עדיין צוחקים כמו ילדים.\nאז נרים כוסית לזוג המאושר,\nשהאהבה שלכם רק תלך ותתגבר,\nשיהיה לכם בית מלא שמחה ושלום,\nושכל יום יהיה כמו היום.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "translation keeping rhyme and meter"
+  },
+  {
+   "id": "d13-a03",
+   "site": "claude",
+   "text": "מה ההבדל בין ריבית קבועה לריבית משתנה במשכנתא? בקצרה",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short basic definition"
+  },
+  {
+   "id": "d13-a04",
+   "site": "claude",
+   "text": "built our wedding rsvp site myself (express + mongo atlas). mostly works but every few days we see the same guest twice in rsvps, and sometimes confirmedCount on the household doesnt match the actual rows. cant reproduce locally. some guests are on bad hotel wifi abroad if that matters. whats going on and how do i fix it properly (and clean up the existing dupes)\n\napp.post('/api/rsvp', async (req, res) => {\n  const { householdCode, guests } = req.body;\n  const household = await db.collection('households').findOne({ code: householdCode });\n  if (!household) return res.status(404).json({ error: 'not found' });\n\n  for (const g of guests) {\n    const existing = await db.collection('rsvps').findOne({ householdId: household._id, name: g.name });\n    if (existing) {\n      await db.collection('rsvps').updateOne({ _id: existing._id }, { $set: { attending: g.attending, meal: g.meal } });\n    } else {\n      await db.collection('rsvps').insertOne({ householdId: household._id, name: g.name, attending: g.attending, meal: g.meal });\n    }\n  }\n\n  const count = await db.collection('rsvps').countDocuments({ householdId: household._id, attending: true });\n  await db.collection('households').updateOne({ _id: household._id }, { $set: { confirmedCount: count } });\n  res.json({ ok: true, confirmedCount: count });\n});",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent race condition with retries and stale count"
+  },
+  {
+   "id": "d13-a05",
+   "site": "claude",
+   "text": "אמא של עידו שלחה לי את זה ואני לא יודעת איך לענות בלי שזה יהפוך לריב. תעזור לי לכתוב תשובה מכבדת אבל שלא מוותרת על העיקר:\n\n\"שירה יקרה,\nראיתי את סידורי השולחנות ששלחתם ואני חייבת לומר שנפגעתי. שמתם את המשפחה שלנו בשולחנות 9-12 ליד המטבח בזמן שהחברים מהעבודה של שניכם קרובים לרחבה. סבתא רחל בת 91 ולא תשמע כלום משם. בנוסף ביקשתי להוסיף את משפחת אלמוג (4 אנשים) ועוד לא קיבלתי תשובה. אנחנו משלמים חצי מהאולם, אני מניחה שזה אומר משהו.\nמחכה לתשובה,\nאורית\"\n\nהעניין: את סבתא רחל באמת אפשר להזיז קדימה. משפחת אלמוג - אין מקום, סגרנו על 320 והאולם מלא. והחברים ליד הרחבה כי הם אלה שרוקדים, לא כי הם יותר חשובים",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "delicate reply to in-law with specific points"
+  },
+  {
+   "id": "d13-a06",
+   "site": "claude",
+   "text": "18,500 euro in shekels if the rate is 3.92?",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-step conversion"
+  },
+  {
+   "id": "d13-a07",
+   "site": "claude",
+   "text": "ok we need a sanity check. combined take home $11,400/mo, expenses w/o rent ~$4,100, rent $2,650. savings $68k right now (plus $9k emergency fund we dont want to touch). wedding is in 10 months, current quote $46k, parents give $15k but only if we do it at the venue they like (the 46k one). we want to buy a place ~$450k in the next 12-18 months, lender says min 5% down + ~3.5% closing costs, PMI under 20% down. options we see:\nA) full wedding, buy in 18 months\nB) small $18k wedding (no parent money), buy in 9 months\nC) push the wedding a year, buy first\nlay out the cash month by month-ish for each and tell us which is actually smartest, and what were not thinking about",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "money decision with many interacting constraints and timelines"
+  },
+  {
+   "id": "d13-a08",
+   "site": "claude",
+   "text": "design postgres tables for a little wedding planning app we're making for ourselves: guests (belong to a household, one invite per household), events (mehndi, ceremony, reception - not everyone is invited to all), rsvp per guest per event, meal choice only for reception, tables + seat assignments, vendors with a payment schedule. give me the CREATE TABLE statements with keys",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "standard database schema"
+  },
+  {
+   "id": "d13-a09",
+   "site": "claude",
+   "text": "tldr this in 3 bullets\n\nWhat a Home Inspection Does (and Doesn't) Cover\nA standard home inspection is a visual, non-invasive review of a property's major systems: roof, foundation, electrical, plumbing, heating and cooling, and the general structure. Inspectors look for visible defects, safety hazards and items nearing the end of their lifespan. They will not open walls, move furniture, or test for radon, mold, asbestos or lead paint unless you order those as add-ons. Sewer line scopes are also usually separate and can be worth the $150-300 for older homes with mature trees. Buyers should attend the inspection if possible and ask questions on the spot. Keep in mind the report is not a pass/fail grade; almost every home, including new construction, will have a list of issues. Focus on big-ticket items like the roof, foundation and HVAC when deciding whether to negotiate repairs or credits, rather than cosmetic flaws.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "summarize plain short article"
+  },
+  {
+   "id": "d13-a10",
+   "site": "claude",
+   "text": "נשארנו עם שני אולמות. אולם א' בשרון: 290 ש\"ח למנה, מינימום 300 מנות, חניה גדולה, גן אירועים, סגירה ב-12, דיג'יי של המקום חובה. אולם ב' בתל אביב: 360 למנה, מינימום 220, אין חניה (חניון ציבורי 300 מטר), אולם סגור עם נוף לים, סגירה ב-1, אפשר להביא דיג'יי שלנו. אנחנו צופים בערך 260 איש, הרבה מהאורחים מירושלים ומהדרום. תעשה השוואה יתרונות וחסרונות ותגיד מה היית בוחר",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "typical pros/cons comparison with light math"
+  },
+  {
+   "id": "d13-g01",
+   "site": "gemini",
+   "text": "how far in advance do u send save the dates for a destination wedding",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "common etiquette fact"
+  },
+  {
+   "id": "d13-g02",
+   "site": "gemini",
+   "text": "plan a 10 day honeymoon in japan mid april 2027, we land in tokyo and fly out of osaka. we love food and onsen, not too many temples lol. budget around $7k for both not including flights. day by day pls",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "trip plan"
+  },
+  {
+   "id": "d13-g03",
+   "site": "gemini",
+   "text": "math q for our venue. capacity is 165 max (fire code, hard limit) and min guarantee is 140. from our families experience about 78% of invited people actually come. how many can we invite so the chance of going over 165 is under 5%? and with that number whats the chance we end up under 140 and pay for empty seats? assume everyone decides independently (i know couples dont but whatever)",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step binomial probability"
+  },
+  {
+   "id": "d13-g04",
+   "site": "gemini",
+   "text": "תכתוב הודעת וואטסאפ קצרה וחמודה לקבוצה של החברים להזכיר לאשר הגעה לחתונה עד יום חמישי, עם מקום ללינק",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short message with obvious content"
+  },
+  {
+   "id": "d13-g05",
+   "site": "gemini",
+   "text": "heres our budget vs actual so far. which categories are we over on, by how much and what %, and where would you cut to get back to 52k total?\n\ncategory | budget | quoted/actual\nvenue+catering | 24000 | 26850\nphoto+video | 6500 | 7900\nmusic/dj | 2500 | 2200\nflowers/decor | 4000 | 5600\nattire (both) | 3500 | 4150\ninvitations | 800 | 640\nhair/makeup | 1200 | 1350\nofficiant | 500 | 500\nrentals | 2000 | 2750\nfavors | 600 | 900\ntransport | 1400 | 1400\nmisc/buffer | 5000 | 0",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "small table analysis with suggestions"
+  },
+  {
+   "id": "d13-g06",
+   "site": "gemini",
+   "text": "אני ודניאל מתחתנים במאי וקונים דירה ב-2.35 מיליון, החוזה כנראה בפברואר לפני החתונה. לדניאל יש 25% מדירה בחיפה שקיבל בירושה מסבא שלו לפני 3 שנים. שאלות:\n1. אנחנו נחשבים דירה יחידה לעניין מס רכישה אם קונים לפני החתונה? ואם אחרי?\n2. החלק בירושה משנה משהו? שמעתי שיש הקלה לחלק של עד שליש\n3. כמה מס נשלם בערך בכל תרחיש\n4. כדאי לדחות את החתימה לאחרי החתונה?",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "tax law with interacting rules and scenarios"
+  },
+  {
+   "id": "d13-g07",
+   "site": "gemini",
+   "text": "google sheets formula to get the last name from a full name in A2",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line formula"
+  },
+  {
+   "id": "d13-g08",
+   "site": "gemini",
+   "text": "can you tighten this up for our wedding website? keep all the facts and our voice, just make it flow better and like 30% shorter\n\nSo we met in 2019 at a friends birthday party in brooklyn, actually it was Ben's birthday who is going to be our best man, and Lea was standing by the snacks and Mark made a really bad joke about the guacamole being store bought and she laughed anyway even though it wasnt funny. Then we didn't see each other for like 4 months because Mark moved to Boston for a work project but we kept texting, mostly memes, and some long talks about books. When he came back we went on our first real date to a ramen place that has since closed (RIP). We adopted our dog Pickles in 2021 during the pandemic which was maybe a test of whether we could raise something together and honestly Pickles is fine. Mark proposed in October 2025 on a hike in the Catskills, he had the ring in his sock the whole hike because he was scared it would fall out of his pocket, and Lea said yes before he finished the question. We are so excited to celebrate with all of you!",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "edit text keeping facts and voice"
+  },
+  {
+   "id": "d13-g09",
+   "site": "gemini",
+   "text": "שאלה כלכלית רצינית. שכירות עכשיו 6,200 בחודש בגבעתיים. יש אפשרות לקנות 4 חדרים בפתח תקווה ב-2.6 מיליון. יש לנו 900 אלף הון עצמי (חלק מהמתנות מהחתונה), משכנתא 1.7 מיליון ל-30 שנה בריבית ממוצעת 4.8%. אם לא קונים, ה-900 אלף יושבים בקרן מחקה מדד שעושה נגיד 6% בשנה. מחירי דירות עולים נגיד 3% בשנה, השכירות עולה 3% בשנה. תכלול מס רכישה (דירה יחידה), עו\"ד, שיפוץ 150 אלף. תעשה השוואה ל-10 שנים מה יוצא יותר משתלם ומאיזו שנה הקנייה מנצחת, אם בכלל",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "10-year rent vs buy model with many numbers"
+  },
+  {
+   "id": "d13-g10",
+   "site": "gemini",
+   "text": "תסביר לי בפשטות מה זה הצמדה למדד במשכנתא ולמה כולם אומרים שזה מסוכן, עם דוגמה במספרים",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "explain a concept well with an example"
+  },
+  {
+   "id": "d14-c01",
+   "site": "chatgpt",
+   "text": "whats the actual difference between a 501c3 and a 501c4, can donors deduct both?",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "standard fact question"
+  },
+  {
+   "id": "d14-c02",
+   "site": "chatgpt",
+   "text": "תכתוב לי מייל תודה לתורם גדול, יוסי לוינסון, שתרם 50 אלף ש\"ח לתוכנית אחרי הצהריים שלנו. הבעיה שבשיחה הוא ביקש שנקרא למרכז על שמו ואנחנו לא יכולים כי זה דורש החלטת ועד ומעל 250 אלף. צריך להודות בחום ולהגיד לא בעדינות בלי לפגוע, ואולי להציע משהו אחר (שלט בכיתה?)",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "delicate donor email that must decline a naming request tactfully"
+  },
+  {
+   "id": "d14-c03",
+   "site": "chatgpt",
+   "text": "we have $38k left in the events budget for 2027 and need to decide: (a) keep the spring gala - last year cost $31k, raised $142k gross but 60% came from 4 table sponsors and 2 of them told us theyre cutting back, (b) switch to a peer to peer 5k run - upfront ~$12k, platform takes 5% + $0.30/gift, avg p2p gift last time was $48, we'd need maybe 150 fundraisers, or (c) a smaller donor dinner for 40 ppl at ~$9k. staff time matters too, we're 2.5 FTE and our dev director is on leave march-may. which should we do and whats the realistic net for each? show assumptions",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "money decision with many interacting numbers and staffing constraints"
+  },
+  {
+   "id": "d14-c04",
+   "site": "chatgpt",
+   "text": "summarize this in 2 lines for my ED\n\nHi Dana,\n\nThanks for sending over the updated proposal. I shared it with our committee on Tuesday and overall they were very positive about the literacy work. A couple of things came up: they'd like to see the evaluation section strengthened (specifically how you'll measure reading gains beyond the pre/post survey), and they asked whether the budget could show the in-kind space from the library separately. No need to resubmit the whole thing, just send revised sections by Jan 15 and I'll take it back to them at the Feb meeting. Decisions usually go out about two weeks after that.\n\nBest,\nMarcus Hale\nProgram Officer, Ridgeline Community Foundation",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short summary of a plain email"
+  },
+  {
+   "id": "d14-c05",
+   "site": "chatgpt",
+   "text": "need a sql query (postgres) on our tables: donations(donor_id, gift_date, amount, campaign_id) and donors(id, first_name, last_name, email). i want lapsed donors = gave anything in 2024 but nothing in 2025, show their lifetime total, last gift date and largest gift, top 50 by lifetime total. exclude donors with no email",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "SQL query with several parts (anti-join, aggregates, filters)"
+  },
+  {
+   "id": "d14-c06",
+   "site": "chatgpt",
+   "text": "תתרגם לאנגלית בבקשה: תודה על תרומתך! בזכותך 40 ילדים יקבלו ארוחה חמה כל יום במשך החורף",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-sentence plain translation"
+  },
+  {
+   "id": "d14-c07",
+   "site": "chatgpt",
+   "text": "can you go through these clauses from a grant agreement before our ED signs, flag anything risky for us. were a small org, $250k over 2 yrs\n\n5.2 Payments. Grantor shall disburse funds in four semi-annual installments, each contingent upon Grantor's acceptance, in its sole discretion, of Grantee's interim report.\n5.4 Unexpended Funds. Any funds not expended by the end of each grant year shall be returned to Grantor within 30 days, together with any interest earned thereon.\n7.1 Intellectual Property. All materials, curricula, data and works developed in whole or in part with Grant funds shall be the sole property of Grantor, and Grantee hereby assigns all rights therein.\n8.3 Indemnification. Grantee shall indemnify, defend and hold harmless Grantor, its officers, directors and affiliates from any and all claims arising out of or related to the Project, regardless of cause.\n9.1 Termination. Grantor may terminate this Agreement at any time upon 10 days' written notice, and Grantee shall refund all amounts disbursed for activities not yet completed as of the termination date.\n11.2 Publicity. Grantee shall not reference Grantor in any communication without prior written approval, which may be withheld for any reason.\n12. Governing Law. This Agreement shall be governed by the laws of the State of Delaware, and any dispute shall be resolved exclusively in the courts of New Castle County.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review that must not miss risks before signing"
+  },
+  {
+   "id": "d14-c08",
+   "site": "chatgpt",
+   "text": "can u rewrite this impact report paragraph so its more compelling for donors but DONT change any numbers or claims, our auditor checks it\n\nIn FY2026 the Food Access Program distributed 412,000 pounds of food through 6 partner pantries, which is up 18% from FY2025. We served 3,940 unique households, 41% of which included children under 12. The mobile pantry pilot launched in March and made 22 stops in rural Hale County. Volunteer hours totaled 11,200. Client surveys (n=310) showed 87% of respondents said the program helped them skip fewer meals. Costs per pound distributed fell from $0.31 to $0.27 mainly because of the new cold storage donated by Mercer Foods.",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "persuasive rewrite that must keep every fact exact"
+  },
+  {
+   "id": "d14-c09",
+   "site": "chatgpt",
+   "text": "give me 5 subject lines for a giving tuesday email, animal shelter, not cheesy",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short list of subject lines"
+  },
+  {
+   "id": "d14-c10",
+   "site": "chatgpt",
+   "text": "שאלה של חישוב, תעזרו לי לא להתבלבל: יש לנו תורם שמכפיל 1:1 עד 25,000 ₪, ואחרי זה מוסיף 50 אגורות על כל שקל עד תקרה של עוד 15,000 ₪ (כלומר המאץ' השני מקסימום 15 אלף). ההכפלה היא רק על הנטו אחרי עמלת הפלטפורמה של 3.5%. תרומה מעל 5,000 ₪ מתורם בודד נספרת להכפלה רק עד 5,000. היעד שלנו 120 אלף ₪ סה\"כ כולל ההכפלה. כמה ברוטו צריך לגייס מהציבור? ואם 4 תורמים גדולים נותנים 9,000 ₪ כל אחד, איך זה משנה את החשבון?",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step matching math with tiers, fees and per-donor caps"
+  },
+  {
+   "id": "d14-a01",
+   "site": "claude",
+   "text": "write a letter of inquiry (1 page max) to the Halvorsen Family Foundation. we're asking $40k for our teen mentoring program in east oakland. 120 teens/yr, matched with adult mentors for 12 months, 78% of last cohort stayed enrolled in school vs district avg 61%. foundation priorities are youth development and 'community-led solutions'. our ED is Maria Ochoa. tone: confident not salesy",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "solid persuasive LOI tailored to funder priorities"
+  },
+  {
+   "id": "d14-a02",
+   "site": "claude",
+   "text": "מה ההבדל בין תרומה מיועדת לתרומה כללית (לא מיועדת) מבחינת העמותה?",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "basic definition question"
+  },
+  {
+   "id": "d14-a03",
+   "site": "claude",
+   "text": "we're a 14 person nonprofit outgrowing spreadsheets. donations come in via stripe (website), paypal giving fund, checks (entered manually), and a yearly gala on givebutter. mailchimp for email. we want one source of truth for donors with dedupe, household linking (couples giving separately), soft credits for p2p, and receipts that are IRS compliant. budget maybe $6k/yr, no dev on staff but i can do some python. should we go salesforce NPSP, bloomerang, or roll our own on airtable + zapier? walk me through the architecture and tradeoffs, incl what breaks at scale and how we migrate 9 years of data",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "system architecture choice with integrations, migration and tradeoffs"
+  },
+  {
+   "id": "d14-a04",
+   "site": "claude",
+   "text": "my script for year end donor totals gives slightly different numbers every time i run it on the same files?? sometimes a donor is like $50 higher. also givebutter exports stripe-processed gifts too so some gifts are in 2 files with the same transaction id. whats wrong\n\nimport csv\nfrom concurrent.futures import ThreadPoolExecutor\n\ntotals = {}\nseen_ids = set()\n\ndef norm(email):\n    return email.strip().lower()\n\ndef process_file(path):\n    with open(path, newline='') as f:\n        for row in csv.DictReader(f):\n            gid = row['transaction_id']\n            if gid in seen_ids:\n                continue\n            key = norm(row['email']) if row['email'] else row['name']\n            amt = float(row['amount'])\n            totals[key] = totals.get(key, 0) + amt\n            seen_ids.add(gid)\n\nfiles = ['stripe_2025.csv', 'givebutter_2025.csv', 'paypal_2025.csv']\nwith ThreadPoolExecutor(max_workers=3) as ex:\n    ex.map(process_file, files)\n\nfor k, v in sorted(totals.items(), key=lambda x: -x[1])[:20]:\n    print(k, round(v, 2))",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent race condition bug across threads plus dedupe logic"
+  },
+  {
+   "id": "d14-a05",
+   "site": "claude",
+   "text": "ok now make it shorter, like half",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "context-less follow-up"
+  },
+  {
+   "id": "d14-a06",
+   "site": "claude",
+   "text": "תסכם לי את הפרוטוקול הזה לנקודות פעולה: מי עושה מה ועד מתי, ואת כל הסכומים שהוזכרו. אל תפספס כלום\n\nישיבת ועד 17.12\nנוכחים: רונית (יו\"ר), אבי, שירה, מיכל, דני (רכז גיוס)\nדני עדכן שהקמפיין של חנוכה גייס 184 אלף, 16 אלף מתחת ליעד. רונית ביקשה לבדוק אם אפשר להאריך את הקמפיין עד סוף דצמבר. דני אמר שהוא צריך אישור מהפלטפורמה, יחזור עד יום חמישי.\nאבי העלה שקרן משפחת ברק מוכנה לשקול 60 אלף לשנה הבאה אבל רוצים לראות דוח השפעה מעודכן. שירה תכין טיוטה עד 5.1, מיכל תעבור על הנתונים.\nהאירוע השנתי: הוחלט לדחות למאי. מקום - אבי בודק את האולם בנמל, עלות משוערת 22 אלף. רונית ביקשה הצעה נוספת להשוואה.\nמיכל דיווחה שהביקורת של רואה החשבון זזה ל-20.1. צריך לשלוח לו את כל קבלות התרומות של 2026 עד 10.1, אחראי דני.\nשונות: לבדוק ביטוח מתנדבים לפני האירוע (לא נקבע אחראי).",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "summary that must catch every owner, date and amount"
+  },
+  {
+   "id": "d14-a07",
+   "site": "claude",
+   "text": "for our gala we want a short literary piece read aloud (~1200 words) in the voice of a woman who went through our adult literacy program at 54 and just read a bedtime story to her grandson for the first time. not sappy, no 'journey' cliches, specific sensory detail, some humor. it should end quietly, not with an ask. shes a composite so make up details",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "long literary creative writing with tight tone constraints"
+  },
+  {
+   "id": "d14-a08",
+   "site": "claude",
+   "text": "fix grammar pls: Our volunteers has worked tirelessly to insure every family recieve there holiday box on time, and we couldnt of done it without you're support.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-sentence grammar fix"
+  },
+  {
+   "id": "d14-a09",
+   "site": "claude",
+   "text": "our annual appeal has always been a printed letter + reply envelope, ~6,000 pieces, costs about $11k. a board member wants to go digital only to save money. our donors skew 65+, median gift $85, about 70% of appeal revenue comes back by mail. give me pros and cons and what youd recommend, maybe a hybrid?",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "typical pros/cons comparison with a recommendation"
+  },
+  {
+   "id": "d14-a10",
+   "site": "claude",
+   "text": "אני בונה תקציב לבקשת מענק לקרן (מקסימום 300 אלף ₪ לשנתיים). הדרישות: עלויות עקיפות עד 10% מהעלויות הישירות, מצ'ינג של 25% מסך הפרויקט שלפחות חציו במזומן (השאר שווה כסף), שכר לא יותר מ-60% מהישירות. יש לנו רכזת ב-75% משרה (עלות מעביד למשרה מלאה 16,500 לחודש), 4 מנחות כל אחת 3 שעות שבועיות ב-180 ₪ לשעה, 40 שבועות בשנה, חומרים בערך 25 אלף לשנה, הסעות 18 אלף לשנה. המשרד שלנו נתרם (שווה 3,000 לחודש). תבנה לי תקציב שעומד בכל הכללים ותגיד אם משהו לא מסתדר ומה לחתוך",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "budget with several interacting caps and match rules"
+  },
+  {
+   "id": "d14-g01",
+   "site": "gemini",
+   "text": "when is giving tuesday 2027",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "single date fact"
+  },
+  {
+   "id": "d14-g02",
+   "site": "gemini",
+   "text": "heres our gala numbers last 5 yrs, whats the trend and what should i tell the board? anything weird\n\nyear | attendees | tickets $ | sponsorships $ | auction $ | paddle raise $ | expenses $\n2022 | 210 | 31,500 | 48,000 | 22,400 | 39,000 | 41,200\n2023 | 260 | 41,600 | 55,000 | 27,900 | 46,500 | 52,800\n2024 | 245 | 39,200 | 62,500 | 19,300 | 58,000 | 57,100\n2025 | 230 | 36,800 | 71,000 | 15,600 | 61,200 | 63,900\n2026 | 198 | 33,660 | 74,000 | 12,100 | 52,400 | 66,300",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "small table analysis with trends and board takeaways"
+  },
+  {
+   "id": "d14-g03",
+   "site": "gemini",
+   "text": "help me build the volunteer schedule for our 2 day food drive (sat+sun, 8am-6pm). stations: intake (2 ppl at all times), sorting (4 ppl 9-5 both days), loading dock (3 ppl but only 10-2 sat and 12-4 sun), info table (1 person all day). 22 volunteers signed up. rules: shifts are 2 or 4 hours, nobody does more than 6 hrs/day, the 5 high schoolers need an adult on the same station and cant do loading dock, 3 people can only do sunday, Tom and Ana must not be on the same station, and each station needs at least one returning volunteer at all times (we have 8 returning). make the grid and tell me if its impossible anywhere",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "constraint scheduling with many rules and a feasibility check"
+  },
+  {
+   "id": "d14-g04",
+   "site": "gemini",
+   "text": "תכתוב הודעת וואטסאפ קצרה למתנדבים: מחר האירוע מתחיל ב-17:00, להגיע ב-16:15, חניה בכניסה האחורית, ללבוש את החולצה הכתומה",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short message with obvious content"
+  },
+  {
+   "id": "d14-g05",
+   "site": "gemini",
+   "text": "אני צריכה תוכנית לגיוס מתנדבים לשלושה חודשים הקרובים (ינואר-מרץ). אנחנו עמותה קטנה לחלוקת מזון בבאר שבע, יש לנו בערך 30 מתנדבים קבועים וצריך להגיע ל-60 לקראת פסח. תקציב כמעט אפס. תני לי תוכנית לפי שבועות עם ערוצים ומה למדוד",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "practical multi-week plan"
+  },
+  {
+   "id": "d14-g06",
+   "site": "gemini",
+   "text": "we ran a test on our donation page for 4 weeks, 3 versions. which one actually wins? is it significant or just noise? and if i want to test again how many visitors would i need to detect a 10% lift in avg revenue per visitor\n\nversion | visitors | donations | total $\nA (control, $50 default) | 4,212 | 168 | 13,440\nB ($75 default) | 4,180 | 151 | 15,855\nC ($75 default + monthly toggle on) | 4,301 | 139 | 14,317\n\nalso C got 41 monthly signups vs 12 for A and 15 for B, those are counted only as first month in total $",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "significance with 3 arms, missing variance, recurring value and power calculation"
+  },
+  {
+   "id": "d14-g07",
+   "site": "gemini",
+   "text": "תהפוך את זה לרשימת בולטים קצרה בשביל הניוזלטר:\n\nהחודש קרה אצלנו המון. פתחנו סניף חדש של מועדון הנוער בקריית גת, עם 35 נערים ונערות שכבר נרשמו. קיבלנו תרומה של מחשבים מחברת טק מקומית, 20 מחשבים ניידים שכבר נמצאים בשימוש בחוגי הרובוטיקה. בנוסף, המתנדבים שלנו צבעו את המקלט בשכונה ביום מעשים טובים, והילדים ציירו עליו ציור קיר. ואל תשכחו - ב-15 בינואר יש ערב הורים פתוח, כולם מוזמנים.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "plain text into bullets"
+  },
+  {
+   "id": "d14-g08",
+   "site": "gemini",
+   "text": "write me a cover letter for a Development Director job at a regional hospital foundation. me: 9 yrs in fundraising, last 4 as major gifts officer at a university, closed 3 seven-figure gifts, grew my portfolio from $2.1M to $5.8M, managed 2 staff. no hospital experience which im nervous about. they want someone to 'build a planned giving program from scratch'. i did some planned giving at the uni but not as lead",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "solid cover letter that handles a gap"
+  },
+  {
+   "id": "d14-g09",
+   "site": "gemini",
+   "text": "תורם רוצה לתת לעמותה דירה בחיפה (שווי בערך 1.8 מיליון) + מניות של חברה ציבורית בשווי 400 אלף, בתנאי שהוא ימשיך לגור בדירה עד מותו ושהכסף ילך רק למלגות על שם אשתו המנוחה. יש לנו סעיף 46 אבל אף פעם לא קיבלנו נדל\"ן. מה צריך לבדוק? מס רכישה/שבח, איך מחשבים את הזיכוי שלו, מה הסיכונים לנו (ארנונה, תיקונים, ועד בית), והאם כדאי להציע לו מבנה אחר. תן ניתוח מסודר",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "tax and legal analysis of a conditional real-estate and stock gift"
+  },
+  {
+   "id": "d14-g10",
+   "site": "gemini",
+   "text": "google sheets: i have a sheet 'Gifts' with columns A donor_id, B gift_date, C amount. i want a formula (or a couple helper columns) that gives me donor retention rate for 2026 = donors who gave in both 2025 and 2026 / donors who gave in 2025. no apps script pls",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "multi-part spreadsheet formula with unique counts across years"
+  },
+  {
+   "id": "d15-c01",
+   "site": "chatgpt",
+   "text": "what size wire for a 20 amp circuit",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "single code fact (12 AWG copper)"
+  },
+  {
+   "id": "d15-c02",
+   "site": "chatgpt",
+   "text": "תכתוב הודעה ללקוח שהעבודה מתעכבת בשבוע כי הספק לא הביא את הלוח, וגם שהמחיר עולה ב800 שקל בגלל השינוי בתכנון שהוא ביקש באמצע (הזזת הלוח למטבח). שיהיה מנומס אבל שלא ירגיש שאני מתנצל יותר מדי ושלא ינסה להתווכח על ה800",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "delicate customer message with bad news and a price increase"
+  },
+  {
+   "id": "d15-c03",
+   "site": "chatgpt",
+   "text": "running a 60a subpanel to a detached garage, about 165 ft one way, buried in pvc. 240v, figure maybe 40a steady when the welder and the heater both run. copper vs aluminum what size do i need to keep voltage drop under 3%, and is alum worth it cost wise at that length? also do i need 4 wire + ground rod at the garage. nec 2023",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step voltage drop and ampacity calc plus cost and code tradeoffs"
+  },
+  {
+   "id": "d15-c04",
+   "site": "chatgpt",
+   "text": "can u turn this into a short list of what the customer actually wants me to do\n\nHi Mike, so following up from when you were here last week, we've been thinking and my wife really wants the pendant lights over the island but we're not sure about 3 or 4, whatever you think looks better honestly. Also the outlet in the downstairs bathroom stopped working again, the one by the sink, I pressed the reset button but nothing happens. Oh and could you look at the doorbell, it buzzes but doesn't ring sometimes. We also talked about maybe adding an outlet in the garage for a freezer but that can wait until spring if it's expensive. And please send us a quote before you start anything this time!! Thanks, Dana",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "extract a to-do list from a short plain email"
+  },
+  {
+   "id": "d15-c05",
+   "site": "chatgpt",
+   "text": "write a python script that reads materials.csv (columns: item, qty, unit_cost), asks me for labor hours, then prints a quote: 20% markup on materials, $95/hr labor, 8.25% sales tax on materials only, subtotal/tax/total at the bottom. save it as a txt file named with the customer name and date. sample csv:\nitem,qty,unit_cost\n12/2 romex 250ft,2,118.50\nsingle pole 20a breaker,4,9.75\nold work box,10,1.85\ndecora outlet 20a,10,4.20",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "normal script with several parts"
+  },
+  {
+   "id": "d15-c06",
+   "site": "chatgpt",
+   "text": "צריך לסדר את השבוע הבא, יש לי 2 צוותים (אני+יוסי, מוחמד+עידו). עבודות:\n1. החלפת לוח בדירה ברמת גן - יום שלם, צריך ניתוק של חברת חשמל שאפשר רק בשלישי או חמישי\n2. תשתית חשמל לדירה חדשה בפ״ת - 3 ימים רצופים\n3. עמדת טעינה בהרצליה - חצי יום, הלקוח בבית רק אחרי 14:00\n4. תקלה במסעדה בת״א - חצי יום, רק בבוקר לפני 11\n5. בודק מוסמך בפ״ת לעבודה 2 - הבודק מגיע רק ברביעי, עבודה 2 חייבת להיות גמורה לפני\n6. גופי תאורה בווילה בכפ״ס - יום וחצי\nעידו לא עובד ביום שני. עובדים א-ה. מוחמד לא יכול לבד בהחלפת לוח, ומישהו מהצוות צריך להיות בפ״ת כשהבודק מגיע.\nתסדר לי לוח זמנים שעובד ותגיד אם משהו לא מסתדר",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "crew scheduling with many interacting constraints"
+  },
+  {
+   "id": "d15-c07",
+   "site": "chatgpt",
+   "text": "2.5 ממ״ר זה כמה AWG בערך?",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "simple unit conversion"
+  },
+  {
+   "id": "d15-c08",
+   "site": "chatgpt",
+   "text": "kitchen remodel, customer wants to know why im putting afci AND gfci on the counter circuits when the old ones didnt have any of that. explain the difference and what nec 2023 actually requires in a kitchen so i can explain it to them without sounding like im upselling",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "explain a concept well with code specifics for a customer"
+  },
+  {
+   "id": "d15-c09",
+   "site": "chatgpt",
+   "text": "this is from a GC for a 48k job, im in florida. what in here should i push back on before i sign, dont want to get burned\n\n7.2 Payment. Contractor shall pay Subcontractor within ten (10) days after Contractor receives payment from Owner for Subcontractor's Work. Receipt of payment from Owner is a condition precedent to Contractor's obligation to pay Subcontractor.\n7.4 Retainage. Ten percent (10%) of each progress payment shall be retained until final completion of the entire Project and acceptance by Owner.\n9.1 Indemnity. To the fullest extent permitted by law, Subcontractor shall defend, indemnify and hold harmless Contractor and Owner from any and all claims, damages, losses and expenses, including attorneys' fees, arising out of or related to the Work, regardless of whether caused in part by a party indemnified hereunder.\n11.3 Delays. Subcontractor shall be liable for liquidated damages of $750 per calendar day for any delay to the Project schedule, whether or not caused solely by Subcontractor. Subcontractor waives any claim for delay damages against Contractor.\n14.1 Changes. No extra work shall be paid unless authorized by Contractor's written change order signed prior to performing the work. Claims not submitted within three (3) days are waived.\n16.2 Disputes. Any dispute shall be resolved by binding arbitration in Contractor's home county, and Subcontractor shall continue performing the Work pending resolution.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review with state law angles that must not miss anything"
+  },
+  {
+   "id": "d15-c10",
+   "site": "chatgpt",
+   "text": "shorter pls and drop the part about the warranty",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "context-less follow-up edit"
+  },
+  {
+   "id": "d15-a01",
+   "site": "claude",
+   "text": "relay controller for a customers well pump, esp32. works perfect on the bench but on site it sometimes switches the pump on by itself or the esp reboots, maybe once a day, usually right when the pump starts. code:\n\n#define BTN 14\n#define RELAY 26\nint pumpOn = 0;\nunsigned long lastPress = 0;\n\nvoid IRAM_ATTR onButton() {\n  if (millis() - lastPress > 200) {\n    pumpOn = !pumpOn;\n    digitalWrite(RELAY, pumpOn);\n    Serial.println(pumpOn ? \"ON\" : \"OFF\");\n    lastPress = millis();\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(RELAY, OUTPUT);\n  pinMode(BTN, INPUT);\n  attachInterrupt(BTN, onButton, CHANGE);\n}\n\nvoid loop() {\n  if (pumpOn && analogRead(34) < 300) {  // dry run sensor\n    pumpOn = 0;\n    digitalWrite(RELAY, LOW);\n  }\n  delay(50);\n}\n\nbutton is on a 3m wire to the panel door. whats going on",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent bug mixing ISR misuse, floating input and EMI"
+  },
+  {
+   "id": "d15-a02",
+   "site": "claude",
+   "text": "on a gfci receptacle whats the difference between line and load",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "common definition"
+  },
+  {
+   "id": "d15-a03",
+   "site": "claude",
+   "text": "תכתוב לי קורות חיים בעברית. אני חשמלאי ראשי, 12 שנה בתחום, 7 שנים עצמאי עם עסק קטן של 3 עובדים. עשיתי הרבה לוחות, תאורה, עמדות טעינה, וקצת פיקוד ובקרה במפעל קרטון. רוצה לעבור לשכיר, להגיש לתפקיד חשמלאי אחזקה במפעל מזון בצפון. יש לי קורס PLC בסיסי ואישור עבודה בגובה. תדגיש מה שרלוונטי לאחזקה ולא רק התקנות",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "solid targeted CV"
+  },
+  {
+   "id": "d15-a04",
+   "site": "claude",
+   "text": "customer wants an EV charger and is swapping gas furnace for a heat pump. existing 100A service, 2400 sq ft house. want to know if 100A is enough or we upgrade to 200A. using nec 220.83 (existing dwelling). current loads:\n- electric range 12kW\n- dryer 5.5kW\n- water heater 4.5kW (electric)\n- dishwasher 1.2kW\n- disposal 0.9kW\n- microwave 1.5kW\n- 2 small appliance circuits + laundry circuit\n- central AC 3.5 ton (gets removed when heat pump goes in)\nadding:\n- heat pump 4 ton, nameplate MCA 28A @240, plus 10kW backup strips\n- EV charger 48A continuous\nwalk me through the calc and tell me if load management on the charger would let us keep 100A",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step code load calculation with a decision"
+  },
+  {
+   "id": "d15-a05",
+   "site": "claude",
+   "text": "turn my notes into a proper scope of work + quote for the customer, keep my prices\n\nnotes 12/27 - Levy house, 14 Oak Rd\n- main panel 100A FPE stab-lok, needs to go. replace w 200A siemens 40 space. 2400 incl permit\n- meter base also old, utility wants new one - 450\n- move panel? no, same spot\n- 6 x dual function AFCI/GFCI bkrs bedrooms/kitchen - 65 ea\n- whole home surge protector - 280 installed\n- they asked abt EV charger in garage, 60A circuit ~40ft, 6awg, nema 14-50 or hardwire tbd - 950\n- grounding: no ground rod found, add 2 rods + bond water line - 320\n- drywall patching around panel NOT us, tell them\n- outage ~6hrs, coordinate w utility, prob mid jan\n- 50% deposit, rest on final inspection",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "turn notes into a professional quote keeping every detail"
+  },
+  {
+   "id": "d15-a06",
+   "site": "claude",
+   "text": "איך אומרים באנגלית מפסק פחת ומאמ״ת",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "two-term translation"
+  },
+  {
+   "id": "d15-a07",
+   "site": "claude",
+   "text": "i want to build my own app for my electrical business instead of paying 300/mo for jobber. need: customers + jobs, quotes that turn into invoices, techs use phones on site with no signal in basements so it has to work offline and sync later, photos of panels attached to jobs, scheduling calendar, stripe payments. me and 4 techs. im ok-ish with javascript. what architecture/stack would you pick, how do you handle sync conflicts when two guys edit the same job offline, and honestly is this even worth it vs paying",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "system design with offline sync tradeoffs and a build-vs-buy call"
+  },
+  {
+   "id": "d15-a08",
+   "site": "claude",
+   "text": "postgres. tables: customers(id, name, phone), jobs(id, customer_id, address, completed_at), invoices(id, job_id, amount, issued_at, paid_at). need a query listing every customer with invoices unpaid for more than 60 days, total owed, number of unpaid invoices and the oldest one's date, sorted by total owed desc",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "SQL query with joins, filters and aggregation"
+  },
+  {
+   "id": "d15-a09",
+   "site": "claude",
+   "text": "תכתוב הודעת וואטסאפ קצרה ללקוח שאני מאחר ב20 דק בגלל פקק באיילון",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short message with obvious content"
+  },
+  {
+   "id": "d15-a10",
+   "site": "claude",
+   "text": "אני עוסק מורשה, עובד לבד, מחזור של בערך 480 אלף בשנה. יש יותר עבודה ממה שאני מספיק ואני מוותר על 2-3 עבודות בשבוע. מתלבט בין:\nא. להעסיק חשמלאי שכיר - מבקש 14,000 ברוטו, צריך עוד רכב (ליסינג 3,200 לחודש) וכלים בערך 15 אלף פעם אחת\nב. קבלן משנה עצמאי שגובה 550 ליום + מע״מ\nג. להישאר לבד ולהעלות מחירים ב15%\nעבודה ממוצעת שאני מוותר עליה שווה בערך 1,800 ש״ח, מתוכם חומרים 35%. תחשב לי מה יוצא בכל אפשרות כולל עלות מעסיק אמיתית (ביטוח לאומי, פנסיה, פיצויים, חופשה, מחלה), מה קורה בחודשים חלשים כמו אוגוסט, ומה היית ממליץ",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "business decision with many interacting numbers and Israeli employer costs"
+  },
+  {
+   "id": "d15-g01",
+   "site": "gemini",
+   "text": "is 14 gauge ok on a 20 amp breaker if its just lights",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "single code fact"
+  },
+  {
+   "id": "d15-g02",
+   "site": "gemini",
+   "text": "יש לי שוליה חדש, תסביר לו בפשטות מה זה חשמל תלת פאזי, למה יש 400V בין פאזות ו230V מול האפס, ומה ההבדל בין חיבור כוכב למשולש במנוע ומתי משתמשים בכל אחד. בלי יותר מדי נוסחאות אבל שיבין באמת",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "explain a technical concept clearly for a beginner"
+  },
+  {
+   "id": "d15-g03",
+   "site": "gemini",
+   "text": "balancing a 3 phase panel in a small restaurant. single phase 230v loads in amps:\nwalk-in cooler 11.5\nreach-in fridge 4.2\nreach-in fridge 4.2\ndishwasher 16\nice machine 7.8\nlighting front 6.5\nlighting kitchen 5.1\npos + office 3.4\nhood fans 8.7\nwater heater 13\ncoffee machine 9.6\ndining outlets 4.0\nac unit 1 14.3\nac unit 2 14.3\nhow do i split them across L1 L2 L3 so the phases are as even as possible (dont put both ACs on the same phase), and roughly whats the neutral current with your split",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "constrained partition optimization plus unbalanced neutral phasor math"
+  },
+  {
+   "id": "d15-g04",
+   "site": "gemini",
+   "text": "תתרגם לעברית בשביל העובד שלי, הוא לא מבין אנגלית טוב\n\nCORRECTION NOTICE - Electrical Rough-In\n1. Box fill exceeded at kitchen island j-box. Use larger box or reduce conductors.\n2. NM cable not secured within 12 in. of boxes in bedroom 2 and hallway.\n3. Missing nail plates where cables pass through studs less than 1-1/4 in. from edge (bathroom wall).\n4. Bonding jumper missing at water heater.\n5. Smoke alarms must be interconnected; provide 3-wire to all units.\nRe-inspection required before cover. Call to schedule.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "plain translation of a short notice"
+  },
+  {
+   "id": "d15-g05",
+   "site": "gemini",
+   "text": "help me reply to this google review. want to be professional, not defensive, but its not totally true - the extra charge was because they asked us to add 3 recessed lights while we were there and agreed to the price on the phone. the dust part is fair tho\n\n★☆☆☆☆ Very disappointed. They quoted $650 to replace breakers in our panel and the bill came to $1,140. The tech was friendly but nobody explained the extra charges until the invoice showed up. Also left drywall dust all over the hallway. Would not use again.",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "delicate public reply balancing correction and apology"
+  },
+  {
+   "id": "d15-g06",
+   "site": "gemini",
+   "text": "texas, residential remodel, homeowner (not a GC, i contracted direct) owes me the last 30% = $8,700. finished nov 14, final inspection passed nov 20, they say theres flicker in the dining room lights and wont pay till its fixed. i went back dec 3, its their smart dimmers they bought themselves, not my work. its their homestead. what are my options and deadlines - lien, small claims, demand letter? what order should i do things in and what can i lose if i miss a step",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "legal strategy with state-specific homestead lien rules and deadlines"
+  },
+  {
+   "id": "d15-g07",
+   "site": "gemini",
+   "text": "4500 watt water heater at 240v how many amps",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-step calculation"
+  },
+  {
+   "id": "d15-g08",
+   "site": "gemini",
+   "text": "taking my journeyman exam in 8 weeks (texas, nec 2023, open book). can do about 10 hrs a week, mostly evenings + saturday morning. im weak on load calcs and motors, ok on the rest. make me a week by week study plan",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "study plan with a few personal constraints"
+  },
+  {
+   "id": "d15-g09",
+   "site": "gemini",
+   "text": "לקוח בבית פרטי רוצה מערכת סולארית עם אגירה. חיבור 3X25A, צריכה שנתית בערך 9,500 קוט״ש, גג רעפים פונה דרום-מערב, מקום לבערך 22 פאנלים של 450W. הוא רוצה גיבוי בהפסקת חשמל ל8 שעות לצרכנים קריטיים: מקרר, מקפיא, ראוטר, תאורה, משאבת מים 1.1 קוט״ו, ומזגן אחד 1.5 כ״ס בקיץ. תעזור לי לתכנן: גודל מערכת, איזה ממיר (היברידי תלת פאזי?), כמה קוט״ש סוללות, איך מפרידים את הצרכנים הקריטיים בלוח, ומה המגבלות של חברת החשמל על גודל מערכת בחיבור כזה",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "system design with sizing math, backup loads and grid rules"
+  },
+  {
+   "id": "d15-g10",
+   "site": "gemini",
+   "text": "need an email to a GC who's 47 days late on my progress invoice ($12,400, net 30 per our contract). already asked twice by phone. want it firm, say i may have to pause work on the second floor and will send a notice of intent to lien if not paid in 10 days, but i still want to keep working with them on future jobs",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "firm but relationship-preserving payment email"
+  },
+  {
+   "id": "d16-c01",
+   "site": "chatgpt",
+   "text": "whats the diff between VaR and expected shortfall? short answer pls, its for a junior on my team",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "standard definition, short answer"
+  },
+  {
+   "id": "d16-c02",
+   "site": "chatgpt",
+   "text": "שאלה מהירה (אולי לא כ״כ מהירה): יש לי תיק של 3 הלוואות, PD של 2% לכל אחת, וקורלציית ברירות מחדל (default correlation, כלומר הקורלציה בין האינדיקטורים של הדיפולט) של 0.3 לכל זוג. מה ההסתברות שלפחות 2 מתוך 3 נכשלות? ומה ההסתברות שכולן נכשלות? תראה את החישוב, ואם חסר מידע תגיד מה חסר ותן טווח",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step probability, joint distribution underdetermined by pairwise correlation, needs bounds"
+  },
+  {
+   "id": "d16-c03",
+   "site": "chatgpt",
+   "text": "need a pandas func: input df of daily returns (cols = desks, DatetimeIndex), output df with rolling 250d historical VaR 99% and ES 99% per desk. losses positive. handle NaNs (some desks launched mid year) - only compute once there are 250 obs. vectorized if possible, no python loops over dates",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "normal function with a few parts (rolling quantile, ES, NaN handling)"
+  },
+  {
+   "id": "d16-c04",
+   "site": "chatgpt",
+   "text": "תתרגם לאנגלית לדוח לרגולטור: ״המודל עבר תיקוף פנימי ונמצא תקין, למעט מגבלה הנובעת מהיעדר נתוני הפסד לתקופה שלפני 2015. מגבלה זו טופלה באמצעות מקדם שמרנות.״",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "plain two-sentence translation"
+  },
+  {
+   "id": "d16-c05",
+   "site": "chatgpt",
+   "text": "our MC credit loss sim gives a lower 99.9% loss maybe 1 in 10 runs (like 15-20% lower), only when n_workers > 1. same seed every time. single thread always gives the same number. what's going on??\n\nclass LossSim:\n    def __init__(self, pd, ead, lgd, rho, n_paths, n_workers=4, seed=42):\n        self.pd, self.ead, self.lgd, self.rho = pd, ead, lgd, rho\n        self.thresholds = norm.ppf(pd)\n        self.n_paths = n_paths\n        self.n_workers = n_workers\n        self.losses = np.zeros(n_paths)\n        self.pos = 0\n        self.seed = seed\n\n    def _run_chunk(self, chunk_id, n):\n        rng = np.random.default_rng(self.seed + chunk_id)\n        z = rng.standard_normal(n)\n        eps = rng.standard_normal((n, len(self.pd)))\n        x = np.sqrt(self.rho) * z[:, None] + np.sqrt(1 - self.rho) * eps\n        defaults = x < self.thresholds\n        chunk_losses = (defaults * self.ead * self.lgd).sum(axis=1)\n        start = self.pos\n        self.pos += n\n        self.losses[start:start + n] = chunk_losses\n\n    def run(self, chunk=50_000):\n        n_chunks = self.n_paths // chunk\n        with ThreadPoolExecutor(self.n_workers) as ex:\n            futs = [ex.submit(self._run_chunk, i, chunk) for i in range(n_chunks)]\n            for f in futs:\n                f.result()\n        return np.quantile(self.losses, 0.999)",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent race condition on shared counter plus leftover zero paths"
+  },
+  {
+   "id": "d16-c06",
+   "site": "chatgpt",
+   "text": "help me write an email to the model validation head (Dana). they raised a 'high' finding on our LGD model saying the downturn adjustment isn't justified. i think its a medium at most, we did document the downturn period choice in section 4.3, they just missed it. i dont want to sound defensive, she's senior to my boss. ask to downgrade or at least meet to discuss",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "polite but delicate pushback email to a senior person"
+  },
+  {
+   "id": "d16-c07",
+   "site": "chatgpt",
+   "text": "excel: daily vol is in B2, formula for annualized vol (252 days)",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line formula"
+  },
+  {
+   "id": "d16-c08",
+   "site": "chatgpt",
+   "text": "Designing an intraday market risk engine for our trading book (~40k positions, mostly rates + FX options, some exotics priced via MC that take 2-3 min each). Desk wants VaR and sensitivities refreshed every 5 min, risk wants full-reval historical VaR EOD (500 scenarios). Budget is limited: on-prem grid of 200 cores, maybe some cloud burst. Propose an architecture: what to do with the exotics (proxies? sensitivity-based approx? caching?), data flow, and how to keep intraday and EOD numbers consistent so we don't get 'why does EOD differ from 5pm intraday' every day. tradeoffs pls",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "system architecture with compute budget and consistency tradeoffs"
+  },
+  {
+   "id": "d16-c09",
+   "site": "chatgpt",
+   "text": "תסביר לי את ההבדל בין FRTB SA ל-IMA בצורה שאני יכול להעביר להנהלה, כולל למה בנקים בכלל טורחים עם IMA אם זה כ״כ יקר. בלי נוסחאות, 5-6 נקודות",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "explaining a regulatory concept well for a non-technical audience"
+  },
+  {
+   "id": "d16-c10",
+   "site": "chatgpt",
+   "text": "shorter pls. 3 bullets max",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "context-less follow-up"
+  },
+  {
+   "id": "d16-a01",
+   "site": "claude",
+   "text": "Need a rigorous proof that Expected Shortfall is subadditive (continuous loss distributions is fine, but if you can do the general case with the tail-quantile definition even better). Then give a concrete counterexample where VaR fails subadditivity: two independent bonds, each 4% default prob, loss 100 if default else 0, at the 95% level. Show the numbers.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "rigorous proof plus worked counterexample"
+  },
+  {
+   "id": "d16-a02",
+   "site": "claude",
+   "text": "Dear Mr. Levi,\n\nFollowing the onsite review conducted between 14 and 25 September 2026, the Supervision Department wishes to communicate the following findings regarding the Bank's IRRBB framework.\n\n1. The behavioural model for non-maturity deposits assumes an average repricing maturity of 4.2 years for retail current accounts, close to the 5-year cap for the core portion. The Bank has not demonstrated that the stable portion estimate (78%) is supported by data covering a full rate cycle. The Bank shall submit a revised calibration, including a sensitivity analysis to the stable portion, no later than 31 March 2027.\n2. The prepayment model for fixed-rate mortgages has not been back-tested since 2023. A back-test report shall be presented to the Board Risk Committee by 28 February 2027.\n3. The ΔEVE outlier test is computed on the six standard shock scenarios; however, the Bank applies a 0% floor to post-shock rates rather than the prescribed rate-dependent floor. The Bank shall recompute ΔEVE for Q4 2026 under the correct floor and report the result by 15 February 2027.\n4. Governance: changes to IRRBB models were approved by the ALM desk head without independent validation. Going forward, all material changes require prior validation sign-off.\n\nThe Bank is requested to submit an action plan addressing all findings within 30 days of the date of this letter.\n\nSincerely,\nHead of Market Risk Supervision\n\n---\nsummarize this for my boss as a table: finding, what we need to do, deadline, likely owner (ALM / validation / risk). letter is dated 7 Dec 2026",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "summary that must catch every deadline incl. derived action-plan date"
+  },
+  {
+   "id": "d16-a03",
+   "site": "claude",
+   "text": "מה זה backtesting ל-VaR, במשפט-שניים",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short definition"
+  },
+  {
+   "id": "d16-a04",
+   "site": "claude",
+   "text": "תעבור על הסעיף הזה מה-CSA שהצד השני שלח (אנחנו Party B). תגיד לי כל דבר שפוגע בנו או לא סטנדרטי לעומת ISDA 2016 VM CSA, ומה לבקש לשנות. אסור לפספס כלום, זה הולך לחתימה ביום ראשון\n\nParagraph 11\n(b)(i) Threshold: Party A: zero; Party B: zero, provided that upon the occurrence of a Rating Downgrade Event with respect to Party B, Party A may by notice require Party B to Transfer an Independent Amount equal to 5% of the aggregate Notional Amount of all outstanding Transactions.\n(ii) Minimum Transfer Amount: Party A: EUR 500,000; Party B: EUR 50,000.\n(iii) Rounding: the Delivery Amount will be rounded up and the Return Amount rounded down to the nearest integral multiple of EUR 10,000.\n(c) Valuation Agent: Party A, in all circumstances.\n(d) Eligible Credit Support: cash in EUR and USD; for Party B only, also EUR-denominated government bonds rated at least AA- by S&P, valuation percentage 98%. Party A may, in its sole discretion, amend the list of Eligible Credit Support by notice.\n(e) Interest Rate: €STR minus 0.10%, provided that if the Interest Rate is negative, the Interest Amount shall be payable by the Transferor.\n(f) Resolution Time: 1:00 p.m. Local Time on the Local Business Day following the date on which notice of the dispute is given.\n(g) Transfer Timing: Party B shall make any Transfer on the same Local Business Day as the Valuation Date provided the demand is received by 4:00 p.m.; Party A, on the second Local Business Day following the demand.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review that must not miss any one-sided term"
+  },
+  {
+   "id": "d16-a05",
+   "site": "claude",
+   "text": "tables (postgres):\ntrades(trade_id, cpty_id, netting_set_id, mtm_ils, notional_ils, product, maturity_date, is_active)\ncollateral(netting_set_id, as_of_date, collateral_ils, haircut)\ncounterparties(cpty_id, name, rating, sector)\n\nneed a query: for as_of_date = '2026-12-24', per counterparty: net exposure = sum over its netting sets of max(sum(mtm) - collateral*(1-haircut), 0), only active trades. then top 10 counterparties by net exposure with name, rating, sector, # trades. netting sets with no collateral row = 0 collateral",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "SQL with a few parts: two-level aggregation, outer join, ranking"
+  },
+  {
+   "id": "d16-a06",
+   "site": "claude",
+   "text": "regex to validate an ISIN (2 letters, 9 alnum, 1 digit). just the regex, python",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line regex"
+  },
+  {
+   "id": "d16-a07",
+   "site": "claude",
+   "text": "Vasicek short rate: dr = a(b - r)dt + sigma dW.\n1) derive the zero coupon bond price P(t,T) (affine form, show A and B)\n2) with a=0.15, b=0.04, sigma=0.012, r0=0.035 compute the 5y ZCB price and its yield\n3) compute the 'duration' wrt r0 (i.e. -dP/dr / P) and explain why it's way below 5 and what that means for our IRRBB numbers where we use parallel-shift duration",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "derivation plus multi-step numeric calculation and interpretation"
+  },
+  {
+   "id": "d16-a08",
+   "site": "claude",
+   "text": "I'm presenting Q4 IRRBB results to ALCO in 2 weeks. ΔEVE under parallel up +200 is -11.8% of Tier 1 (limit 15%, was -9.1% in Q3), NII sensitivity +4% under up. Main driver is the new 10y fixed mortgage campaign. Give me a slide outline, 7-8 slides, title + 3 bullets each + what chart to put. Audience is CFO, CRO, treasurer - not quants",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "structured presentation outline using given numbers"
+  },
+  {
+   "id": "d16-a09",
+   "site": "claude",
+   "text": "make this more formal for the annual model risk report, keep it about the same length:\n\nso basically the PD model is doing ok, the AR dropped a bit in 2026 (from 0.71 to 0.66) mostly cause of the new SME segment which we didnt have much data on. we think its fine for now but we'll recalibrate in Q2 once we have a full year of SME defaults. no need to panic.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "simple tone rewrite of a short paragraph"
+  },
+  {
+   "id": "d16-a10",
+   "site": "claude",
+   "text": "צריך עזרה בהחלטה. יש לנו 4 יחידות עסקיות וההנהלה רוצה להקצות להן הון לשנה הבאה. סה״כ הון זמין להקצאה: 2.4 מיליארד ש״ח.\n- קמעונאות: RAROC צפוי 14%, מינימום 600 מ׳, מקסימום 1.0 מיליארד\n- עסקי: RAROC 11%, מינימום 500 מ׳, אין תקרה\n- שוקי הון: RAROC 18% אבל על כל 100 מ׳ מעל 300 מ׳ ה-RAROC השולי יורד ב-2 נק׳ אחוז\n- משכנתאות: RAROC 9%, מינימום 400 מ׳ (רגולטורי), מקסימום 900 מ׳\nאילוצים נוספים: הדירקטוריון לא רוצה שיותר מ-35% מההון ילך ליחידה אחת, ושוקי הון + עסקי ביחד לא יותר מ-1.1 מיליארד (תיאבון סיכון). מה ההקצאה שממקסמת את התשואה הכוללת? ומה ה-RAROC הממוצע המשוקלל? תסביר איך הגעת",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "constrained optimization with declining marginal returns and interacting limits"
+  },
+  {
+   "id": "d16-g01",
+   "site": "gemini",
+   "text": "z score for 99.9% one tailed",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "single fact"
+  },
+  {
+   "id": "d16-g02",
+   "site": "gemini",
+   "text": "תכתוב לי סקריפט פייתון שקורא csv עם עמודות date, var_99, hypothetical_pnl (250 ימים אחרונים), סופר חריגות (הפסד גדול מה-VaR), מחזיר את האזור לפי באזל (ירוק/צהוב/אדום) ואת ה-plus factor, ומצייר גרף של ה-PnL מול מינוס VaR עם החריגות מסומנות באדום. לשמור png",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "script with several parts and a lookup table to get right"
+  },
+  {
+   "id": "d16-g03",
+   "site": "gemini",
+   "text": "low default portfolio, need conservative PDs per grade using Pluto & Tasche (most prudent estimation), 90% confidence. assume independence first, then if you can redo with one-factor asset corr 0.12 over 5 years with year-to-year corr 0.3. data:\n\ngrade | obligors | defaults (5y total)\nA | 120 | 0\nB | 85 | 0\nC | 40 | 1\n\nPDs must be monotone A<B<C obviously. show the calc for each grade",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step statistical estimation with cumulative grade logic"
+  },
+  {
+   "id": "d16-g04",
+   "site": "gemini",
+   "text": "תנסח לי מייל קצר לצוות: הישיבה על תוצאות הבקטסטינג זזה מיום שלישי ליום חמישי 10:00, אותו חדר. מי שלא יכול שיעדכן אותי",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short email with obvious content"
+  },
+  {
+   "id": "d16-g05",
+   "site": "gemini",
+   "text": "our behavioral scorecard (logistic, 11 vars) Gini dropped OOT. numbers:\n\nsample | period | n | bad rate | Gini\ndev | 2021-2023 | 84,210 | 2.1% | 0.62\nOOT | 2024 H1 | 15,904 | 2.9% | 0.51\nOOT | 2024 H2 | 16,377 | 3.4% | 0.47\n\nPSI total score dev vs 2024H2: 0.21\ntop var PSI: utilization_ratio 0.34, months_since_last_delinq 0.08\n\nwhat are the likely causes and what should i check next, in order? we need to decide recalibrate vs redevelop",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "standard model-monitoring diagnosis from a small table"
+  },
+  {
+   "id": "d16-g06",
+   "site": "gemini",
+   "text": "risk ops loaded a stressed corr matrix for 3 risk factors and cholesky blows up:\nrho12 = 0.9, rho13 = 0.8, rho23 = -0.3\n1) prove it's not PSD\n2) if i keep rho12 and rho13 fixed, what's the valid range for rho23? whats the closest valid value to -0.3\n3) compare to just doing Higham nearest correlation - roughly what would it change, and which approach would you defend to validation",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "linear algebra proof, bound derivation and method tradeoff"
+  },
+  {
+   "id": "d16-g07",
+   "site": "gemini",
+   "text": "35 bps in decimal? and 4.8% annual rate -> equivalent monthly compounded rate",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "two one-step conversions"
+  },
+  {
+   "id": "d16-g08",
+   "site": "gemini",
+   "text": "rewrite these CV bullets for a quant researcher role at a hedge fund (buy side), im coming from bank risk. make them sound less 'compliance' and more impact/modeling. keep it honest\n- Responsible for maintenance of market risk VaR model and regulatory reporting\n- Participated in FRTB implementation project\n- Developed python tools for model monitoring\n- Performed backtesting and P&L attribution analysis\n- Presented results to model risk committee",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "solid CV rewrite targeted at a different audience"
+  },
+  {
+   "id": "d16-g09",
+   "site": "gemini",
+   "text": "צריך להריץ PLA test ל-desk של אופציות FX לפני ההגשה. יש לי רק 12 ימים לדוגמה (יודע שצריך 250, זה רק לבדוק שהשיטה נכונה). תחשב Spearman ו-KS בין HPL ל-RTPL ותגיד באיזה אזור זה היה לפי FRTB:\n\nday | HPL | RTPL\n1 | 1.20 | 1.05\n2 | -0.85 | -0.90\n3 | 0.30 | 0.42\n4 | -2.10 | -1.75\n5 | 0.65 | 0.70\n6 | -0.40 | -0.15\n7 | 1.85 | 1.60\n8 | -1.30 | -1.42\n9 | 0.05 | -0.10\n10 | 2.40 | 2.05\n11 | -0.95 | -0.60\n12 | 0.10 | 0.25\n(מיליוני ש״ח)",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "by-hand rank correlation and KS statistic, error-prone multi-step numbers"
+  },
+  {
+   "id": "d16-g10",
+   "site": "gemini",
+   "text": "תבנה לי תכנית עבודה ל-6 שבועות לתיקוף מחדש של מודל ה-LGD למשכנתאות. אנחנו 2 אנשים, אחד מהם בחצי משרה בשבועיים הראשונים. צריך לכלול: סקירת תיעוד, שחזור המודל, בדיקות ביצועים, downturn, benchmarking, ודוח סופי לוועדה. תחלק לשבועות עם deliverables",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "work plan with simple capacity constraint"
+  },
+  {
+   "id": "d17-c01",
+   "site": "chatgpt",
+   "text": "do us citizens need a visa for japan if its just 10 days tourism? client asking",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "single well-known visa fact"
+  },
+  {
+   "id": "d17-c02",
+   "site": "chatgpt",
+   "text": "תתרגם לאיטלקית בבקשה, זה לשלוח למסעדה: שלום, אנחנו קבוצה של 12 אנשים מישראל, נגיע ביום שלישי ה14 בשעה 20:00. שניים מהקבוצה צמחונים ואחד עם אלרגיה לאגוזים. תודה, דנה",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short plain-text translation"
+  },
+  {
+   "id": "d17-c03",
+   "site": "chatgpt",
+   "text": "need to answer this client, they're furious. want to apologize, explain the hotel switch was the hotel's overbooking not us, offer 150 eur credit for next trip (not cash refund). keep it warm not corporate\n\n---\nSubject: Absolutely unacceptable\n\nHi,\nWe just got back from the Amalfi package (booking AM-2291) and I have to say I am shocked. We paid for 4 nights at Hotel Marincanto with sea view and when we arrived at 11pm they told us we were moved to some place in Praiano 20 min away. Nobody from your office answered the emergency number until the morning. The replacement room faced a parking lot. We lost half a day sorting this out and paid 90 euro in taxis. I booked with you specifically because you promised personal service.\nI expect a full refund of the hotel portion.\nRegards,\nMiriam Kessler",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "delicate complaint reply that refuses a refund yet keeps the client"
+  },
+  {
+   "id": "d17-c04",
+   "site": "chatgpt",
+   "text": "pricing a 7 day portugal group tour, help me get the per person price. costs:\n- hotel: 6 nights, 95 eur per double room/night, single room 80\n- bus with driver: 3,400 eur flat for the week\n- local guide: 220 eur/day x 7\n- entrances+tastings: 68 eur pp\n- dinners: 5 x 32 eur pp\n- tour leader room is free from hotel (1 free single per 15 paying) but i still pay the leader's flight 310\nassume 20 paying pax, 16 in doubles 4 in singles. i want 22% margin on selling price (not markup). give price pp in double and the single supplement, then tell me what happens to margin if only 14 sign up (free room rule then doesn't apply) and what min group size keeps at least 15% margin at the same price",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step costing with margin vs markup, threshold rule and break-even search"
+  },
+  {
+   "id": "d17-c05",
+   "site": "chatgpt",
+   "text": "im new at the agency. can you explain the difference between selling a 'package' vs 'linked travel arrangements' under the EU package travel directive, and why my boss keeps saying we must not book the flight and hotel in the same session for some clients? simple examples pls",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "explaining a regulatory concept clearly with examples"
+  },
+  {
+   "id": "d17-c06",
+   "site": "chatgpt",
+   "text": "תבני לי מסלול ל5 ימים בכרתים, משפחה עם ילדים בני 6 ו9, בלי רכב שכור (רק אוטובוסים/מוניות/סיורים מאורגנים), בסיס בחאניה. אמצע יולי אז חם, לא יותר משעה נסיעה ביום ושיהיה יום אחד של חוף בלבד",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "standard family trip plan with a few soft constraints"
+  },
+  {
+   "id": "d17-c07",
+   "site": "chatgpt",
+   "text": "need help with guide rota for next week, cant make it work\n\nguides: Avi (english, spanish), Noa (english, french), Karim (english, arabic, can drive the minibus), Lior (english, german)\ngroups:\n- Madrid group (spanish) sun-wed, needs guide every day\n- Lyon group (french) mon-thu\n- Munich group (german) tue-fri\n- Jordan VIP (arabic) wed-sat, needs minibus driver too or a guide that drives\n- 2 english day tours fri and sat\nrules: nobody works more than 5 days in a row, everyone needs fri or sat off (one of them), Noa can't work tuesday, a group should keep the same guide all days if possible. is it possible? if not whats the least bad option",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "constraint scheduling with conflicts that need careful search"
+  },
+  {
+   "id": "d17-c08",
+   "site": "chatgpt",
+   "text": "when is the last day i can cancel without paying anything? check in is march 18\n\nCancellation policy: Reservations may be cancelled free of charge up to 14 days prior to arrival. Cancellations made between 13 and 7 days prior to arrival will incur a charge of 50% of the total stay. Cancellations made less than 7 days prior to arrival or no-shows will be charged 100% of the total stay. All times refer to local hotel time (CET). Non-refundable rates are excluded from this policy.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "read one rule from a short paste and subtract days"
+  },
+  {
+   "id": "d17-c09",
+   "site": "chatgpt",
+   "text": "write a python script that reads bookings.csv (columns: booking_id, client, destination, depart_date, return_date, price, currency) and outputs: revenue per destination per month converted to ILS using a rates dict i'll fill in, plus a list of clients who have two bookings with overlapping dates (probably mistakes). pandas is fine",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "normal data script with a few parts"
+  },
+  {
+   "id": "d17-c10",
+   "site": "chatgpt",
+   "text": "תעבור לי על הסעיף הזה מהחוזה עם המלון בכרתים לפני שאני חותמת. אני מוכרת בערך 60-70% מהאלוטמנט בדרך כלל. מה הסיכונים, מה חסר, ומה לבקש לשנות\n\n7. אלוטמנט ושחרור\n7.1 המלון יעמיד לרשות הסוכן 20 חדרים זוגיים בכל לילה בתקופה 01.05–31.10.\n7.2 הסוכן רשאי לשחרר חדרים ללא חיוב עד 21 יום לפני מועד ההגעה. חדרים שלא שוחררו במועד יחויבו במלואם.\n7.3 בחודשים יולי–אוגוסט מועד השחרור יהיה 45 יום.\n7.4 במקרה שהסוכן ניצל פחות מ-75% מהאלוטמנט בעונה, רשאי המלון להפחית את האלוטמנט לעונה הבאה ו/או לגבות פיצוי בגובה 10% מערך החדרים שלא נוצלו.\n7.5 המלון רשאי לשנות את המחירים בהודעה של 30 יום מראש.\n7.6 במקרה של overbooking המלון יעביר את אורחי הסוכן למלון בדרגה דומה או גבוהה יותר ויישא בעלות ההעברה.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review against the user's own numbers that must not miss risks"
+  },
+  {
+   "id": "d17-a01",
+   "site": "claude",
+   "text": "מה ההבדל בין ויזת שנגן לויזה לאומית (D)? לקוח עם דרכון הודי רוצה ללמוד חצי שנה בגרמניה",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "basic visa definition with an obvious application"
+  },
+  {
+   "id": "d17-a02",
+   "site": "claude",
+   "text": "can you rewrite my CV profile + experience bullets for a senior tour leader role at a river cruise company (Viking, AmaWaterways type). make it sound less like a list of duties. here's what i have:\n\nPROFILE\nTour guide with 9 years experience. Licensed guide in Israel. Speak Hebrew, English, Russian.\n\nEXPERIENCE\nFreelance tour guide 2017-now\n- guiding groups in Jerusalem, Galilee, Dead Sea\n- groups of 10-45 people\n- handled problems with hotels and buses\n- did some VIP private tours\nTour leader, Gal Tours 2021-2024\n- led groups to Italy, Portugal, Georgia\n- responsible for the group abroad\n- took care of a medical emergency in Tbilisi\n- got good feedback",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "solid targeted CV rewrite"
+  },
+  {
+   "id": "d17-a03",
+   "site": "claude",
+   "text": "we have a bug where sometimes two customers get the last seat on the same tour departure. happens maybe once a month, usually when a promo email goes out. cant reproduce locally. code:\n\n```js\napp.post('/api/book', async (req, res) => {\n  const { departureId, seats, customerId } = req.body;\n  const dep = await db.query(\n    'SELECT capacity, booked FROM departures WHERE id = $1',\n    [departureId]\n  );\n  const { capacity, booked } = dep.rows[0];\n  if (booked + seats > capacity) {\n    return res.status(409).json({ error: 'sold out' });\n  }\n  await db.query('BEGIN');\n  await db.query(\n    'INSERT INTO bookings (departure_id, customer_id, seats) VALUES ($1,$2,$3)',\n    [departureId, customerId, seats]\n  );\n  await db.query(\n    'UPDATE departures SET booked = $1 WHERE id = $2',\n    [booked + seats, departureId]\n  );\n  await db.query('COMMIT');\n  res.json({ ok: true });\n});\n```\n\ndb is a pg Pool btw. whats wrong and how do i fix it properly",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent race condition plus transaction on a pool, needs a proper locking fix"
+  },
+  {
+   "id": "d17-a04",
+   "site": "claude",
+   "text": "shorter pls and drop the bit about tipping",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "context-less follow-up edit"
+  },
+  {
+   "id": "d17-a05",
+   "site": "claude",
+   "text": "צריך לכתוב מייל לחברת ההסעות באיטליה (באנגלית). האוטובוס איחר שעתיים לאיסוף מהשדה ביום רביעי, הקבוצה חיכתה בחום, ושילמנו 180 יורו על מונית לשני אנשים מבוגרים. אני רוצה החזר על המונית והנחה על הנסיעה הבאה אבל לא לשרוף את הקשר, הם בדרך כלל ממש טובים ויש לנו איתם עוד 6 קבוצות העונה",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "polite but firm supplier email balancing claim and relationship"
+  },
+  {
+   "id": "d17-a06",
+   "site": "claude",
+   "text": "designing the backend for our small agency's booking site. we resell hotels from 3 suppliers (one REST api with 2 req/sec limit, one SOAP that's slow ~4s, one that only sends us a nightly CSV) plus our own allotments. prices come in EUR/USD/GBP, we sell in ILS. problem: customers see a price, then at checkout the supplier price changed or room is gone. we're 3 devs, postgres, no kafka. how should i structure availability caching, price locking at checkout, and reconciliation with the nightly file? want tradeoffs not just one answer",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "system design with several interacting tradeoffs"
+  },
+  {
+   "id": "d17-a07",
+   "site": "claude",
+   "text": "translate to spanish for the welcome sign at the airport: Welcome to Israel! Look for the guide with the orange flag. Your bus is waiting at Gate 3.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "three plain sentences to translate"
+  },
+  {
+   "id": "d17-a08",
+   "site": "claude",
+   "text": "the client changed things like 5 times in this thread, give me just the final confirmed details i need to book (dates, pax, rooms, flights, extras)\n\n---\nFrom: Daniel Ross\nMar 2: Hi, we'd like Japan for 2 adults + 2 kids (8, 11), Apr 3-17, Tokyo/Kyoto/Osaka. one family room.\n\nFrom: us\nMar 3: Great, sent options. Family rooms in Kyoto are hard, may need 2 connecting rooms.\n\nFrom: Daniel Ross\nMar 5: Connecting rooms ok in Kyoto only. Also my mother (72) might join.\n\nFrom: Daniel Ross\nMar 9: Mom is in. She needs her own room everywhere, ground floor or elevator. Can we shift to Apr 5-19? school changed.\n\nFrom: us\nMar 10: Apr 5-19 works, but the Ghibli Museum tickets we discussed are only available Apr 6 or Apr 18.\n\nFrom: Daniel Ross\nMar 11: Apr 18 for Ghibli. Drop Osaka, add 2 nights Hakone instead. Flights from TLV via Istanbul are fine, not via Dubai.\n\nFrom: Daniel Ross\nMar 14: Sorry, final change - we'll fly back from Osaka after all (KIX), so keep 1 night Osaka at the end. Hakone stays.",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "summary that must track superseded changes and catch the Ghibli/Osaka clash"
+  },
+  {
+   "id": "d17-a09",
+   "site": "claude",
+   "text": "כתוב לי טקסט למדריך קולי לסיור לילי בעיר העתיקה בירושלים, בערך 1200-1500 מילים, 6 תחנות (שער יפו, המצודה, הקרדו, החומה הרחבה, הכותל, שער ציון). שיהיה ספרותי ואווירתי, עם קול של מספר אחד, שכבות היסטוריות שמתחלפות בכל תחנה, ומשפט חוזר שמחבר בין התחנות. לא ויקיפדיה, שירגישו את הלילה",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "long literary creative writing in Hebrew"
+  },
+  {
+   "id": "d17-a10",
+   "site": "claude",
+   "text": "client situation, need to know who owes what. package we sold: TLV-FCO-NAP flights (one booking, ITA, connection in Rome) + 5 nights Naples hotel + transfer. TLV-FCO left 4h40 late, missed the FCO-NAP connection, airline rebooked them next morning. arrived NAP 17h late. missed: 1st hotel night (paid, non refundable), the transfer, and a pompeii tour they booked themselves separately online. they had to buy their own hotel in rome (130 eur) + dinner. 2 pax. they want everything refunded + compensation. what is the airline liable for under EU261 (distance?), what are WE liable for as organiser under the package directive, what about the pompeii tour, and what should i offer them now vs claim from the airline",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "layered liability across two regimes with distances, amounts and a separate booking"
+  },
+  {
+   "id": "d17-g01",
+   "site": "gemini",
+   "text": "best months to go to patagonia for hiking? torres del paine mostly",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "common travel fact"
+  },
+  {
+   "id": "d17-g02",
+   "site": "gemini",
+   "text": "כמה שעות טיסה ישירה מתל אביב לבנגקוק בערך? ומה הפרש השעות",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "two simple facts"
+  },
+  {
+   "id": "d17-g03",
+   "site": "gemini",
+   "text": "client couple doing 2 weeks italy by train: rome, florence, cinque terre, venice, maybe lake como. is a eurail pass worth it or just buy trenitalia/italo tickets ahead? give pros/cons and a rough cost comparison, they're flexible on dates but hate planning",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "typical pros/cons comparison with rough numbers"
+  },
+  {
+   "id": "d17-g04",
+   "site": "gemini",
+   "text": "overbooking question for our day tours. bus has 48 seats. historically about 9% of booked people no-show, independently. if i sell 52 tickets whats the probability more than 48 show up? and whats the max number of tickets i can sell keeping that prob under 3%? also if each bumped person costs me 120 eur compensation and each ticket is 85, what number of tickets maximizes expected profit",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "binomial tail sums and expected-value optimization"
+  },
+  {
+   "id": "d17-g05",
+   "site": "gemini",
+   "text": "תכתוב לי שאילתת SQL (postgres). יש טבלה clients (id, full_name, email) וטבלה bookings (id, client_id, destination, depart_date, total_price, status). אני רוצה את כל הלקוחות שנסעו יותר מפעמיים ב-2025 (רק status='completed'), כמה הוציאו סה\"כ, ומה היעד האחרון שלהם. ממוין לפי ההוצאה",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "SQL with aggregation, filter and a latest-row lookup"
+  },
+  {
+   "id": "d17-g06",
+   "site": "gemini",
+   "text": "משפחה של 4, הורים עם דרכון ישראלי בלבד, הבת הגדולה (17) עם דרכון ישראלי ופולני, הבן (12) עם דרכון ישראלי שפג תוקפו בעוד 5 חודשים. רוצים בפסח (מ-1.4 עד 20.4) וייטנאם, קמבודיה ולאוס, עם עצירה של יומיים בדובאי בדרך חזרה. אין טיסות ישירות לוייטנאם. תעשה לי סדר: איזה ויזות צריך לכל אחד ובאיזה סדר להוציא, מה עם הדרכון של הבן (חידוש בזמן?), באיזה דרכון כדאי לבת להשתמש בכל גבול, ואיזה מסלול טיסות הגיוני מבחינת ויזות כניסה חד/רב פעמיות",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "many interacting visa, passport-validity and routing constraints"
+  },
+  {
+   "id": "d17-g07",
+   "site": "gemini",
+   "text": "make this friendlier and shorter for an instagram post, add a few emojis\n\nOur Galilee Day Tour departs from Tel Aviv at 07:00 and includes visits to Capernaum, the Mount of Beatitudes, and a boat ride on the Sea of Galilee. Lunch is served at a local restaurant in Tiberias. The tour returns to Tel Aviv at approximately 19:00. Price per person: 120 USD. Children under 12: 90 USD. Booking is required at least 48 hours in advance.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "simple rewrite of a short plain text"
+  },
+  {
+   "id": "d17-g08",
+   "site": "gemini",
+   "text": "here are our avg review scores per tour by month (out of 5). which tours are slipping and is there anything that stands out? i have to present to the owner monday\n\ntour | jul | aug | sep | oct | nov\njerusalem old city | 4.8 | 4.7 | 4.8 | 4.7 | 4.8\nmasada sunrise | 4.6 | 4.2 | 4.1 | 4.5 | 4.6\ngalilee day | 4.5 | 4.5 | 4.4 | 4.0 | 3.8\ntel aviv food tour | 4.9 | 4.9 | 4.6 | 4.5 | 4.3\npetra 2 days | 4.4 | 4.5 | 4.4 | 4.6 | 4.5\neilat snorkel | 4.7 | 4.6 | 4.6 | 3.9 | 4.4\n\nnotes: galilee changed bus company in sept. food tour lead guide left end of aug. masada new pickup time in aug (3:30 instead of 4:00).",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "small table analysis linking trends to the notes"
+  },
+  {
+   "id": "d17-g09",
+   "site": "gemini",
+   "text": "יש לי שיר פרידה קטן שאני שר בסוף כל טיול עם הקבוצות, תתרגם לאנגלית אבל שיישאר בחרוז ובאותו מקצב כדי שאוכל לשיר אותו על אותה מנגינה:\n\nעלינו בבוקר עם עיניים עייפות\nירדנו בערב עם לב מלא נופים\nאת הדרך עשינו יחד בצעדים קטנים\nועכשיו נשארו לנו רק זיכרונות יפים\n\nאז תודה על הצחוק ועל השאלות\nעל הסבלנות באוטובוס בעליות\nואם תחזרו אלינו, אני מבטיח\nאת הנוף הכי יפה עוד לא ראינו, זה בטוח",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "singable translation keeping rhyme and meter"
+  },
+  {
+   "id": "d17-g10",
+   "site": "gemini",
+   "text": "write a short whatsapp msg to the group: pickup tomorrow 7:30 at hotel lobby, bring passports (we cross to jordan), water and a hat. breakfast boxes will be on the bus",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short message with obvious content"
+  },
+  {
+   "id": "d18-c01",
+   "site": "chatgpt",
+   "text": "quick q - in our quarterly budget report whats the difference between 'encumbered' and 'expended'? my director keeps using both",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "two standard public-finance definitions"
+  },
+  {
+   "id": "d18-c02",
+   "site": "chatgpt",
+   "text": "צריך לנסח הודעה לתושבי שכונת נווה שאנן שהעבודות על קו הביוב ברח' הגפן מתעכבות שוב בחודשיים (זה כבר העיכוב השלישי). שיהיה מתנצל אבל בלי להודות באשמה של העירייה כי יש מחלוקת משפטית עם הקבלן, להסביר מה הסדרי החניה בינתיים ושיש מוקד 106. לא ארוך מדי",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "delicate public apology that must avoid admitting fault, several required parts"
+  },
+  {
+   "id": "d18-c03",
+   "site": "chatgpt",
+   "text": "evaluating bids for the park lighting tender. scoring: price 50%, technical 35%, past experience 15%. price score = lowest bid / this bid * 100. technical has a min threshold of 70 to qualify.\nA: 2,340,000 tech 82 exp 90\nB: 1,980,000 tech 68 exp 95\nC: 2,105,000 tech 75 exp 70\nD: 2,410,000 tech 91 exp 60\nwho wins? also B's lawyer says the threshold should be applied to the weighted total not the raw tech score, would that change the result? and if B is out does the price score get recalculated with C as lowest or stay based on B? show both ways",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step weighted scoring with disqualification rules and two recalculation scenarios"
+  },
+  {
+   "id": "d18-c04",
+   "site": "chatgpt",
+   "text": "excel formula to sum column F only where column B says Parks & Rec",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line SUMIF"
+  },
+  {
+   "id": "d18-c05",
+   "site": "chatgpt",
+   "text": "can u summarize what this resident actually wants and draft a reply. we CANT promise the speed bump, that goes to the traffic committee in march. but the sign and tree we can do\n\nSubject: AGAIN cars speeding on Linden Ave\nTo whom it may concern,\nThis is my fourth email since August about the speeding on Linden Ave between 3rd and Maple. Nobody has answered me except an automatic reply with a ticket number (#22-41873). Last Tuesday a car going easily 50 mph nearly hit my son and his friend at the crosswalk by the bus stop. The 'Slow Children' sign is bent and half covered by the neighbor's tree. I am asking for three things: a speed bump or speed table, the sign fixed and the tree trimmed, and someone from the city to actually call me back. I have collected 23 signatures from neighbors. If I don't hear back by the end of the month I will be at the January council meeting with all of them and the local news.\nKaren Whitfield\n418 Linden Ave\n(555) 014-2290",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "delicate reply to an angry resident that must not over-promise"
+  },
+  {
+   "id": "d18-c06",
+   "site": "chatgpt",
+   "text": "תתרגם לערבית בבקשה, זה לשלט בכניסה לגן הציבורי:\nהגן פתוח בין השעות 06:00-22:00. אסור להכניס כלבים ללא רצועה. נא לשמור על הניקיון.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short plain-text translation"
+  },
+  {
+   "id": "d18-c07",
+   "site": "chatgpt",
+   "text": "council wants to close a $1.8M gap in FY27. options:\n- raise property tax rate. currently 6.42 mills on $1.94B assessed value. state caps annual levy growth at 3.5% over last year's levy unless 2/3 of council votes for it (7 members, 4 reliable yes votes). last year's levy was $12.1M\n- raise water fees. water revenue $12.6M but fees can only cover cost of service and we're at 97% of cost now\n- cut library hours from 44 to 36/wk, saves $420k but we lose a $180k state grant if we go under 40 hrs/wk\nwhats the max we can get from the tax without the 2/3 vote, and what combo closes the gap with the least pain? is it even possible without the supermajority? show the math",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "money decision with interacting caps, thresholds and a feasibility check"
+  },
+  {
+   "id": "d18-c08",
+   "site": "chatgpt",
+   "text": "need a postgres query. table complaints(id, neighborhood, category, opened_at, closed_at, reopened bool). avg days to close per neighborhood per month for 2026, only closed ones, exclude reopened, only categories 'roads' and 'lighting'. sort worst avg first",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "SQL query with several filters, grouping and date math"
+  },
+  {
+   "id": "d18-c09",
+   "site": "chatgpt",
+   "text": "our bulky waste pickup booking - every couple of weeks a truck shows up to a zone with 9 or 10 pickups when capacity is 8. cant reproduce it locally at all. prod runs on 4 gunicorn workers + postgres. whats going on and how do i fix it properly\n\n@app.post('/book')\ndef book_slot(req: BookingReq):\n    slot = db.query(Slot).filter(Slot.date == req.date, Slot.zone == req.zone).first()\n    if slot.booked_count >= slot.capacity:\n        raise HTTPException(409, 'slot full')\n    booking = Booking(resident_id=req.resident_id, slot_id=slot.id)\n    db.add(booking)\n    slot.booked_count += 1\n    db.commit()\n    send_sms(req.phone, f'Your pickup is confirmed for {slot.date}')\n    return {'ok': True}",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent race condition across workers needing a correct locking fix"
+  },
+  {
+   "id": "d18-c10",
+   "site": "chatgpt",
+   "text": "צריך לשבץ 5 ועדות (כספים, תכנון ובנייה, חינוך, איכות סביבה, מכרזים) בשבוע של 10-14 בינואר (א'-ה'). כל ועדה שעתיים, יש רק חדר ישיבות אחד, 09:00-17:00.\nראש העיר חייב להיות בכספים ובתכנון ובנייה, והוא לא זמין ביום ב' בבוקר וביום ד' כל היום.\nסגנית ראש העיר יו״ר חינוך ואיכות סביבה ולא עובדת בימי ה'.\nועדת מכרזים חייבת להיות לפחות יומיים אחרי כספים.\nהיועמ״ש חייב להיות במכרזים ובתכנון ובנייה ונמצא אצלנו רק בימי ג' וה'.\nעדיף לא לשים שתי ועדות באותו יום אם אפשר. תן לוח",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "scheduling with many interacting constraints"
+  },
+  {
+   "id": "d18-a01",
+   "site": "claude",
+   "text": "write a 1 page policy memo to the city manager on whether we should designate mandatory e-scooter parking corridors downtown vs keep free-floating. include options, pros/cons, rough cost considerations and a recommendation. we got 140 sidewalk-blocking complaints last quarter, up from 85",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "standard policy memo with options and a recommendation"
+  },
+  {
+   "id": "d18-a02",
+   "site": "claude",
+   "text": "our nightly sync from the 311 vendor api misses some requests, like 5-15 a week, never the same ones, and when i rerun it for that day they show up fine. vendor says their api is fine. job starts 02:00 and takes ~40 min. what am i missing?\n\ndef sync_requests():\n    since = load_checkpoint()\n    page = 1\n    while True:\n        r = requests.get(f'{API}/requests', params={\n            'updated_after': since.isoformat(),\n            'sort': 'updated_at',\n            'page': page,\n            'per_page': 200}, timeout=30)\n        items = r.json()['items']\n        if not items:\n            break\n        for item in items:\n            upsert(item)\n        page += 1\n    save_checkpoint(datetime.utcnow())",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent data loss from paging over changing data and a late checkpoint"
+  },
+  {
+   "id": "d18-a03",
+   "site": "claude",
+   "text": "מה זה תב״ר בעצם ומה ההבדל בינו לבין התקציב הרגיל? אני חדשה בגזברות וכולם זורקים את המילה הזאת",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "common municipal-finance definition"
+  },
+  {
+   "id": "d18-a04",
+   "site": "claude",
+   "text": "can you rewrite this for the residents FAQ page in plain english? every rule has to stay in, nothing can get lost\n\nSection 14.3.2. Any person, firm or corporation desiring to place, maintain or operate tables, chairs, umbrellas, planters or other appurtenances within the public right-of-way adjacent to a food service establishment shall first obtain a Sidewalk Cafe Permit from the Department of Public Works, which permit shall be renewed annually on or before March 31 and shall be subject to revocation upon fifteen (15) days' written notice in the event that the permittee fails to maintain a minimum unobstructed pedestrian clearance of not less than five (5) feet, measured perpendicular to the curb line, or otherwise fails to comply with the conditions set forth herein, provided, however, that in cases where the Director determines that a condition constitutes an imminent hazard to public safety, the permit may be suspended immediately without prior notice, and the permittee shall remove all such appurtenances within twenty-four (24) hours of verbal or written notification thereof. Permit fees shall be assessed per square foot of occupied right-of-way at the rate established by resolution of the City Council, and no refund shall be issued for any period of suspension or revocation.",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "plain-language rewrite that must keep every condition"
+  },
+  {
+   "id": "d18-a05",
+   "site": "claude",
+   "text": "we're replacing our 15 yr old complaints system. needs: intake by web, whatsapp, phone call center and walk-ins. hebrew arabic russian english. auto routing to 14 departments. link to our GIS layer so every complaint gets a location and nearby duplicates get merged. SLA tracking per category. residents get status updates by sms. data has to stay in israel (privacy regs, some complaints include medical / welfare info). budget is tight and IT is 3 people. propose an architecture, what to buy vs build, and where the risks are",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "system architecture with many tradeoffs and constraints"
+  },
+  {
+   "id": "d18-a06",
+   "site": "claude",
+   "text": "write a short email to Dana from procurement asking to move our thursday 2pm meeting about the janitorial RFP to friday same time",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short email with obvious content"
+  },
+  {
+   "id": "d18-a07",
+   "site": "claude",
+   "text": "תכתוב לי מכתב מקדים למכרז פנימי לתפקיד רכזת רכש והתקשרויות. אני 6 שנים במחלקת הנדסה כמזכירה בכירה, ניהלתי את המעקב אחרי הזמנות מול ספקים במרכבה, הייתי בצוות שהכין את מכרז התאורה ב-2025, ויש לי תעודה בניהול רכש מ-2024. שיהיה רציני אבל לא יבש",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "solid cover letter from given background"
+  },
+  {
+   "id": "d18-a08",
+   "site": "claude",
+   "text": "הגזבר ביקש קיצוץ של 4.2 מיליון ₪ בתקציב 2027. המצב (במיליונים):\nחינוך 38 - מתוכם 29 שכר שאי אפשר לגעת בו, השאר תוכניות העשרה. קיצוץ של יותר מ-15% בהעשרה מאבד השתתפות של משרד החינוך בגובה 60% מהסכום שקוצץ\nרווחה 21 - מימון תואם 75/25, כל שקל שאנחנו מקצצים מאבד 3 שקלים מהמשרד\nתרבות ופנאי 9.5 - בלי מימון תואם, אבל 2.1 התחייבויות חוזיות לאירועים\nתברואה 17 - חוזה פינוי אשפה 12 קבוע עד 2028\nשפ״ע וגינון 8\nמנהלה 11 - מתוכם 7 שכר\nראש העיר לא רוצה לגעת ברווחה בכלל ושאף מחלקה לא תקוצץ ביותר מ-12% מהחלק הגמיש שלה. איך מחלקים? תראה חישוב ותגיד אם זה בכלל אפשרי, ואם לא מה האפשרות הכי פחות גרועה",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "budget allocation with interacting constraints and a feasibility check"
+  },
+  {
+   "id": "d18-a09",
+   "site": "claude",
+   "text": "make this 3 short bullets for the residents newsletter, skip the procedural stuff\n\nParks Advisory Board - Dec 17 2026 minutes (draft)\nPresent: R. Osei (chair), M. Feld, T. Nakamura, J. Brandt. Absent: L. Moreau.\n1. Call to order 6:04pm.\n2. Minutes of Nov 19 approved, 4-0.\n3. Riverside dog park: staff reported fencing contractor delayed due to steel prices, new completion est. late April. Board asked staff to post update on website.\n4. Community garden plots: 61 applications for 38 plots. Lottery to be held Jan 22 at the main library, open to public.\n5. Skate park lighting: board voted 3-1 to recommend council fund LED retrofit ($84,500) in FY27 CIP. Brandt opposed citing operating hours concerns.\n6. Public comment: two residents asked about restroom hours at Elm Park; staff to follow up.\n7. Adjourned 7:12pm.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "summarizing short plain minutes"
+  },
+  {
+   "id": "d18-a10",
+   "site": "claude",
+   "text": "python: i have permits.csv with columns permit_id, type, submitted_date, status. statutory deadline is 30 business days for 'building' and 10 for 'signage', weekends here are fri-sat, and holidays i'll put in a list. print the ones still status=pending that are past deadline with how many business days overdue",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "normal script with business-day logic and a few parts"
+  },
+  {
+   "id": "d18-g01",
+   "site": "gemini",
+   "text": "what does quorum mean for a city council, is it half the members or half plus one",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "basic definition"
+  },
+  {
+   "id": "d18-g02",
+   "site": "gemini",
+   "text": "תכתוב לי פסקה לוועדת כספים שמסבירה את השינויים העיקריים בהכנסות 2027 לעומת 2026, עם אחוזים, ומה כדאי שחברי הוועדה ישאלו. במיליוני ₪:\n\nסעיף | ביצוע 2025 | תקציב 2026 | הצעה 2027\nארנונה | 142.3 | 148.0 | 153.6\nהשתתפות משרד החינוך | 61.8 | 63.5 | 59.2\nהשתתפות משרד הרווחה | 18.4 | 19.1 | 19.9\nאגרות והיטלים | 22.7 | 25.0 | 18.3\nמענקים מיוחדים | 4.1 | 0 | 6.5\nסה״כ הכנסות | 249.3 | 255.6 | 257.5",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "table analysis that must catch the specific drops and compute percentages"
+  },
+  {
+   "id": "d18-g03",
+   "site": "gemini",
+   "text": "we randomly audit 4 of our 30 active vendors every quarter (no repeats within a quarter, but each quarter is a fresh draw). 3 vendors are flagged high risk. whats the prob at least one high risk vendor gets audited in a given quarter? and over the whole year whats the prob that ALL 3 of them get audited at least once? the auditor claims its over 50%, is that right",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step probability with dependence inside each draw"
+  },
+  {
+   "id": "d18-g04",
+   "site": "gemini",
+   "text": "2.3 acres in square meters?",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "unit conversion"
+  },
+  {
+   "id": "d18-g05",
+   "site": "gemini",
+   "text": "city of ~85k, our waste collection contract ends in 2028. a council member wants to look at bringing it in house. give me a pros/cons comparison in-house vs contracted, what drives the cost, and what data i should pull before the committee meeting",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "typical pros/cons comparison with practical prep list"
+  },
+  {
+   "id": "d18-g06",
+   "site": "gemini",
+   "text": "legal is out till jan 6 and council votes on this on the 4th. go through these clauses from the solid waste contract draft and flag everything thats bad for the city, how bad, and what we should push back with. dont miss anything\n\n9. Term and Termination. 9.1 This Agreement shall commence on February 1, 2027 and continue for an initial term of five (5) years, and shall thereafter automatically renew for successive three (3) year periods unless either party provides written notice of non-renewal no less than eighteen (18) months prior to the end of the then-current term.\n9.2 The City may terminate this Agreement for convenience upon one hundred eighty (180) days' written notice, provided that the City shall pay Contractor a termination fee equal to the unamortized value of Contractor's equipment plus twenty-five percent (25%) of the projected revenue for the remainder of the then-current term.\n10. Compensation. 10.1 Monthly fees shall be adjusted on each anniversary date by the greater of (a) the change in CPI-U or (b) four percent (4%).\n10.2 Contractor may impose a fuel surcharge at its discretion when diesel prices exceed $3.50/gallon.\n11. Indemnification. 11.1 Contractor shall indemnify the City against third-party claims to the extent caused by Contractor's gross negligence or willful misconduct.\n11.2 The City shall indemnify, defend and hold harmless Contractor from any and all claims arising out of or related to the services, including claims arising from Contractor's negligence.\n12. Limitation of Liability. In no event shall Contractor's aggregate liability exceed the fees paid in the preceding three (3) months.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review that must not miss any one-sided term"
+  },
+  {
+   "id": "d18-g07",
+   "site": "gemini",
+   "text": "תתקן לי שגיעות כתיב ופיסוק, בלי לשנות את התוכן:\nלתושבים שלום, ביום שלשי הקרוב 5.1 תתקיים עבודות אחזקה ברשת המים ברחובות הדקל והתמר, בין השעות 8:00 ל14:00 . יתכנו הפסקות מים . אנו מתנצלים על אי הנוחות ומודים לכם על הסבלנות",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "proofreading a short notice"
+  },
+  {
+   "id": "d18-g08",
+   "site": "gemini",
+   "text": "תכין לי תוכנית עבודה ל-6 שבועות לשיתוף ציבור לפני תכנון הפארק החדש ברמות. צריך מפגש פתוח, סקר אונליין, פנייה לבתי הספר בשכונה, והגעה גם לתושבים דוברי רוסית ואמהרית. מי עושה מה ומתי, תקציב בערך 35 אלף ₪",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "multi-part plan with timeline and budget"
+  },
+  {
+   "id": "d18-g09",
+   "site": "gemini",
+   "text": "זה הבית הראשון של ההמנון העירוני. צריך גרסה באנגלית לטקס עם המשלחת מהעיר התאומה, שאפשר יהיה לשיר באותה מנגינה - כלומר אותו מספר הברות בכל שורה ואותה חריזה. לא תרגום מילולי\n\nעירי על גבעות החול\nבין הים לבין ההר\nבכל רחוב עולה קול\nשל ילדים ששרים על מחר\nפה סבא נטע גן\nפה אמא פתחה חנות\nוהעיר, כמו אז וכאן,\nפורחת בכל העונות",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "singable translation keeping syllable count and rhyme"
+  },
+  {
+   "id": "d18-g10",
+   "site": "gemini",
+   "text": "ok now 5 more like that but shorter",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "context-less follow-up"
+  },
+  {
+   "id": "d19-c01",
+   "site": "chatgpt",
+   "text": "whats the difference between em dash and en dash and which one do i use for interrupted dialogue",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "standard punctuation fact"
+  },
+  {
+   "id": "d19-c02",
+   "site": "chatgpt",
+   "text": "איך אומרים באנגלית 'שבירת הקיר הרביעי'? יש מונח מקובל או שמתרגמים מילולית",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one known term"
+  },
+  {
+   "id": "d19-c03",
+   "site": "chatgpt",
+   "text": "can u tighten this query? its 410 words and agents want ~250-300. keep the voice pls\n\nDear Ms. Okafor,\n\nI am seeking representation for THE SALT ARCHIVIST, a 92,000-word upmarket novel with a speculative edge, which I believe will appeal to readers of Station Eleven and The Memory Police.\n\nIn the drowned coastal city of Velm, memories are distilled into salt and stored in the municipal archive. Ines Barrow has catalogued other people's grief for eleven years, and she is very good at not feeling it. Then a jar arrives labeled with her own name, dated a summer she doesn't remember, and sealed with her dead mother's thumbprint.\n\nIf Ines opens it, she breaks the one law the Archive was built on: no one may taste their own salt. If she doesn't, she will spend the rest of her life wondering why her mother chose to make her forget. As the tide rises higher every winter and the city council votes to move the Archive inland, Ines has only weeks before the jar is shipped away with everything else, and the new director, a charming man who seems to know far too much about her family, is watching her every move.\n\nWith the help of a disgraced salt-diver named Cass and her estranged brother Teo, Ines must decide whether some truths are worth the cost of remembering, and whether the version of herself she has built is one she can live without.\n\nTHE SALT ARCHIVIST is a standalone with series potential. I am a high school English teacher in Portland, and my short fiction has appeared in Kenyon Review Online and Catapult. This is my first novel.\n\nThank you for your time and consideration.\n\nWarmly,\nDana Reyes",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "cutting a query by a third while keeping voice and hook needs real editing skill"
+  },
+  {
+   "id": "d19-c04",
+   "site": "chatgpt",
+   "text": "ok i have a plot hole and my brain is fried. mystery novel. victim dies between 9:40 and 10:20pm (coroner). the killer is Halvorsen. Halvorsen has to be seen by 2 witnesses at the pub in Brenhurst at 9:30 and again at 10:45. Brenhurst to the victims house is 22 min by car, 50 min on foot. Halvorsen doesnt drive (lost license, the detective uses this later). last bus leaves brenhurst 9:52 and arrives near the house 10:09, no bus back after 10. the detective has to break the alibi in ch 30 using only clues ive already planted: a bike in the shed with a flat tire, a pub receipt timestamped 10:38, and the landlady saying the back door 'sticks'. is there a timeline that actually works and is fair to the reader? if not tell me the smallest change",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "timeline puzzle with many interacting constraints, easy to get subtly wrong"
+  },
+  {
+   "id": "d19-c05",
+   "site": "chatgpt",
+   "text": "אני מעבירה סדנת כתיבה לבני נוער (כיתות ט-י), 4 מפגשים של שעה וחצי. הנושא: סיפור קצר מהרעיון ועד טיוטה ראשונה. תבנה לי תוכנית לכל מפגש עם תרגיל פתיחה, חלק עיוני קצר, תרגיל כתיבה ומשימה לבית",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "structured teaching plan, no deep reasoning"
+  },
+  {
+   "id": "d19-c06",
+   "site": "chatgpt",
+   "text": "write me a literary short story, around 2500 words. a widowed piano tuner in 1970s Lisbon tunes the same out of tune piano every week for a woman who never plays it. close third, present tense, only 'said' as a dialogue tag, the reason she never plays should be implied never stated. quiet ending not a twist. i want to use it as a model text for my advanced class so it needs to actually be good",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "long literary fiction with craft constraints"
+  },
+  {
+   "id": "d19-c07",
+   "site": "chatgpt",
+   "text": "list of dialogue tags to use instead of said that dont sound cringe lol",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "simple word list"
+  },
+  {
+   "id": "d19-c08",
+   "site": "chatgpt",
+   "text": "one of my students (14) sent this as the opening of their story. i want feedback thats honest but wont crush them, 3 strengths 3 things to work on, specific to the text\n\nIt was a dark and stormy night and Lily was scared. She was very very scared because the power went out and her parents were not home. Suddenly she heard a noise. It was a creaking noise coming from upstairs. 'Who's there?' she said scaredly. Nobody answered. Lily grabbed her phone and turned on the flashlight, her hands were shaking like leaves in the wind. She walked up the stairs slowly, one step at a time, her heart pounding like a drum. At the top of the stairs the hallway was pitch black except for a thin line of light under her little brother Sam's door, which was weird because Sam was at Grandma's. She reached for the handle.",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "tactful, text-specific teaching feedback"
+  },
+  {
+   "id": "d19-c09",
+   "site": "chatgpt",
+   "text": "צריך לתרגם את השיר הזה לעברית בשביל אנתולוגיה. חשוב לי לשמור על החריזה ABAB ועל המשקל בערך, לא תרגום מילולי\n\nThe kettle sings before the house is awake,\nmy mother's hands already in the flour;\nshe kneads the dark as if for someone's sake\nwho will not come, at this or any hour.\n\nI used to think the bread was meant for me.\nI ate it warm and never asked her why\nshe set two plates, and poured the second tea,\nand watched it cool, and did not say goodbye.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "poetry translation keeping rhyme and meter"
+  },
+  {
+   "id": "d19-c10",
+   "site": "chatgpt",
+   "text": "whats a normal word count for a debut adult fantasy novel these days",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "common publishing fact"
+  },
+  {
+   "id": "d19-a01",
+   "site": "claude",
+   "text": "line edit this pls, its from ch 3. i overuse 'just' and 'that' and my sentences all start the same. keep my voice, dont make it fancier\n\nMara just stood there for a moment. She knew that she should go inside but she couldn't make herself move. She looked at the house. The paint was peeling off the shutters and the porch sagged in the middle like it was tired. She remembered that her father used to sit on that porch every evening with a glass of iced tea that he never finished. She thought about the last time she had seen him there. She had been seventeen and angry and she had just slammed the screen door so hard that the glass cracked. She didn't look back. She just got in Jonah's car and told him to drive. Now the screen door was gone. Someone had taken it off its hinges and leaned it against the side of the house, and she could see that the crack was still there, running across the glass like a river on a map.",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "line edit that must keep voice"
+  },
+  {
+   "id": "d19-a02",
+   "site": "claude",
+   "text": "here are the rules for the magic system in my fantasy series. beta readers keep saying it 'feels exploitable' but cant say why. find every contradiction or loophole a smart reader (or a smart villain) would find, and for each suggest the smallest fix that doesnt break books 1-2 which are already out\n\n1. Binding: a binder can tie any two objects they have touched within the last day. Bound objects share heat.\n2. A binding lasts until the binder sleeps.\n3. Heat cannot be created, only moved. Binding a cold object to a hot one cools the hot one.\n4. A binder can hold at most as many bindings as their age in years divided by ten.\n5. Living things cannot be bound, but anything that was once alive can.\n6. Iron cannot be bound and blocks bindings passing through it.\n7. Breaking a binding early returns all transferred heat to where it came from.\n8. Binders who never sleep go mad within a week.\n9. Children under 10 cannot bind.\n10. In book 2, Teodor binds a man's iron sword to a brazier and the sword grows red hot.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "exhaustive logical consistency check with constrained fixes"
+  },
+  {
+   "id": "d19-a03",
+   "site": "claude",
+   "text": "מה ההבדל בין מספר יודע-כל לגוף שלישי מוגבל? בקצרה",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short definition"
+  },
+  {
+   "id": "d19-a04",
+   "site": "claude",
+   "text": "small press offered me a contract for my novel. no agent. can you go through these clauses and tell me what i'm actually giving away and what's standard / not standard? i don't want to miss anything bad\n\n4. GRANT OF RIGHTS. The Author grants the Publisher the exclusive right to publish the Work in all formats now known or hereafter devised, throughout the world, in all languages, for the full term of copyright and any renewals.\n\n7. SUBSIDIARY RIGHTS. Publisher shall control film, television, audio, translation and merchandising rights. Proceeds from such rights shall be divided 50% to Author and 50% to Publisher.\n\n11. OPTION. Author grants Publisher the first option on Author's next two works of fiction. Publisher shall have 180 days from receipt of a complete manuscript to exercise the option. Author shall not submit such works elsewhere until the option has lapsed.\n\n14. OUT OF PRINT. The Work shall be considered in print so long as it is available for sale in any edition, including electronic or print-on-demand.\n\n15. ROYALTIES. 8% of net receipts on print, 25% of net receipts on ebook. No advance.\n\n19. NON-COMPETE. Author shall not publish any work that may compete with the sales of the Work during the term of this Agreement.",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review where missing a trap (option, reversion, non-compete) costs a lot"
+  },
+  {
+   "id": "d19-a05",
+   "site": "claude",
+   "text": "need a 1 page synopsis for submissions. here's the plot in bullets, present tense third person, reveal the ending (agents want that):\n- Noa, 34, sound engineer in Haifa, hired to restore old cassette tapes for an oral history project\n- on one tape she hears her own grandmother describing a child she gave away in 1952\n- Noa tracks the child, now an old man named Ezra in Be'er Sheva, who doesn't want to know\n- her mother forbids her to continue, says the tape is fake\n- Noa discovers the project director edited the tapes to make them more 'dramatic'\n- tape is real but the date is wrong, Ezra isn't the child, the real child died\n- ending: Noa gives Ezra his own family's tape she found in the archive, reconciles with her mother over the lost baby",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "synopsis that must keep every plot turn straight"
+  },
+  {
+   "id": "d19-a06",
+   "site": "claude",
+   "text": "make this active voice: The letter was found by Maya under the floorboards after the funeral was over.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one sentence rewrite"
+  },
+  {
+   "id": "d19-a07",
+   "site": "claude",
+   "text": "יש לי בעיה מבנית ברומן ואני תקועה כבר חודש. שלוש נקודות מבט מתחלפות: יעל, אבנר ודפנה, פרק לכל אחד בתורו, 36 פרקים. הטוויסט: אבנר הוא זה שהסגיר את אחיה של יעל ב-1988. אבנר יודע את זה מהפרק הראשון שלו (פרק 2), והקורא לא אמור לגלות עד פרק 27. הפרקים של אבנר בגוף ראשון, אז כל פעם שהוא לא חושב על זה זה מרגיש כמו רמאות כלפי הקורא. דפנה צריכה לגלות לפני יעל, ויעל צריכה לגלות מאבנר עצמו ולא מדפנה. אני לא מוכנה לוותר על הגוף הראשון של אבנר. תן לי כמה פתרונות מבניים שעובדים עם כל האילוצים ומה המחיר של כל אחד",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "structural problem with several hard constraints and tradeoffs"
+  },
+  {
+   "id": "d19-a08",
+   "site": "claude",
+   "text": "תעזור לי לנסח מייל לתלמיד בקורס הכתיבה שלי. הוא הגיש סיפור שברור שנכתב ע\"י בינה מלאכותית (ניסוחים גנריים, אין שום דבר מהתרגילים בכיתה). אני לא רוצה להאשים ישירות כי אין לי הוכחה, אבל אני רוצה שיכתוב מחדש ושיבין שאני שם לב. הוא בן 50 בערך ורגיש לביקורת",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "polite but delicate email"
+  },
+  {
+   "id": "d19-a09",
+   "site": "claude",
+   "text": "toward or towards in american english? for my manuscript",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "usage fact"
+  },
+  {
+   "id": "d19-a10",
+   "site": "claude",
+   "text": "im starting the second draft of a 120k word historical novel with like 200 research notes, pdfs, photos. scrivener vs google docs vs word, which should i use? i write on a mac at home and a windows laptop at work during lunch. also my editor wants track changes in .docx",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "typical tool comparison with a few constraints"
+  },
+  {
+   "id": "d19-g01",
+   "site": "gemini",
+   "text": "תן לי 10 שמות לזקנה מכשפה בכפר במזרח אירופה, שיישמעו אמינים ולא קלישאה",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short name list"
+  },
+  {
+   "id": "d19-g02",
+   "site": "gemini",
+   "text": "אני מורה לכתיבה יוצרת. תעריך את הקטע הזה של תלמידה בכיתה י' לפי המחוון: מקוריות, פרטים חושיים, מבנה, שפה. ציון 1-5 לכל קריטריון עם הסבר קצר, ועוד הערה אחת שהכי תעזור לה\n\nסבתא שלי מריחה כמו קינמון ונפטלין. כל שבת היא מכינה עוגת שמרים, והבית מתמלא בריח שגורם לי להרגיש בת חמש שוב. אבל השבת היא לא הכינה. היא ישבה ליד החלון והסתכלה על הרחוב, והידיים שלה, שתמיד היו עסוקות, נחו על הברכיים כמו שתי ציפורים עייפות. שאלתי אותה אם היא רוצה שנאפה ביחד. היא אמרה ״אולי בשבוע הבא״. אמא אמרה לי בשקט במטבח שסבתא שוכחת דברים לפעמים, ושלא אשאל יותר מדי. אני לא שאלתי. אבל כשהלכנו הבייתה ראיתי שעל השולחן במטבח שלה היו שלוש קערות, וקמח, וביצים, והכל היה מוכן. רק לא היה אף אחד שיתחיל.",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "rubric-based literary feedback in Hebrew"
+  },
+  {
+   "id": "d19-g03",
+   "site": "gemini",
+   "text": "worldbuilding math help. my planet has two moons. Ardent is full every 28 days, Pale every 45 days. both were full on the same night at the founding of the empire (year 0 day 1). year is 360 days, no leap years. the prophecy says the heir is born on a double full moon AND in a year divisible by 7. my heir needs to be 19 at the start of book 1, which starts year 1260 day 200. is that possible? if not whats the closest double full moon i can use and how old would she be then. show the work bc readers WILL check",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step calendar arithmetic that must be exact"
+  },
+  {
+   "id": "d19-g04",
+   "site": "gemini",
+   "text": "shorten this to one punchy line for an instagram post\n\nWhen a lighthouse keeper's daughter finds a message in a bottle addressed to her—written forty years before she was born—she sets out across a storm-wrecked coastline to find the sender. But the closer she gets, the more the letters seem to know about her future, and the less certain she is that she wants to read the last one. A haunting, tender novel about fate, grief, and the stories we inherit.",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line summary of plain text"
+  },
+  {
+   "id": "d19-g05",
+   "site": "gemini",
+   "text": "need comp titles for my query. its a literary thriller about a woman climber stranded on a mountain in Patagonia with her ex, someone dies, alternating past/present timelines. agents say comps should be from the last 3-5 years and not megabestsellers. give me 5 options and why each fits",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "needs accurate recent book knowledge and judgment, a light model invents titles"
+  },
+  {
+   "id": "d19-g06",
+   "site": "gemini",
+   "text": "תכתוב לי ססטינה בעברית (שישה בתים של שש שורות ובית סיום של שלוש) עם מילות הסיום: מלח, חלון, אם, שקט, דרך, אור, לפי סדר הסיבוב המסורתי. הנושא: אישה שמחכה לבן שלא חוזר מהים. זה דוגמה לתלמידים אז צריך שיהיה שיר טוב ולא רק תרגיל",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "strict fixed form poem that must also be literary"
+  },
+  {
+   "id": "d19-g07",
+   "site": "gemini",
+   "text": "this scene is flat. rewrite to raise the tension, same events, roughly same length, dont add new plot\n\nDaniel came into the kitchen. His sister was making coffee. 'Did you sign the papers?' he asked. 'Not yet,' she said. 'I wanted to talk to you first.' He sat down at the table. 'There's nothing to talk about. Mom wanted the house sold.' 'She said that when she was sick. She didn't mean it.' 'She meant it, Rachel.' Rachel put a cup of coffee in front of him. She didn't make one for herself. 'I found her diary,' she said. 'She wrote about the house. About Dad.' Daniel didn't look up. 'Burn it.' 'You already read it, didn't you.' He drank his coffee. Outside, the realtor's car pulled into the driveway.",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "short craft rewrite with constraints"
+  },
+  {
+   "id": "d19-g08",
+   "site": "gemini",
+   "text": "how do i mark a scene break in a manuscript for submission, # or ***?",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "formatting convention fact"
+  },
+  {
+   "id": "d19-g09",
+   "site": "gemini",
+   "text": "קיבלתי שתי הצעות על הספר ואני לא מצליחה להבין מה עדיף.\nהצעה א: הוצאה גדולה, מקדמה 30,000 ₪, תמלוגים 8% ממחיר קטלוגי (98 ₪) על 3,000 העותקים הראשונים ו-10% אחרי זה. אבל רוב המכירות ברשתות במבצעי 4 ב-100 ואז התמלוג מחושב ממחיר המבצע.\nהצעה ב: הוצאה קטנה, בלי מקדמה, 15% מהמחיר נטו להוצאה (בערך 45% מהקטלוגי), והם מבטיחים לא להכניס למבצעים.\nהגדולה מעריכה 6,000 עותקים בשנתיים, הקטנה 2,500. נגיד ש-70% מהמכירות בגדולה הן במבצע. כמה יוצא לי בכל תרחיש, איפה נקודת האיזון, ומה עוד צריך לשקול? (יש גם ספר שני בדרך)",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "money decision with several interacting numbers and tiers"
+  },
+  {
+   "id": "d19-g10",
+   "site": "gemini",
+   "text": "help me make a plan to finish my novel draft. im at 38k of ~90k. full time job, 2 kids, i can write weekdays 5:30-6:30am and maybe 3 hrs on saturday. i average about 400 words an hour. want to finish by end of april, and i lose 2 weeks in march to a work trip. realistic weekly plan with some buffer pls",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "planning with simple arithmetic"
+  },
+  {
+   "id": "d20-c01",
+   "site": "chatgpt",
+   "text": "whats the formula for NRR again, and is expansion from customers we signed this year counted in it",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "standard KPI definition with a common clarification"
+  },
+  {
+   "id": "d20-c02",
+   "site": "chatgpt",
+   "text": "תכתוב לי תיאור משרה לראש צוות תמיכה (Support Team Lead) בחברת SaaS B2B, צוות של 8 נציגים, היברידי בתל אביב. אחריות, דרישות, מה אנחנו מציעים. באנגלית כי זה הולך ללינקדאין",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "solid job description, regular model work"
+  },
+  {
+   "id": "d20-c03",
+   "site": "chatgpt",
+   "text": "postmortem draft question. we had customers double charged on renewal last tuesday, only ~40 out of 3k renewals. eng says its a 'retry storm' but i dont buy it. here's the log for one of them:\n\n2026-12-15T02:00:01.112Z renewal-worker-3 INFO picked job sub_8812 attempt=1\n2026-12-15T02:00:01.140Z renewal-worker-7 INFO picked job sub_8812 attempt=1\n2026-12-15T02:00:01.905Z renewal-worker-3 INFO stripe charge created ch_3Qa1 amount=4800\n2026-12-15T02:00:02.010Z renewal-worker-7 INFO stripe charge created ch_3Qa9 amount=4800\n2026-12-15T02:00:02.033Z renewal-worker-3 INFO marked sub_8812 renewed\n2026-12-15T02:00:02.120Z renewal-worker-7 WARN update sub_8812 renewed: 0 rows affected\n\nthe job picker does SELECT ... WHERE status='due' LIMIT 50 and then UPDATE status='processing' in a separate call. queue visibility timeout is 30s. we scaled workers from 4 to 12 that night. whats the actual root cause, why only some subs, and what should the action items be? want to get this right before it goes to the CTO",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent race condition root cause from a log, must reason it through"
+  },
+  {
+   "id": "d20-c04",
+   "site": "chatgpt",
+   "text": "תתרגם לאנגלית: היי כולם, ביום חמישי הקרוב המשרד יהיה סגור בגלל עבודות חשמל. מי שצריך גישה למערכות - הVPN עובד כרגיל. תודה!",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "plain short translation"
+  },
+  {
+   "id": "d20-c05",
+   "site": "chatgpt",
+   "text": "write sql (postgres) for monthly logo churn rate by plan for 2026. tables: subscriptions(id, account_id, plan, started_at, canceled_at), accounts(id, name, is_internal). exclude internal accounts. churn rate = accounts canceled in the month / accounts active at start of month",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "SQL with a join, month series and a ratio, a few parts"
+  },
+  {
+   "id": "d20-c06",
+   "site": "chatgpt",
+   "text": "need to plan support hiring for 2027. we have 9 agents, each handles ~420 tickets/mo once ramped. ramp is 3 months (month 1 25%, m2 60%, m3 90%). volume is 3,600/mo now growing 6% month over month. attrition is about 1 agent leaving every 4 months. budget allows max 6 net new hires for the year and recruiting can only onboard 2 per month. how many do i hire and in which months so we never go over 95% capacity? if its impossible tell me which month breaks first",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "month-by-month capacity planning with ramp, growth, attrition and hiring limits"
+  },
+  {
+   "id": "d20-c07",
+   "site": "chatgpt",
+   "text": "excel formula to count tickets where col F (resolution mins) is over 240 and col C is P1",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-line COUNTIFS"
+  },
+  {
+   "id": "d20-c08",
+   "site": "chatgpt",
+   "text": "help me reply to this, i want to push back hard but we cant lose them before our Q1 migration is done:\n\n\"Hi Dana,\nAs part of our annual pricing review, your Tixora Helpdesk plan will move from $68 to $89 per seat/month effective at your renewal on Feb 1. With 45 seats, this reflects our continued investment in AI triage and the new analytics module. We value our partnership and are happy to discuss a 2-year commitment, which would lock in $82/seat.\nBest,\nMark Ellison, Account Executive\"\n\nwe dont use the AI triage at all and never asked for the analytics module. thats a 31% jump. id take a flat renewal or 1 year at max 5% increase. weve been customers 4 yrs",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "firm but delicate negotiation email with clear inputs"
+  },
+  {
+   "id": "d20-c09",
+   "site": "chatgpt",
+   "text": "צריך לבנות סבב כוננויות לרבעון הראשון. 6 מהנדסים: אבי, נועה, רון, שירה, דני, מאיה. כל שבוע כונן ראשי + כונן משני, אותו אדם לא יכול להיות ראשי שבועיים ברצף, שירה בחופשה 9-23 בפברואר, רון חדש אז רק משני עד סוף מרץ, דני ומאיה לא באותו שבוע כי הם באותו צוות. ושכל אחד יקבל בערך אותה כמות שבועות ראשי. 13 שבועות מתחילים ב5 בינואר. תבנה לי טבלה",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "schedule with several interacting constraints and fairness"
+  },
+  {
+   "id": "d20-c10",
+   "site": "chatgpt",
+   "text": "תקצר ל3 בולטים",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "context-less follow-up"
+  },
+  {
+   "id": "d20-a01",
+   "site": "claude",
+   "text": "we're about to sign this with a new data enrichment vendor. legal is out until jan 6 and procurement wants it signed this week. anything here that should stop me?\n\n7.2 Term and Renewal. This Agreement renews automatically for successive 24-month terms unless either party gives written notice of non-renewal at least 120 days before the end of the then-current term.\n8.1 Fees. Vendor may adjust Fees upon renewal by up to the greater of 9% or CPI.\n10.3 Limitation of Liability. Except for Customer's payment obligations, each party's aggregate liability shall not exceed the fees paid by Customer in the three (3) months preceding the claim.\n11.4 Customer Data. Customer grants Vendor a perpetual, irrevocable license to use Customer Data in aggregated or de-identified form to improve and provide Vendor's services to other customers.\n12.1 Termination for Convenience. Customer may terminate for convenience on 90 days' notice, subject to payment of all Fees for the remainder of the then-current term.\n14.2 Governing Law. Laws of the State of Delaware; Vendor may seek injunctive relief in any jurisdiction.\n\ninitial term is 12 months, $54k/yr. we'll be sending them our customer contact lists",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "contract review that must catch every interacting risk (renewal trap, cap, data license, privacy)"
+  },
+  {
+   "id": "d20-a02",
+   "site": "claude",
+   "text": "make this sound less passive aggressive: per my last email, the vendor access review is still outstanding and is now blocking the audit",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-sentence tone rewrite"
+  },
+  {
+   "id": "d20-a03",
+   "site": "claude",
+   "text": "תכתוב נוהל (SOP) לקליטת עובד חדש מבחינת IT ותפעול - מה קורה שבוע לפני, ביום הראשון ובשבוע הראשון. אצלנו גוגל וורקספייס, סלאק, 1password, ג׳ירה, ומקבוק שמזמינים מספק. מי אחראי על מה (IT, HR, המנהל הישיר). שיהיה מסודר עם צ׳קליסטים",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "structured process doc with owners, regular model work"
+  },
+  {
+   "id": "d20-a04",
+   "site": "claude",
+   "text": "turn these notes into a 5-6 line exec summary for the leadership channel. they care about customer impact, duration, and whether it can happen again\n\nincident 2026-12-18 / SEV2\n- 09:42 deploy of billing-api v4.18 (includes new tax calc lib)\n- 09:55 first zendesk ticket, EU customer invoice shows 0% VAT\n- 10:20 on-call paged after 6 more tickets, initially thought it was stripe\n- 11:05 identified: new lib reads country from billing_address, ~14% of EU accounts only have shipping_address set\n- 11:31 rollback to v4.17, new invoices correct\n- affected: 212 invoices across 188 accounts, all EU, under-collected VAT approx EUR 31,400\n- finance reissuing corrected invoices by Dec 23, CS emailing affected accounts\n- no data loss. no alert fired - we have no monitor on tax amount anomalies\n- action items: tax anomaly alert (Priya, Jan 10), backfill billing_address (Tom, Jan 15), contract test for tax lib (Priya, Jan 20)",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "summary that must keep specific numbers, duration and recurrence risk"
+  },
+  {
+   "id": "d20-a05",
+   "site": "claude",
+   "text": "chat support staffing question. at peak hour we get 96 chats, avg handle time 7.5 min, agents take one chat at a time. target is 80% of chats answered within 60 seconds. how many agents do i need logged in at peak? and if we let agents take 2 concurrent chats and AHT goes up to 11 min, how many then? show the math, i need to defend it to finance",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "Erlang C queueing math, multi-step and easy to get wrong"
+  },
+  {
+   "id": "d20-a06",
+   "site": "claude",
+   "text": "מה ההבדל בין SLA ל SLO ו SLI? בקצרה",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short definitions"
+  },
+  {
+   "id": "d20-a07",
+   "site": "claude",
+   "text": "python script: read tickets.csv (ticket_id, team, created_at, first_response_at), compute median first response time in hours per team per ISO week, skip tickets with no first response, output a csv pivot with teams as rows and weeks as columns",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "normal pandas script with a few steps"
+  },
+  {
+   "id": "d20-a08",
+   "site": "claude",
+   "text": "צריך להחליט בין שני ספקי טלפוניה למוקד התמיכה, חוזה ל3 שנים.\nספק א: 42$ למשתמש לחודש, הנחה של 15% אם משלמים 3 שנים מראש, דמי הקמה 6,000$, דקות יוצאות 0.012$ לדקה.\nספק ב: 35$ למשתמש לחודש, מינימום 40 רישיונות, בלי דמי הקמה, 2,000 דקות יוצאות כלולות למשתמש בחודש ומעבר לזה 0.02$ לדקה, עליית מחיר של 7% בשנה.\nהיום יש 30 נציגים ובערך 70,000 דקות יוצאות בחודש, מתכננים לגדול ל45 נציגים עד סוף שנה 2 והדקות גדלות בהתאם. ויש קנס יציאה מהספק הנוכחי של 8,000$ אם עוזבים לפני יולי. מה יותר משתלם ומתי כדאי לעבור?",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "3-year TCO with growth, minimums, escalators and exit-fee timing"
+  },
+  {
+   "id": "d20-a09",
+   "site": "claude",
+   "text": "short thank you email to the 3 interviewers for the RevOps analyst loop today, tell them debrief is thursday 2pm",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short email with obvious content"
+  },
+  {
+   "id": "d20-a10",
+   "site": "claude",
+   "text": "draft Q1 OKRs for the bizops team (4 people). priorities: cut month-end close from 9 days to 5, get vendor spend under control (we have ~140 SaaS tools), launch the new KPI dashboard for execs. 3 objectives, 3-4 KRs each, measurable",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "standard planning doc with measurable KRs"
+  },
+  {
+   "id": "d20-g01",
+   "site": "gemini",
+   "text": "99.95 uptime = how many minutes of downtime a month",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "one-step calculation"
+  },
+  {
+   "id": "d20-g02",
+   "site": "gemini",
+   "text": "this cron runs every 5 min on 2 pods (k8s deployment, replicas=2) and sends invoice reminder emails. most days its fine but a few customers complain they got the same reminder twice, sometimes 3 times. cant reproduce locally\n\ndef send_due_reminders():\n    lock = redis.set(\"reminder-lock\", \"1\", nx=True, ex=60)\n    if not lock:\n        return\n    invoices = db.query(\"SELECT id, email FROM invoices WHERE due_date <= now() + interval '3 days' AND reminder_sent_at IS NULL\")\n    for inv in invoices:\n        mailer.send(inv.email, template=\"reminder\", invoice_id=inv.id)\n        db.execute(\"UPDATE invoices SET reminder_sent_at = now() WHERE id = %s\", inv.id)\n    redis.delete(\"reminder-lock\")\n\nmailer.send sometimes takes 2-3s because of the provider. on busy days there are ~400 due invoices. whats going on and how do i fix it properly",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "intermittent duplicate-send bug from lock expiry and lock release races"
+  },
+  {
+   "id": "d20-g03",
+   "site": "gemini",
+   "text": "greenhouse vs lever vs ashby for a ~80 person saas company hiring maybe 25 people next year, mostly eng and sales. we use google workspace and hibob. which one and why",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "typical tool comparison with a recommendation"
+  },
+  {
+   "id": "d20-g04",
+   "site": "gemini",
+   "text": "תסכם לי בשתי שורות מה הוחלט פה:\n\nיעל: אז מה עושים עם הרנואל של מירו? מגיע ב15 לינואר\nעומר: יש לנו 60 רישיונות ורק 22 פעילים ב90 יום האחרונים\nיעל: אפשר לרדת ל30?\nעומר: כן, הם אמרו שאפשר להוריד ברנואל בלי קנס\nגיל: עיצוב צריכים לפחות 8, תשאירו מקום\nיעל: סגור, יורדים ל30, עומר מעדכן אותם עד סוף השבוע",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "summarize a short plain thread"
+  },
+  {
+   "id": "d20-g05",
+   "site": "gemini",
+   "text": "trying to figure out our real availability for the SLA we're about to promise. request path: load balancer (99.99%) -> api (99.9%) -> postgres primary (99.95%) and payments provider (99.9%), all in series. we're adding a second region active-passive: if region A goes down, failover to B takes 6 min and fails 1 in 10 times (then we're down until manual fix, avg 45 min). region B has the same components. assume region failures are independent and full region A outages happen ~3 times a year. payments provider is shared between regions. what availability can we honestly commit to, 99.9 or 99.95?",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "multi-step availability math with failover, failure odds and a shared dependency"
+  },
+  {
+   "id": "d20-g06",
+   "site": "gemini",
+   "text": "תכין לי 8 שאלות ראיון למועמד לתפקיד Head of RevOps, עם מה מחפשים בתשובה טובה ודגל אדום לכל שאלה. אנחנו חברת SaaS בסביבות 15M ARR, באמצע מיגרציה מסיילספורס להאבספוט",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "tailored interview kit, regular model work"
+  },
+  {
+   "id": "d20-g07",
+   "site": "gemini",
+   "text": "MTTR is it mean time to recover or repair? which one should we report",
+   "need": "simple",
+   "expect": {
+    "best": "light",
+    "balance": "light",
+    "savings": "light"
+   },
+   "why": "short factual clarification"
+  },
+  {
+   "id": "d20-g08",
+   "site": "gemini",
+   "text": "we need a proper KPI pipeline. sources: stripe (billing), hubspot (crm), zendesk (support), our own postgres (product usage, ~200M events/month). today its a mess of google sheets + zapier. team is me + 1 analyst, no data engineer, maybe a contractor for 3 months. budget ~$2.5k/month all in. need a daily exec dashboard (ARR, NRR, churn, CAC payback, ticket volume/CSAT) and finance needs numbers that tie out to stripe exactly at month end. design the stack and tell me the tradeoffs, and what youd do differently if budget doubled",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "architecture design with budget, staffing and accuracy tradeoffs"
+  },
+  {
+   "id": "d20-g09",
+   "site": "gemini",
+   "text": "here are our support KPIs for the last 6 months. give me 4-5 bullet insights for the board deck, whats actually going on\n\nmonth | tickets | first resp (hrs, median) | CSAT | agents | backlog end of month\nJul | 3,120 | 1.8 | 92% | 8 | 140\nAug | 3,340 | 2.1 | 91% | 8 | 210\nSep | 3,610 | 3.4 | 87% | 8 | 480\nOct | 3,580 | 4.0 | 85% | 9 | 520\nNov | 3,900 | 2.6 | 88% | 11 | 300\nDec | 4,150 | 2.2 | 90% | 11 | 260",
+   "need": "medium",
+   "expect": {
+    "best": "advanced",
+    "balance": "advanced",
+    "savings": "advanced"
+   },
+   "why": "small table analysis needing a few real insights"
+  },
+  {
+   "id": "d20-g10",
+   "site": "gemini",
+   "text": "תתרגם לעברית את השיר הזה למסיבת סוף שנה, חשוב שיישאר מחורז ובאותו קצב כי שרים אותו על המנגינה של jingle bells:\n\nTickets in the queue,\nPagers in the night,\nVendors raising prices\nbut we put up a fight!\nUptime ninety-nine,\nBacklog under ten,\nPour another coffee,\nwe'll do it all again!\n\nשיהיה מצחיק גם בעברית",
+   "need": "hard",
+   "expect": {
+    "best": "deep",
+    "balance": "deep",
+    "savings": "deep"
+   },
+   "why": "translation that must keep rhyme and meter to a tune"
+  }
+ ]
+}
