@@ -6,6 +6,8 @@
 
 People on paid AI plans get several models in one picker, and most never touch it. Quick questions burn the strong model's small allowance, and hard tasks get a weak answer from the fast one. AIdeal is a Chrome extension that reads the message box on your computer, recommends the right model for this task, plan and preference, and switches in one click. Your text never leaves the browser.
 
+**[Add to Chrome from the Chrome Web Store](https://chromewebstore.google.com/detail/lmalhppmkjohibofmpngiladfbiagabf)**
+
 ![AIdeal recommending a stronger model for a hard task on ChatGPT, a lighter one for an easy task on Gemini, and showing where to pick on Claude (real extension code on a sample chat page)](docs/demo.gif)
 
 **Status:** 1.0.24, early beta. Version 1.0.17 is live in the Chrome Web Store, and 1.0.24 is the update I'm submitting. It fixes what 20 simulated users and two bug sweeps found on 29 Dec, including an automatic switch that a fast Enter could skip and confident advice in languages AIdeal doesn't read. It still misses my own release guardrail: on new sets written before any tuning, 11 of 97 and 9 of 99 hard tasks get a too-weak model, above the 5% limit. I'm shipping it because the live 1.0.17 is worse on the same sets (19 of 97 and 13 of 99) and has the bugs above. From 1.0.24 the release gate has two steps, set on 29 Dec after the 1.0.24 numbers were known: an update to the store needs no regression against the live version and no known severe bug; a public launch needs the 5% guardrail. Built from first PRD to store submission between 21 and 25 Dec 2026.
@@ -33,6 +35,8 @@ The lesson I'd bring to any team: my first word lists scored 96% on the messages
 All test messages so far were written and labeled by AI models (separate Claude sessions that never saw the code), not by real users. Real-user numbers are the next milestone. Method, every set and every number: [docs/MEASUREMENT.md](docs/MEASUREMENT.md).
 
 ## Try it (5 minutes, no coding)
+
+The easiest way is [the Chrome Web Store](https://chromewebstore.google.com/detail/lmalhppmkjohibofmpngiladfbiagabf). To try the newest code from this repository instead:
 
 1. On this page press **Code**, then **Download ZIP**, and extract it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
