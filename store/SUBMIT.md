@@ -14,8 +14,8 @@ owner's steps.
 
 ## Store listing tab
 
-**Summary** (from the manifest, 123 of 132 characters):
-Suggests which model fits each task in ChatGPT, Claude and Gemini. Runs locally; AIdeal never sends your messages anywhere.
+**Summary** (from the manifest, 129 of 132 characters):
+Suggests which model fits each task in ChatGPT, Claude and Gemini (Gemini needs a paid plan). Runs locally; never sends messages.
 
 **Description** (English, default language):
 

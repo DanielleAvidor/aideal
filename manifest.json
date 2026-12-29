@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "AIdeal",
   "version": "1.0.24",
-  "description": "For paid ChatGPT, Claude and Gemini plans: suggests the model that fits each task. Runs locally; never sends your messages.",
+  "description": "Suggests which model fits each task in ChatGPT, Claude and Gemini (Gemini needs a paid plan). Runs locally; never sends messages.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
